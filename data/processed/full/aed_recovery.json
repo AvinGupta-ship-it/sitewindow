@@ -6,8 +6,15 @@
    87.0
   ],
   "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 10.0,
   "tolerance_kJ_mol": 1.0,
   "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
   "replicates": [
    {
     "replicate": 0,
@@ -18,19 +25,19 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     6.850738232539183
+     6.796111741786815
     ],
     "p_within_tolerance": [
-     0.6
+     0.615
     ],
     "strong_mode_weight_posterior_mean": [
      1.0
     ],
     "passed": false,
-    "rhat_max": 1.0138076241868474,
-    "divergences": 0,
-    "ppc_p_value": 0.5235,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.01775476339972,
+    "divergences": 1,
+    "ppc_p_value": 0.54875
    },
    {
     "replicate": 1,
@@ -41,19 +48,19 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     6.657644456486307
+     6.713589091487512
     ],
     "p_within_tolerance": [
-     0.73
+     0.7
     ],
     "strong_mode_weight_posterior_mean": [
      1.0
     ],
     "passed": false,
-    "rhat_max": 1.0141289328853158,
-    "divergences": 2,
-    "ppc_p_value": 0.653,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.018655523227526,
+    "divergences": 1,
+    "ppc_p_value": 0.69125
    },
    {
     "replicate": 2,
@@ -64,7 +71,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     6.315674461739636
+     6.355373921469022
     ],
     "p_within_tolerance": [
      0.865
@@ -73,10 +80,10 @@
      1.0
     ],
     "passed": false,
-    "rhat_max": 1.025240938706949,
-    "divergences": 1,
-    "ppc_p_value": 0.17125,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0557461715945853,
+    "divergences": 8,
+    "ppc_p_value": 0.16875
    },
    {
     "replicate": 3,
@@ -87,19 +94,19 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     6.305142223668608
+     6.254384967755165
     ],
     "p_within_tolerance": [
-     0.825
+     0.9
     ],
     "strong_mode_weight_posterior_mean": [
      1.0
     ],
-    "passed": false,
-    "rhat_max": 1.0056654815226715,
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0222794084583628,
     "divergences": 0,
-    "ppc_p_value": 0.0125,
-    "passed_resolvable": false
+    "ppc_p_value": 0.01375
    },
    {
     "replicate": 4,
@@ -110,7 +117,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     6.336665929314238
+     6.314092507133756
     ],
     "p_within_tolerance": [
      0.885
@@ -119,20 +126,1385 @@
      1.0
     ],
     "passed": false,
-    "rhat_max": 1.0081651670102587,
+    "passed_resolvable": false,
+    "rhat_max": 1.0210468833705542,
+    "divergences": 4,
+    "ppc_p_value": 0.24
+   }
+  ],
+  "pass_fraction": 0.2,
+  "passed": false,
+  "pass_fraction_resolvable": 0.2
+ },
+ {
+  "kind": "single",
+  "temperatures_K": [
+   77.0,
+   100.0
+  ],
+  "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 23.0,
+  "tolerance_kJ_mol": 1.0,
+  "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
+  "replicates": [
+   {
+    "replicate": 0,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     6.1791268046468915
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0294708092481981,
+    "divergences": 5,
+    "ppc_p_value": 0.47125
+   },
+   {
+    "replicate": 1,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     6.161057861945203
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0107104819448294,
+    "divergences": 0,
+    "ppc_p_value": 0.60875
+   },
+   {
+    "replicate": 2,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     6.2294227843265855
+    ],
+    "p_within_tolerance": [
+     0.995
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0073057908802077,
+    "divergences": 0,
+    "ppc_p_value": 0.171875
+   },
+   {
+    "replicate": 3,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     6.0439488012090585
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.018184658388971,
     "divergences": 1,
-    "ppc_p_value": 0.255,
-    "passed_resolvable": false
+    "ppc_p_value": 0.01875
+   },
+   {
+    "replicate": 4,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.96976464096894
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0331575918269458,
+    "divergences": 4,
+    "ppc_p_value": 0.319375
+   }
+  ],
+  "pass_fraction": 1.0,
+  "passed": true,
+  "pass_fraction_resolvable": 1.0
+ },
+ {
+  "kind": "single",
+  "temperatures_K": [
+   77.0,
+   120.0
+  ],
+  "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 43.0,
+  "tolerance_kJ_mol": 1.0,
+  "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
+  "replicates": [
+   {
+    "replicate": 0,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.909229603378136
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0170982814223744,
+    "divergences": 0,
+    "ppc_p_value": 0.609375
+   },
+   {
+    "replicate": 1,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.932318266380926
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0404813157252233,
+    "divergences": 0,
+    "ppc_p_value": 0.51375
+   },
+   {
+    "replicate": 2,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     6.138188230136884
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0073734774566196,
+    "divergences": 0,
+    "ppc_p_value": 0.15125
+   },
+   {
+    "replicate": 3,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.923956153968975
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0334554127420879,
+    "divergences": 0,
+    "ppc_p_value": 0.016875
+   },
+   {
+    "replicate": 4,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.811131586547072
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0588080557425597,
+    "divergences": 0,
+    "ppc_p_value": 0.3825
+   }
+  ],
+  "pass_fraction": 1.0,
+  "passed": true,
+  "pass_fraction_resolvable": 1.0
+ },
+ {
+  "kind": "single",
+  "temperatures_K": [
+   77.0,
+   150.0
+  ],
+  "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 73.0,
+  "tolerance_kJ_mol": 1.0,
+  "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
+  "replicates": [
+   {
+    "replicate": 0,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.913451874204371
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0135036827722275,
+    "divergences": 0,
+    "ppc_p_value": 0.7525
+   },
+   {
+    "replicate": 1,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.934661568226143
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0231550294249077,
+    "divergences": 0,
+    "ppc_p_value": 0.473125
+   },
+   {
+    "replicate": 2,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     6.150995896426014
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0170627266034558,
+    "divergences": 0,
+    "ppc_p_value": 0.119375
+   },
+   {
+    "replicate": 3,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.908928395080834
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0284093837273098,
+    "divergences": 0,
+    "ppc_p_value": 0.014375
+   },
+   {
+    "replicate": 4,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.80635240220057
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0442047913393735,
+    "divergences": 0,
+    "ppc_p_value": 0.39
+   }
+  ],
+  "pass_fraction": 1.0,
+  "passed": true,
+  "pass_fraction_resolvable": 1.0
+ },
+ {
+  "kind": "single",
+  "temperatures_K": [
+   77.0,
+   200.0
+  ],
+  "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 123.0,
+  "tolerance_kJ_mol": 1.0,
+  "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
+  "replicates": [
+   {
+    "replicate": 0,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.90979323121117
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0392631245144788,
+    "divergences": 0,
+    "ppc_p_value": 0.934375
+   },
+   {
+    "replicate": 1,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.914841794596598
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.023767083451326,
+    "divergences": 0,
+    "ppc_p_value": 0.61625
+   },
+   {
+    "replicate": 2,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     6.154579179741789
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.033736213252057,
+    "divergences": 0,
+    "ppc_p_value": 0.1975
+   },
+   {
+    "replicate": 3,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.913313756509417
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0062889202851053,
+    "divergences": 0,
+    "ppc_p_value": 0.026875
+   },
+   {
+    "replicate": 4,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.819077663926062
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.014142948633236,
+    "divergences": 0,
+    "ppc_p_value": 0.623125
+   }
+  ],
+  "pass_fraction": 1.0,
+  "passed": true,
+  "pass_fraction_resolvable": 1.0
+ },
+ {
+  "kind": "single",
+  "temperatures_K": [
+   77.0,
+   298.0
+  ],
+  "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 221.0,
+  "tolerance_kJ_mol": 1.0,
+  "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
+  "replicates": [
+   {
+    "replicate": 0,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.944040223056209
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.013802023400138,
+    "divergences": 0,
+    "ppc_p_value": 0.953125
+   },
+   {
+    "replicate": 1,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.863687947815984
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0351204751568794,
+    "divergences": 0,
+    "ppc_p_value": 0.835
+   },
+   {
+    "replicate": 2,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     6.144348270335972
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0082443048117222,
+    "divergences": 0,
+    "ppc_p_value": 0.198125
+   },
+   {
+    "replicate": 3,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.879798325998571
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.02464353725293,
+    "divergences": 0,
+    "ppc_p_value": 0.046875
+   },
+   {
+    "replicate": 4,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     5.804348182229656
+    ],
+    "p_within_tolerance": [
+     1.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0448811070439168,
+    "divergences": 0,
+    "ppc_p_value": 0.769375
+   }
+  ],
+  "pass_fraction": 1.0,
+  "passed": true,
+  "pass_fraction_resolvable": 1.0
+ },
+ {
+  "kind": "single",
+  "temperatures_K": [
+   298.0,
+   318.0
+  ],
+  "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 20.0,
+  "tolerance_kJ_mol": 1.0,
+  "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
+  "replicates": [
+   {
+    "replicate": 0,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     15.778396929802469
+    ],
+    "p_within_tolerance": [
+     0.04
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0217437783832681,
+    "divergences": 0,
+    "ppc_p_value": 0.999375
+   },
+   {
+    "replicate": 1,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     16.18621630486941
+    ],
+    "p_within_tolerance": [
+     0.01
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0269390710937087,
+    "divergences": 0,
+    "ppc_p_value": 0.995
+   },
+   {
+    "replicate": 2,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     17.38533379150584
+    ],
+    "p_within_tolerance": [
+     0.02
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.023737405462957,
+    "divergences": 0,
+    "ppc_p_value": 0.903125
+   },
+   {
+    "replicate": 3,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     16.914293700413428
+    ],
+    "p_within_tolerance": [
+     0.01
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0301426688173003,
+    "divergences": 0,
+    "ppc_p_value": 0.97
+   },
+   {
+    "replicate": 4,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     16.77625414154529
+    ],
+    "p_within_tolerance": [
+     0.005
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0732712429039313,
+    "divergences": 0,
+    "ppc_p_value": 0.99625
    }
   ],
   "pass_fraction": 0.0,
   "passed": false,
+  "pass_fraction_resolvable": 0.0
+ },
+ {
+  "kind": "single",
+  "temperatures_K": [
+   293.0,
+   333.0
+  ],
+  "entropy": "free",
   "lambda0": 1.0,
   "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 40.0,
+  "tolerance_kJ_mol": 1.0,
+  "level": 0.9,
   "resolvable_modes": [
    true
   ],
+  "replicates": [
+   {
+    "replicate": 0,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     16.385103926635487
+    ],
+    "p_within_tolerance": [
+     0.005
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0269516662827372,
+    "divergences": 0,
+    "ppc_p_value": 0.998125
+   },
+   {
+    "replicate": 1,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     17.01910817920631
+    ],
+    "p_within_tolerance": [
+     0.01
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0216774367547896,
+    "divergences": 0,
+    "ppc_p_value": 0.995
+   },
+   {
+    "replicate": 2,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     15.45570284457013
+    ],
+    "p_within_tolerance": [
+     0.06
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0224838382764894,
+    "divergences": 0,
+    "ppc_p_value": 0.8225
+   },
+   {
+    "replicate": 3,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     16.84038546080764
+    ],
+    "p_within_tolerance": [
+     0.005
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0666063563113783,
+    "divergences": 0,
+    "ppc_p_value": 0.9725
+   },
+   {
+    "replicate": 4,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     17.411918442174816
+    ],
+    "p_within_tolerance": [
+     0.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0931421620419992,
+    "divergences": 0,
+    "ppc_p_value": 0.995625
+   }
+  ],
+  "pass_fraction": 0.0,
+  "passed": false,
   "pass_fraction_resolvable": 0.0
+ },
+ {
+  "kind": "single",
+  "temperatures_K": [
+   298.0,
+   348.0
+  ],
+  "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 50.0,
+  "tolerance_kJ_mol": 1.0,
+  "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
+  "replicates": [
+   {
+    "replicate": 0,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     16.153686506491976
+    ],
+    "p_within_tolerance": [
+     0.015
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0201299673572664,
+    "divergences": 0,
+    "ppc_p_value": 1.0
+   },
+   {
+    "replicate": 1,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     17.88169636393897
+    ],
+    "p_within_tolerance": [
+     0.01
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0173872849329657,
+    "divergences": 0,
+    "ppc_p_value": 0.998125
+   },
+   {
+    "replicate": 2,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     16.70389005912109
+    ],
+    "p_within_tolerance": [
+     0.015
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0340076168175314,
+    "divergences": 0,
+    "ppc_p_value": 0.90125
+   },
+   {
+    "replicate": 3,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     16.448454669393296
+    ],
+    "p_within_tolerance": [
+     0.025
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0450504571957122,
+    "divergences": 0,
+    "ppc_p_value": 0.98125
+   },
+   {
+    "replicate": 4,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     17.343451444998045
+    ],
+    "p_within_tolerance": [
+     0.005
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0227786393996416,
+    "divergences": 0,
+    "ppc_p_value": 0.995625
+   }
+  ],
+  "pass_fraction": 0.0,
+  "passed": false,
+  "pass_fraction_resolvable": 0.0
+ },
+ {
+  "kind": "single",
+  "temperatures_K": [
+   298.0,
+   398.0
+  ],
+  "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 100.0,
+  "tolerance_kJ_mol": 1.0,
+  "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
+  "replicates": [
+   {
+    "replicate": 0,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     16.37118591032819
+    ],
+    "p_within_tolerance": [
+     0.015
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0827076191113725,
+    "divergences": 0,
+    "ppc_p_value": 1.0
+   },
+   {
+    "replicate": 1,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     15.977289547290106
+    ],
+    "p_within_tolerance": [
+     0.015
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0424515816666573,
+    "divergences": 0,
+    "ppc_p_value": 0.998125
+   },
+   {
+    "replicate": 2,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     15.446732985222624
+    ],
+    "p_within_tolerance": [
+     0.03
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0807505556248753,
+    "divergences": 0,
+    "ppc_p_value": 0.875
+   },
+   {
+    "replicate": 3,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     17.14321695496454
+    ],
+    "p_within_tolerance": [
+     0.0
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0652491393029868,
+    "divergences": 0,
+    "ppc_p_value": 0.98375
+   },
+   {
+    "replicate": 4,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     17.24550768894174
+    ],
+    "p_within_tolerance": [
+     0.005
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.1679329486588936,
+    "divergences": 0,
+    "ppc_p_value": 0.998125
+   }
+  ],
+  "pass_fraction": 0.0,
+  "passed": false,
+  "pass_fraction_resolvable": 0.0
+ },
+ {
+  "kind": "single",
+  "temperatures_K": [
+   77.0,
+   87.0
+  ],
+  "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 10.0,
+  "tolerance_kJ_mol": 1.0,
+  "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
+  "replicates": [
+   {
+    "replicate": 0,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     6.796111741786815
+    ],
+    "p_within_tolerance": [
+     0.615
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.01775476339972,
+    "divergences": 1,
+    "ppc_p_value": 0.54875
+   },
+   {
+    "replicate": 1,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     6.713589091487512
+    ],
+    "p_within_tolerance": [
+     0.7
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.018655523227526,
+    "divergences": 1,
+    "ppc_p_value": 0.69125
+   },
+   {
+    "replicate": 2,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     6.355373921469022
+    ],
+    "p_within_tolerance": [
+     0.865
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0557461715945853,
+    "divergences": 8,
+    "ppc_p_value": 0.16875
+   },
+   {
+    "replicate": 3,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     6.254384967755165
+    ],
+    "p_within_tolerance": [
+     0.9
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": true,
+    "passed_resolvable": true,
+    "rhat_max": 1.0222794084583628,
+    "divergences": 0,
+    "ppc_p_value": 0.01375
+   },
+   {
+    "replicate": 4,
+    "planted": [
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "mode_energy_posterior_mean": [
+     6.314092507133756
+    ],
+    "p_within_tolerance": [
+     0.885
+    ],
+    "strong_mode_weight_posterior_mean": [
+     1.0
+    ],
+    "passed": false,
+    "passed_resolvable": false,
+    "rhat_max": 1.0210468833705542,
+    "divergences": 4,
+    "ppc_p_value": 0.24
+   }
+  ],
+  "pass_fraction": 0.2,
+  "passed": false,
+  "pass_fraction_resolvable": 0.2
  },
  {
   "kind": "bimodal",
@@ -141,8 +1513,16 @@
    87.0
   ],
   "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 10.0,
   "tolerance_kJ_mol": 1.0,
   "level": 0.9,
+  "resolvable_modes": [
+   true,
+   false
+  ],
   "replicates": [
    {
     "replicate": 0,
@@ -157,21 +1537,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.362291906691501,
-     25.434666808095486
+     4.285025516391129,
+     26.02113572485853
     ],
     "p_within_tolerance": [
-     0.665,
+     0.64,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.22316932678222656
+     0.22289176285266876
     ],
     "passed": false,
-    "rhat_max": 1.0688549126949654,
-    "divergences": 20,
-    "ppc_p_value": 0.4485,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.1683313599422362,
+    "divergences": 19,
+    "ppc_p_value": 0.413125
    },
    {
     "replicate": 1,
@@ -186,21 +1566,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.128172192388035,
-     25.679058990890358
+     4.205083277851656,
+     25.924259525039815
     ],
     "p_within_tolerance": [
-     0.56,
+     0.63,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.22733692824840546
+     0.23006828129291534
     ],
     "passed": false,
-    "rhat_max": 1.0437708610515282,
-    "divergences": 2,
-    "ppc_p_value": 0.46025,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.1016594647583933,
+    "divergences": 0,
+    "ppc_p_value": 0.50125
    },
    {
     "replicate": 2,
@@ -215,21 +1595,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     3.4191849353995867,
-     25.834740583456778
+     3.28135218919616,
+     25.94660717632287
     ],
     "p_within_tolerance": [
-     0.315,
+     0.19,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.25554147362709045
+     0.2494390606880188
     ],
     "passed": false,
-    "rhat_max": 1.198506474012926,
-    "divergences": 40,
-    "ppc_p_value": 0.04825,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0719774168533924,
+    "divergences": 0,
+    "ppc_p_value": 0.03625
    },
    {
     "replicate": 3,
@@ -244,21 +1624,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.644938248085062,
-     26.09276202468311
+     4.820698957538343,
+     26.61722232883377
     ],
     "p_within_tolerance": [
-     0.77,
+     0.88,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.2626090347766876
+     0.2610456049442291
     ],
     "passed": false,
-    "rhat_max": 1.051397053145562,
-    "divergences": 160,
-    "ppc_p_value": 0.0095,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0059904258532395,
+    "divergences": 13,
+    "ppc_p_value": 0.01
    },
    {
     "replicate": 4,
@@ -273,31 +1653,25 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.128256689435896,
-     25.985158642552783
+     4.027839445284493,
+     25.50715964336722
     ],
     "p_within_tolerance": [
      0.495,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.19584530591964722
+     0.19744858145713806
     ],
     "passed": false,
-    "rhat_max": 1.014858235409328,
+    "passed_resolvable": false,
+    "rhat_max": 1.0193947162331927,
     "divergences": 7,
-    "ppc_p_value": 0.41275,
-    "passed_resolvable": false
+    "ppc_p_value": 0.394375
    }
   ],
   "pass_fraction": 0.0,
   "passed": false,
-  "lambda0": 1.0,
-  "grid_step_kJ": 0.5,
-  "resolvable_modes": [
-   true,
-   false
-  ],
   "pass_fraction_resolvable": 0.0
  },
  {
@@ -307,8 +1681,15 @@
    87.0
   ],
   "entropy": "fixed",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 10.0,
   "tolerance_kJ_mol": 1.0,
   "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
   "replicates": [
    {
     "replicate": 0,
@@ -319,7 +1700,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.873674535976104
+     5.872344183605521
     ],
     "p_within_tolerance": [
      1.0
@@ -328,10 +1709,10 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.0089712621640108,
+    "passed_resolvable": true,
+    "rhat_max": 1.0034916050775995,
     "divergences": 0,
-    "ppc_p_value": 0.45975,
-    "passed_resolvable": true
+    "ppc_p_value": 0.44875
    },
    {
     "replicate": 1,
@@ -342,7 +1723,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.890776224934131
+     5.890014278007106
     ],
     "p_within_tolerance": [
      1.0
@@ -351,10 +1732,10 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.0155261357983938,
+    "passed_resolvable": true,
+    "rhat_max": 1.025339086625997,
     "divergences": 0,
-    "ppc_p_value": 0.59875,
-    "passed_resolvable": true
+    "ppc_p_value": 0.610625
    },
    {
     "replicate": 2,
@@ -365,7 +1746,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     6.080236357557781
+     6.07990984469562
     ],
     "p_within_tolerance": [
      1.0
@@ -374,10 +1755,10 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.0261864151447369,
+    "passed_resolvable": true,
+    "rhat_max": 1.0146167126899721,
     "divergences": 0,
-    "ppc_p_value": 0.18625,
-    "passed_resolvable": true
+    "ppc_p_value": 0.1925
    },
    {
     "replicate": 3,
@@ -388,7 +1769,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.9639291866271105
+     5.96071111486321
     ],
     "p_within_tolerance": [
      1.0
@@ -397,10 +1778,10 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.0089650179941057,
+    "passed_resolvable": true,
+    "rhat_max": 1.0269180195949394,
     "divergences": 0,
-    "ppc_p_value": 0.01525,
-    "passed_resolvable": true
+    "ppc_p_value": 0.015
    },
    {
     "replicate": 4,
@@ -411,7 +1792,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.831542127267007
+     5.832492483762605
     ],
     "p_within_tolerance": [
      1.0
@@ -420,19 +1801,14 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.0109065690014918,
+    "passed_resolvable": true,
+    "rhat_max": 1.0289442350511315,
     "divergences": 0,
-    "ppc_p_value": 0.26625,
-    "passed_resolvable": true
+    "ppc_p_value": 0.251875
    }
   ],
   "pass_fraction": 1.0,
   "passed": true,
-  "lambda0": 1.0,
-  "grid_step_kJ": 0.5,
-  "resolvable_modes": [
-   true
-  ],
   "pass_fraction_resolvable": 1.0
  },
  {
@@ -442,8 +1818,16 @@
    87.0
   ],
   "entropy": "fixed",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 10.0,
   "tolerance_kJ_mol": 1.0,
   "level": 0.9,
+  "resolvable_modes": [
+   true,
+   false
+  ],
   "replicates": [
    {
     "replicate": 0,
@@ -458,21 +1842,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.543672279132378,
-     26.311606469423687
+     4.542232420650939,
+     25.645860474546435
     ],
     "p_within_tolerance": [
-     0.965,
+     0.975,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.2266516089439392
+     0.2270842045545578
     ],
     "passed": false,
-    "rhat_max": 1.0101577905769732,
+    "passed_resolvable": true,
+    "rhat_max": 1.0393358317348333,
     "divergences": 0,
-    "ppc_p_value": 0.552,
-    "passed_resolvable": true
+    "ppc_p_value": 0.544375
    },
    {
     "replicate": 1,
@@ -487,21 +1871,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.426109987446419,
-     25.524805699924745
+     4.4568951558245145,
+     26.05573097824795
     ],
     "p_within_tolerance": [
      0.96,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.23194265365600586
+     0.23450738191604614
     ],
     "passed": false,
-    "rhat_max": 1.0208159869248663,
-    "divergences": 0,
-    "ppc_p_value": 0.59,
-    "passed_resolvable": true
+    "passed_resolvable": true,
+    "rhat_max": 1.0075373052405523,
+    "divergences": 1,
+    "ppc_p_value": 0.62
    },
    {
     "replicate": 2,
@@ -516,21 +1900,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.583892389860336,
-     25.829513901117323
+     4.565537099166032,
+     26.21792933658545
     ],
     "p_within_tolerance": [
-     0.965,
+     0.96,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.2558249533176422
+     0.2534129321575165
     ],
     "passed": false,
-    "rhat_max": 1.043300715765255,
+    "passed_resolvable": true,
+    "rhat_max": 1.0490797299896184,
     "divergences": 0,
-    "ppc_p_value": 0.102,
-    "passed_resolvable": true
+    "ppc_p_value": 0.095625
    },
    {
     "replicate": 3,
@@ -545,21 +1929,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.816947848671506,
-     25.95380189965714
+     4.815357425536508,
+     26.289756506032273
     ],
     "p_within_tolerance": [
      1.0,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.26181861758232117
+     0.26153984665870667
     ],
     "passed": false,
-    "rhat_max": 1.018183736692174,
-    "divergences": 3,
-    "ppc_p_value": 0.0115,
-    "passed_resolvable": true
+    "passed_resolvable": true,
+    "rhat_max": 1.0177674286288056,
+    "divergences": 1,
+    "ppc_p_value": 0.015
    },
    {
     "replicate": 4,
@@ -574,31 +1958,25 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.30617371159208,
-     25.676592115388882
+     4.3489340303196355,
+     25.84478919465922
     ],
     "p_within_tolerance": [
-     0.835,
+     0.88,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.19646568596363068
+     0.2016705870628357
     ],
     "passed": false,
-    "rhat_max": 1.0603438544594008,
+    "passed_resolvable": false,
+    "rhat_max": 1.056129614713272,
     "divergences": 0,
-    "ppc_p_value": 0.5,
-    "passed_resolvable": false
+    "ppc_p_value": 0.515625
    }
   ],
   "pass_fraction": 0.0,
   "passed": false,
-  "lambda0": 1.0,
-  "grid_step_kJ": 0.5,
-  "resolvable_modes": [
-   true,
-   false
-  ],
   "pass_fraction_resolvable": 0.8
  },
  {
@@ -608,8 +1986,15 @@
    298.0
   ],
   "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 221.0,
   "tolerance_kJ_mol": 1.0,
   "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
   "replicates": [
    {
     "replicate": 0,
@@ -620,7 +2005,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.937906165646684
+     5.944040223056209
     ],
     "p_within_tolerance": [
      1.0
@@ -629,10 +2014,10 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.0103576086905524,
+    "passed_resolvable": true,
+    "rhat_max": 1.013802023400138,
     "divergences": 0,
-    "ppc_p_value": 0.94775,
-    "passed_resolvable": true
+    "ppc_p_value": 0.953125
    },
    {
     "replicate": 1,
@@ -643,7 +2028,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.877369346761468
+     5.863687947815984
     ],
     "p_within_tolerance": [
      1.0
@@ -652,10 +2037,10 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.0239266377510128,
+    "passed_resolvable": true,
+    "rhat_max": 1.0351204751568794,
     "divergences": 0,
-    "ppc_p_value": 0.8155,
-    "passed_resolvable": true
+    "ppc_p_value": 0.835
    },
    {
     "replicate": 2,
@@ -666,7 +2051,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     6.124916697893282
+     6.144348270335972
     ],
     "p_within_tolerance": [
      1.0
@@ -675,10 +2060,10 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.0384399852684192,
+    "passed_resolvable": true,
+    "rhat_max": 1.0082443048117222,
     "divergences": 0,
-    "ppc_p_value": 0.20625,
-    "passed_resolvable": true
+    "ppc_p_value": 0.198125
    },
    {
     "replicate": 3,
@@ -689,7 +2074,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.890488806121156
+     5.879798325998571
     ],
     "p_within_tolerance": [
      1.0
@@ -698,10 +2083,10 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.002899099145618,
+    "passed_resolvable": true,
+    "rhat_max": 1.02464353725293,
     "divergences": 0,
-    "ppc_p_value": 0.039,
-    "passed_resolvable": true
+    "ppc_p_value": 0.046875
    },
    {
     "replicate": 4,
@@ -712,7 +2097,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.82779044518769
+     5.804348182229656
     ],
     "p_within_tolerance": [
      1.0
@@ -721,19 +2106,14 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.0206413967002048,
+    "passed_resolvable": true,
+    "rhat_max": 1.0448811070439168,
     "divergences": 0,
-    "ppc_p_value": 0.77425,
-    "passed_resolvable": true
+    "ppc_p_value": 0.769375
    }
   ],
   "pass_fraction": 1.0,
   "passed": true,
-  "lambda0": 1.0,
-  "grid_step_kJ": 0.5,
-  "resolvable_modes": [
-   true
-  ],
   "pass_fraction_resolvable": 1.0
  },
  {
@@ -743,8 +2123,16 @@
    298.0
   ],
   "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 221.0,
   "tolerance_kJ_mol": 1.0,
   "level": 0.9,
+  "resolvable_modes": [
+   true,
+   true
+  ],
   "replicates": [
    {
     "replicate": 0,
@@ -759,21 +2147,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.864674324807937,
-     12.368329043851697
+     4.878657977695106,
+     12.367687259557052
     ],
     "p_within_tolerance": [
-     0.995,
-     0.72
+     0.985,
+     0.71
     ],
     "strong_mode_weight_posterior_mean": [
-     0.2721704840660095
+     0.2738649845123291
     ],
     "passed": false,
-    "rhat_max": 1.0145580490804917,
-    "divergences": 2,
-    "ppc_p_value": 0.691,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0362169825727867,
+    "divergences": 0,
+    "ppc_p_value": 0.72375
    },
    {
     "replicate": 1,
@@ -788,21 +2176,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.464316008748604,
-     10.681321854317154
+     4.5123213997018565,
+     10.7265913914223
     ],
     "p_within_tolerance": [
-     0.945,
-     0.24
+     0.98,
+     0.275
     ],
     "strong_mode_weight_posterior_mean": [
-     0.2439412623643875
+     0.25147736072540283
     ],
     "passed": false,
-    "rhat_max": 1.0212169382338914,
-    "divergences": 5,
-    "ppc_p_value": 0.54725,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0248671464255095,
+    "divergences": 0,
+    "ppc_p_value": 0.56375
    },
    {
     "replicate": 2,
@@ -817,21 +2205,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.40839545793137,
-     11.483719228041805
+     4.292618634285413,
+     11.397626589612322
     ],
     "p_within_tolerance": [
-     0.875,
-     0.885
+     0.85,
+     0.89
     ],
     "strong_mode_weight_posterior_mean": [
-     0.1715220957994461
+     0.14999820291996002
     ],
     "passed": false,
-    "rhat_max": 1.2371358554129448,
-    "divergences": 3,
-    "ppc_p_value": 0.06425,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.038883207012982,
+    "divergences": 0,
+    "ppc_p_value": 0.040625
    },
    {
     "replicate": 3,
@@ -846,21 +2234,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.886510325673683,
-     11.150521047640257
+     4.871070538836655,
+     11.172338025004278
     ],
     "p_within_tolerance": [
      1.0,
-     0.57
+     0.575
     ],
     "strong_mode_weight_posterior_mean": [
-     0.24291057884693146
+     0.24307182431221008
     ],
     "passed": false,
-    "rhat_max": 1.02389410267937,
-    "divergences": 1,
-    "ppc_p_value": 0.058,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0316859677864945,
+    "divergences": 0,
+    "ppc_p_value": 0.063125
    },
    {
     "replicate": 4,
@@ -875,31 +2263,25 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.128679576622675,
-     11.232679929014859
+     4.201539040460369,
+     11.274865808228421
     ],
     "p_within_tolerance": [
-     0.635,
-     0.705
+     0.645,
+     0.715
     ],
     "strong_mode_weight_posterior_mean": [
-     0.12749630212783813
+     0.14681224524974823
     ],
     "passed": false,
-    "rhat_max": 1.196050296307018,
-    "divergences": 134,
-    "ppc_p_value": 0.30725,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.306588334880192,
+    "divergences": 0,
+    "ppc_p_value": 0.3875
    }
   ],
   "pass_fraction": 0.0,
   "passed": false,
-  "lambda0": 1.0,
-  "grid_step_kJ": 0.5,
-  "resolvable_modes": [
-   true,
-   true
-  ],
   "pass_fraction_resolvable": 0.0
  },
  {
@@ -908,8 +2290,15 @@
    77.0
   ],
   "entropy": "fixed",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 0.0,
   "tolerance_kJ_mol": 1.0,
   "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
   "replicates": [
    {
     "replicate": 0,
@@ -920,7 +2309,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     6.061860210267931
+     6.062806378834244
     ],
     "p_within_tolerance": [
      1.0
@@ -929,10 +2318,10 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.0157098022167856,
+    "passed_resolvable": true,
+    "rhat_max": 1.017815724316028,
     "divergences": 0,
-    "ppc_p_value": 0.4005,
-    "passed_resolvable": true
+    "ppc_p_value": 0.396875
    },
    {
     "replicate": 1,
@@ -943,19 +2332,19 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.998532768345817
+     5.999145409115084
     ],
     "p_within_tolerance": [
-     1.0
+     0.995
     ],
     "strong_mode_weight_posterior_mean": [
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.0097841070843325,
+    "passed_resolvable": true,
+    "rhat_max": 1.0404955962800149,
     "divergences": 0,
-    "ppc_p_value": 0.2465,
-    "passed_resolvable": true
+    "ppc_p_value": 0.24125
    },
    {
     "replicate": 2,
@@ -966,7 +2355,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     6.132066442903599
+     6.132321634379984
     ],
     "p_within_tolerance": [
      1.0
@@ -975,10 +2364,10 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.011852666851011,
-    "divergences": 2,
-    "ppc_p_value": 0.0285,
-    "passed_resolvable": true
+    "passed_resolvable": true,
+    "rhat_max": 1.019709048923224,
+    "divergences": 0,
+    "ppc_p_value": 0.02375
    },
    {
     "replicate": 3,
@@ -989,7 +2378,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     6.008893207851684
+     6.007336189938151
     ],
     "p_within_tolerance": [
      1.0
@@ -998,10 +2387,10 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.0056154144807328,
+    "passed_resolvable": true,
+    "rhat_max": 1.0156662348203944,
     "divergences": 0,
-    "ppc_p_value": 0.00125,
-    "passed_resolvable": true
+    "ppc_p_value": 0.000625
    },
    {
     "replicate": 4,
@@ -1012,7 +2401,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.933871031226116
+     5.9293639120316906
     ],
     "p_within_tolerance": [
      1.0
@@ -1021,19 +2410,14 @@
      1.0
     ],
     "passed": true,
-    "rhat_max": 1.0305096089881078,
+    "passed_resolvable": true,
+    "rhat_max": 1.020362260247994,
     "divergences": 0,
-    "ppc_p_value": 0.16525,
-    "passed_resolvable": true
+    "ppc_p_value": 0.181875
    }
   ],
   "pass_fraction": 1.0,
   "passed": true,
-  "lambda0": 1.0,
-  "grid_step_kJ": 0.5,
-  "resolvable_modes": [
-   true
-  ],
   "pass_fraction_resolvable": 1.0
  },
  {
@@ -1042,8 +2426,16 @@
    77.0
   ],
   "entropy": "fixed",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 0.0,
   "tolerance_kJ_mol": 1.0,
   "level": 0.9,
+  "resolvable_modes": [
+   true,
+   false
+  ],
   "replicates": [
    {
     "replicate": 0,
@@ -1058,21 +2450,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.27898008678096,
-     25.275203862541574
+     4.231416380706882,
+     25.13557837331983
     ],
     "p_within_tolerance": [
-     0.755,
+     0.705,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.2045912742614746
+     0.1998947113752365
     ],
     "passed": false,
-    "rhat_max": 1.121660298510269,
-    "divergences": 11,
-    "ppc_p_value": 0.1765,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.282965074140416,
+    "divergences": 0,
+    "ppc_p_value": 0.1675
    },
    {
     "replicate": 1,
@@ -1087,21 +2479,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     3.9269980526866677,
-     24.90634697894184
+     3.914037510180104,
+     25.621229785442555
     ],
     "p_within_tolerance": [
-     0.455,
+     0.415,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.1751348078250885
+     0.1730947494506836
     ],
     "passed": false,
-    "rhat_max": 1.175373608467323,
-    "divergences": 8,
-    "ppc_p_value": 0.1295,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0580256297570714,
+    "divergences": 0,
+    "ppc_p_value": 0.1425
    },
    {
     "replicate": 2,
@@ -1116,21 +2508,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.00789534548243,
-     23.543695334381113
+     4.153765509178758,
+     24.439246938021082
     ],
     "p_within_tolerance": [
-     0.45,
+     0.615,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.16091005504131317
+     0.17598649859428406
     ],
     "passed": false,
-    "rhat_max": 1.1878922855031089,
-    "divergences": 23,
-    "ppc_p_value": 0.01925,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0471606731618577,
+    "divergences": 0,
+    "ppc_p_value": 0.025625
    },
    {
     "replicate": 3,
@@ -1145,21 +2537,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     4.801387584204239,
-     25.516592862889162
+     4.842601740067722,
+     25.292918626689428
     ],
     "p_within_tolerance": [
-     0.99,
+     0.985,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.222239688038826
+     0.22579343616962433
     ],
     "passed": false,
-    "rhat_max": 1.0422565342082737,
-    "divergences": 1,
-    "ppc_p_value": 0.00525,
-    "passed_resolvable": true
+    "passed_resolvable": true,
+    "rhat_max": 1.0358205627389392,
+    "divergences": 0,
+    "ppc_p_value": 0.00375
    },
    {
     "replicate": 4,
@@ -1174,31 +2566,25 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     3.957012429991318,
-     23.503971593613624
+     4.043152013887394,
+     24.423474066404484
     ],
     "p_within_tolerance": [
-     0.425,
+     0.49,
      0.0
     ],
     "strong_mode_weight_posterior_mean": [
-     0.14017954468727112
+     0.14777353405952454
     ],
     "passed": false,
-    "rhat_max": 1.1033710675556647,
-    "divergences": 54,
-    "ppc_p_value": 0.423,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.100675677421357,
+    "divergences": 0,
+    "ppc_p_value": 0.441875
    }
   ],
   "pass_fraction": 0.0,
   "passed": false,
-  "lambda0": 1.0,
-  "grid_step_kJ": 0.5,
-  "resolvable_modes": [
-   true,
-   false
-  ],
   "pass_fraction_resolvable": 0.2
  },
  {
@@ -1208,8 +2594,15 @@
    318.0
   ],
   "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 20.0,
   "tolerance_kJ_mol": 1.0,
   "level": 0.9,
+  "resolvable_modes": [
+   true
+  ],
   "replicates": [
    {
     "replicate": 0,
@@ -1220,19 +2613,19 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     14.752853844465179
+     15.778396929802469
     ],
     "p_within_tolerance": [
-     0.015
+     0.04
     ],
     "strong_mode_weight_posterior_mean": [
      1.0
     ],
     "passed": false,
-    "rhat_max": 2.0197899901115384,
-    "divergences": 243,
-    "ppc_p_value": 0.99925,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0217437783832681,
+    "divergences": 0,
+    "ppc_p_value": 0.999375
    },
    {
     "replicate": 1,
@@ -1243,19 +2636,19 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     16.155315821611243
+     16.18621630486941
     ],
     "p_within_tolerance": [
-     0.015
+     0.01
     ],
     "strong_mode_weight_posterior_mean": [
      1.0
     ],
     "passed": false,
-    "rhat_max": 1.3330625176808701,
-    "divergences": 56,
-    "ppc_p_value": 0.9915,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0269390710937087,
+    "divergences": 0,
+    "ppc_p_value": 0.995
    },
    {
     "replicate": 2,
@@ -1266,19 +2659,19 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     16.34755216884686
+     17.38533379150584
     ],
     "p_within_tolerance": [
-     0.01
+     0.02
     ],
     "strong_mode_weight_posterior_mean": [
      1.0
     ],
     "passed": false,
-    "rhat_max": 1.7145462064580337,
-    "divergences": 997,
-    "ppc_p_value": 0.88925,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.023737405462957,
+    "divergences": 0,
+    "ppc_p_value": 0.903125
    },
    {
     "replicate": 3,
@@ -1289,7 +2682,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     16.857108118521708
+     16.914293700413428
     ],
     "p_within_tolerance": [
      0.01
@@ -1298,10 +2691,10 @@
      1.0
     ],
     "passed": false,
-    "rhat_max": 1.1559646436506383,
-    "divergences": 38,
-    "ppc_p_value": 0.97575,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0301426688173003,
+    "divergences": 0,
+    "ppc_p_value": 0.97
    },
    {
     "replicate": 4,
@@ -1312,7 +2705,7 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     17.00970781453396
+     16.77625414154529
     ],
     "p_within_tolerance": [
      0.005
@@ -1321,19 +2714,14 @@
      1.0
     ],
     "passed": false,
-    "rhat_max": 1.5824145140521486,
-    "divergences": 101,
-    "ppc_p_value": 0.99225,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0732712429039313,
+    "divergences": 0,
+    "ppc_p_value": 0.99625
    }
   ],
   "pass_fraction": 0.0,
   "passed": false,
-  "lambda0": 1.0,
-  "grid_step_kJ": 0.5,
-  "resolvable_modes": [
-   true
-  ],
   "pass_fraction_resolvable": 0.0
  },
  {
@@ -1343,8 +2731,16 @@
    318.0
   ],
   "entropy": "free",
+  "lambda0": 1.0,
+  "grid_step_kJ": 0.5,
+  "parameterization": "log_capacity",
+  "temperature_span_K": 20.0,
   "tolerance_kJ_mol": 1.0,
   "level": 0.9,
+  "resolvable_modes": [
+   true,
+   true
+  ],
   "replicates": [
    {
     "replicate": 0,
@@ -1359,21 +2755,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.417400851445644,
-     17.969971686388348
+     5.673053457384391,
+     17.489449150109955
     ],
     "p_within_tolerance": [
-     0.48,
-     0.07
+     0.495,
+     0.045
     ],
     "strong_mode_weight_posterior_mean": [
-     0.9260626435279846
+     0.943961501121521
     ],
     "passed": false,
-    "rhat_max": 1.103629388763934,
-    "divergences": 6,
-    "ppc_p_value": 0.90025,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0575762525680743,
+    "divergences": 0,
+    "ppc_p_value": 0.918125
    },
    {
     "replicate": 1,
@@ -1388,21 +2784,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.40610367422797,
-     18.464733177280685
+     5.228796190969267,
+     19.40591476876273
     ],
     "p_within_tolerance": [
-     0.545,
-     0.02
+     0.48,
+     0.015
     ],
     "strong_mode_weight_posterior_mean": [
-     0.9367480278015137
+     0.9372923970222473
     ],
     "passed": false,
-    "rhat_max": 1.1134073800177031,
-    "divergences": 30,
-    "ppc_p_value": 0.6915,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.062536847398554,
+    "divergences": 0,
+    "ppc_p_value": 0.68625
    },
    {
     "replicate": 2,
@@ -1417,21 +2813,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.799709750726475,
-     15.53884476247769
+     6.122564031263483,
+     14.736751197046699
     ],
     "p_within_tolerance": [
-     0.36,
-     0.195
+     0.28,
+     0.285
     ],
     "strong_mode_weight_posterior_mean": [
-     0.8905911445617676
+     0.8612065315246582
     ],
     "passed": false,
-    "rhat_max": 1.080598908848754,
-    "divergences": 12,
-    "ppc_p_value": 0.52175,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.0634111836426414,
+    "divergences": 0,
+    "ppc_p_value": 0.5475
    },
    {
     "replicate": 3,
@@ -1446,21 +2842,21 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.543016721075875,
-     18.634273684710905
+     5.5253864200560585,
+     18.06867746700133
     ],
     "p_within_tolerance": [
-     0.51,
-     0.045
+     0.495,
+     0.025
     ],
     "strong_mode_weight_posterior_mean": [
-     0.9109805226325989
+     0.9029292464256287
     ],
     "passed": false,
-    "rhat_max": 1.0292884474251558,
-    "divergences": 4,
-    "ppc_p_value": 0.32175,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.1112606076285976,
+    "divergences": 0,
+    "ppc_p_value": 0.3425
    },
    {
     "replicate": 4,
@@ -1475,31 +2871,25 @@
      ]
     ],
     "mode_energy_posterior_mean": [
-     5.4970256223253555,
-     17.70951299348969
+     5.271598019766593,
+     18.580308612112997
     ],
     "p_within_tolerance": [
-     0.475,
-     0.08
+     0.57,
+     0.03
     ],
     "strong_mode_weight_posterior_mean": [
-     0.937430739402771
+     0.938823401927948
     ],
     "passed": false,
-    "rhat_max": 1.0797353302460673,
-    "divergences": 6,
-    "ppc_p_value": 0.788,
-    "passed_resolvable": false
+    "passed_resolvable": false,
+    "rhat_max": 1.1758216900306415,
+    "divergences": 0,
+    "ppc_p_value": 0.7825
    }
   ],
   "pass_fraction": 0.0,
   "passed": false,
-  "lambda0": 1.0,
-  "grid_step_kJ": 0.5,
-  "resolvable_modes": [
-   true,
-   true
-  ],
   "pass_fraction_resolvable": 0.0
  }
 ]

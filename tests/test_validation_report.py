@@ -208,3 +208,37 @@ def test_b11_evaluation_applies_tier_thresholds_and_reports_tier3():
     assert r1["checks"]["T1:stone_wales:stone_wales_6x6"] is True
     assert r1["predicted"]["T1:monovacancy:monovacancy_6x6"] == 8.2
     assert evaluate_B11({}, reg)["passed"] is None
+
+
+def test_b4c_qualifies_by_span_anchor_and_ppc():
+    import pandas as pd
+
+    from sitewindow.validation.runners import _registry, evaluate_B4c
+
+    reg = _registry()
+    assert reg["B4c"]["qualification"]["min_temperature_span_K"] == 23
+    summary = pd.DataFrame(
+        {
+            "material_id": ["a", "b", "c", "d", "e", "f"],
+            "adsorbent_name": list("abcdef"),
+            "material_class": ["activated_carbon", "activated_carbon", "graphene", "activated_carbon", "MWCNT", "activated_carbon"],
+            "graphitic": [False, False, True, False, True, False],
+            "temperatures_K": [[77.0, 298.0], [293.0, 333.0], [77.0, 87.0], [77.0, 298.0], [77.0, 195.0, 303.0], [298.0]],
+            "n_temperatures": [2, 2, 2, 2, 3, 1],
+            "q_st_low_kJ_mol": [5.0, 12.0, 4.5, 6.5, 4.0, 9.0],
+            "q_st_low_sd_kJ_mol": [0.3] * 6,
+        }
+    )
+    aed = pd.DataFrame({"material_id": list("abcdef"), "ppc_p_value": [0.5, 0.5, 0.5, 0.02, 0.6, 0.5], "converged": [True] * 6})
+    r = evaluate_B4c(summary, aed, reg)
+    ids = {m["material_id"] for m in r["predicted"]["qualifying_materials"]}
+    assert ids == {"a", "e"}  # b: room-temperature anchor; c: 10 K span; d: PPC fail; f: one temperature
+    assert r["passed"] is None and "three are needed" in r["summary"]
+    assert r["predicted"]["excluded_by_reason"] == {
+        "single_temperature": 1, "no_temperature_at_or_below_anchor": 1, "span_below_minimum": 1, "ppc_fail_or_missing": 1,
+    }
+    aed2 = aed.assign(ppc_p_value=[0.5] * 6)
+    r2 = evaluate_B4c(summary, aed2, reg)
+    assert r2["passed"] is True and r2["predicted"]["groups"]["all_carbons"]["n"] == 3
+    assert r2["predicted"]["groups"]["all_carbons"]["median_kJ_mol"] == 5.0
+    assert evaluate_B4c(summary.iloc[0:0], aed, reg)["passed"] is None

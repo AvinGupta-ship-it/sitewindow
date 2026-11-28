@@ -724,10 +724,12 @@ def evaluate_B4c(summary, aed_table, reg: dict) -> dict:
 
     q = reg["B4c"]["qualification"]
     span_min = float(q["min_temperature_span_K"])
+    t_anchor = q.get("requires_temperature_at_or_below_K")
     require_ppc = bool(q.get("requires_ppc_pass", True))
     lo, hi = (float(x) for x in reg["B4c"]["reference"]["interval"])
     metric = (
         f"median low-loading isosteric heat over carbons with isotherms spanning >= {span_min:.0f} K"
+        + (f" including a temperature <= {float(t_anchor):.0f} K" if t_anchor is not None else "")
         + (" and a passing posterior predictive check" if require_ppc else "")
         + f" within [{lo}, {hi}] kJ/mol (n >= 3)"
     )
@@ -735,7 +737,9 @@ def evaluate_B4c(summary, aed_table, reg: dict) -> dict:
         return {"id": "B4c", "passed": None, "predicted": None, "reference": reg["B4c"]["reference"], "metric": metric, "summary": "isosteric-heat summary not present"}
     t = summary.copy()
     t["span_K"] = t["temperatures_K"].apply(lambda x: float(max(x) - min(x)))
+    t["T_min_K"] = t["temperatures_K"].apply(lambda x: float(min(x)))
     t["multi_T"] = t["n_temperatures"] >= 2
+    t["anchored"] = True if t_anchor is None else (t["T_min_K"] <= float(t_anchor))
     ppc = {}
     converged = {}
     if aed_table is not None and not aed_table.empty:
@@ -745,7 +749,7 @@ def evaluate_B4c(summary, aed_table, reg: dict) -> dict:
     t["ppc_p_value"] = t["material_id"].map(ppc)
     t["ppc_pass"] = t["ppc_p_value"].apply(lambda p: bool(p is not None and np.isfinite(p) and 0.05 <= p <= 0.95))
     t["aed_converged"] = t["material_id"].map(converged)
-    t["qualifies"] = t["multi_T"] & (t["span_K"] >= span_min) & (t["ppc_pass"] if require_ppc else True)
+    t["qualifies"] = t["multi_T"] & t["anchored"] & (t["span_K"] >= span_min) & (t["ppc_pass"] if require_ppc else True)
     qual = t[t["qualifies"]]
     n = int(len(qual))
     groups = {}
@@ -760,10 +764,11 @@ def evaluate_B4c(summary, aed_table, reg: dict) -> dict:
     excluded = t[~t["qualifies"]]
     reasons = {
         "single_temperature": int((~excluded["multi_T"]).sum()),
-        "span_below_minimum": int((excluded["multi_T"] & (excluded["span_K"] < span_min)).sum()),
-        "ppc_fail_or_missing": int((excluded["multi_T"] & (excluded["span_K"] >= span_min) & ~excluded["ppc_pass"]).sum()),
+        "no_temperature_at_or_below_anchor": int((excluded["multi_T"] & ~excluded["anchored"]).sum()),
+        "span_below_minimum": int((excluded["multi_T"] & excluded["anchored"] & (excluded["span_K"] < span_min)).sum()),
+        "ppc_fail_or_missing": int((excluded["multi_T"] & excluded["anchored"] & (excluded["span_K"] >= span_min) & ~excluded["ppc_pass"]).sum()),
     }
-    cols = ["material_id", "adsorbent_name", "material_class", "span_K", "q_st_low_kJ_mol", "q_st_low_sd_kJ_mol", "ppc_p_value", "aed_converged"]
+    cols = ["material_id", "adsorbent_name", "material_class", "T_min_K", "span_K", "q_st_low_kJ_mol", "q_st_low_sd_kJ_mol", "ppc_p_value", "aed_converged"]
     return {
         "id": "B4c",
         "passed": passed,
@@ -772,7 +777,7 @@ def evaluate_B4c(summary, aed_table, reg: dict) -> dict:
             "qualifying_materials": qual[cols].to_dict(orient="records"),
             "n_materials_in_summary": int(len(t)),
             "excluded_by_reason": reasons,
-            "qualification": {"min_temperature_span_K": span_min, "requires_ppc_pass": require_ppc, "source": q.get("source")},
+            "qualification": {"min_temperature_span_K": span_min, "requires_temperature_at_or_below_K": t_anchor, "requires_ppc_pass": require_ppc, "source": q.get("source")},
         },
         "reference": reg["B4c"]["reference"],
         "metric": metric,

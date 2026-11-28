@@ -20,6 +20,29 @@ B4:
   reference: { interval: [4.0, 8.0], AX21_average: 5.8 }
   thresholds: { computed_within_interval: true, corpus_median_within_interval: true }
   independence: external
+B4c:
+  # Diagnostic companion of B4 (added after the B4 corpus result was seen; B4's registered statistic
+  # and its failure stay on record). The qualifying criterion is defined by the synthetic recovery
+  # tests of the AED inversion (data/processed/full/aed_recovery.json, single planted site at
+  # 6 kJ/mol, free entropy offset, five replicates per design): the planted energy is recovered
+  # within 1 kJ/mol at 90 % posterior in every replicate for two-temperature designs anchored at
+  # 77 K with spans of 23 K and more (77/100, 77/120, 77/150, 77/200, 77/298 K), in one of five
+  # replicates at a 10 K span (77/87 K), and in no replicate for designs anchored near room
+  # temperature at any span tested (298/318, 293/333, 298/348, 298/398 K), where the Henry-regime
+  # data leave the energy and the entropy offset confounded. A material therefore qualifies when
+  # it has isotherms at two or more temperatures, one of them at or below 100 K, spanning at least
+  # 23 K, and its AED fit passes the posterior predictive check (p-value inside [0.05, 0.95]).
+  # The statistic is the median over every qualifying carbon, the activated-carbon and graphitic
+  # subsets being reported; three qualifying materials are needed for a decision.
+  quantity: "isosteric heat of H2 on carbons at low loading over materials whose data identify the energy scale, kJ/mol"
+  reference: { interval: [4.0, 8.0] }
+  qualification:
+    min_temperature_span_K: 23
+    requires_temperature_at_or_below_K: 100
+    requires_ppc_pass: true
+    source: "synthetic recovery span series (aed_recovery.json), single site, free entropy offset"
+  thresholds: { corpus_median_within_interval: true }
+  independence: external_diagnostic
 B5:
   quantity: "TPD peak temperatures of H2/D2 from graphite(0001), K"
   reference: { H2: [445, 560], D2: [490, 580] }
