@@ -175,6 +175,8 @@ def test_pathways_follow_the_catalogue_configurations():
     tubes = [p for p in pws if p.name == "ortho_exterior_recomb"]
     assert len(tubes) == 2 and len({p.config.substrate_name for p in tubes}) == 2
     for p in pws:
+        if p.kind == "migration" or p.pair is not None:
+            continue  # the C4 pathways are checked by their own test
         n_sub = len(p.config.substrate)
         assert p.coordinate == (p.config.placements[0][0], n_sub)
         if p.kind == "stick":
@@ -451,3 +453,105 @@ def test_refinement_single_points_add_a_refined_scan_record(tmp_path):
     profile = out["profiles"][0]["methods"][REFINED_SCAN]
     assert profile["structures_from"] == CONSTRAINED_SCAN and "E_transition_eV" in profile
     assert out["manifest"]["refinement"]["method"] == REFINED_SCAN
+
+
+def test_migration_pathways_hop_to_the_ring_partners():
+    from sitewindow.atomistic.structures.builders import hexagon
+
+    spec = BarrierSpec(
+        tier="verify", recipes={"basal": {"supercell": 3}, "monovacancy": {"supercell": 3}},
+        graphane_supercell=3,
+    )
+    by_name = {p.name: p for p in pathways(spec)}
+    for name in ("monomer_hop", "para_to_meta_hop", "meta_to_ortho_hop"):
+        p = by_name[name]
+        assert p.kind == "migration" and p.target is not None
+        assert p.quantity.value == "E_migration" and p.reference_state.value == "adsorbed_state"
+        assert p.hydrogens == (p.coordinate[1],)
+    ring = hexagon(by_name["monomer_hop"].config.substrate, by_name["monomer_hop"].coordinate[0])
+    assert by_name["monomer_hop"].target == ring[1]
+    para = by_name["para_to_meta_hop"]
+    assert para.coordinate[0] == ring[3] and para.target == ring[2]
+    meta = by_name["meta_to_ortho_hop"]
+    assert meta.coordinate[0] == ring[2] and meta.target == ring[1]
+    assert by_name["meta_recomb"].config.name == "meta" and by_name["meta_recomb"].kind == "recomb"
+    g = by_name["graphane_pair_recomb"]
+    assert g.config.name == "graphane" and g.pair is not None and len(g.pair) == 2
+    n_sub = len(g.config.substrate)
+    assert g.hydrogens == g.pair and all(h >= n_sub for h in g.pair)
+    # The pair sits on the same side of the sheet (same sublattice of chair graphane).
+    sides = {side for c, side in g.config.placements if int(c) in g.pair_carbons}
+    assert sides == {"up"} and g.side == "up"
+    assert g.coordinate == (g.pair_carbons[0], g.pair[0])
+
+
+def test_hop_coordinate_placement_and_product_check():
+    from sitewindow.atomistic.structures.builders import add_hydrogens, surface_normal
+    from sitewindow.atomistic.workflows.barriers import (
+        hop_constraint,
+        hop_coordinate,
+        set_hop_coordinate,
+    )
+
+    spec = BarrierSpec(tier="verify", recipes={"basal": {"supercell": 3}})
+    pw = next(p for p in pathways(spec) if p.name == "monomer_hop")
+    init = add_hydrogens(pw.config.substrate, pw.config.placements)
+    i, j = pw.coordinate
+    t = pw.target
+    n = surface_normal(init, i, "up")
+    q0 = hop_coordinate(init, i, t, j)
+    assert q0 > 0.5
+    for q in (q0, 0.3, 0.0, -0.3, -q0):
+        a = set_hop_coordinate(init, i, t, j, q, n)
+        assert hop_coordinate(a, i, t, j) == pytest.approx(q, abs=1e-6)
+    end = set_hop_coordinate(init, i, t, j, -q0, n)
+    d, ok = product_distance("migration", end, (i, j), [j], 3.6, 0.75, target=t)
+    assert ok and d == pytest.approx(end.get_distance(t, j, mic=True))
+    assert not product_distance("migration", init, (i, j), [j], 3.6, 0.75, target=t)[1]
+    # A longer engine bond length widens the product criterion.
+    assert not product_distance("migration", end, (i, j), [j], 3.6, 0.75, target=t, ch_bond_A=0.8)[1]
+    with pytest.raises(ValueError):
+        product_distance("migration", init, (i, j), [j], 3.6, 0.75)
+    c = hop_constraint(i, t, j, 0.2)
+    a = init.copy()
+    a.set_constraint(c)
+    assert c.todict()["name"] == "FixInternals"
+    assert saddle_caveat("migration", True, False, False, 1.9).startswith(
+        "the path does not end in the product (target C-H distance 1.90 A)"
+    )
+
+
+def test_build_barriers_runs_a_migration_pathway_with_both_methods(tmp_path):
+    spec = BarrierSpec(
+        tier="verify",
+        pathways=["monomer_hop"],
+        recipes={"basal": {"supercell": 3}},
+        methods=(CONSTRAINED_SCAN, CI_NEB),
+        fmax=0.3,
+        steps=60,
+        grid_step_A=0.4,
+        refine_step_A=0.2,
+        refine_halfwidth_A=0.4,
+        neb_images=3,
+        neb_steps=30,
+    )
+    out = build_barriers(spec, EMTCalculator(), tmp_path / "cache", tmp_path / "out")
+    frame = out["records"]
+    assert len(frame) == 1 and frame["quantity"].iloc[0] == "E_migration"
+    assert frame["reference_state"].iloc[0] == "adsorbed_state"
+    prof = out["profiles"][0]
+    assert prof["kind"] == "migration" and prof["target_index"] is not None
+    assert prof["coordinate"].startswith("d(C_target-H)")
+    scan = prof["methods"][CONSTRAINED_SCAN]
+    pts = scan["points"]
+    # Points are listed by coordinate; the migration scan runs from +q0 down to -q0.
+    assert all(p["coordinate_A"] < q["coordinate_A"] for p, q in zip(pts, pts[1:]))
+    assert pts[-1]["coordinate_A"] == pytest.approx(prof["initial_coordinate_A"])
+    assert pts[0]["coordinate_A"] == pytest.approx(-prof["initial_coordinate_A"], abs=0.4)
+    assert pts[-1]["energy_eV"] == pytest.approx(prof["E_initial_eV"])
+    assert scan["barrier_from_initial_eV"] >= 0.0
+    assert scan["product_reached"] and scan["final_distance_A"] < 1.5
+    band = prof["methods"][CI_NEB]
+    assert band["final_state"] == "H on the target carbon"
+    assert len(band["image_energies_eV"]) == 3
+    assert out["manifest"]["primary_method"]["migration"] == CI_NEB

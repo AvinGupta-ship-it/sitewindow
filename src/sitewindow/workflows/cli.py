@@ -18,11 +18,13 @@ tier1_app = typer.Typer(help="Tier-1 density-functional anchors and convergence 
 tier2_app = typer.Typer(help="Tier-2 (GFN2-xTB) protocol studies (C2).")
 schema_app = typer.Typer(help="Canonical data schema.")
 corpus_app = typer.Typer(help="Experimental corpus inference: isosteric heats and AED inversion (C6).")
+kinetics_app = typer.Typer(help="Kinetics and forward desorption model (C4; benchmarks B5, B6, B12).")
 app.add_typer(landscape_app, name="landscape")
 app.add_typer(tier1_app, name="tier1")
 app.add_typer(tier2_app, name="tier2")
 app.add_typer(schema_app, name="schema")
 app.add_typer(corpus_app, name="corpus")
+app.add_typer(kinetics_app, name="kinetics")
 
 
 def _data_root() -> Path:
@@ -890,6 +892,16 @@ def corpus_aed(
     grid_step: float = typer.Option(0.5, help="Energy grid spacing (kJ/mol)"),
     material: list[str] = typer.Option(None, help="Restrict to these material ids"),
     seed: int = typer.Option(0),
+    parameterization: str = typer.Option(
+        "log_capacity", help="Sampled coordinates: log_capacity (default) or softmax"
+    ),
+    rhat_target: float = typer.Option(
+        None, help="Rerun each stage-2 material along --schedule until max R-hat is below this"
+    ),
+    schedule: str = typer.Option("2000,4000,8000", help="Draws per attempt with --rhat-target"),
+    stage2_dir: str = typer.Option("aed", help="Name of the stage-2 checkpoint directory"),
+    target_accept: float = typer.Option(0.95, help="NUTS acceptance target"),
+    lambda_min: float = typer.Option(0.05, help="Lower truncation of the smoothness scale"),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Bayesian adsorption-energy-distribution inversion of every material set with per-material
@@ -908,9 +920,11 @@ def corpus_aed(
     report = run_corpus(
         sets, out, pore_volumes=pore_volumes(meta), stage=stage, draws=draws, tune=tune, chains=chains,
         cores=cores, stage1_draws=stage1_draws, lambda0=lambda0, grid_step=grid_step, seed=seed,
-        only=set(material) if material else None,
+        only=set(material) if material else None, parameterization=parameterization,
+        rhat_target=rhat_target, schedule=tuple(int(x) for x in schedule.split(",")),
+        stage2_dir=stage2_dir, target_accept=target_accept, lambda_min=lambda_min,
     )
-    typer.echo(json.dumps({k: report[k] for k in ("n_materials", "pooled_error_scales", "ppc_p_in_[0.05,0.95]", "strong_sites") if k in report}, indent=2, default=float))
+    typer.echo(json.dumps({k: report[k] for k in ("n_materials", "convergence", "pooled_error_scales", "ppc_p_in_[0.05,0.95]", "strong_sites", "strong_sites_converged") if k in report}, indent=2, default=float))
 
 
 @corpus_app.command("aed-recovery")
@@ -925,13 +939,22 @@ def corpus_aed_recovery(
     sensitivity: bool = typer.Option(
         False, help="Run the smoothness-scale and grid-spacing variants instead of the designs"
     ),
+    spans: bool = typer.Option(
+        False,
+        help="Run the temperature-span series (single site, free entropy) that fixes the "
+        "identifiable span of benchmark B4c, before the designs",
+    ),
+    parameterization: str = typer.Option("log_capacity", help="log_capacity or softmax"),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Synthetic recovery tests of the AED inversion (planted single-site and bimodal
     distributions under several temperature designs; acceptance criterion F2). With
     --sensitivity, the 77 and 298 K designs are repeated with the smoothness hyperprior scale
-    at 0.5 and 2 and the grid spacing at 1.0 and 0.25 kJ/mol."""
-    from sitewindow.experimental.aed import recovery_test
+    at 0.5 and 2 and the grid spacing at 1.0 and 0.25 kJ/mol. With --spans, the single-site
+    recovery with a free entropy offset is run over a series of two-temperature designs
+    anchored at 77 K and at 298 K whose spans bracket those of the corpus (the qualifying
+    criterion of benchmark B4c)."""
+    from sitewindow.experimental.aed import RECOVERY_SPAN_DESIGNS, recovery_test
 
     _configure_logging(verbose)
     name = "aed_recovery_sensitivity.json" if sensitivity else "aed_recovery.json"
@@ -952,6 +975,8 @@ def corpus_aed_recovery(
             ("single", (77.0,), None, 1.0, 0.5), ("bimodal", (77.0,), None, 1.0, 0.5),
             ("single", (298.0, 318.0), None, 1.0, 0.5), ("bimodal", (298.0, 318.0), None, 1.0, 0.5),
         ]
+        if spans:
+            configs = [("single", temps, None, 1.0, 0.5) for temps in RECOVERY_SPAN_DESIGNS] + configs
     results = json.loads(out.read_text()) if out.exists() else []
     done = {
         (r["kind"], tuple(r["temperatures_K"]), r["entropy"], r.get("lambda0", 1.0), r.get("grid_step_kJ", 0.5))
@@ -964,6 +989,7 @@ def corpus_aed_recovery(
         r = recovery_test(
             kind, replicates=replicates, draws=draws, tune=tune, chains=chains, cores=cores,
             temperatures=temps, entropy_free=ef, seed=seed, lambda0=lam0, grid_step=step,
+            parameterization=parameterization,
         )
         results.append(r)
         out.write_text(json.dumps(results, indent=1, default=float))
@@ -972,6 +998,48 @@ def corpus_aed_recovery(
             f"{r['pass_fraction']:.2f} (resolvable modes {r['pass_fraction_resolvable']:.2f})"
         )
     typer.echo(f"written {out}")
+
+@kinetics_app.command("run")
+def kinetics_run(
+    out: Path = typer.Option(None, help="Output directory (default: $SITEWINDOW_DATA/processed/full)"),
+    samples: int = typer.Option(1000, help="Posterior samples of barriers and prefactors"),
+    seed: int = typer.Option(0),
+    beta: float = typer.Option(1.0, help="Ramp rate of the TPD spectra (K/s)"),
+    ortho_fraction: float = typer.Option(0.5, help="Ortho share of the initial basal dimers"),
+    tau_r: float = typer.Option(1.0e3, help="Release time of the admissibility condition (s)"),
+    t_r: float = typer.Option(473.0, help="Release temperature of the admissibility condition (K)"),
+    verbose: bool = typer.Option(False, "--verbose", "-v"),
+) -> None:
+    """Forward desorption model over the standard networks: barrier estimates from every
+    barrier table present (Tier-1 scans replace Tier-2 values when they land), posterior
+    propagation, release fractions and T90 per class, admissibility, TPD spectra; writes
+    kinetics_report.json, kinetics_draws.parquet, kinetics_release.parquet and
+    kinetics_tpd.parquet."""
+    from sitewindow.kinetics.workflow import RunSettings, run_kinetics
+
+    _configure_logging(verbose)
+    out = out or _data_root() / "processed" / "full"
+    settings = RunSettings(
+        n_samples=samples, seed=seed, beta_K_s=beta, ortho_fraction=ortho_fraction, tau_r_s=tau_r, T_r_K=t_r
+    )
+    report = run_kinetics(out, settings)
+    rows = []
+    for name, r in report["networks"].items():
+        for iso, e in (r.get("isotopes") or {}).items():
+            rows.append(
+                {
+                    "network": name, "isotope": iso, "T90_K": round(e["T90_K"]["q50"], 1),
+                    "release_at_window": round(e["release_fraction_at_window"]["q50"], 3),
+                    "status": e["admissibility"], "peaks_K": [round(e["peak1_K"]["q50"], 1), round(e["peak2_K"]["q50"], 1)],
+                    "pending_tier1": r["pending_tier1"],
+                }
+            )
+    import pandas as pd
+
+    if rows:
+        typer.echo(pd.DataFrame(rows).to_string(index=False))
+    typer.echo(json.dumps({"omitted_steps": report["omitted_steps"], "tier1": report["tier1"], "wall_s": round(report["wall_s"], 1)}, indent=2))
+
 
 @schema_app.command("export")
 def schema_export(

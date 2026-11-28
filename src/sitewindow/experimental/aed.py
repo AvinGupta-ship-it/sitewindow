@@ -16,8 +16,19 @@ excess-to-absolute conversion. The log-weights u_j carry a second-difference Gau
 random-walk prior with scale lambda ~ HalfNormal(lambda_0), u_{j+1} - 2 u_j + u_{j-1} ~ N(0,
 lambda^2), together with a weak N(0, 4^2) prior on each u_j that fixes the two free linear
 degrees of freedom of the random walk; the weights are the softmax of u (the Dirichlet-like
-normalization of DERIVATIONS 9.4). The centered form samples without divergences where the
-non-centered cumulative-sum form (kept as an option) produces them. The
+normalization of DERIVATIONS 9.4). The sampler works in the log-capacities v_j = log(n_m w_j)
+(parameterization "log_capacity"): the data identify the capacities of the occupied energies
+directly, whereas in the coordinates (u, log n_m) ("softmax", kept as an option) the posterior
+runs along a ridge between n_m and the dominant weights on which the chains of the first
+corpus run did not converge. The prior is unchanged by the change of coordinates (the map from
+(log n_m, centred u) to v has unit Jacobian): the centred part of v carries the N(0, 4^2)
+prior, its second differences the random walk and logsumexp(v) = log n_m the capacity prior.
+The centered form of the random walk samples without divergences where the non-centered
+cumulative-sum form (kept as an option) produces them, once the smoothness scale is bounded
+below: lambda ~ HalfNormal(lambda_0) truncated at lambda_min = 0.05 (a curvature of the
+log-capacity profile of 0.05 per grid step squared, far below any curvature the data resolve),
+which removes the funnel at lambda -> 0 that produced divergent transitions whenever the data
+left most of the profile to the prior, together with an acceptance target of 0.95. The
 measurement-error scales (a, b) distinguish tabulated from digitized data; dlnP_k is the
 pressure-axis digitization uncertainty, the larger of one percent of the isotherm's pressure
 span relative to P_k and two percent of P_k, capped at 25 percent (a point far below the axis
@@ -34,6 +45,11 @@ fraction of site capacity above 10 kJ mol^-1, the window-occupancy fraction for 
 windows (the fraction of weight at energies whose Langmuir swing is at least half the optimum
 swing of the window under the material's entropy offset), posterior predictive checks
 (chi-square p-value, PIT coverage), MCMC diagnostics and an outlier classification by metadata.
+Convergence: ``fit_until_converged`` reruns a material with longer chains along a draw schedule
+until the largest split R-hat over every sampled coordinate falls below the target (the manual's
+R-hat < 1.01), and a material that does not converge at the end of the schedule is recorded
+with the reasons read from its chains (``convergence_diagnosis``); the corpus statements of H5
+are then made over the converged materials.
 """
 
 from __future__ import annotations
@@ -69,6 +85,21 @@ ENTROPY_OFFSET_PRIOR_SD_J = 2.0 * R_GAS
 LAMBDA0_DEFAULT = 1.0
 LOGWEIGHT_PRIOR_SD = 4.0
 CENTERED_DEFAULT = True
+PARAMETERIZATION_DEFAULT = "log_capacity"
+RHAT_TARGET = 1.01
+DRAWS_SCHEDULE = (2000, 4000, 8000)
+TUNE_MAX = 2000
+LAMBDA_MIN_DEFAULT = 0.05
+TARGET_ACCEPT_DEFAULT = 0.95
+RECOVERY_SPAN_DESIGNS: tuple[tuple[float, ...], ...] = (
+    (77.0, 87.0), (77.0, 100.0), (77.0, 120.0), (77.0, 150.0), (77.0, 200.0), (77.0, 298.0),
+    (298.0, 318.0), (293.0, 333.0), (298.0, 348.0), (298.0, 398.0),
+)
+"""Two-temperature designs of the recovery span series (single planted site, free entropy
+offset): spans of 10 to 221 K anchored at 77 K and of 20 to 100 K anchored near room
+temperature, bracketing the spans of the corpus materials (10 to 260 K). The smallest span at
+which the single-site recovery passes in each series defines the identifiable span of
+benchmark B4c."""
 PORE_VOLUME_DEFAULT_CM3_G = 1.0
 PORE_VOLUME_BROAD_SD = 1.0
 PORE_VOLUME_REPORTED_SD = 0.25
@@ -216,6 +247,9 @@ def build_model(
     lambda0: float = LAMBDA0_DEFAULT,
     entropy_free: bool | None = None,
     centered: bool = CENTERED_DEFAULT,
+    parameterization: str = PARAMETERIZATION_DEFAULT,
+    lambda_min: float = LAMBDA_MIN_DEFAULT,
+    lambda_fixed: float | None = None,
 ):
     """The PyMC model of one material (see the module docstring)."""
     pm, pt = _pymc()
@@ -224,18 +258,46 @@ def build_model(
     inv_rt = grid_kJ[None, :] * 1000.0 / (R_GAS * data.T[:, None])
     log_f = np.log(data.f)
     v0, v_sd = data.pore_volume_prior
+    log_nm0 = math.log(data.n_m_prior_median)
     with pm.Model() as model:
-        lam = pm.HalfNormal("lam", sigma=lambda0)
-        if centered:
-            u = pm.Normal("z", 0.0, LOGWEIGHT_PRIOR_SD, shape=J)
-            pm.Potential("smoothness", pm.logp(pm.Normal.dist(0.0, lam), u[2:] - 2 * u[1:-1] + u[:-2]).sum())
+        if lambda_fixed is not None:
+            lam = pm.Deterministic("lam", pt.constant(float(lambda_fixed)))
+        elif lambda_min > 0.0:
+            lam = pm.Truncated("lam", pm.HalfNormal.dist(sigma=lambda0), lower=lambda_min)
         else:
-            z = pm.Normal("z", 0.0, 1.0, shape=J - 2)
-            c1 = pm.Normal("c1", 0.0, 1.0)
-            d1 = c1 + pt.concatenate([pt.zeros(1), pt.cumsum(lam * z)])
-            u = pt.concatenate([pt.zeros(1), pt.cumsum(d1)])
-        w = pm.Deterministic("w", pt.special.softmax(u))
-        log_nm = pm.Normal("log_nm", mu=math.log(data.n_m_prior_median), sigma=1.0)
+            lam = pm.HalfNormal("lam", sigma=lambda0)
+        if parameterization == "log_capacity":
+            # Sampled coordinates v_j = log(n_m w_j); the prior of (w, n_m) is that of the
+            # softmax form (see the module docstring).
+            if centered:
+                v = pm.Flat("v", shape=J, initval=np.full(J, log_nm0 - math.log(J)))
+                pm.Potential("smoothness", pm.logp(pm.Normal.dist(0.0, lam), v[2:] - 2 * v[1:-1] + v[:-2]).sum())
+            else:
+                # Non-centered random walk: the second differences are lam * z with z standard
+                # normal, the level and the first slope are free coordinates.
+                level = pm.Flat("level", initval=log_nm0 - math.log(J))
+                slope0 = pm.Flat("slope0", initval=0.0)
+                z = pm.Normal("z", 0.0, 1.0, shape=J - 2)
+                first = slope0 + pt.concatenate([pt.zeros(1), pt.cumsum(lam * z)])
+                v = pm.Deterministic("v", level + pt.concatenate([pt.zeros(1), pt.cumsum(first)]))
+            v_c = v - pt.mean(v)
+            pm.Potential("logweight_prior", pm.logp(pm.Normal.dist(0.0, LOGWEIGHT_PRIOR_SD), v_c).sum())
+            log_nm = pm.Deterministic("log_nm", pt.logsumexp(v))
+            pm.Potential("capacity_prior", pm.logp(pm.Normal.dist(log_nm0, 1.0), log_nm))
+            w = pm.Deterministic("w", pt.exp(v - log_nm))
+        elif parameterization == "softmax":
+            if centered:
+                u = pm.Normal("z", 0.0, LOGWEIGHT_PRIOR_SD, shape=J)
+                pm.Potential("smoothness", pm.logp(pm.Normal.dist(0.0, lam), u[2:] - 2 * u[1:-1] + u[:-2]).sum())
+            else:
+                z = pm.Normal("z", 0.0, 1.0, shape=J - 2)
+                c1 = pm.Normal("c1", 0.0, 1.0)
+                d1 = c1 + pt.concatenate([pt.zeros(1), pt.cumsum(lam * z)])
+                u = pt.concatenate([pt.zeros(1), pt.cumsum(d1)])
+            w = pm.Deterministic("w", pt.special.softmax(u))
+            log_nm = pm.Normal("log_nm", mu=log_nm0, sigma=1.0)
+        else:
+            raise ValueError(f"unknown parameterization {parameterization!r}")
         n_m = pm.Deterministic("n_m", pt.exp(log_nm))
         log_v = pm.Normal("log_V", mu=math.log(v0), sigma=v_sd)
         v_pore = pm.Deterministic("V_pore", pt.exp(log_v))
@@ -334,12 +396,18 @@ def summarize_posterior(
     sig = post["sigma"].stack(s=("chain", "draw")).transpose("s", ...).values
     mean_e = w @ grid
     strong = w[:, grid > STRONG_SITE_THRESHOLD_KJ].sum(axis=1)
-    var_names = ["lam", "log_nm", "log_V"] + ([] if centered else ["c1"])
+    latent = "v" if "v" in post else "z"
+    lam_sampled = "lam" in idata.posterior and float(post["lam"].std()) > 0.0
+    var_names = (["lam"] if lam_sampled else []) + ["log_V"] + (["log_nm"] if latent == "z" else [])
+    if latent == "v" and not centered:
+        var_names += ["level", "slope0", "z"]
+    elif latent == "z" and not centered:
+        var_names += ["c1"]
     var_names += ["delta_s"] if entropy_free else []
     if free_scales:
         var_names += ["a_dig", "b_dig"]
-    rhat = az.rhat(idata, var_names=var_names + ["z"])
-    ess = az.ess(idata, var_names=var_names + ["z"], method="bulk")
+    rhat = az.rhat(idata, var_names=var_names + [latent])
+    ess = az.ess(idata, var_names=var_names + [latent], method="bulk")
     rhat_max = float(max(float(rhat[v].max()) for v in rhat.data_vars))
     ess_min = float(min(float(ess[v].min()) for v in ess.data_vars))
     div = int(idata.sample_stats["diverging"].sum()) if "diverging" in idata.sample_stats else 0
@@ -364,6 +432,9 @@ def summarize_posterior(
     ess_d = az.ess(derived, method="bulk")
     rhat_derived = float(max(float(rhat_d[v].max()) for v in rhat_d.data_vars))
     ess_derived = float(min(float(ess_d[v].min()) for v in ess_d.data_vars))
+    rhat_by_quantity = {str(v): float(rhat_d[v].max()) for v in rhat_d.data_vars}
+    chain_means = {str(v): derived[v].mean("draw").values.tolist() for v in derived.data_vars}
+    chain_sds = {str(v): derived[v].std("draw").values.tolist() for v in derived.data_vars}
     # Posterior predictive checks.
     y = data.y
     y_rep = idata.posterior_predictive["y"].stack(s=("chain", "draw")).transpose("s", ...).values
@@ -402,8 +473,13 @@ def summarize_posterior(
             "ess_min": ess_min,
             "rhat_derived_max": rhat_derived,
             "ess_derived_min": ess_derived,
+            "rhat_by_quantity": rhat_by_quantity,
+            "chain_means": chain_means,
+            "chain_sds": chain_sds,
             "divergences": div,
             "n_draws": int(len(w)),
+            "n_chains": int(post.sizes["chain"]),
+            "parameterization": "log_capacity" if latent == "v" else "softmax",
         },
         ppc={"chi2_p_value": p_value, "pit_coverage_90": cover90},
         n_points=int(len(y)),
@@ -425,9 +501,12 @@ def fit_material(
     chains: int = 4,
     cores: int = 2,
     seed: int = 0,
-    target_accept: float = 0.9,
+    target_accept: float = TARGET_ACCEPT_DEFAULT,
     entropy_free: bool | None = None,
     centered: bool = CENTERED_DEFAULT,
+    parameterization: str = PARAMETERIZATION_DEFAULT,
+    lambda_min: float = LAMBDA_MIN_DEFAULT,
+    lambda_fixed: float | None = None,
 ) -> AEDResult:
     """Fit the AED model of one material and summarize the posterior."""
     pm, _ = _pymc()
@@ -438,7 +517,8 @@ def fit_material(
     label = "multi_T" if entropy_free else "single_T_entropy_fixed"
     model = build_model(
         data, grid, scales, free_scales=free_scales, lambda0=lambda0, entropy_free=entropy_free,
-        centered=centered,
+        centered=centered, parameterization=parameterization, lambda_min=lambda_min,
+        lambda_fixed=lambda_fixed,
     )
     import warnings
 
@@ -474,8 +554,91 @@ def fit_material(
         "lambda0": lambda0,
         "grid_step_kJ": grid_step,
         "eos": eos_provenance(),
-        "sampler": {"draws": draws, "tune": tune, "chains": chains, "target_accept": target_accept},
+        "sampler": {
+            "draws": draws, "tune": tune, "chains": chains, "target_accept": target_accept,
+            "parameterization": parameterization, "lambda_min": lambda_min, "lambda_fixed": lambda_fixed,
+        },
     }
+    return res
+
+
+CHAIN_SEPARATION_FACTOR = 2.0
+
+
+def convergence_diagnosis(res: dict[str, Any], rhat_target: float = RHAT_TARGET) -> list[str]:
+    """Why the chains of a material did not converge, read from its diagnostics.
+
+    ``chains_in_distinct_modes:<quantity>``: the chain means of a reported quantity differ by
+    more than ``CHAIN_SEPARATION_FACTOR`` times the pooled within-chain standard deviation
+    (the posterior has separated modes that single chains do not cross);
+    ``divergent_transitions``: the sampler produced divergences (a funnel in the smoothness
+    hierarchy); ``pore_volume_capacity_ridge``: the pore volume is unidentified (90 % interval
+    wider than a factor of three) and co-varies with the capacity, as for excess isotherms at
+    one temperature; ``entropy_energy_ridge``: the entropy offset of a multi-temperature
+    material is unidentified (posterior sd above 8 J mol^-1 K^-1, the energy-entropy ridge of
+    narrow temperature spans); ``unidentified_log_capacities``: only the log-capacities of
+    unoccupied energies fail the target while every reported quantity converges (prior-dominated
+    coordinates that mix slowly without affecting the outputs).
+    """
+    d = res["diagnostics"]
+    reasons: list[str] = []
+    if d.get("rhat_max", 0.0) < rhat_target:
+        return reasons
+    means, sds = d.get("chain_means") or {}, d.get("chain_sds") or {}
+    for q in ("mean_energy", "strong_fraction", "n_m", "V_pore", "delta_s"):
+        if q in means and len(means[q]) > 1:
+            pooled = float(np.sqrt(np.mean(np.square(sds[q])))) if sds.get(q) else 0.0
+            spread = float(np.max(means[q]) - np.min(means[q]))
+            if pooled > 0 and spread > CHAIN_SEPARATION_FACTOR * pooled:
+                reasons.append(f"chains_in_distinct_modes:{q}")
+    if d.get("divergences", 0) > 0:
+        reasons.append("divergent_transitions")
+    vp = res.get("V_pore", {})
+    if vp.get("q05") and vp.get("q95") and vp["q95"] / max(vp["q05"], 1e-12) > 3.0:
+        reasons.append("pore_volume_capacity_ridge")
+    if res.get("label") == "multi_T" and res.get("delta_s", {}).get("sd", 0.0) > 8.0:
+        reasons.append("entropy_energy_ridge")
+    if d.get("rhat_derived_max", 9.0) < rhat_target:
+        reasons.append("unidentified_log_capacities")
+    return reasons or ["unexplained"]
+
+
+def fit_until_converged(
+    ms: MaterialSet,
+    *,
+    schedule: tuple[int, ...] = DRAWS_SCHEDULE,
+    rhat_target: float = RHAT_TARGET,
+    seed: int = 0,
+    **kwargs: Any,
+) -> AEDResult:
+    """Fit a material along a schedule of chain lengths until the largest R-hat over the
+    sampled coordinates falls below ``rhat_target``; the last fit is returned with the record
+    of every attempt and, when the schedule is exhausted, the reasons of ``convergence_diagnosis``."""
+    attempts: list[dict[str, Any]] = []
+    res: AEDResult | None = None
+    for k, draws in enumerate(schedule):
+        tune = min(draws, TUNE_MAX)
+        res = fit_material(ms, draws=draws, tune=tune, seed=seed + k, **kwargs)
+        d = res.diagnostics
+        attempts.append(
+            {
+                "draws": draws, "tune": tune, "seed": seed + k, "rhat_max": d["rhat_max"],
+                "rhat_derived_max": d["rhat_derived_max"], "ess_min": d["ess_min"],
+                "divergences": d["divergences"],
+            }
+        )
+        log.info(
+            "%s: %d draws, rhat_max %.3f (derived %.3f), ess_min %.0f, divergences %d",
+            ms.material_id, draws, d["rhat_max"], d["rhat_derived_max"], d["ess_min"], d["divergences"],
+        )
+        if d["rhat_max"] < rhat_target:
+            break
+    assert res is not None
+    converged = res.diagnostics["rhat_max"] < rhat_target
+    res.diagnostics["convergence_attempts"] = attempts
+    res.diagnostics["converged"] = bool(converged)
+    res.diagnostics["rhat_target"] = rhat_target
+    res.diagnostics["convergence_reasons"] = [] if converged else convergence_diagnosis(res.as_dict(), rhat_target)
     return res
 
 
@@ -585,6 +748,7 @@ def recovery_test(
     seed: int = 0,
     lambda0: float = LAMBDA0_DEFAULT,
     grid_step: float = GRID_STEP_KJ,
+    parameterization: str = PARAMETERIZATION_DEFAULT,
 ) -> dict[str, Any]:
     """Synthetic recovery of planted single-site or bimodal distributions.
 
@@ -610,7 +774,7 @@ def recovery_test(
         res = fit_material(
             ms, scales=ErrorScales(), free_scales=False, draws=draws, tune=tune, chains=chains,
             cores=cores, seed=seed + r, entropy_free=entropy_free, lambda0=lambda0,
-            grid_step=grid_step,
+            grid_step=grid_step, parameterization=parameterization,
         )
         assert res.draws is not None
         energies = mode_energies(res.draws, grid, splits)
@@ -640,6 +804,8 @@ def recovery_test(
         "entropy": "free" if (len(temperatures) >= 2 if entropy_free is None else entropy_free) else "fixed",
         "lambda0": lambda0,
         "grid_step_kJ": grid_step,
+        "parameterization": parameterization,
+        "temperature_span_K": float(max(temperatures) - min(temperatures)),
         "tolerance_kJ_mol": tolerance_kJ,
         "level": level,
         "resolvable_modes": resolvable_modes,
@@ -744,6 +910,12 @@ def run_corpus(
     seed: int = 0,
     only: set[str] | None = None,
     partial_pooling: bool = True,
+    parameterization: str = PARAMETERIZATION_DEFAULT,
+    rhat_target: float | None = None,
+    schedule: tuple[int, ...] = DRAWS_SCHEDULE,
+    stage2_dir: str = "aed",
+    target_accept: float = TARGET_ACCEPT_DEFAULT,
+    lambda_min: float = LAMBDA_MIN_DEFAULT,
 ) -> dict[str, Any]:
     """Two-stage inversion of every material set with per-material checkpoints.
 
@@ -751,13 +923,15 @@ def run_corpus(
     the manual's prior; stage 2 (``out_dir/aed``) refits each material with its scales drawn
     from the hierarchical prior estimated over the other sources (centre and between-material
     spread by the method of moments; partial pooling), or, with ``partial_pooling=False``, with
-    the pooled scales fixed. Finished materials are skipped on rerun. Returns the assembled
-    report (also written as ``aed_report.json``).
+    the pooled scales fixed. With ``rhat_target`` the stage-2 fits follow the draw ``schedule``
+    until the chains converge (``fit_until_converged``); ``draws`` and ``tune`` apply otherwise.
+    Finished materials are skipped on rerun. Returns the assembled report (also written as
+    ``aed_report.json``).
     """
     out_dir = Path(out_dir)
     pore_volumes = pore_volumes or {}
     todo = [s for s in sets if only is None or s.material_id in only]
-    stage1_dir, stage2_dir = out_dir / "aed_stage1", out_dir / "aed"
+    stage1_dir, stage2_path = out_dir / "aed_stage1", out_dir / stage2_dir
     stage1: list[dict[str, Any]] = []
     if stage in ("1", "both"):
         for ms in todo:
@@ -769,7 +943,7 @@ def run_corpus(
             res = fit_material(
                 ms, scales=ErrorScales(), free_scales=True, pore_volume_cm3_g=pore_volumes.get(ms.material_id),
                 grid_step=grid_step, lambda0=lambda0, draws=stage1_draws, tune=stage1_draws, chains=chains,
-                cores=cores, seed=seed,
+                cores=cores, seed=seed, parameterization=parameterization,
             )
             res.draws = None
             _save(res, p)
@@ -779,7 +953,7 @@ def run_corpus(
     results: list[dict[str, Any]] = []
     if stage in ("2", "both"):
         for ms in todo:
-            p = stage2_dir / f"{ms.material_id}.json"
+            p = stage2_path / f"{ms.material_id}.json"
             if p.exists():
                 results.append(json.loads(p.read_text()))
                 continue
@@ -788,11 +962,15 @@ def run_corpus(
                 "stage 2 %s hierarchical scales a=%.3f (tau %.2f) b=%.3f (tau %.2f)",
                 ms.material_id, scales.a_dig, scales.tau_a, scales.b_dig, scales.tau_b,
             )
-            res = fit_material(
-                ms, scales=scales, free_scales=partial_pooling, pore_volume_cm3_g=pore_volumes.get(ms.material_id),
-                grid_step=grid_step, lambda0=lambda0, draws=draws, tune=tune, chains=chains, cores=cores,
-                seed=seed,
+            common = dict(
+                scales=scales, free_scales=partial_pooling, pore_volume_cm3_g=pore_volumes.get(ms.material_id),
+                grid_step=grid_step, lambda0=lambda0, chains=chains, cores=cores, parameterization=parameterization,
+                target_accept=target_accept, lambda_min=lambda_min,
             )
+            if rhat_target is not None:
+                res = fit_until_converged(ms, schedule=schedule, rhat_target=rhat_target, seed=seed, **common)
+            else:
+                res = fit_material(ms, draws=draws, tune=tune, seed=seed, **common)
             _save(res, p)
             results.append(res.as_dict())
     report = assemble_report(results, stage1, out_dir)
@@ -841,6 +1019,10 @@ def assemble_report(results: list[dict[str, Any]], stage1: list[dict[str, Any]],
                 "rhat_derived_max": r["diagnostics"].get("rhat_derived_max"),
                 "ess_derived_min": r["diagnostics"].get("ess_derived_min"),
                 "divergences": r["diagnostics"]["divergences"],
+                "n_draws": r["diagnostics"].get("n_draws"),
+                "converged": bool(r["diagnostics"].get("converged", r["diagnostics"]["rhat_max"] < RHAT_TARGET)),
+                "convergence_reasons": ";".join(r["diagnostics"].get("convergence_reasons", [])),
+                "n_attempts": len(r["diagnostics"].get("convergence_attempts", [])) or None,
                 "degenerate_fit": degenerate_fit(r),
                 "ppc_p_value": r["ppc"]["chi2_p_value"],
                 "pit_coverage_90": r["ppc"]["pit_coverage_90"],
@@ -860,8 +1042,41 @@ def assemble_report(results: list[dict[str, Any]], stage1: list[dict[str, Any]],
     n = len(table)
     ppc_ok = int(((table["ppc_p_value"] >= 0.05) & (table["ppc_p_value"] <= 0.95)).sum()) if n else 0
     pooled = pooled_scales(stage1)
+    conv = table[table["converged"]] if n else table
+    nc = len(conv)
+    reasons: dict[str, int] = {}
+    if n:
+        for s in table.loc[~table["converged"], "convergence_reasons"]:
+            for f in str(s).split(";"):
+                if f:
+                    reasons[f] = reasons.get(f, 0) + 1
     report = {
         "n_materials": n,
+        "convergence": {
+            "rhat_target": RHAT_TARGET,
+            "n_converged": nc,
+            "n_unconverged": n - nc,
+            "unconverged_by_label": table.loc[~table["converged"], "label"].value_counts().to_dict() if n else {},
+            "reasons": reasons,
+            "unconverged_materials": table.loc[~table["converged"], ["material_id", "adsorbent_name", "label", "rhat_max", "rhat_derived_max", "n_draws", "convergence_reasons"]].to_dict(orient="records") if n else [],
+            "parameterization": sorted({str(r["diagnostics"].get("parameterization", "softmax")) for r in results}),
+        },
+        "strong_sites_converged": {
+            "n_materials": nc,
+            "n_multi_temperature": int((conv["label"] == "multi_T").sum()) if nc else 0,
+            "n_above": int(conv["outlier"].sum()) if nc else 0,
+            "fraction_above": float(conv["outlier"].mean()) if nc else None,
+            "n_above_q05": int((conv["strong_fraction_q05"] > STRONG_FRACTION_THRESHOLD).sum()) if nc else 0,
+            "n_above_excluding_degenerate": int((conv["outlier"] & ~conv["degenerate_fit"]).sum()) if nc else 0,
+            "n_above_by_label": conv.loc[conv["outlier"], "label"].value_counts().to_dict() if nc else {},
+            "n_above_cryogenic": int((conv["outlier"] & conv["temperatures_K"].apply(lambda s: min(json.loads(s)) < 150.0)).sum()) if nc else 0,
+            "n_cryogenic": int(conv["temperatures_K"].apply(lambda s: min(json.loads(s)) < 150.0).sum()) if nc else 0,
+            "ppc_p_in_[0.05,0.95]": int(((conv["ppc_p_value"] >= 0.05) & (conv["ppc_p_value"] <= 0.95)).sum()) if nc else 0,
+            "mean_energy_median_kJ_mol": float(conv["mean_energy_kJ_mol"].median()) if nc else None,
+            "window_occupancy_median_of_means": {
+                w.name: float(conv[f"occupancy_{w.name}_mean"].median()) if nc else None for w in STANDARD_WINDOWS
+            },
+        },
         "n_multi_temperature": int((table["label"] == "multi_T").sum()) if n else 0,
         "n_single_temperature_entropy_fixed": int((table["label"] == "single_T_entropy_fixed").sum()) if n else 0,
         "pooled_error_scales": asdict(pooled),
@@ -916,13 +1131,16 @@ __all__ = [
     "ErrorScales",
     "InversionUnavailable",
     "MaterialData",
+    "RECOVERY_SPAN_DESIGNS",
     "STANDARD_WINDOWS",
     "assemble_report",
     "build_model",
     "classify_outlier",
+    "convergence_diagnosis",
     "degenerate_fit",
     "energy_grid",
     "fit_material",
+    "fit_until_converged",
     "log_kernel",
     "material_data",
     "mode_energies",

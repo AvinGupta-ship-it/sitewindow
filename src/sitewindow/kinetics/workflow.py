@@ -1,0 +1,527 @@
+"""The C4 workflow: barrier estimates from the computed tables, pathway networks, posterior
+propagation of barriers and prefactors through the forward model, release fractions and T90
+per site class, the admissibility classification, and the inputs of benchmarks B5, B6 and B12.
+
+Propagation (DERIVATIONS 4.8). Each posterior sample draws one systematic offset per tier,
+shared by every barrier of that tier (``TIER_SYSTEMATIC_EV``), an independent numerical
+deviation per barrier (``sigma_independent_eV``), one prefactor per step from the log-normal
+prior centred on 1e13 s^-1 whose 90 % interval is 1e12 to 1e14 s^-1 (manual H2; 1e12 s^-1 for
+physisorbed molecules), and, for deuterium, the prefactor scaled by (m_H/m_D)^1/2 and every
+barrier raised by the zero-point shift of the C-H stretch lost at the transition state,
+delta = (1/2) h c nu_CH (1 - 1/sqrt 2) (1 - r) with nu_CH = 2900 cm^-1 and r, the fraction of the
+stretch retained at the saddle, uniform on [0, 1/2]: a shift of 0.040 +/- 0.015 eV (the class-level
+zero-point corrections of the Tier-1 anchors replace this baseline when computed). The reaction
+energies of the transformation pathways are taken at their computed values.
+
+Outputs (``data/processed/full``): ``kinetics_report.json`` (settings, barrier estimates with
+their flags, per-network release statistics and admissibility status, the basal TPD peaks and
+spectra, the Tier-1 dependence), ``kinetics_draws.parquet`` (every posterior draw of T90, the
+release fraction at the window condition, the complete-release temperature of the ramp and the
+TPD peak temperatures, per network and isotope), ``kinetics_release.parquet`` (the per-network
+summary table) and ``kinetics_tpd.parquet`` (posterior bands of the basal spectra).
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import math
+import time
+from collections.abc import Mapping, Sequence
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from sitewindow import __version__
+from sitewindow.kinetics.admissibility import classify_release
+from sitewindow.kinetics.barrier_sources import (
+    BARRIER_ROOTS,
+    TIER_SYSTEMATIC_EV,
+    BarrierEstimate,
+    BarrierRequest,
+    estimate_barriers,
+    load_barrier_records,
+    tier1_barrier_queue,
+)
+from sitewindow.kinetics.pathways import (
+    MONOMER_DESORPTION_KEY,
+    Network,
+    basal_network,
+    graphane_network,
+    physisorption_network,
+    tube_network,
+    vacancy_network,
+)
+from sitewindow.kinetics.tpd_forward import (
+    RampResult,
+    complete_release_temperature,
+    find_peaks,
+    integrate_isothermal,
+    integrate_ramp,
+    release_temperature,
+    resolve_step_barriers,
+)
+
+log = logging.getLogger(__name__)
+
+LANDSCAPE_CALIBRATED = Path("data/processed/full/landscape_calibrated.parquet")
+PHYSISORPTION_TABLE = Path("data/processed/full/physisorption_full.parquet")
+PHYSISORPTION_PREFACTOR = 1.0e12
+ZPE_SHIFT_D_MEAN_EV = 0.040
+ZPE_SHIFT_D_SD_EV = 0.015
+MASS_RATIO_D_H = 2.014 / 1.008
+
+
+@dataclass(frozen=True)
+class PriorSettings:
+    nu_median_s: float = 1.0e13
+    nu_log10_sd: float = 1.0 / 1.645
+    """Standard deviation of log10(nu): the 90 % interval spans one decade on each side."""
+    zpe_shift_D_mean_eV: float = ZPE_SHIFT_D_MEAN_EV
+    zpe_shift_D_sd_eV: float = ZPE_SHIFT_D_SD_EV
+    mass_ratio_D_H: float = MASS_RATIO_D_H
+    tier_systematic_eV: tuple[tuple[str, float], ...] = tuple(TIER_SYSTEMATIC_EV.items())
+
+    @property
+    def tier_systematics(self) -> dict[str, float]:
+        return dict(self.tier_systematic_eV)
+
+
+@dataclass(frozen=True)
+class RunSettings:
+    n_samples: int = 1000
+    seed: int = 0
+    beta_K_s: float = 1.0
+    ortho_fraction: float = 0.5
+    tau_r_s: float = 1.0e3
+    T_r_K: float = 473.0
+    eta_r: float = 0.9
+    ramp_T0_K: float = 300.0
+    ramp_T1_K: float = 1200.0
+    ramp_points: int = 451
+    tube_diameters_nm: tuple[float, ...] = (0.68, 1.36)
+    graphane_T_K: float = 723.0
+    graphane_tau_s: float = 8.64e4
+    complete_release_fraction: float = 0.99
+    beta_sensitivity_K_s: tuple[float, ...] = (0.1, 10.0)
+
+
+# --------------------------------------------------------------------------- estimates
+
+
+def _landscape_binding(path: Path, site_class: str, site_id: str) -> tuple[float, float] | None:
+    """Calibrated (Tier-1 scale) H-atom binding energy of a landscape site: (mean, sd)."""
+    if not path.exists():
+        return None
+    t = pd.read_parquet(path)
+    sel = t[
+        (t["site_class"] == site_class)
+        & (t["site_id"] == site_id)
+        & (t["quantity"] == "E_bind_H_atom")
+        & (t["n_H"] == 1)
+        & (t["tier"] == "T2")
+    ]
+    if sel.empty or sel["calibrated_mean_T1_eV"].isna().all():
+        return None
+    row = sel.sort_values("n_atoms", ascending=False).iloc[0]
+    return float(row["calibrated_mean_T1_eV"]), float(row["calibrated_sd_T1_eV"])
+
+
+def physisorption_sites(path: Path = PHYSISORPTION_TABLE) -> list[tuple[str, str, float, float]]:
+    """(site class, site id, energy, sigma) of the deepest physisorption site of each class."""
+    if not path.exists():
+        return []
+    t = pd.read_parquet(path)
+    t = t[(t["quantity"] == "E_bind_H2") & np.isfinite(t["value_eV"])]
+    out = []
+    for cls, g in t.groupby("site_class"):
+        row = g.sort_values("value_eV").iloc[0]
+        if row["value_eV"] >= 0:
+            continue
+        out.append((str(cls), str(row["site_id"]), float(row["value_eV"]), float(row["sigma_eV"])))
+    return out
+
+
+def build_estimates(
+    networks: Sequence[Network],
+    roots: Sequence[str | Path] = BARRIER_ROOTS,
+    landscape: Path = LANDSCAPE_CALIBRATED,
+    physisorption: Sequence[tuple[str, str, float, float]] = (),
+    tier1_queue: set[str] | None = None,
+) -> tuple[dict[str, BarrierEstimate], list[Any]]:
+    """Barrier estimates for every key the networks use: computed pathways from the barrier
+    tables, the composite monomer desorption barrier, and the physisorption well depths."""
+    records = load_barrier_records(roots)
+    requests: list[BarrierRequest] = []
+    for net in networks:
+        for key in net.barrier_keys:
+            if key == MONOMER_DESORPTION_KEY or key.startswith("physisorption/"):
+                continue
+            cls, name = key.split("/", 1)
+            requests.append(BarrierRequest(cls, name, net.diameter_nm))
+    if any(MONOMER_DESORPTION_KEY in net.barrier_keys for net in networks):
+        requests.append(BarrierRequest("basal", "monomer_stick"))
+    uniq = {r.key: r for r in requests}
+    est = estimate_barriers(records, uniq.values(), tier1_queue)
+    out: dict[str, BarrierEstimate] = {}
+    for req in uniq.values():
+        if req.key in est:
+            plain = f"{req.site_class}/{req.name}"
+            e = est[req.key]
+            # Networks address tube barriers by diameter through their own key.
+            out[req.key if req.diameter_nm is not None else plain] = e
+    stick = out.get("basal/monomer_stick")
+    bind = _landscape_binding(landscape, "basal", "top")
+    if stick is not None and bind is not None:
+        mean, sd = bind
+        out[MONOMER_DESORPTION_KEY] = BarrierEstimate(
+            key=MONOMER_DESORPTION_KEY,
+            value_eV=float(-mean + stick.value_eV),
+            sigma_independent_eV=float(math.hypot(sd, stick.sigma_independent_eV)),
+            tier=stick.tier,
+            engine=f"landscape(T1 scale)+{stick.engine}",
+            method="composite",
+            saddle_located=stick.saddle_located,
+            calibrated=True,
+            offset_applied_eV=0.0,
+            reaction_energy_eV=None,
+            reverse_barrier_eV=None,
+            source=f"calibrated basal monomer binding {mean:.3f} +/- {sd:.3f} eV plus {stick.source}",
+            flags=("composite_binding_plus_sticking", *stick.flags),
+        )
+    for cls, site_id, eps, sigma in physisorption:
+        key = f"physisorption/{cls}/{site_id}"
+        out[key] = BarrierEstimate(
+            key=key,
+            value_eV=float(-eps),
+            sigma_independent_eV=float(sigma),
+            tier="potential",
+            engine="pair potential",
+            method="site energy",
+            saddle_located=True,
+            calibrated=False,
+            offset_applied_eV=0.0,
+            reaction_energy_eV=None,
+            reverse_barrier_eV=None,
+            source=str(PHYSISORPTION_TABLE),
+            flags=("physisorption_well_depth",),
+        )
+    return out, records
+
+
+def standard_networks(
+    settings: RunSettings, physisorption: Sequence[tuple[str, str, float, float]] = ()
+) -> list[Network]:
+    nets = [basal_network(settings.ortho_fraction)]
+    nets += [tube_network(d) for d in settings.tube_diameters_nm]
+    nets += [vacancy_network(), graphane_network()]
+    nets += [physisorption_network(cls, site_id) for cls, site_id, _, _ in physisorption]
+    return nets
+
+
+# --------------------------------------------------------------------------- propagation
+
+
+def _network_key(net: Network, key: str) -> str:
+    """The estimate key a network step addresses (tube pathways carry the diameter)."""
+    if net.diameter_nm is not None and not key.startswith("physisorption/") and key != MONOMER_DESORPTION_KEY:
+        return f"{key}@d={net.diameter_nm:.2f}nm"
+    return key
+
+
+def usable_network(net: Network, estimates: Mapping[str, BarrierEstimate]) -> tuple[Network, list[str]]:
+    """The network without the steps whose barrier has no estimate (or whose reverse needs a
+    missing reaction energy), and the names of the omitted steps."""
+    omitted = []
+    for s in net.steps:
+        e = estimates.get(_network_key(net, s.barrier_key))
+        if e is None or (s.reverse_of is not None and e.reaction_energy_eV is None):
+            omitted.append(s.name)
+    return (net.without_steps(set(omitted)) if omitted else net), omitted
+
+
+@dataclass
+class NetworkDraws:
+    network: str
+    isotope: str
+    T90_K: np.ndarray
+    release_fraction: np.ndarray
+    T99_ramp_K: np.ndarray
+    n_peaks: np.ndarray
+    peak1_K: np.ndarray
+    peak2_K: np.ndarray
+    spectra: np.ndarray | None
+    T_grid: np.ndarray | None
+
+
+def propagate_network(
+    net: Network,
+    estimates: Mapping[str, BarrierEstimate],
+    tier_offsets: Mapping[str, np.ndarray],
+    rng: np.random.Generator,
+    prior: PriorSettings,
+    settings: RunSettings,
+    isotope: str = "H",
+    want_ramp: bool = True,
+    keep_spectra: bool = False,
+    hold: tuple[float, float] | None = None,
+) -> NetworkDraws:
+    """Posterior draws of the release statistics of one network (module docstring)."""
+    n = settings.n_samples
+    keys = {s.barrier_key: _network_key(net, s.barrier_key) for s in net.steps}
+    values: dict[str, np.ndarray] = {}
+    reaction: dict[str, float | None] = {}
+    for key, ekey in keys.items():
+        e = estimates[ekey]
+        off = tier_offsets.get(e.tier)
+        values[key] = e.value_eV + (off if off is not None else 0.0) + rng.normal(0.0, e.sigma_independent_eV, n)
+        reaction[key] = e.reaction_energy_eV
+    nu_median = PHYSISORPTION_PREFACTOR if net.name.startswith("physisorption") else prior.nu_median_s
+    nus = {
+        s.name: 10 ** (math.log10(nu_median) + prior.nu_log10_sd * rng.normal(0.0, 1.0, n))
+        for s in net.steps
+    }
+    zpe = np.zeros(n)
+    if isotope == "D":
+        zpe = np.clip(rng.normal(prior.zpe_shift_D_mean_eV, prior.zpe_shift_D_sd_eV, n), 0.0, None)
+        nus = {k: v / math.sqrt(prior.mass_ratio_D_H) for k, v in nus.items()}
+    T90 = np.full(n, np.nan)
+    frac = np.full(n, np.nan)
+    T99 = np.full(n, np.nan)
+    n_peaks = np.zeros(n, dtype=int)
+    p1 = np.full(n, np.nan)
+    p2 = np.full(n, np.nan)
+    spectra = np.zeros((n, settings.ramp_points)) if keep_spectra else None
+    T_grid = None
+    hold_T, hold_tau = (settings.T_r_K, settings.tau_r_s) if hold is None else hold
+    for k in range(n):
+        bar = {key: float(values[key][k] + zpe[k]) for key in keys}
+        steps = resolve_step_barriers(net, bar, reaction)
+        pre = {name: float(arr[k]) for name, arr in nus.items()}
+        T90[k] = release_temperature(net, steps, pre, settings.tau_r_s)
+        frac[k] = integrate_isothermal(net, steps, pre, hold_T, hold_tau)
+        if want_ramp:
+            ramp = integrate_ramp(
+                net, steps, pre, settings.beta_K_s, settings.ramp_T0_K, settings.ramp_T1_K, settings.ramp_points
+            )
+            T99[k] = complete_release_temperature(ramp, settings.complete_release_fraction)
+            peaks = find_peaks(ramp.T, ramp.rate_h2_per_K)
+            n_peaks[k] = len(peaks)
+            if peaks:
+                p1[k] = peaks[0].T_K
+            if len(peaks) > 1:
+                p2[k] = peaks[1].T_K
+            if spectra is not None:
+                spectra[k] = ramp.rate_h2_per_K
+                T_grid = ramp.T
+    return NetworkDraws(net.name, isotope, T90, frac, T99, n_peaks, p1, p2, spectra, T_grid)
+
+
+def _q(x: np.ndarray) -> dict[str, float]:
+    x = np.asarray(x, dtype=float)
+    finite = x[np.isfinite(x)]
+    if len(finite) == 0:
+        return {"q05": float("nan"), "q50": float("nan"), "q95": float("nan"), "p_undefined": 1.0}
+    return {
+        "q05": float(np.quantile(finite, 0.05)),
+        "q50": float(np.quantile(finite, 0.50)),
+        "q95": float(np.quantile(finite, 0.95)),
+        "p_undefined": float(1.0 - len(finite) / len(x)),
+    }
+
+
+def median_ramp(
+    net: Network, estimates: Mapping[str, BarrierEstimate], settings: RunSettings, prior: PriorSettings,
+    beta: float | None = None, isotope: str = "H",
+) -> RampResult:
+    """The ramp at the central barriers and prefactors (sensitivity and model-form variants)."""
+    bar = {s.barrier_key: estimates[_network_key(net, s.barrier_key)].value_eV for s in net.steps}
+    if isotope == "D":
+        bar = {k: v + prior.zpe_shift_D_mean_eV for k, v in bar.items()}
+    reaction = {s.barrier_key: estimates[_network_key(net, s.barrier_key)].reaction_energy_eV for s in net.steps}
+    steps = resolve_step_barriers(net, bar, reaction)
+    nu = PHYSISORPTION_PREFACTOR if net.name.startswith("physisorption") else prior.nu_median_s
+    if isotope == "D":
+        nu /= math.sqrt(prior.mass_ratio_D_H)
+    pre = {s.name: nu for s in net.steps}
+    return integrate_ramp(
+        net, steps, pre, beta or settings.beta_K_s, settings.ramp_T0_K, settings.ramp_T1_K, settings.ramp_points
+    )
+
+
+# --------------------------------------------------------------------------- the run
+
+
+def run_kinetics(
+    out_dir: Path | str = Path("data/processed/full"),
+    settings: RunSettings | None = None,
+    prior: PriorSettings | None = None,
+    roots: Sequence[str | Path] = BARRIER_ROOTS,
+) -> dict[str, Any]:
+    """Execute the forward model over the standard networks and write the outputs."""
+    t_start = time.perf_counter()
+    settings = settings or RunSettings()
+    prior = prior or PriorSettings()
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    physi = physisorption_sites()
+    networks = standard_networks(settings, physi)
+    queue = tier1_barrier_queue()
+    estimates, records = build_estimates(networks, roots, physisorption=physi, tier1_queue=queue)
+    rng = np.random.default_rng(settings.seed)
+    n = settings.n_samples
+    tier_offsets = {
+        tier: rng.normal(0.0, sd, n) for tier, sd in prior.tier_systematics.items()
+    }
+    tier1_present = any(r.tier == "T1" for r in records)
+    results: dict[str, Any] = {}
+    omitted: dict[str, list[str]] = {}
+    draw_rows: list[pd.DataFrame] = []
+    tpd: dict[str, Any] = {}
+    tpd_rows: list[pd.DataFrame] = []
+    for net in networks:
+        usable, missing = usable_network(net, estimates)
+        if missing:
+            omitted[net.name] = missing
+        if not usable.steps:
+            results[net.name] = {
+                "label": net.label, "site_class": net.site_class, "diameter_nm": net.diameter_nm,
+                "status": "not_computable", "reason": "no barrier record for any step",
+                "omitted_steps": missing, "steps": [],
+            }
+            continue
+        is_basal = net.name == "basal"
+        isotopes = ("H", "D") if is_basal else ("H",)
+        ramp = not net.name.startswith("physisorption")  # desorbed below the ramp start
+        hold = (settings.graphane_T_K, settings.graphane_tau_s) if net.name == "graphane" else None
+        entry: dict[str, Any] = {
+            "label": net.label, "site_class": net.site_class, "diameter_nm": net.diameter_nm,
+            "steps": [s.name for s in usable.steps], "omitted_steps": missing,
+            "barrier_keys": {s.name: _network_key(net, s.barrier_key) for s in usable.steps},
+            "pending_tier1": any(estimates[_network_key(net, s.barrier_key)].tier1_pending for s in usable.steps),
+            "flags": sorted({f for s in usable.steps for f in estimates[_network_key(net, s.barrier_key)].flags}),
+            "initial": usable.initial, "notes": usable.notes, "isotopes": {},
+        }
+        for iso in isotopes:
+            d = propagate_network(
+                usable, estimates, tier_offsets, rng, prior, settings, isotope=iso,
+                want_ramp=ramp, keep_spectra=is_basal, hold=hold,
+            )
+            status, p_ok = classify_release(d.release_fraction, settings.eta_r)
+            iso_entry: dict[str, Any] = {
+                "T90_K": _q(d.T90_K),
+                "release_fraction_at_window": _q(d.release_fraction),
+                "p_release_ge_eta": p_ok,
+                "admissibility": status,
+                "T99_ramp_K": _q(d.T99_ramp_K),
+                "p_T99_below_900K": float(np.mean(np.where(np.isfinite(d.T99_ramp_K), d.T99_ramp_K, np.inf) < 900.0)),
+                "n_peaks": {str(k): float(np.mean(d.n_peaks == k)) for k in sorted(set(d.n_peaks.tolist()))},
+                "p_two_or_more_peaks": float(np.mean(d.n_peaks >= 2)),
+                "peak1_K": _q(d.peak1_K),
+                "peak2_K": _q(d.peak2_K),
+            }
+            if hold is not None:
+                iso_entry["hold"] = {"T_K": hold[0], "tau_s": hold[1]}
+            entry["isotopes"][iso] = iso_entry
+            draw_rows.append(
+                pd.DataFrame(
+                    {
+                        "sample": np.arange(n), "network": net.name, "isotope": iso,
+                        "T90_K": d.T90_K, "release_fraction": d.release_fraction, "T99_ramp_K": d.T99_ramp_K,
+                        "n_peaks": d.n_peaks, "peak1_K": d.peak1_K, "peak2_K": d.peak2_K,
+                    }
+                )
+            )
+            if d.spectra is not None and d.T_grid is not None:
+                qs = np.quantile(d.spectra, [0.05, 0.5, 0.95], axis=0)
+                tpd[iso] = {"T_K": d.T_grid.tolist(), "rate_q05": qs[0].tolist(), "rate_q50": qs[1].tolist(), "rate_q95": qs[2].tolist()}
+                tpd_rows.append(pd.DataFrame({"isotope": iso, "T_K": d.T_grid, "rate_q05": qs[0], "rate_q50": qs[1], "rate_q95": qs[2]}))
+        if is_basal:
+            # Model-form variant: no transformation between dimers (direct recombination only).
+            direct = usable.without_steps({"meta_to_ortho", "ortho_to_meta", "para_to_meta", "meta_to_para", "monomer_pairing"})
+            variant = {}
+            for iso in isotopes:
+                r = median_ramp(direct, estimates, settings, prior, isotope=iso)
+                variant[iso] = [p.T_K for p in find_peaks(r.T, r.rate_h2_per_K)]
+            full_peaks = {iso: [p.T_K for p in find_peaks(*(lambda r: (r.T, r.rate_h2_per_K))(median_ramp(usable, estimates, settings, prior, isotope=iso)))] for iso in isotopes}
+            entry["model_form"] = {
+                "central_peaks_with_transformation_K": full_peaks,
+                "central_peaks_direct_recombination_only_K": variant,
+            }
+            entry["ramp_rate_sensitivity"] = {
+                str(b): [p.T_K for p in find_peaks(*(lambda r: (r.T, r.rate_h2_per_K))(median_ramp(usable, estimates, settings, prior, beta=b)))]
+                for b in (*settings.beta_sensitivity_K_s, settings.beta_K_s)
+            }
+        if net.diameter_nm is not None:
+            entry["T99_ramp_rate_sensitivity_K"] = {
+                str(b): complete_release_temperature(median_ramp(usable, estimates, settings, prior, beta=b), settings.complete_release_fraction)
+                for b in (*settings.beta_sensitivity_K_s, settings.beta_K_s)
+            }
+        results[net.name] = entry
+    draws = pd.concat(draw_rows, ignore_index=True) if draw_rows else pd.DataFrame()
+    release_rows = []
+    for name, r in results.items():
+        for iso, e in (r.get("isotopes") or {}).items():
+            release_rows.append(
+                {
+                    "network": name, "label": r["label"], "site_class": r["site_class"], "diameter_nm": r["diameter_nm"],
+                    "isotope": iso, "T90_q05_K": e["T90_K"]["q05"], "T90_q50_K": e["T90_K"]["q50"], "T90_q95_K": e["T90_K"]["q95"],
+                    "release_q05": e["release_fraction_at_window"]["q05"], "release_q50": e["release_fraction_at_window"]["q50"],
+                    "release_q95": e["release_fraction_at_window"]["q95"], "p_release_ge_eta": e["p_release_ge_eta"],
+                    "admissibility": e["admissibility"], "T99_q50_K": e["T99_ramp_K"]["q50"], "p_T99_below_900K": e["p_T99_below_900K"],
+                    "pending_tier1": r["pending_tier1"], "flags": ";".join(r["flags"]),
+                }
+            )
+    release = pd.DataFrame(release_rows)
+    report = {
+        "package_version": __version__,
+        "settings": {**asdict(settings), "prior": asdict(prior), "roots": [str(r) for r in roots]},
+        "tier1": {
+            "records_present": tier1_present,
+            "queue": sorted(queue),
+            "pending_pathways": sorted({e.key for e in estimates.values() if e.tier1_pending}),
+        },
+        "barriers": {k: e.as_dict() for k, e in estimates.items()},
+        "n_barrier_records": len(records),
+        "omitted_steps": omitted,
+        "networks": results,
+        "tpd_basal": tpd,
+        "wall_s": time.perf_counter() - t_start,
+    }
+    (out_dir / "kinetics_report.json").write_text(json.dumps(report, indent=1, default=_json_default))
+    if not draws.empty:
+        draws.to_parquet(out_dir / "kinetics_draws.parquet", index=False)
+    if not release.empty:
+        release.to_parquet(out_dir / "kinetics_release.parquet", index=False)
+    if tpd_rows:
+        pd.concat(tpd_rows, ignore_index=True).to_parquet(out_dir / "kinetics_tpd.parquet", index=False)
+    return report
+
+
+def _json_default(o: Any) -> Any:
+    if isinstance(o, (np.floating, np.integer)):
+        return float(o)
+    if isinstance(o, np.ndarray):
+        return o.tolist()
+    if isinstance(o, float) and not math.isfinite(o):
+        return None
+    return str(o)
+
+
+__all__ = [
+    "LANDSCAPE_CALIBRATED",
+    "NetworkDraws",
+    "PHYSISORPTION_TABLE",
+    "PriorSettings",
+    "RunSettings",
+    "build_estimates",
+    "median_ramp",
+    "physisorption_sites",
+    "propagate_network",
+    "run_kinetics",
+    "standard_networks",
+    "usable_network",
+]

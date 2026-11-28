@@ -23,11 +23,21 @@ B4:
 B5:
   quantity: "TPD peak temperatures of H2/D2 from graphite(0001), K"
   reference: { H2: [445, 560], D2: [490, 580] }
+  # Ramp rate of the source experiment: 1 K/s, as stated for the Zecho et al. 2002 spectra by the
+  # kinetic Monte Carlo study that simulated them (Gavardi, Cuppen, Hornekaer, Chem. Phys. Lett. 2009,
+  # arXiv:0907.3361, "a linear ramp of 1 K/s in accordance with the experiment"); the forward model
+  # also reports the peaks at 0.1 and 10 K/s.
+  conditions: { ramp_rate_K_s: 1.0, ramp_rate_source: "Gavardi et al. 2009 restating Zecho et al. 2002", coverage: low }
   thresholds: { peak_abs_K_at_90pct_posterior: 50 }
   independence: external
 B6:
   quantity: "diameter ordering of C-H stability; complete release temperature for SWCNT, K"
   reference: { complete_release_below_K: 900, ordering: "smaller d releases at lower T" }
+  # Thermal protocol of Nikitin et al. 2005 (arXiv cond-mat/0510399): a flash anneal to 600 C
+  # (873 K) in ultra-high vacuum after which the C-H signal is gone; sample diameters 1 to 1.8 nm.
+  # The forward model applies a linear ramp at the B5 rate to the anneal temperature (no hold)
+  # and reports the complete-release temperature at 0.1 and 10 K/s as the protocol sensitivity.
+  conditions: { protocol: "ramp to 873 K", ramp_rate_K_s: 1.0, sample_diameters_nm: [1.0, 1.8] }
   thresholds: { ordering_posterior_probability: 0.9 }
   independence: external
 B7:

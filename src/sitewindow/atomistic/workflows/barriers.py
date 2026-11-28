@@ -53,6 +53,19 @@ Pathways (manual C2, governing principles) are taken from the site-class catalog
 initial states are the landscape configurations themselves: monomer sticking on the basal plane,
 ortho- and para-dimer recombination, recombination of the two dangling-bond hydrogens of a
 monovacancy, and ortho-dimer recombination on the exterior of armchair nanotubes at two diameters.
+The pathway set of the forward desorption model (manual C4) adds the transformation steps of
+the basal plane and two further recombinations: the hop of a monomer to the neighbouring
+carbon (``monomer_hop``), the hop of one hydrogen of the para dimer to the meta position
+(``para_to_meta_hop``) and of the meta dimer to the ortho position (``meta_to_ortho_hop``), the
+recombination of the meta dimer (``meta_recomb``) and the recombination of a same-side
+(meta-type) pair of chair graphane (``graphane_pair_recomb``, the full-coverage limit of
+benchmark B12). A migration pathway (quantity ``E_migration``, reference state
+``adsorbed_state``) scans the bond-difference coordinate q = d(C_target-H) - d(C_origin-H) from
+its initial value to its negative (ASE ``FixInternals`` bond combination), and its band runs
+between the relaxed initial configuration and the relaxed configuration with the hydrogen on
+the target carbon; its product is the hydrogen bonded to the target carbon (within
+``HOP_PRODUCT_FACTOR`` of the engine's carbon-hydrogen bond length in the initial state) and
+detached from the origin. The NEB is the primary method of a migration, as for recombination.
 
 Conventions (manual Section 4 notation): the charging barrier E_a of sticking is measured from
 the separated reactants, the relaxed substrate plus a free H atom (reference state ``H_atom``);
@@ -78,7 +91,7 @@ import numpy as np
 import pandas as pd
 from ase import Atoms
 from ase.calculators.calculator import CalculationFailed
-from ase.constraints import FixBondLength, FixSubsetCom
+from ase.constraints import FixBondLength, FixInternals, FixSubsetCom
 from ase.io import read as ase_read
 from ase.io import write as ase_write
 from ase.mep import NEB
@@ -90,6 +103,7 @@ from sitewindow.atomistic.descriptors import site_descriptors
 from sitewindow.atomistic.parallel import is_master, size
 from sitewindow.atomistic.structures.builders import (
     add_hydrogens,
+    hexagon,
     set_unpaired_electrons,
     structure_hash,
     surface_normal,
@@ -120,6 +134,9 @@ log = logging.getLogger(__name__)
 
 STICK = "stick"
 RECOMB = "recomb"
+MIGRATION = "migration"
+HOP_PRODUCT_FACTOR = 1.2
+HOP_PLACEMENT_HEIGHT_A = 1.1
 CONSTRAINED_SCAN = "constrained_scan"
 CI_NEB = "ci_neb"
 REFINED_SCAN = "constrained_scan_refined"
@@ -144,6 +161,12 @@ class Pathway:
     config: Configuration
     coordinate: tuple[int, int]
     tiers: tuple[str, ...]
+    target: int | None = None
+    """Migration: the carbon the hydrogen of ``coordinate`` hops to."""
+    pair: tuple[int, int] | None = None
+    """Recombination within a larger configuration: the two hydrogen indices of the pair
+    (default: every hydrogen of the configuration, which is the pair of a dimer)."""
+    pair_carbons: tuple[int, ...] | None = None
 
     @property
     def key(self) -> str:
@@ -151,7 +174,11 @@ class Pathway:
 
     @property
     def quantity(self) -> Quantity:
-        return Quantity.E_barrier_stick if self.kind == STICK else Quantity.E_barrier_recomb
+        if self.kind == STICK:
+            return Quantity.E_barrier_stick
+        if self.kind == MIGRATION:
+            return Quantity.E_migration
+        return Quantity.E_barrier_recomb
 
     @property
     def reference_state(self) -> ReferenceState:
@@ -159,15 +186,25 @@ class Pathway:
 
     @property
     def site_carbons(self) -> tuple[int, ...]:
+        if self.pair_carbons is not None:
+            return self.pair_carbons
         return tuple(int(c) for c, _ in self.config.placements)
 
     @property
     def hydrogens(self) -> tuple[int, ...]:
+        if self.pair is not None:
+            return self.pair
         n_sub = len(self.config.substrate)
+        if self.kind == MIGRATION:
+            return (self.coordinate[1],)
         return tuple(range(n_sub, n_sub + self.config.n_H))
 
     @property
     def side(self) -> str:
+        if self.pair_carbons is not None:
+            for c, side in self.config.placements:
+                if int(c) == self.pair_carbons[0]:
+                    return str(side)
         return str(self.config.placements[0][1])
 
 
@@ -194,6 +231,9 @@ class BarrierSpec:
     neb_prerelax_fmax: float = 0.3
     numerical_sigma_eV: float = 0.05
     tube_diameters_nm: tuple[float, float] = (0.68, 1.36)
+    graphane_supercell: int = 6
+    """Cell of the chair-graphane pair recombination (the full-tier configuration is enumerated
+    at this supercell for every tier, the pathway being a representative pair)."""
     stick_recipes: dict[str, dict[str, Any]] = field(default_factory=dict)
     stick_calculator_settings: dict[str, Any] = field(default_factory=dict)
     seed_profiles: Path | None = None
@@ -271,24 +311,53 @@ def pathways(spec: BarrierSpec) -> list[Pathway]:
     cat = catalogue()
     out: list[Pathway] = []
 
-    def find(cls: str, name: str, override: dict[str, Any] | None = None) -> Configuration | None:
+    def find(
+        cls: str, name: str, override: dict[str, Any] | None = None, tier: str | None = None
+    ) -> Configuration | None:
         recipe = dict(spec.recipes.get(cls, {}))
         if override:
             recipe.update(override)
-        for cfg in cat[cls].configurations(spec.tier, recipe or None):
+        for cfg in cat[cls].configurations(tier or spec.tier, recipe or None):
             if cfg.name == name:
                 return cfg
         return None
 
-    def add(name: str, kind: str, cfg: Configuration | None) -> None:
+    def add(name: str, kind: str, cfg: Configuration | None, **extra: Any) -> None:
         if cfg is None:
             return
-        coord = (int(cfg.placements[0][0]), len(cfg.substrate))
-        out.append(Pathway(name, kind, cfg, coord, cfg.tiers))
+        coord = extra.pop("coordinate", (int(cfg.placements[0][0]), len(cfg.substrate)))
+        out.append(Pathway(name, kind, cfg, coord, cfg.tiers, **extra))
+
+    def hop(name: str, cfg: Configuration | None, which: int, ring_target: int) -> None:
+        """The hydrogen ``which`` of ``cfg`` hops to ring position ``ring_target`` of the
+        hexagon around the first placement (ring order: origin, ortho, meta, para, ...)."""
+        if cfg is None:
+            return
+        ring = hexagon(cfg.substrate, int(cfg.placements[0][0]))
+        origin = int(cfg.placements[which][0])
+        add(
+            name, MIGRATION, cfg,
+            coordinate=(origin, len(cfg.substrate) + which), target=int(ring[ring_target]),
+        )
 
     add("monomer_stick", STICK, find("basal", "monomer", spec.stick_recipes.get("basal")))
     add("ortho_recomb", RECOMB, find("basal", "ortho"))
     add("para_recomb", RECOMB, find("basal", "para"))
+    add("meta_recomb", RECOMB, find("basal", "meta"))
+    hop("monomer_hop", find("basal", "monomer"), 0, 1)
+    hop("para_to_meta_hop", find("basal", "para"), 1, 2)
+    hop("meta_to_ortho_hop", find("basal", "meta"), 1, 1)
+    graphane = find("basal", "graphane", {"supercell": spec.graphane_supercell}, tier="full")
+    if graphane is not None:
+        ring = hexagon(graphane.substrate, int(graphane.placements[0][0]))
+        n_sub = len(graphane.substrate)
+        order = {int(c): k for k, (c, _) in enumerate(graphane.placements)}
+        pair_c = (int(ring[0]), int(ring[2]))
+        add(
+            "graphane_pair_recomb", RECOMB, graphane,
+            coordinate=(pair_c[0], n_sub + order[pair_c[0]]),
+            pair=(n_sub + order[pair_c[0]], n_sub + order[pair_c[1]]), pair_carbons=pair_c,
+        )
     add("dangling_pair_recomb", RECOMB, find("monovacancy", "seq2"))
     cnt_recipe = cat["cnt_armchair"].recipe(spec.tier, spec.recipes.get("cnt_armchair"))
     diameters = sorted({_nearest(cnt_recipe["diameters_nm"], d) for d in spec.tube_diameters_nm})
@@ -326,6 +395,57 @@ def set_coordinate(
         a.positions[i] = mid - 0.5 * u * distance_A
         a.positions[j] = mid + 0.5 * u * distance_A
     return a
+
+
+def hop_coordinate(atoms: Atoms, origin: int, target: int, h: int) -> float:
+    """The bond-difference coordinate q = d(target, H) - d(origin, H) of a migration."""
+    return float(atoms.get_distance(target, h, mic=True) - atoms.get_distance(origin, h, mic=True))
+
+
+def set_hop_coordinate(
+    atoms: Atoms,
+    origin: int,
+    target: int,
+    h: int,
+    q: float,
+    normal: np.ndarray,
+    height_A: float = HOP_PLACEMENT_HEIGHT_A,
+) -> Atoms:
+    """Return a copy with hydrogen ``h`` on the line between the points ``height_A`` above
+    the origin and the target carbons along ``normal``, at the fraction where the
+    bond-difference coordinate equals ``q`` (bisection; the coordinate decreases monotonically
+    along the line)."""
+    a = atoms.copy()
+    n = np.asarray(normal, dtype=float)
+    n /= np.linalg.norm(n)
+    p0 = a.positions[origin] + height_A * n
+    v = a.get_distance(origin, target, mic=True, vector=True)
+    p1 = a.positions[origin] + v + height_A * n
+
+    def q_at(s: float) -> float:
+        a.positions[h] = (1.0 - s) * p0 + s * p1
+        return hop_coordinate(a, origin, target, h)
+
+    lo, hi = -0.5, 1.5
+    if q >= q_at(lo):
+        q_at(lo)
+        return a
+    if q <= q_at(hi):
+        q_at(hi)
+        return a
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        if q_at(mid) > q:
+            lo = mid
+        else:
+            hi = mid
+    q_at(0.5 * (lo + hi))
+    return a
+
+
+def hop_constraint(origin: int, target: int, h: int, q: float) -> FixInternals:
+    """ASE constraint holding d(target, H) - d(origin, H) = q."""
+    return FixInternals(bondcombos=[[q, [[target, h, 1.0], [origin, h, -1.0]]]], mic=True)
 
 
 def h2_above(
@@ -686,14 +806,26 @@ def product_distance(
     hydrogens: Sequence[int],
     far_distance_A: float,
     h2_bond_A: float,
+    target: int | None = None,
+    ch_bond_A: float = 1.1,
 ) -> tuple[float, bool]:
     """The distance that defines the product of a pathway and whether ``atoms`` is that product:
     the carbon-hydrogen distance of the scanned bond for sticking (product: within 1 A of the far
     end of the grid), the hydrogen-hydrogen distance for recombination (product: H2, within
-    ``PRODUCT_H_H_FACTOR`` of the engine's bond length)."""
+    ``PRODUCT_H_H_FACTOR`` of the engine's bond length), the target-carbon-hydrogen distance for
+    a migration (product: the hydrogen bonded to the target within ``HOP_PRODUCT_FACTOR`` of the
+    engine's carbon-hydrogen bond length ``ch_bond_A`` and detached from the origin)."""
     if kind == STICK:
         d = float(atoms.get_distance(*coordinate, mic=True))
         return d, bool(d >= far_distance_A - 1.0)
+    if kind == MIGRATION:
+        if target is None:
+            raise ValueError("a migration pathway needs its target carbon")
+        origin, h = coordinate
+        d = float(atoms.get_distance(target, h, mic=True))
+        d_origin = float(atoms.get_distance(origin, h, mic=True))
+        limit = HOP_PRODUCT_FACTOR * ch_bond_A
+        return d, bool(d <= limit and d_origin > limit)
     h1, h2 = hydrogens
     d = float(atoms.get_distance(h1, h2, mic=True))
     return d, bool(d <= PRODUCT_H_H_FACTOR * h2_bond_A)
@@ -721,7 +853,7 @@ def saddle_caveat(
             else "the band did not converge"
         )
     if not product_reached:
-        label = "C-H" if kind == STICK else "H-H"
+        label = {STICK: "C-H", MIGRATION: "target C-H"}.get(kind, "H-H")
         where = "" if final_distance_A is None else f" ({label} distance {final_distance_A:.2f} A)"
         reasons.append(f"the path does not end in the product{where}")
     if maximum_at_end:
@@ -780,6 +912,31 @@ def _bond_evaluator(
     return evaluate
 
 
+def _hop_evaluator(
+    init: Atoms,
+    origin: int,
+    target: int,
+    h: int,
+    normal: np.ndarray,
+    relax_with: Callable[[Atoms, list[Any]], tuple[Atoms, RelaxResult]],
+) -> Callable[[float, ScanPoint | None], ScanPoint]:
+    """Constrained relaxation at a fixed bond-difference coordinate, chained from the previous
+    point (the hydrogen is re-placed on the hop line at each coordinate so that the constraint
+    starts satisfied)."""
+
+    def evaluate(q: float, prev: ScanPoint | None) -> ScanPoint:
+        base = init if prev is None or prev.atoms is None else prev.atoms
+        try:
+            start = set_hop_coordinate(base, origin, target, h, q, normal)
+            a, res = relax_with(start, [hop_constraint(origin, target, h, q)])
+        except (CalculationFailed, RuntimeError) as exc:
+            log.warning("hop point %.2f A failed: %s", q, str(exc).splitlines()[0])
+            return ScanPoint(q, float("nan"), False, None)
+        return ScanPoint(q, res.energy_eV, res.converged, a)
+
+    return evaluate
+
+
 def _points(pts: Sequence[ScanPoint]) -> list[dict[str, Any]]:
     return [
         {
@@ -824,7 +981,7 @@ def build_barriers(
     if methods != tuple(spec.methods):
         log.info("NEB skipped under MPI; the constrained scan is the only method")
     main = _engine(calc, cache_dir)
-    engines = {RECOMB: main, STICK: main}
+    engines = {RECOMB: main, STICK: main, MIGRATION: main}
     refine = None if spec.refine_calculator is None else _engine(spec.refine_calculator, cache_dir)
     if spec.stick_calculator_settings:
         if not is_dataclass(calc):
@@ -900,18 +1057,30 @@ def build_barriers(
         normal = surface_normal(init, pw.site_carbons[0], pw.side)  # type: ignore[arg-type]
         centre = cfg.substrate.info.get("defect_center")
         desc = site_descriptors(
-            init, int(cfg.placements[-1][0]), None if centre is None else np.asarray(centre)
+            init, int(pw.site_carbons[-1]), None if centre is None else np.asarray(centre)
         )
         e_ref = sub_res.energy_eV + refs["E_H"] if pw.kind == STICK else init_res.energy_eV
         e_gas = sub_res.energy_eV + (refs["E_H"] if pw.kind == STICK else refs["E_H2"])
-        d0 = float(init.get_distance(i, j, mic=True))
+        is_hop = pw.kind == MIGRATION
+        target = pw.target if is_hop else None
+        d0 = (
+            hop_coordinate(init, i, int(target), j)  # type: ignore[arg-type]
+            if is_hop
+            else float(init.get_distance(i, j, mic=True))
+        )
+        product_of = functools.partial(
+            product_distance, pw.kind, coordinate=(i, j), hydrogens=hydrogens,
+            far_distance_A=spec.far_distance_A, h2_bond_A=refs["H2_bond_A"], target=target,
+            ch_bond_A=float(init.get_distance(i, j, mic=True)),
+        )
         profile: dict[str, Any] = {
             "pathway": pw.key,
             "kind": pw.kind,
             "quantity": pw.quantity.value,
             "reference_state": pw.reference_state.value,
             "coordinate_indices": [i, j],
-            "coordinate": "C-H distance",
+            "coordinate": "d(C_target-H) - d(C_origin-H)" if is_hop else "C-H distance",
+            "target_index": target,
             "hydrogen_indices": hydrogens,
             "initial_coordinate_A": d0,
             "initial_H_H_distance_A": (
@@ -936,8 +1105,14 @@ def build_barriers(
         scan_final: tuple[Atoms, RelaxResult] | None = None
         if CONSTRAINED_SCAN in methods:
             t0 = time.perf_counter()
-            evaluate = _bond_evaluator(init, (i, j), functools.partial(relax_with, c=c))
-            end = spec.far_distance_A if pw.kind == STICK else spec.recomb_distance_A
+            if is_hop:
+                evaluate = _hop_evaluator(
+                    init, i, int(target), j, normal, functools.partial(relax_with, c=c)  # type: ignore[arg-type]
+                )
+                end = -d0
+            else:
+                evaluate = _bond_evaluator(init, (i, j), functools.partial(relax_with, c=c))
+                end = spec.far_distance_A if pw.kind == STICK else spec.recomb_distance_A
             grid = _grid(d0, end, spec.grid_step_A)
             first = ScanPoint(d0, init_res.energy_eV, True, init)
             points = scan_profile(evaluate, grid, spec.refine_step_A, spec.refine_halfwidth_A)
@@ -945,7 +1120,10 @@ def build_barriers(
             finite = [p for p in all_points if p.accepted]
             conv = [p for p in finite if p.converged] or finite
             top = max(conv, key=lambda p: p.energy_eV)
-            last = next(p for p in reversed(all_points) if p.atoms is not None and p.accepted)
+            # The far end of the path: the largest coordinate, or the smallest for a
+            # migration, whose coordinate runs from +q0 to -q0.
+            along = all_points if end < d0 else list(reversed(all_points))
+            last = next(p for p in along if p.atoms is not None and p.accepted)
             final_distance: float | None = None
             product = False
             try:
@@ -954,9 +1132,7 @@ def build_barriers(
                 )
                 final_energy: float | None = final_res.energy_eV
                 final_converged = final_res.converged
-                final_distance, product = product_distance(
-                    pw.kind, final_free, (i, j), hydrogens, spec.far_distance_A, refs["H2_bond_A"]
-                )
+                final_distance, product = product_of(final_free)
                 if final_res.converged and product:
                     scan_final = (final_free, final_res)
             except (CalculationFailed, RuntimeError) as exc:
@@ -1089,6 +1265,10 @@ def build_barriers(
                     final0 = set_coordinate(init, (i, j), spec.far_distance_A, STICK)
                     neb_final = relax_with(final0, [FixBondLength(i, j)], c)
                     final_label = "H atom at the far distance"
+                elif is_hop:
+                    final0 = set_hop_coordinate(init, i, int(target), j, -abs(d0), normal)  # type: ignore[arg-type]
+                    neb_final = relax_free(final0, c)
+                    final_label = "H on the target carbon"
                 elif scan_final is not None:
                     neb_final = scan_final
                     final_label = "relaxed end point of the scan"
@@ -1128,11 +1308,9 @@ def build_barriers(
                     "final_state": final_label,
                 }
         if neb_final is not None:
-            end_distance, end_is_product = product_distance(
-                pw.kind, neb_final[0], (i, j), hydrogens, spec.far_distance_A, refs["H2_bond_A"]
-            )
+            end_distance, end_is_product = product_of(neb_final[0])
             if not end_is_product:
-                label = "C-H" if pw.kind == STICK else "H-H"
+                label = {STICK: "C-H", MIGRATION: "target C-H"}.get(pw.kind, "H-H")
                 log.warning(
                     "NEB final state of %s is not the product (%s distance %.2f A); band skipped",
                     pw.key,
@@ -1207,9 +1385,7 @@ def build_barriers(
             finite_e = np.where(np.isfinite(res.energies_eV), res.energies_eV, -np.inf)
             top_i = int(np.argmax(finite_e))
             barrier = float(np.nanmax(res.energies_eV)) - e_ref
-            neb_distance, neb_product = product_distance(
-                pw.kind, res.images[-1], (i, j), hydrogens, spec.far_distance_A, refs["H2_bond_A"]
-            )
+            neb_distance, neb_product = product_of(res.images[-1])
             neb_converged = res.converged and final_res.converged
             neb_far_offset = (
                 float(res.energies_eV[-1] - e_ref)
@@ -1314,7 +1490,8 @@ def build_barriers(
         "stick_recipes": spec.stick_recipes,
         "stick_settings_hash": engines[STICK]["settings_hash"],
         "methods": list(methods),
-        "primary_method": {STICK: CONSTRAINED_SCAN, RECOMB: CI_NEB},
+        "primary_method": {STICK: CONSTRAINED_SCAN, RECOMB: CI_NEB, MIGRATION: CI_NEB},
+        "graphane_supercell": spec.graphane_supercell,
         "grid_step_A": spec.grid_step_A,
         "refine_step_A": spec.refine_step_A,
         "fmax_eV_A": spec.fmax,
@@ -1359,6 +1536,8 @@ __all__ = [
     "ScanPoint",
     "build_barriers",
     "h2_above",
+    "hop_constraint",
+    "hop_coordinate",
     "largest_step",
     "mark_islands",
     "neb_barrier",
@@ -1370,4 +1549,5 @@ __all__ = [
     "saddle_caveat",
     "scan_profile",
     "set_coordinate",
+    "set_hop_coordinate",
 ]

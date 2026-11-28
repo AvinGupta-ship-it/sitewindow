@@ -1,5 +1,7 @@
 """Adsorption-energy-distribution inversion (C6): kernel, windows, synthetic data, pooling."""
 
+import math
+
 import numpy as np
 import pytest
 
@@ -136,3 +138,61 @@ def test_resolvability_of_planted_energies_by_design():
     assert aed.resolvable(6.0, (77.0,), P)
     # A 40 kJ/mol site is saturated at every point of the 77 and 298 K design.
     assert not aed.resolvable(40.0, (77.0, 298.0), P)
+
+
+def test_log_capacity_parameterization_has_the_softmax_prior():
+    """The two parameterizations are the same posterior: at centred log-weights the log
+    densities differ by a constant (the integrated redundant direction of the softmax form)."""
+    pytest.importorskip("pymc")
+    g = aed.energy_grid(2.0)
+    w = aed.planted_weights(g, [(6.0, 1.0)])
+    ms = aed.synthetic_material(w, g, temperatures=(77.0,), seed=3)
+    data = aed.material_data(ms, aed.ErrorScales())
+    soft = aed.build_model(data, g, aed.ErrorScales(), free_scales=False, parameterization="softmax")
+    cap = aed.build_model(data, g, aed.ErrorScales(), free_scales=False, parameterization="log_capacity")
+    lp_soft, lp_cap = soft.compile_logp(), cap.compile_logp()
+    rng = np.random.default_rng(0)
+    diffs = []
+    for _ in range(3):
+        u = rng.normal(0.0, 1.0, len(g))
+        u -= u.mean()
+        log_nm = float(rng.normal(math.log(data.n_m_prior_median), 0.3))
+        lam, log_v = float(rng.uniform(0.3, 1.5)), float(rng.normal(0.0, 0.2))
+        v = log_nm + u - np.log(np.exp(u).sum())
+        point_soft = soft.initial_point()
+        point_cap = cap.initial_point()
+        for pt_, vals in ((point_soft, {"z": u, "log_nm": log_nm}), (point_cap, {"v": v})):
+            for k in list(pt_):
+                if k.startswith("lam"):
+                    pt_[k] = np.log(lam) if "log" in k else lam
+                if k.startswith("log_V"):
+                    pt_[k] = log_v
+            for name, val in vals.items():
+                pt_[name] = np.asarray(val, dtype=float)
+        diffs.append(float(lp_soft(point_soft)) - float(lp_cap(point_cap)))
+    assert np.allclose(diffs, diffs[0], atol=1e-6)
+
+
+def test_convergence_diagnosis_names_the_failure():
+    base = {
+        "label": "multi_T",
+        "V_pore": {"q05": 0.5, "q95": 0.8},
+        "delta_s": {"sd": 3.0},
+        "diagnostics": {
+            "rhat_max": 1.2,
+            "rhat_derived_max": 1.15,
+            "divergences": 0,
+            "chain_means": {"mean_energy": [5.0, 5.1, 9.0, 5.05], "n_m": [10, 10, 10, 10]},
+            "chain_sds": {"mean_energy": [0.3, 0.3, 0.3, 0.3], "n_m": [1, 1, 1, 1]},
+        },
+    }
+    assert aed.convergence_diagnosis(base) == ["chains_in_distinct_modes:mean_energy"]
+    conv = {**base, "diagnostics": {**base["diagnostics"], "rhat_max": 1.005}}
+    assert aed.convergence_diagnosis(conv) == []
+    ridge = {**base, "V_pore": {"q05": 0.2, "q95": 4.0}, "delta_s": {"sd": 12.0}}
+    ridge["diagnostics"] = {**base["diagnostics"], "chain_means": {}, "chain_sds": {}, "divergences": 2}
+    assert aed.convergence_diagnosis(ridge) == [
+        "divergent_transitions", "pore_volume_capacity_ridge", "entropy_energy_ridge",
+    ]
+    quiet = {**base, "diagnostics": {**base["diagnostics"], "chain_means": {}, "chain_sds": {}, "rhat_derived_max": 1.002}}
+    assert aed.convergence_diagnosis(quiet) == ["unidentified_log_capacities"]

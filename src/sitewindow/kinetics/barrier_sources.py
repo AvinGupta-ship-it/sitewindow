@@ -1,0 +1,324 @@
+"""Barrier records for the forward desorption model (manual C4): which computed barrier enters
+each pathway, its tier and saddle status, its uncertainty model and the Tier-1 calibration hook.
+
+Every barrier table written by the barrier workflow (``barriers_<tier>.parquet`` under the
+processed data directories, with the profile file beside it) is read; each record is a pathway
+at a tier with its primary method, the saddle status (``converged``: a located saddle, otherwise
+the maximum of a path that stopped early or ended in the wrong product), the numerical sigma
+and, from the profile, the reaction energy of the pathway (final minus initial state), which
+gives the reverse barrier of a transformation step by detailed balance.
+
+Selection (``estimate_barriers``). A pathway is requested by site class and name, and by
+diameter for tube pathways. Tiers are preferred in the order T1 (the plane-wave refinement of
+the Tier-1 scan where present, else the Tier-1 scan), T2, T3: Tier 2 is the calibration input
+of the landscape and Tier 3 is used only after validation (manual C2). A located saddle is
+preferred to a path maximum within a tier. When a class holds Tier-1 records for some of its
+pathways, the Tier-2 values of its other pathways are shifted by the mean Tier-1 minus Tier-2
+difference over the paired pathways of that class (the class-offset calibration of C3 applied
+to barriers), with the residual spread of the pairs carried as an extra uncertainty; a pathway
+with its own Tier-1 record takes that value. Until the Tier-1 barrier scans land every barrier
+is an uncalibrated Tier-2 (or Tier-3) value and is flagged so, and the pathways queued as
+Tier-1 barrier anchors are flagged ``tier1_pending``.
+
+Uncertainty model. Each barrier estimate carries an independent numerical sigma (the table's
+value, 0.05 eV; inflated to ``UNLOCATED_SIGMA_EV`` when the saddle was not located, since a
+path maximum bounds the barrier in neither direction) and shares with every other barrier of
+its tier a systematic offset of standard deviation ``TIER_SYSTEMATIC_EV`` (0.2 eV for the
+uncalibrated tiers, the barrier uncertainty the manual states for H2; 0.1 eV for Tier 1). The
+shared offset cancels in orderings and differences between pathways of one tier and enters
+absolute release temperatures in full.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+from collections.abc import Iterable, Sequence
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+log = logging.getLogger(__name__)
+
+BARRIER_ROOTS: tuple[str, ...] = (
+    "data/processed/tier1",
+    "data/processed/verify",
+    "data/processed/full",
+)
+TIER_PREFERENCE: tuple[str, ...] = ("T1", "T2", "T3")
+TIER_SYSTEMATIC_EV: dict[str, float] = {"T1": 0.10, "T2": 0.20, "T3": 0.20}
+UNLOCATED_SIGMA_EV = 0.30
+REFINED_METHOD = "constrained_scan_refined"
+TIER1_QUEUE_REGISTRY = Path("data/registry/tier1_anchors.yaml")
+
+
+@dataclass(frozen=True)
+class BarrierRecord:
+    """One table row with the profile information of its method."""
+
+    pathway: str
+    site_class: str
+    name: str
+    substrate: str
+    method: str
+    tier: str
+    engine: str
+    value_eV: float
+    sigma_eV: float
+    saddle_located: bool
+    quantity: str
+    reaction_energy_eV: float | None
+    reverse_barrier_eV: float | None
+    diameter_nm: float | None
+    created: str
+    source_file: str
+
+    @property
+    def key(self) -> str:
+        return f"{self.site_class}/{self.name}"
+
+
+@dataclass(frozen=True)
+class BarrierRequest:
+    site_class: str
+    name: str
+    diameter_nm: float | None = None
+
+    @property
+    def key(self) -> str:
+        if self.diameter_nm is None:
+            return f"{self.site_class}/{self.name}"
+        return f"{self.site_class}/{self.name}@d={self.diameter_nm:.2f}nm"
+
+
+@dataclass
+class BarrierEstimate:
+    """The barrier of one requested pathway as the forward model uses it."""
+
+    key: str
+    value_eV: float
+    sigma_independent_eV: float
+    tier: str
+    engine: str
+    method: str
+    saddle_located: bool
+    calibrated: bool
+    offset_applied_eV: float
+    reaction_energy_eV: float | None
+    reverse_barrier_eV: float | None
+    source: str
+    flags: tuple[str, ...]
+    alternatives: dict[str, float] = field(default_factory=dict)
+
+    @property
+    def tier1_pending(self) -> bool:
+        return "tier1_pending" in self.flags
+
+    def as_dict(self) -> dict[str, Any]:
+        d = asdict(self)
+        d["flags"] = list(self.flags)
+        d["tier1_pending"] = self.tier1_pending
+        return d
+
+
+def _profiles_beside(table: Path) -> dict[str, dict[str, Any]]:
+    """Pathway key -> profile for the profile file beside a barrier table, if any."""
+    name = table.name.replace("barriers_", "barrier_profiles_").replace(".parquet", ".json")
+    p = table.with_name(name)
+    if not p.exists():
+        return {}
+    try:
+        profiles = json.loads(p.read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return {prof.get("pathway", ""): prof for prof in profiles}
+
+
+def _diameter(row: pd.Series) -> float | None:
+    c = row.get("curvature_inv_nm")
+    if c is None or not np.isfinite(c) or c <= 0:
+        return None
+    return float(1.0 / c)
+
+
+def load_barrier_records(roots: Sequence[str | Path] = BARRIER_ROOTS) -> list[BarrierRecord]:
+    """Every barrier record under ``roots`` (recursively), de-duplicated by pathway, method,
+    engine and settings (the latest record kept)."""
+    found: dict[tuple[str, str, str, str], BarrierRecord] = {}
+    for root in roots:
+        root = Path(root)
+        if not root.exists():
+            continue
+        for table in sorted(root.rglob("barriers_*.parquet")):
+            try:
+                frame = pd.read_parquet(table)
+            except Exception as exc:  # pragma: no cover - unreadable table
+                log.warning("barrier table %s not read: %s", table, exc)
+                continue
+            profiles = _profiles_beside(table)
+            for _, row in frame.iterrows():
+                ident = str(row.get("identifier", ""))
+                if "@" not in ident:
+                    continue
+                pathway, method = ident.rsplit("@", 1)
+                parts = pathway.split("/")
+                if len(parts) != 3:
+                    continue
+                cls, substrate, name = parts
+                prof = profiles.get(pathway, {})
+                mres = (prof.get("methods") or {}).get(method, {})
+                rec = BarrierRecord(
+                    pathway=pathway,
+                    site_class=cls,
+                    name=name,
+                    substrate=substrate,
+                    method=method,
+                    tier=str(row["tier"]),
+                    engine=str(row["engine"]),
+                    value_eV=float(row["value_eV"]),
+                    sigma_eV=float(row.get("sigma_eV", 0.05)),
+                    saddle_located=bool(row.get("converged", False)),
+                    quantity=str(row["quantity"]),
+                    reaction_energy_eV=_opt(mres.get("reaction_energy_eV")),
+                    reverse_barrier_eV=_opt(mres.get("reverse_barrier_eV")),
+                    diameter_nm=_diameter(row),
+                    created=str(row.get("created", "")),
+                    source_file=str(table),
+                )
+                k = (pathway, method, rec.engine, str(row.get("settings_hash", "")))
+                if k not in found or rec.created >= found[k].created:
+                    found[k] = rec
+    return list(found.values())
+
+
+def _opt(x: Any) -> float | None:
+    if x is None:
+        return None
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return v if np.isfinite(v) else None
+
+
+def tier1_barrier_queue(registry: Path | str = TIER1_QUEUE_REGISTRY) -> set[str]:
+    """Names of the pathways queued as Tier-1 barrier anchors."""
+    p = Path(registry)
+    if not p.exists():
+        return set()
+    import yaml
+
+    reg = yaml.safe_load(p.read_text()) or {}
+    section = reg.get("barrier_anchors") or {}
+    return {str(x) for x in section.get("pathways", [])}
+
+
+def _matches(rec: BarrierRecord, req: BarrierRequest) -> bool:
+    if rec.site_class != req.site_class or rec.name != req.name:
+        return False
+    if req.diameter_nm is None or rec.diameter_nm is None:
+        return req.diameter_nm is None
+    return abs(rec.diameter_nm - req.diameter_nm) < 0.05
+
+
+def _rank(rec: BarrierRecord) -> tuple[int, int, int]:
+    tier_rank = TIER_PREFERENCE.index(rec.tier) if rec.tier in TIER_PREFERENCE else 9
+    method_rank = 0 if rec.method == REFINED_METHOD else 1
+    return (tier_rank, 0 if rec.saddle_located else 1, method_rank)
+
+
+def estimate_barriers(
+    records: Sequence[BarrierRecord],
+    requests: Iterable[BarrierRequest],
+    tier1_queue: set[str] | None = None,
+    tier_systematic: dict[str, float] | None = None,
+) -> dict[str, BarrierEstimate]:
+    """The barrier estimate of every request that has a record (see the module docstring)."""
+    tier1_queue = set(tier1_queue or ())
+    requests = list(requests)
+    chosen: dict[str, tuple[BarrierRequest, BarrierRecord, list[BarrierRecord]]] = {}
+    for req in requests:
+        cands = [r for r in records if _matches(r, req)]
+        if not cands:
+            continue
+        best = sorted(cands, key=_rank)[0]
+        chosen[req.key] = (req, best, cands)
+    # Class offsets from the Tier-1 / Tier-2 pairs of the chosen set.
+    offsets: dict[str, tuple[float, float, int]] = {}
+    for cls in {req.site_class for req in requests}:
+        diffs = []
+        for req, best, cands in chosen.values():
+            if req.site_class != cls:
+                continue
+            t1 = [r for r in cands if r.tier == "T1"]
+            t2 = [r for r in cands if r.tier == "T2"]
+            if t1 and t2:
+                diffs.append(sorted(t1, key=_rank)[0].value_eV - sorted(t2, key=_rank)[0].value_eV)
+        if diffs:
+            arr = np.asarray(diffs)
+            spread = float(arr.std(ddof=1)) if len(arr) > 1 else 0.1
+            offsets[cls] = (float(arr.mean()), spread, len(arr))
+    out: dict[str, BarrierEstimate] = {}
+    for key, (req, best, cands) in chosen.items():
+        flags: list[str] = []
+        value = best.value_eV
+        sigma = best.sigma_eV if best.saddle_located else max(best.sigma_eV, UNLOCATED_SIGMA_EV)
+        offset = 0.0
+        calibrated = best.tier == "T1"
+        if not best.saddle_located:
+            flags.append("path_maximum_not_a_saddle")
+        if best.tier == "T1":
+            flags.append("tier1_anchor")
+        elif best.tier == "T2" and req.site_class in offsets:
+            mean, spread, n = offsets[req.site_class]
+            value = best.value_eV + mean
+            offset = mean
+            sigma = float(np.hypot(sigma, spread))
+            calibrated = True
+            flags.append(f"class_offset_from_{n}_tier1_pair(s)")
+        else:
+            flags.append(f"{best.tier.lower()}_uncalibrated")
+        if req.name in tier1_queue and best.tier != "T1":
+            flags.append("tier1_pending")
+        alternatives = {}
+        for r in sorted(cands, key=_rank):
+            label = f"{r.tier}:{r.method}:{r.engine}"
+            alternatives.setdefault(label, r.value_eV)
+        out[key] = BarrierEstimate(
+            key=key,
+            value_eV=float(value),
+            sigma_independent_eV=float(sigma),
+            tier=best.tier,
+            engine=best.engine,
+            method=best.method,
+            saddle_located=best.saddle_located,
+            calibrated=calibrated,
+            offset_applied_eV=float(offset),
+            reaction_energy_eV=best.reaction_energy_eV,
+            reverse_barrier_eV=best.reverse_barrier_eV,
+            source=f"{best.pathway}@{best.method} ({best.source_file})",
+            flags=tuple(flags),
+            alternatives=alternatives,
+        )
+    return out
+
+
+def tier_systematics(tier_systematic: dict[str, float] | None = None) -> dict[str, float]:
+    return dict(tier_systematic or TIER_SYSTEMATIC_EV)
+
+
+__all__ = [
+    "BARRIER_ROOTS",
+    "BarrierEstimate",
+    "BarrierRecord",
+    "BarrierRequest",
+    "TIER_SYSTEMATIC_EV",
+    "UNLOCATED_SIGMA_EV",
+    "estimate_barriers",
+    "load_barrier_records",
+    "tier1_barrier_queue",
+    "tier_systematics",
+]

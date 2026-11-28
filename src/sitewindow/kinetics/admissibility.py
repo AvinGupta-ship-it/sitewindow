@@ -46,4 +46,28 @@ def smooth_admissibility(
     return 1.0 / (1.0 + np.exp(-kappa * x))
 
 
-__all__ = ["release_admissible", "charge_admissible_atomic", "smooth_admissibility"]
+def classify_release(
+    release_draws: ArrayLike, eta_r: float = 0.9, level: float = 0.9
+) -> tuple[str, float]:
+    """Admissibility status of a site class from posterior draws of its release fraction at
+    the window's release condition: ``admissible`` when P(f >= eta_r) >= level,
+    ``inadmissible`` when P(f < eta_r) >= level, ``undecided`` otherwise; the probability
+    P(f >= eta_r) is returned with the status."""
+    f = np.asarray(release_draws, dtype=float)
+    f = f[np.isfinite(f)]
+    if len(f) == 0:
+        return "undecided", float("nan")
+    p = float(np.mean(f >= eta_r))
+    if p >= level:
+        return "admissible", p
+    if 1.0 - p >= level:
+        return "inadmissible", p
+    return "undecided", p
+
+
+__all__ = [
+    "charge_admissible_atomic",
+    "classify_release",
+    "release_admissible",
+    "smooth_admissibility",
+]

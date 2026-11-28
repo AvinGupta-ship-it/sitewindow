@@ -6,6 +6,7 @@ requested tier), ``predicted``, ``reference``, ``metric`` and ``summary``.
 
 from __future__ import annotations
 
+import json
 from importlib.resources import files
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -712,6 +713,92 @@ def evaluate_B7(points, reg: dict, n_boot: int = 2000, seed: int = 0) -> dict:
     }
 
 
+def evaluate_B4c(summary, aed_table, reg: dict) -> dict:
+    """Diagnostic benchmark B4c: the corpus median of the low-loading isosteric heat over the
+    materials whose data identify the energy scale, qualified by the synthetic recovery tests
+    (isotherms at two or more temperatures spanning at least the registry's identifiable span)
+    and by the posterior predictive check of the AED fit (p-value inside [0.05, 0.95]). The
+    median over every qualifying carbon is the statistic; the activated-carbon and graphitic
+    subsets are reported. Three qualifying materials are needed for a decision."""
+    import pandas as pd
+
+    q = reg["B4c"]["qualification"]
+    span_min = float(q["min_temperature_span_K"])
+    require_ppc = bool(q.get("requires_ppc_pass", True))
+    lo, hi = (float(x) for x in reg["B4c"]["reference"]["interval"])
+    metric = (
+        f"median low-loading isosteric heat over carbons with isotherms spanning >= {span_min:.0f} K"
+        + (" and a passing posterior predictive check" if require_ppc else "")
+        + f" within [{lo}, {hi}] kJ/mol (n >= 3)"
+    )
+    if summary is None or summary.empty:
+        return {"id": "B4c", "passed": None, "predicted": None, "reference": reg["B4c"]["reference"], "metric": metric, "summary": "isosteric-heat summary not present"}
+    t = summary.copy()
+    t["span_K"] = t["temperatures_K"].apply(lambda x: float(max(x) - min(x)))
+    t["multi_T"] = t["n_temperatures"] >= 2
+    ppc = {}
+    converged = {}
+    if aed_table is not None and not aed_table.empty:
+        ppc = dict(zip(aed_table["material_id"], aed_table["ppc_p_value"]))
+        if "converged" in aed_table:
+            converged = dict(zip(aed_table["material_id"], aed_table["converged"]))
+    t["ppc_p_value"] = t["material_id"].map(ppc)
+    t["ppc_pass"] = t["ppc_p_value"].apply(lambda p: bool(p is not None and np.isfinite(p) and 0.05 <= p <= 0.95))
+    t["aed_converged"] = t["material_id"].map(converged)
+    t["qualifies"] = t["multi_T"] & (t["span_K"] >= span_min) & (t["ppc_pass"] if require_ppc else True)
+    qual = t[t["qualifies"]]
+    n = int(len(qual))
+    groups = {}
+    for name, sel in (
+        ("all_carbons", qual),
+        ("activated_carbon", qual[qual["material_class"] == "activated_carbon"]),
+        ("graphitic", qual[qual["graphitic"]]),
+    ):
+        groups[name] = {"n": int(len(sel)), "median_kJ_mol": float(sel["q_st_low_kJ_mol"].median()) if len(sel) else None}
+    median = groups["all_carbons"]["median_kJ_mol"]
+    passed = None if n < 3 else bool(lo <= median <= hi)
+    excluded = t[~t["qualifies"]]
+    reasons = {
+        "single_temperature": int((~excluded["multi_T"]).sum()),
+        "span_below_minimum": int((excluded["multi_T"] & (excluded["span_K"] < span_min)).sum()),
+        "ppc_fail_or_missing": int((excluded["multi_T"] & (excluded["span_K"] >= span_min) & ~excluded["ppc_pass"]).sum()),
+    }
+    cols = ["material_id", "adsorbent_name", "material_class", "span_K", "q_st_low_kJ_mol", "q_st_low_sd_kJ_mol", "ppc_p_value", "aed_converged"]
+    return {
+        "id": "B4c",
+        "passed": passed,
+        "predicted": {
+            "groups": groups,
+            "qualifying_materials": qual[cols].to_dict(orient="records"),
+            "n_materials_in_summary": int(len(t)),
+            "excluded_by_reason": reasons,
+            "qualification": {"min_temperature_span_K": span_min, "requires_ppc_pass": require_ppc, "source": q.get("source")},
+        },
+        "reference": reg["B4c"]["reference"],
+        "metric": metric,
+        "summary": (
+            f"{n} qualifying material(s) (span >= {span_min:.0f} K"
+            + (", PPC pass" if require_ppc else "")
+            + f"): median {median:.1f} kJ/mol" if n else f"no qualifying material (span >= {span_min:.0f} K"
+            + (", PPC pass" if require_ppc else "") + ")"
+        )
+        + (f"; activated carbons n={groups['activated_carbon']['n']}" + (f" median {groups['activated_carbon']['median_kJ_mol']:.1f}" if groups['activated_carbon']['n'] else "") + f"; graphitic n={groups['graphitic']['n']}" + (f" median {groups['graphitic']['median_kJ_mol']:.1f}" if groups['graphitic']['n'] else "") + f" vs [{lo}, {hi}]" + ("; three are needed" if n < 3 else "")),
+    }
+
+
+def run_B4c(reg: dict) -> dict | None:
+    """Benchmark B4c from the isosteric-heat summary and the AED corpus table (registry entry
+    required; absent before the identifiable span was fixed)."""
+    import pandas as pd
+
+    if "B4c" not in reg:
+        return None
+    summary = _corpus_summary()
+    aed_path = Path("data/processed/full/aed_corpus.parquet")
+    aed = pd.read_parquet(aed_path) if aed_path.exists() else None
+    return evaluate_B4c(summary, aed, reg)
+
+
 def b7_points(plateau_pressure_bar: float = 20.0):
     """Materials with a verified, unambiguous BET area whose 77 K isotherm reaches the plateau
     pressure, with the maximum reported (excess) uptake in wt%."""
@@ -756,6 +843,186 @@ def run_B7(reg: dict) -> dict:
     return evaluate_B7(b7_points(), reg)
 
 
+# --------------------------------------------------------------------------- C4 benchmarks
+
+KINETICS_REPORT = Path("data/processed/full/kinetics_report.json")
+KINETICS_DRAWS = Path("data/processed/full/kinetics_draws.parquet")
+
+
+def kinetics_outputs(
+    report_path: Path = KINETICS_REPORT, draws_path: Path = KINETICS_DRAWS
+) -> tuple[dict | None, "pd.DataFrame | None"]:
+    import pandas as pd
+
+    if not report_path.exists():
+        return None, None
+    report = json.loads(report_path.read_text())
+    draws = pd.read_parquet(draws_path) if draws_path.exists() else None
+    return report, draws
+
+
+def _not_executed(bid: str, metric: str) -> dict:
+    return {
+        "id": bid,
+        "passed": None,
+        "predicted": None,
+        "reference": None,
+        "metric": metric,
+        "summary": "kinetics outputs not present (run sitewindow kinetics run)",
+    }
+
+
+def _dependence(report: dict, network: str) -> dict:
+    net = (report.get("networks") or {}).get(network) or {}
+    keys = list((net.get("barrier_keys") or {}).values())
+    bars = report.get("barriers") or {}
+    return {
+        "pending_tier1": bool(net.get("pending_tier1")),
+        "barriers": {k: {kk: bars[k][kk] for kk in ("value_eV", "tier", "saddle_located", "calibrated", "flags")} for k in keys if k in bars},
+        "omitted_steps": net.get("omitted_steps") or [],
+    }
+
+
+def evaluate_B5(draws, report: dict, reg: dict, level: float = 0.9) -> dict:
+    """Benchmark B5: the two lowest TPD peaks of H2 (D2) from the basal dimer network against
+    the graphite peaks, at the registry's ramp rate; both peaks within the tolerance at the
+    posterior level, the two-peak structure and the H/D ordering reproduced."""
+    import pandas as pd
+
+    ref = reg["B5"]["reference"]
+    tol = float(reg["B5"]["thresholds"]["peak_abs_K_at_90pct_posterior"])
+    metric = f"two lowest H2/D2 peak temperatures within +/-{tol:.0f} K at {level:.0%} posterior, two peaks, D above H"
+    if draws is None or "basal" not in (report.get("networks") or {}):
+        return _not_executed("B5", metric)
+    net = report["networks"]["basal"]
+    if net.get("status") == "not_computable":
+        return {**_not_executed("B5", metric), "summary": "basal network has no barrier records"}
+    per_iso: dict[str, dict] = {}
+    parts = []
+    checks = []
+    for iso, key in (("H", "H2"), ("D", "D2")):
+        d = draws[(draws["network"] == "basal") & (draws["isotope"] == iso)]
+        if d.empty:
+            continue
+        refs = [float(x) for x in ref[key]]
+        p_two = float(np.mean(d["n_peaks"] >= 2))
+        probs, meds = [], []
+        for k, r in enumerate(refs):
+            col = d["peak1_K"] if k == 0 else d["peak2_K"]
+            vals = col.to_numpy(dtype=float)
+            ok = np.isfinite(vals) & (np.abs(vals - r) <= tol)
+            probs.append(float(np.mean(ok)))
+            meds.append(float(np.nanmedian(vals)) if np.isfinite(vals).any() else float("nan"))
+        per_iso[iso] = {"reference_K": refs, "peak_median_K": meds, "p_within_tolerance": probs, "p_two_or_more_peaks": p_two}
+        checks += [p >= level for p in probs] + [p_two >= level]
+        parts.append(f"{key}: peaks {meds[0]:.0f}/{meds[1]:.0f} K vs {refs[0]:.0f}/{refs[1]:.0f} K (P within {tol:.0f} K {probs[0]:.2f}/{probs[1]:.2f}; two peaks {p_two:.2f})")
+    p_order = None
+    if {"H", "D"} <= set(per_iso):
+        h = draws[(draws["network"] == "basal") & (draws["isotope"] == "H")].set_index("sample")["peak1_K"]
+        dd = draws[(draws["network"] == "basal") & (draws["isotope"] == "D")].set_index("sample")["peak1_K"]
+        both = pd.concat([h, dd], axis=1, keys=["H", "D"]).dropna()
+        p_order = float(np.mean(both["D"] > both["H"])) if not both.empty else None
+        if p_order is not None:
+            checks.append(p_order >= level)
+            parts.append(f"P(D peak above H peak) {p_order:.2f}")
+    dep = _dependence(report, "basal")
+    passed = bool(checks) and all(checks)
+    return {
+        "id": "B5",
+        "passed": passed,
+        "predicted": {"isotopes": per_iso, "p_D_above_H": p_order, "ramp_rate_K_s": report["settings"]["beta_K_s"], **dep},
+        "reference": {"H2_K": ref["H2"], "D2_K": ref["D2"], "tolerance_K": tol, "ramp_rate_K_s": reg["B5"].get("conditions", {}).get("ramp_rate_K_s")},
+        "metric": metric,
+        "summary": "; ".join(parts) + ("; depends on the pending Tier-1 barrier scans" if dep["pending_tier1"] else "") + (f"; steps omitted: {', '.join(dep['omitted_steps'])}" if dep["omitted_steps"] else ""),
+    }
+
+
+def evaluate_B6(draws, report: dict, reg: dict) -> dict:
+    """Benchmark B6: the diameter ordering of the exterior-dimer release temperature (smaller
+    diameter releases at lower temperature, posterior probability above the threshold) and
+    complete release of the 1 to 2 nm tube below the reference temperature under the ramp."""
+    import pandas as pd
+
+    level = float(reg["B6"]["thresholds"]["ordering_posterior_probability"])
+    below = float(reg["B6"]["reference"]["complete_release_below_K"])
+    metric = f"P(T90 smaller d < T90 larger d) > {level} and P(complete release below {below:.0f} K) > {level} for d of 1 to 2 nm"
+    if draws is None:
+        return _not_executed("B6", metric)
+    tubes = sorted(
+        ((name, r) for name, r in (report.get("networks") or {}).items() if r.get("diameter_nm") is not None and r.get("isotopes")),
+        key=lambda x: x[1]["diameter_nm"],
+    )
+    if len(tubes) < 2:
+        return {**_not_executed("B6", metric), "summary": "fewer than two tube networks with barrier records"}
+    small, large = tubes[0], tubes[-1]
+    ds = draws[(draws["network"] == small[0]) & (draws["isotope"] == "H")].set_index("sample")["T90_K"]
+    dl = draws[(draws["network"] == large[0]) & (draws["isotope"] == "H")].set_index("sample")["T90_K"]
+    both = pd.concat([ds, dl], axis=1, keys=["small", "large"]).dropna()
+    p_order = float(np.mean(both["small"] < both["large"])) if not both.empty else float("nan")
+    in_range = [t for t in tubes if 1.0 <= t[1]["diameter_nm"] <= 2.0] or [large]
+    p_complete = {t[0]: t[1]["isotopes"]["H"]["p_T99_below_900K"] for t in in_range}
+    t99 = {t[0]: t[1]["isotopes"]["H"]["T99_ramp_K"] for t in in_range}
+    passed = bool(p_order >= level and all(p >= level for p in p_complete.values()))
+    dep = {t[0]: _dependence(report, t[0]) for t in tubes}
+    pending = any(d["pending_tier1"] for d in dep.values())
+    summary = (
+        f"T90 {small[1]['isotopes']['H']['T90_K']['q50']:.0f} K at d = {small[1]['diameter_nm']:.2f} nm vs "
+        f"{large[1]['isotopes']['H']['T90_K']['q50']:.0f} K at {large[1]['diameter_nm']:.2f} nm, P(ordering) {p_order:.2f}; "
+        + "; ".join(f"complete release {t99[k]['q50']:.0f} K [{t99[k]['q05']:.0f}, {t99[k]['q95']:.0f}] at d = {report['networks'][k]['diameter_nm']:.2f} nm, P(< {below:.0f} K) {p_complete[k]:.2f}" for k in p_complete)
+        + (" (ramp to the anneal temperature; Tier-2 barriers)" if not report.get("tier1", {}).get("records_present") else "")
+        + ("; depends on the pending Tier-1 barrier scans" if pending else "")
+    )
+    return {
+        "id": "B6",
+        "passed": passed,
+        "predicted": {"p_ordering": p_order, "T90_K": {t[0]: t[1]["isotopes"]["H"]["T90_K"] for t in tubes}, "T99_ramp_K": t99, "p_complete_release_below_reference": p_complete, "diameters_nm": {t[0]: t[1]["diameter_nm"] for t in tubes}, "dependence": dep},
+        "reference": reg["B6"]["reference"],
+        "metric": metric,
+        "summary": summary,
+    }
+
+
+def evaluate_B12(draws, report: dict, reg: dict) -> dict:
+    """Benchmark B12: release of more than 90 % of the hydrogen of graphane at 723 K within the
+    annealing time, with posterior probability above the threshold."""
+    level = float(reg["B12"]["thresholds"]["posterior_probability"])
+    frac = float(reg["B12"]["reference"]["release_fraction_gt"])
+    metric = f"P(release fraction > {frac} at 723 K over 8.6e4 s) > {level}"
+    net = (report.get("networks") or {}).get("graphane")
+    if draws is None or net is None:
+        return _not_executed("B12", metric)
+    if net.get("status") == "not_computable" or not net.get("isotopes"):
+        return {**_not_executed("B12", metric), "summary": "graphane pair pathway has no barrier record yet"}
+    d = draws[(draws["network"] == "graphane") & (draws["isotope"] == "H")]["release_fraction"].to_numpy(dtype=float)
+    p = float(np.mean(d > frac))
+    e = net["isotopes"]["H"]
+    dep = _dependence(report, "graphane")
+    return {
+        "id": "B12",
+        "passed": bool(p >= level),
+        "predicted": {"p_release_gt": p, "release_fraction": e["release_fraction_at_window"], "T90_K": e["T90_K"], "hold": e.get("hold"), **dep},
+        "reference": reg["B12"]["reference"],
+        "metric": metric,
+        "summary": f"graphane same-side pair: release {e['release_fraction_at_window']['q50']:.2f} [{e['release_fraction_at_window']['q05']:.2f}, {e['release_fraction_at_window']['q95']:.2f}] at 723 K over 8.6e4 s, P(> {frac}) {p:.2f}; T90 {e['T90_K']['q50']:.0f} K"
+        + ("; representative pair pathway at Tier 2, uncalibrated" if not dep["barriers"] or any("uncalibrated" in f for b in dep["barriers"].values() for f in b["flags"]) else ""),
+    }
+
+
+def run_B5(reg: dict) -> dict:
+    report, draws = kinetics_outputs()
+    return evaluate_B5(draws, report or {}, reg)
+
+
+def run_B6(reg: dict) -> dict:
+    report, draws = kinetics_outputs()
+    return evaluate_B6(draws, report or {}, reg)
+
+
+def run_B12(reg: dict) -> dict:
+    report, draws = kinetics_outputs()
+    return evaluate_B12(draws, report or {}, reg)
+
+
 def run_all(tier: str = "verify") -> dict:
     reg = _registry()
     results = [
@@ -770,10 +1037,14 @@ def run_all(tier: str = "verify") -> dict:
         run_B3_pair_potential(reg),
         run_B4_computed(reg),
         run_B4_corpus(reg),
+        run_B4c(reg),
+        run_B5(reg),
+        run_B6(reg),
         run_B7(reg),
         run_B11(reg, tier),
+        run_B12(reg),
     ]
-    return {"tier": tier, "benchmarks": results}
+    return {"tier": tier, "benchmarks": [r for r in results if r is not None]}
 
 
 __all__ = [
@@ -793,9 +1064,18 @@ __all__ = [
     "run_B4_computed",
     "evaluate_B4_corpus",
     "run_B4_corpus",
+    "evaluate_B4c",
+    "run_B4c",
     "evaluate_B7",
     "b7_points",
     "run_B7",
     "evaluate_B11",
     "run_B11",
+    "evaluate_B5",
+    "evaluate_B6",
+    "evaluate_B12",
+    "kinetics_outputs",
+    "run_B5",
+    "run_B6",
+    "run_B12",
 ]

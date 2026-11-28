@@ -87,8 +87,41 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   energies).
 - `sitewindow validate --markdown` renders the human-readable validation summary from the
   machine-readable report (`validation/report.py`).
+- Forward desorption model (C4): pathway networks (`kinetics/pathways.py`; the basal-plane
+  monomer, ortho, meta and para populations with the published transformation and recombination
+  steps and reverse steps by detailed balance; tube, vacancy, graphane and physisorption networks),
+  the stiff integrator of ramps and holds with peak detection, T90 and complete-release
+  temperatures (`kinetics/tpd_forward.py`), barrier sources reading every barrier table with tier
+  preference, saddle flags, the Tier-1 class-offset calibration hook and the uncertainty model
+  (`kinetics/barrier_sources.py`), posterior propagation of barriers and prefactors with isotope
+  rules and the admissibility classification (`kinetics/workflow.py`, `admissibility.py`),
+  `sitewindow kinetics run`, the B5, B6 and B12 runners, and `scripts/kinetics_after_tier1.sh`,
+  which the Tier-1 queue calls once the Tier-1 barrier scans land.
+- Barrier workflow: migration pathways (a hydrogen hopping to a neighbouring carbon along the
+  bond-difference coordinate, with the band between the two relaxed configurations and the
+  product check on the target carbon) and the C4 pathways `monomer_hop`, `para_to_meta_hop`,
+  `meta_to_ortho_hop`, `meta_recomb` and `graphane_pair_recomb` (a same-side pair of chair
+  graphane in a 6x6 cell).
+- AED inversion: the sampler works in the log-capacities (the capacity-weight product the data
+  identify) under the unchanged prior, the smoothness scale is truncated below at 0.05 with an
+  acceptance target of 0.95, and `fit_until_converged` refits each material along a draw
+  schedule until R-hat falls below 1.01, recording the reasons of the materials that do not
+  converge (`sitewindow corpus aed --rhat-target`); the recovery span series
+  (`corpus aed-recovery --spans`) fixes the identifiable temperature span of benchmark B4c.
+- Benchmark B4c (diagnostic): the corpus median of the low-loading isosteric heat over the
+  materials whose data identify the energy scale, qualified by the temperature span found
+  identifiable in the synthetic recovery tests and by the posterior predictive check; registered
+  beside B4, whose registered statistic and failure stay on record (`evaluate_B4c`).
 
 ### Changed
+- The B5 registry entry records the ramp rate of the source spectra (1 K/s) and B6 the thermal
+  protocol of the source (a flash anneal to 873 K), both read in open sources named in the entries;
+  the manual's C4 section corrects the assignment of the direct and the meta-mediated recombination
+  to the para and the ortho dimer following the published mechanism, keeping the first statement
+  visible.
+- The first stage-2 corpus inversion (softmax parameterization, unconverged chains) and its
+  recovery results are kept under names stating the parameterization; `aed/` holds the converged
+  rerun.
 - Tier-2 protocol: Fermi smearing at an electronic temperature of 3000 K and 12x12 (full) or
   9x9 (verify) graphene cells for every sheet class, after the convergence series showed that
   the Gamma-only sampling of tblite makes chemisorption energies oscillate by up to 1 eV between
