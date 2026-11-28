@@ -371,6 +371,7 @@ def landscape_calibrate(
         None, help="Tier-2 numerical uncertainty (eV); default from the calibration module"
     ),
     seed: int = typer.Option(0),
+    cores: int = typer.Option(None, help="Cores for the meta-analysis sampler (default: one per chain)"),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Assemble landscape_calibrated.parquet from the anchors that exist and report the
@@ -394,6 +395,7 @@ def landscape_calibrate(
         kernel=kernel,
         sigma_t2=sigma_t2,
         seed=seed,
+        meta_cores=cores,
     )
     status = result["status"]
     typer.echo(status.to_string(index=False))

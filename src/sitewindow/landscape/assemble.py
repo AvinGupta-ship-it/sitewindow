@@ -359,6 +359,7 @@ def assemble_calibrated(
     kernel: str = "matern52",
     sigma_t2: float | None = None,
     seed: int = 0,
+    meta_cores: int | None = None,
 ) -> dict[str, Any]:
     """Build ``landscape_calibrated.parquet`` and ``calibration_report.json`` under ``out_dir``
     (default: ``processed_dir``)."""
@@ -465,7 +466,7 @@ def assemble_calibrated(
                         }
                     )
                     continue
-                res = fit_meta_analysis(group, draws=meta_draws, chains=meta_chains, seed=seed)
+                res = fit_meta_analysis(group, draws=meta_draws, chains=meta_chains, seed=seed, cores=meta_cores)
                 meta_results.append(res)
                 meta_report.append(res.as_dict())
         except MetaAnalysisUnavailable as exc:
