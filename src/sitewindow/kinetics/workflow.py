@@ -268,8 +268,11 @@ def propagate_network(
     want_ramp: bool = True,
     keep_spectra: bool = False,
     hold: tuple[float, float] | None = None,
+    prefactor_draws: Mapping[str, np.ndarray] | None = None,
 ) -> NetworkDraws:
-    """Posterior draws of the release statistics of one network (module docstring)."""
+    """Posterior draws of the release statistics of one network (module docstring).
+    ``prefactor_draws`` (by step name) replaces the network's own prefactor draws, so that one
+    elementary process on several substrates can share its prefactor (sensitivity study)."""
     n = settings.n_samples
     keys = {s.barrier_key: _network_key(net, s.barrier_key) for s in net.steps}
     values: dict[str, np.ndarray] = {}
@@ -281,7 +284,11 @@ def propagate_network(
         reaction[key] = e.reaction_energy_eV
     nu_median = PHYSISORPTION_PREFACTOR if net.name.startswith("physisorption") else prior.nu_median_s
     nus = {
-        s.name: 10 ** (math.log10(nu_median) + prior.nu_log10_sd * rng.normal(0.0, 1.0, n))
+        s.name: (
+            np.asarray(prefactor_draws[s.name], dtype=float)
+            if prefactor_draws is not None and s.name in prefactor_draws
+            else 10 ** (math.log10(nu_median) + prior.nu_log10_sd * rng.normal(0.0, 1.0, n))
+        )
         for s in net.steps
     }
     zpe = np.zeros(n)
@@ -461,6 +468,32 @@ def run_kinetics(
                 for b in (*settings.beta_sensitivity_K_s, settings.beta_K_s)
             }
         results[net.name] = entry
+    # Sensitivity: the diameter ordering of the tube release temperatures when the exterior
+    # recombination shares one prefactor draw across diameters (the registered propagation
+    # draws prefactors independently per network and step).
+    sensitivity: dict[str, Any] = {}
+    tubes = [net for net in networks if net.diameter_nm is not None and net.name in results and results[net.name].get("isotopes")]
+    if len(tubes) >= 2:
+        shared = {
+            s.name: 10 ** (math.log10(prior.nu_median_s) + prior.nu_log10_sd * rng.normal(0.0, 1.0, n))
+            for s in tubes[0].steps
+        }
+        t90s = {}
+        for net in sorted(tubes, key=lambda t: t.diameter_nm):
+            usable, _ = usable_network(net, estimates)
+            d = propagate_network(
+                usable, estimates, tier_offsets, rng, prior, settings, isotope="H", want_ramp=False,
+                prefactor_draws=shared,
+            )
+            t90s[net.name] = d.T90_K
+        names = list(t90s)
+        both = np.isfinite(t90s[names[0]]) & np.isfinite(t90s[names[-1]])
+        sensitivity["tube_ordering_shared_prefactor"] = {
+            "networks": [names[0], names[-1]],
+            "p_ordering": float(np.mean(t90s[names[0]][both] < t90s[names[-1]][both])) if both.any() else None,
+            "T90_q50_K": {k: float(np.nanmedian(v)) for k, v in t90s.items()},
+            "note": "one prefactor draw per elementary step shared across diameters; the registered propagation draws prefactors per network",
+        }
     draws = pd.concat(draw_rows, ignore_index=True) if draw_rows else pd.DataFrame()
     release_rows = []
     for name, r in results.items():
@@ -488,6 +521,7 @@ def run_kinetics(
         "n_barrier_records": len(records),
         "omitted_steps": omitted,
         "networks": results,
+        "sensitivity": sensitivity,
         "tpd_basal": tpd,
         "wall_s": time.perf_counter() - t_start,
     }

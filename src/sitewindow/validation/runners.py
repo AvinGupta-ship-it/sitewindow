@@ -970,17 +970,19 @@ def evaluate_B6(draws, report: dict, reg: dict) -> dict:
     passed = bool(p_order >= level and all(p >= level for p in p_complete.values()))
     dep = {t[0]: _dependence(report, t[0]) for t in tubes}
     pending = any(d["pending_tier1"] for d in dep.values())
+    shared = (report.get("sensitivity") or {}).get("tube_ordering_shared_prefactor") or {}
     summary = (
         f"T90 {small[1]['isotopes']['H']['T90_K']['q50']:.0f} K at d = {small[1]['diameter_nm']:.2f} nm vs "
         f"{large[1]['isotopes']['H']['T90_K']['q50']:.0f} K at {large[1]['diameter_nm']:.2f} nm, P(ordering) {p_order:.2f}; "
         + "; ".join(f"complete release {t99[k]['q50']:.0f} K [{t99[k]['q05']:.0f}, {t99[k]['q95']:.0f}] at d = {report['networks'][k]['diameter_nm']:.2f} nm, P(< {below:.0f} K) {p_complete[k]:.2f}" for k in p_complete)
+        + (f"; P(ordering) {shared['p_ordering']:.2f} with one prefactor shared across diameters (sensitivity)" if shared.get("p_ordering") is not None else "")
         + (" (ramp to the anneal temperature; Tier-2 barriers)" if not report.get("tier1", {}).get("records_present") else "")
         + ("; depends on the pending Tier-1 barrier scans" if pending else "")
     )
     return {
         "id": "B6",
         "passed": passed,
-        "predicted": {"p_ordering": p_order, "T90_K": {t[0]: t[1]["isotopes"]["H"]["T90_K"] for t in tubes}, "T99_ramp_K": t99, "p_complete_release_below_reference": p_complete, "diameters_nm": {t[0]: t[1]["diameter_nm"] for t in tubes}, "dependence": dep},
+        "predicted": {"p_ordering": p_order, "p_ordering_shared_prefactor": shared.get("p_ordering"), "T90_K": {t[0]: t[1]["isotopes"]["H"]["T90_K"] for t in tubes}, "T99_ramp_K": t99, "p_complete_release_below_reference": p_complete, "diameters_nm": {t[0]: t[1]["diameter_nm"] for t in tubes}, "dependence": dep},
         "reference": reg["B6"]["reference"],
         "metric": metric,
         "summary": summary,

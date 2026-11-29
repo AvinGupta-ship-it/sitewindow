@@ -16,7 +16,9 @@ Status `reported` marks runners that report a value without a pass criterion at 
 | B3 | fail | pair potential on coronene: steele_buch -3.22; steele_darkrim_levesque -3.34 kJ/mol vs -4.7 (tol 1.0); calibrated set eps/k=45.1 K reproduces B3 by construction |
 | B4 | fail | B3-calibrated potential: basal 5.7, slit_0.70nm 9.6, slit_1.00nm 6.1 kJ/mol vs [4.0, 8.0]; literature sets within interval: steele_buch=False, steele_darkrim_levesque=True |
 | B4-corpus | fail | activated_carbon: n=6, median 10.8 kJ/mol; activated_carbon_cryogenic: n=2, median 6.2 kJ/mol; graphitic: n=5, median 4.4 kJ/mol; graphitic_cryogenic: n=5, median 4.4 kJ/mol; all_carbons: n=21, median 5.5 kJ/mol; all_carbons_cryogenic: n=16, median 4.8 kJ/mol vs [4.0, 8.0] |
+| B4c | reported | no qualifying material (span >= 23 K, PPC pass); activated carbons n=0; graphitic n=0 vs [4.0, 8.0]; three are needed |
+| B5 | fail | H2: peaks 476/530 K vs 445/560 K (P within 50 K 0.45/0.33; two peaks 0.69); D2: peaks 488/542 K vs 490/580 K (P within 50 K 0.45/0.29; two peaks 0.69); P(D peak above H peak) 0.63; depends on the pending Tier-1 barrier scans |
+| B6 | fail | T90 791 K at d = 0.68 nm vs 846 K at 1.36 nm, P(ordering) 0.86; complete release 959 K [826, 1097] at d = 1.36 nm, P(< 900 K) 0.25; P(ordering) 0.99 with one prefactor shared across diameters (sensitivity) (ramp to the anneal temperature; Tier-2 barriers); depends on the pending Tier-1 barrier scans |
 | B7 | reported | 2 material(s) with a verified BET area and a 77 K isotherm reaching the plateau pressure; three are needed |
 | B11 | fail | defect formation energies, eV: T2:monovacancy:monovacancy_12x12 7.69 ok; T2:stone_wales:stone_wales_12x12 4.72 ok; T3:monovacancy:monovacancy_12x12 5.68; T3:stone_wales:stone_wales_12x12 4.22; T1:monovacancy:monovacancy_6x6 7.69 ok; T1:stone_wales:stone_wales_6x6 5.41 off vs monovacancy [7.4, 7.7] and Stone-Wales 5.0 (thresholds T1 0.3, T2 1.0) |
-
-Benchmarks B5, B6, B12 require components not yet executed and are not listed.
+| B12 | fail | graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1487 K; representative pair pathway at Tier 2, uncalibrated |
