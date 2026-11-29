@@ -1,10 +1,11 @@
 {
   "tier": "T1",
   "package_version": "0.1.0",
-  "n_anchors": 11,
-  "n_records": 52,
+  "n_anchors": 12,
+  "n_records": 56,
   "classes": [
     "basal",
+    "carbonyl_pair",
     "carboxyl",
     "cnt_armchair",
     "cnt_zigzag",
@@ -23,6 +24,13 @@
       "converged": true,
       "E_bind_H_atom_PBE_D3": -0.8203430978185071,
       "wall_s": 4040.547406291
+    },
+    {
+      "key": "carbonyl_pair/carbonyl_pair_7x7/monomer_hole",
+      "n_atoms": 99,
+      "converged": true,
+      "E_bind_H_atom_PBE_D3": -0.5312674063857077,
+      "wall_s": 7824.981524708011
     },
     {
       "key": "carboxyl/carboxyl_6x6/monomer_adjacent",
@@ -95,9 +103,9 @@
       "wall_s": 11218.666441334004
     }
   ],
-  "wall_s_total": 154976.344879831,
+  "wall_s_total": 162801.32640453902,
   "failed": [],
   "files": {
-    "anchors_tier1.parquet": "8bbd06f2dcd25306da8c75f4fe248a3180fb901359f844fb3512c1fc611af61e"
+    "anchors_tier1.parquet": "2053648777e06f6fa6fccd3f962623ff0384e65e9bda68357823e418461b5c48"
   }
 }
