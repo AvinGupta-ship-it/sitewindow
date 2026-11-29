@@ -1,0 +1,481 @@
+{
+  "n_materials": 79,
+  "convergence": {
+    "rhat_target": 1.01,
+    "n_converged": 60,
+    "n_unconverged": 19,
+    "unconverged_by_label": {
+      "single_T_entropy_fixed": 15,
+      "multi_T": 4
+    },
+    "reasons": {
+      "chains_in_distinct_modes:n_m": 5,
+      "chains_in_distinct_modes:V_pore": 5,
+      "divergent_transitions": 9,
+      "pore_volume_capacity_ridge": 19,
+      "entropy_energy_ridge": 2,
+      "chains_in_distinct_modes:mean_energy": 4,
+      "chains_in_distinct_modes:strong_fraction": 3,
+      "chains_in_distinct_modes:delta_s": 1
+    },
+    "unconverged_materials": [
+      {
+        "material_id": "c9ba59f6a272__10.1007_s10450_011_9382_y",
+        "adsorbent_name": "Activated carbon: AP 3-60",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.7400411658549233,
+        "rhat_derived_max": 1.7264846538712784,
+        "n_draws": 32000,
+        "convergence_reasons": "chains_in_distinct_modes:n_m;chains_in_distinct_modes:V_pore;divergent_transitions;pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "d2b3e82a885e__10.1016_j.carbon.2005.03.037",
+        "adsorbent_name": "Purified SWCNTs",
+        "label": "multi_T",
+        "rhat_max": 1.0112418119982116,
+        "rhat_derived_max": 1.0112418119982116,
+        "n_draws": 32000,
+        "convergence_reasons": "pore_volume_capacity_ridge;entropy_energy_ridge"
+      },
+      {
+        "material_id": "453276ee992e__10.1016_j.carbon.2010.04.025",
+        "adsorbent_name": "Carbon",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.1464459255213657,
+        "rhat_derived_max": 1.11718642664321,
+        "n_draws": 32000,
+        "convergence_reasons": "pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "b02095facfd1__10.1016_j.carbon.2013.07.061",
+        "adsorbent_name": "Maxsorb MSC-30",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.4934132992150788,
+        "rhat_derived_max": 1.4934132992150788,
+        "n_draws": 32000,
+        "convergence_reasons": "divergent_transitions;pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "47dadc99a0da__10.1016_j.ijhydene.2013.10.163",
+        "adsorbent_name": "MWCNT",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.0199221066752469,
+        "rhat_derived_max": 1.0199221066752469,
+        "n_draws": 32000,
+        "convergence_reasons": "divergent_transitions;pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "9b4a61b90774__10.1016_j.jallcom.2013.02.085",
+        "adsorbent_name": "PAN Fiber KOH-Activated at 600K",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.5281656604838614,
+        "rhat_derived_max": 1.5327980205554281,
+        "n_draws": 32000,
+        "convergence_reasons": "chains_in_distinct_modes:mean_energy;chains_in_distinct_modes:strong_fraction;chains_in_distinct_modes:n_m;chains_in_distinct_modes:V_pore;pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "62b9a16c299c__10.1016_j.jallcom.2013.02.085",
+        "adsorbent_name": "PAN Fiber KOH-Activated at 700K",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.5278975955812713,
+        "rhat_derived_max": 1.5318408701155515,
+        "n_draws": 32000,
+        "convergence_reasons": "chains_in_distinct_modes:mean_energy;chains_in_distinct_modes:strong_fraction;chains_in_distinct_modes:n_m;chains_in_distinct_modes:V_pore;pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "db05c8ea1694__10.1016_j.jallcom.2013.02.085",
+        "adsorbent_name": "Rice Husk KOH-Activated at 500K",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.6778262192385558,
+        "rhat_derived_max": 1.6705537307660003,
+        "n_draws": 32000,
+        "convergence_reasons": "chains_in_distinct_modes:mean_energy;chains_in_distinct_modes:strong_fraction;chains_in_distinct_modes:n_m;chains_in_distinct_modes:V_pore;pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "b5f79d176b26__10.1016_j.jssc.2013.11.026",
+        "adsorbent_name": "MWCNT (Acid 3)",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.354387029021964,
+        "rhat_derived_max": 1.354387029021964,
+        "n_draws": 32000,
+        "convergence_reasons": "divergent_transitions;pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "b5d84cb6f4ef__10.1016_j.jssc.2013.11.026",
+        "adsorbent_name": "MWCNT (Acid 5)",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.0113860936651038,
+        "rhat_derived_max": 1.0113860936651038,
+        "n_draws": 32000,
+        "convergence_reasons": "divergent_transitions;pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "47dadc99a0da__10.1016_j.jssc.2013.11.026",
+        "adsorbent_name": "MWCNT",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.010426390169986,
+        "rhat_derived_max": 1.010426390169986,
+        "n_draws": 32000,
+        "convergence_reasons": "divergent_transitions;pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "7e3c19de8bf6__10.1016_j.micromeso.2013.02.016",
+        "adsorbent_name": "Mesoporous Carbon",
+        "label": "multi_T",
+        "rhat_max": 1.5306066548247386,
+        "rhat_derived_max": 1.526961492567609,
+        "n_draws": 32000,
+        "convergence_reasons": "chains_in_distinct_modes:mean_energy;chains_in_distinct_modes:n_m;chains_in_distinct_modes:V_pore;chains_in_distinct_modes:delta_s;divergent_transitions;pore_volume_capacity_ridge;entropy_energy_ridge"
+      },
+      {
+        "material_id": "3cf0b5c01f91__10.1021_jp048169c",
+        "adsorbent_name": "raw SWNT",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.0259277155986686,
+        "rhat_derived_max": 1.0259277155986686,
+        "n_draws": 32000,
+        "convergence_reasons": "pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "75d324fa468d__10.1021_la4004998",
+        "adsorbent_name": "Phenol-Formaldehyde Resin-based Activated Carbon",
+        "label": "multi_T",
+        "rhat_max": 1.0146959805402618,
+        "rhat_derived_max": 1.0146959805402618,
+        "n_draws": 32000,
+        "convergence_reasons": "pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "453276ee992e__10.1021_la4004998",
+        "adsorbent_name": "Carbon",
+        "label": "multi_T",
+        "rhat_max": 1.0186464849545593,
+        "rhat_derived_max": 1.0186464849545593,
+        "n_draws": 32000,
+        "convergence_reasons": "pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "453276ee992e__10.1039_C2ee22769j",
+        "adsorbent_name": "Carbon",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.0132653943011911,
+        "rhat_derived_max": 1.0132653943011911,
+        "n_draws": 32000,
+        "convergence_reasons": "divergent_transitions;pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "5eeb37664de0__10.1063_1.1423665",
+        "adsorbent_name": "Carbon Nanotube",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.0171573973661951,
+        "rhat_derived_max": 1.0171573973661951,
+        "n_draws": 32000,
+        "convergence_reasons": "pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "410b3ffdfa90__10.1166_jnn.2012.6407",
+        "adsorbent_name": "Graphite(Ar milled)",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.0107117587226955,
+        "rhat_derived_max": 1.0107117587226955,
+        "n_draws": 32000,
+        "convergence_reasons": "pore_volume_capacity_ridge"
+      },
+      {
+        "material_id": "453276ee992e__10.1166_jnn.2013.6930",
+        "adsorbent_name": "Carbon",
+        "label": "single_T_entropy_fixed",
+        "rhat_max": 1.0238599001424342,
+        "rhat_derived_max": 1.0238599001424342,
+        "n_draws": 32000,
+        "convergence_reasons": "divergent_transitions;pore_volume_capacity_ridge"
+      }
+    ],
+    "parameterization": [
+      "log_capacity"
+    ]
+  },
+  "strong_sites_converged": {
+    "n_materials": 60,
+    "n_multi_temperature": 20,
+    "n_above": 14,
+    "fraction_above": 0.23333333333333334,
+    "n_above_q05": 8,
+    "n_above_excluding_degenerate": 14,
+    "n_above_by_label": {
+      "single_T_entropy_fixed": 12,
+      "multi_T": 2
+    },
+    "n_above_cryogenic": 3,
+    "n_cryogenic": 40,
+    "ppc_p_in_[0.05,0.95]": 52,
+    "mean_energy_median_kJ_mol": 5.5669917080971105,
+    "window_occupancy_median_of_means": {
+      "W1": 0.09290196312176845,
+      "W2": 0.14856718266136956,
+      "W3": 0.4936974505812095
+    }
+  },
+  "n_multi_temperature": 24,
+  "n_single_temperature_entropy_fixed": 55,
+  "pooled_error_scales": {
+    "a_tab": 0.02,
+    "b_tab": 0.02,
+    "a_dig": 0.14177269782719562,
+    "b_dig": 0.06761948920543526,
+    "dig_pressure_rel": 0.02,
+    "dig_pressure_axis": 0.01,
+    "dig_pressure_cap": 0.25,
+    "tab_pressure_rel": 0.005,
+    "tau_a": 1.0402776710067607,
+    "tau_b": 0.6997819794155249,
+    "source": "pooled over 79 stage-1 fits"
+  },
+  "stage1_scale_spread": {
+    "a_dig_q50_range": [
+      0.005293251800079251,
+      2.2265464160903914
+    ],
+    "b_dig_q50_range": [
+      0.0042528615170570275,
+      0.7311361683410258
+    ]
+  },
+  "ppc_p_in_[0.05,0.95]": {
+    "count": 69,
+    "fraction": 0.8734177215189873,
+    "criterion_0.80_met": true
+  },
+  "diagnostics": {
+    "rhat_max": 1.7400411658549233,
+    "n_rhat_above_1.01": 19,
+    "ess_min": 6.036265492350669,
+    "n_with_divergences": 25,
+    "rhat_derived_max": 1.7264846538712784,
+    "n_rhat_derived_above_1.01": 19,
+    "ess_derived_min": 6.0934298646926335,
+    "n_ess_derived_below_400": 32
+  },
+  "degenerate_fits": {
+    "n": 5,
+    "materials": [
+      {
+        "material_id": "b4ee4a2efdf9__10.1007_s10450_011_9358_y",
+        "adsorbent_name": "Int-SWCNT",
+        "V_pore_q50": 0.647814980306646,
+        "mean_energy_kJ_mol": 2.1995015445169073,
+        "ppc_p_value": 0.82765625
+      },
+      {
+        "material_id": "b2cbe7a27aa1__10.1016_j.ijhydene.2011.03.038",
+        "adsorbent_name": "Activated Carbon",
+        "V_pore_q50": 0.13614569914114974,
+        "mean_energy_kJ_mol": 2.2169387549194273,
+        "ppc_p_value": 0.794
+      },
+      {
+        "material_id": "0d2683dad466__10.1016_j.ijhydene.2011.03.109",
+        "adsorbent_name": "SWNT",
+        "V_pore_q50": 0.329850559314068,
+        "mean_energy_kJ_mol": 2.2140455454045265,
+        "ppc_p_value": 0.6763125
+      },
+      {
+        "material_id": "bed42ed65411__10.1166_jnn.2012.6407",
+        "adsorbent_name": "Graphite(O2 milled)",
+        "V_pore_q50": 0.20657266857606554,
+        "mean_energy_kJ_mol": 2.2485045765115865,
+        "ppc_p_value": 0.618125
+      },
+      {
+        "material_id": "410b3ffdfa90__10.1166_jnn.2012.6407",
+        "adsorbent_name": "Graphite(Ar milled)",
+        "V_pore_q50": 0.1666240947250805,
+        "mean_energy_kJ_mol": 2.2988429480199097,
+        "ppc_p_value": 0.596
+      }
+    ]
+  },
+  "strong_sites": {
+    "threshold_kJ_mol": 10.0,
+    "fraction_threshold": 0.1,
+    "n_above": 19,
+    "fraction_above": 0.24050632911392406,
+    "n_above_excluding_degenerate": 19,
+    "n_above_q05": 11,
+    "features": [
+      {
+        "material_id": "453276ee992e__10.1007_s10450_013_9527_2",
+        "adsorbent_name": "Carbon",
+        "material_class": "carbon_other",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.6373135665229392,
+        "outlier_features": "single_T_entropy_fixed;digitized_only;generic_adsorbent_name;quality_flags:nonmonotonic;unclassified_carbon"
+      },
+      {
+        "material_id": "0430f3ede7fd__10.1007_s10450_013_9527_2",
+        "adsorbent_name": "Norit R1 Extra",
+        "material_class": "activated_carbon",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.14776319120983525,
+        "outlier_features": "single_T_entropy_fixed"
+      },
+      {
+        "material_id": "9a40e70fe6ac__10.1007_s10450_013_9558_8",
+        "adsorbent_name": "GX31 superactivated carbon (Method V)",
+        "material_class": "activated_carbon",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.7290980322495082,
+        "outlier_features": "single_T_entropy_fixed;digitized_only"
+      },
+      {
+        "material_id": "8e536609d980__10.1007_s10450_013_9558_8",
+        "adsorbent_name": "GX31 superactivated carbon (Method BC)",
+        "material_class": "activated_carbon",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.7401534652389019,
+        "outlier_features": "single_T_entropy_fixed;digitized_only"
+      },
+      {
+        "material_id": "b71c538618c1__10.1007_s10450_013_9558_8",
+        "adsorbent_name": "GX31 superactivated carbon (Method DM-V)",
+        "material_class": "activated_carbon",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.7321723904372549,
+        "outlier_features": "single_T_entropy_fixed;digitized_only"
+      },
+      {
+        "material_id": "30902499223a__10.1007_s10450_013_9558_8",
+        "adsorbent_name": "GX31 superactivated carbon (Method DM-BC)",
+        "material_class": "activated_carbon",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.7374627671851107,
+        "outlier_features": "single_T_entropy_fixed;digitized_only"
+      },
+      {
+        "material_id": "d2b3e82a885e__10.1016_j.carbon.2005.03.037",
+        "adsorbent_name": "Purified SWCNTs",
+        "material_class": "SWCNT",
+        "label": "multi_T",
+        "strong_fraction_q50": 0.207150018019912,
+        "outlier_features": "digitized_only"
+      },
+      {
+        "material_id": "453276ee992e__10.1016_j.carbon.2010.04.025",
+        "adsorbent_name": "Carbon",
+        "material_class": "carbon_other",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.10257261694133671,
+        "outlier_features": "single_T_entropy_fixed;digitized_only;generic_adsorbent_name;unclassified_carbon"
+      },
+      {
+        "material_id": "b2cbe7a27aa1__10.1016_j.carbon.2013.07.061",
+        "adsorbent_name": "Activated Carbon",
+        "material_class": "activated_carbon",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.8525230585854587,
+        "outlier_features": "single_T_entropy_fixed;digitized_only;generic_adsorbent_name"
+      },
+      {
+        "material_id": "4144e097d2fa__10.1016_j.jcat.2014.07.010",
+        "adsorbent_name": "AC",
+        "material_class": "activated_carbon",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.7650050751188167,
+        "outlier_features": "single_T_entropy_fixed;digitized_only;generic_adsorbent_name;low_coverage_only"
+      },
+      {
+        "material_id": "ec0558cb21d8__10.1021_ie00068a032",
+        "adsorbent_name": "Activated carbon: PCB",
+        "material_class": "activated_carbon",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.3501684436847732,
+        "outlier_features": "single_T_entropy_fixed;digitized_only"
+      },
+      {
+        "material_id": "5904b6104904__10.1021_jp048169c",
+        "adsorbent_name": "purified SWNT",
+        "material_class": "SWCNT",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.6491991312689813,
+        "outlier_features": "single_T_entropy_fixed;digitized_only"
+      },
+      {
+        "material_id": "3cf0b5c01f91__10.1021_jp048169c",
+        "adsorbent_name": "raw SWNT",
+        "material_class": "SWCNT",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.7558323187039071,
+        "outlier_features": "single_T_entropy_fixed;digitized_only"
+      },
+      {
+        "material_id": "453276ee992e__10.1021_Jp0563538",
+        "adsorbent_name": "Carbon",
+        "material_class": "carbon_other",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.11314788447471794,
+        "outlier_features": "single_T_entropy_fixed;digitized_only;generic_adsorbent_name;unclassified_carbon"
+      },
+      {
+        "material_id": "4427d7c1e998__10.1021_La061149c",
+        "adsorbent_name": "SWNTs-700",
+        "material_class": "SWCNT",
+        "label": "multi_T",
+        "strong_fraction_q50": 0.21881349386616236,
+        "outlier_features": "digitized_only;quality_flags:nonmonotonic"
+      },
+      {
+        "material_id": "75d324fa468d__10.1021_la4004998",
+        "adsorbent_name": "Phenol-Formaldehyde Resin-based Activated Carbon",
+        "material_class": "activated_carbon",
+        "label": "multi_T",
+        "strong_fraction_q50": 0.9309541912241982,
+        "outlier_features": "digitized_only"
+      },
+      {
+        "material_id": "1201974f149c__10.1021_la4004998",
+        "adsorbent_name": "AC AP3-60",
+        "material_class": "activated_carbon",
+        "label": "multi_T",
+        "strong_fraction_q50": 0.14595958760026825,
+        "outlier_features": "digitized_only"
+      },
+      {
+        "material_id": "453276ee992e__10.1021_la4004998",
+        "adsorbent_name": "Carbon",
+        "material_class": "carbon_other",
+        "label": "multi_T",
+        "strong_fraction_q50": 0.9514414983296309,
+        "outlier_features": "digitized_only;generic_adsorbent_name;unclassified_carbon"
+      },
+      {
+        "material_id": "453276ee992e__10.1063_1.1621073",
+        "adsorbent_name": "Carbon",
+        "material_class": "carbon_other",
+        "label": "single_T_entropy_fixed",
+        "strong_fraction_q50": 0.13262083277210837,
+        "outlier_features": "single_T_entropy_fixed;digitized_only;generic_adsorbent_name;unclassified_carbon"
+      }
+    ]
+  },
+  "window_occupancy_corpus": {
+    "W1": {
+      "median_of_means": 0.089376588742487,
+      "max_q95": 0.9968872197751979
+    },
+    "W2": {
+      "median_of_means": 0.14822815948560034,
+      "max_q95": 0.9970372879352847
+    },
+    "W3": {
+      "median_of_means": 0.5519332028924694,
+      "max_q95": 0.9997641456356201
+    }
+  },
+  "mean_energy_corpus_kJ_mol": {
+    "median": 5.743365147978412,
+    "q25": 4.218581569163698,
+    "q75": 8.379239368872293
+  },
+  "eos": "CoolProp Leachman normal hydrogen"
+}

@@ -281,29 +281,195 @@
     },
     {
       "id": "B4c",
-      "passed": null,
+      "passed": true,
       "predicted": {
         "groups": {
           "all_carbons": {
-            "n": 0,
-            "median_kJ_mol": null
+            "n": 15,
+            "median_kJ_mol": 4.744362901395243
           },
           "activated_carbon": {
-            "n": 0,
-            "median_kJ_mol": null
+            "n": 2,
+            "median_kJ_mol": 6.227526711678597
           },
           "graphitic": {
-            "n": 0,
-            "median_kJ_mol": null
+            "n": 5,
+            "median_kJ_mol": 4.371370695002375
           }
         },
-        "qualifying_materials": [],
+        "qualifying_materials": [
+          {
+            "material_id": "99b2d1b315d9__10.1016_0011_2275_84_90001_8",
+            "adsorbent_name": "Activated Charcoal",
+            "material_class": "activated_carbon",
+            "T_min_K": 77.0,
+            "span_K": 113.0,
+            "q_st_low_kJ_mol": 7.509859153484698,
+            "q_st_low_sd_kJ_mol": 1.172613375523926,
+            "ppc_p_value": 0.4505625,
+            "aed_converged": true
+          },
+          {
+            "material_id": "9e23f5f57a21__10.1016_j.fluid.2013.11.029",
+            "adsorbent_name": "Graphite",
+            "material_class": "graphene",
+            "T_min_K": 40.0,
+            "span_K": 260.0,
+            "q_st_low_kJ_mol": 4.744362901395243,
+            "q_st_low_sd_kJ_mol": 0.46668984636471567,
+            "ppc_p_value": 0.2994375,
+            "aed_converged": true
+          },
+          {
+            "material_id": "47dadc99a0da__10.1016_j.ijhydene.2010.04.066",
+            "adsorbent_name": "MWCNT",
+            "material_class": "MWCNT",
+            "T_min_K": 77.0,
+            "span_K": 221.0,
+            "q_st_low_kJ_mol": 4.371370695002375,
+            "q_st_low_sd_kJ_mol": 0.4174743266607188,
+            "ppc_p_value": 0.70575,
+            "aed_converged": true
+          },
+          {
+            "material_id": "b115f450b14c__10.1016_j.ijhydene.2010.09.057",
+            "adsorbent_name": "Carbon AX-21_33",
+            "material_class": "activated_carbon",
+            "T_min_K": 77.0,
+            "span_K": 221.0,
+            "q_st_low_kJ_mol": 4.945194269872496,
+            "q_st_low_sd_kJ_mol": 0.2473959496964373,
+            "ppc_p_value": 0.5170625,
+            "aed_converged": true
+          },
+          {
+            "material_id": "453276ee992e__10.1016_j.ijhydene.2011.01.037",
+            "adsorbent_name": "Carbon",
+            "material_class": "carbon_other",
+            "T_min_K": 77.0,
+            "span_K": 221.0,
+            "q_st_low_kJ_mol": 2.355560967548956,
+            "q_st_low_sd_kJ_mol": 0.05399561929610244,
+            "ppc_p_value": 0.065625,
+            "aed_converged": true
+          },
+          {
+            "material_id": "453276ee992e__10.1016_j.ijhydene.2011.11.023",
+            "adsorbent_name": "Carbon",
+            "material_class": "carbon_other",
+            "T_min_K": 77.0,
+            "span_K": 221.0,
+            "q_st_low_kJ_mol": 5.979012322221958,
+            "q_st_low_sd_kJ_mol": 1.5341978646528414,
+            "ppc_p_value": 0.22025,
+            "aed_converged": true
+          },
+          {
+            "material_id": "453276ee992e__10.1016_j.micromeso.2008.09.029",
+            "adsorbent_name": "Carbon",
+            "material_class": "carbon_other",
+            "T_min_K": 77.0,
+            "span_K": 226.0,
+            "q_st_low_kJ_mol": 5.290530269567079,
+            "q_st_low_sd_kJ_mol": 0.8238615390069225,
+            "ppc_p_value": 0.5478125,
+            "aed_converged": true
+          },
+          {
+            "material_id": "7e3c19de8bf6__10.1016_j.micromeso.2013.02.016",
+            "adsorbent_name": "Mesoporous Carbon",
+            "material_class": "carbon_other",
+            "T_min_K": 77.0,
+            "span_K": 226.0,
+            "q_st_low_kJ_mol": 3.9844547965387362,
+            "q_st_low_sd_kJ_mol": 0.28134920049053375,
+            "ppc_p_value": 0.40071875,
+            "aed_converged": false
+          },
+          {
+            "material_id": "453276ee992e__10.1016_j.mseb.2003.10.095",
+            "adsorbent_name": "Carbon",
+            "material_class": "carbon_other",
+            "T_min_K": 77.0,
+            "span_K": 226.0,
+            "q_st_low_kJ_mol": 5.576997324145862,
+            "q_st_low_sd_kJ_mol": 0.08744434141021111,
+            "ppc_p_value": 0.48015625,
+            "aed_converged": true
+          },
+          {
+            "material_id": "453276ee992e__10.1016_j.seppur.2009.01.015",
+            "adsorbent_name": "Carbon",
+            "material_class": "carbon_other",
+            "T_min_K": 77.0,
+            "span_K": 226.0,
+            "q_st_low_kJ_mol": 3.649683149086601,
+            "q_st_low_sd_kJ_mol": 0.7074707671316698,
+            "ppc_p_value": 0.4561875,
+            "aed_converged": true
+          },
+          {
+            "material_id": "47dadc99a0da__10.1021_Cm803502y",
+            "adsorbent_name": "MWCNT",
+            "material_class": "MWCNT",
+            "T_min_K": 77.0,
+            "span_K": 221.0,
+            "q_st_low_kJ_mol": 4.424011725832456,
+            "q_st_low_sd_kJ_mol": 0.39558062491362256,
+            "ppc_p_value": 0.5959375,
+            "aed_converged": true
+          },
+          {
+            "material_id": "4427d7c1e998__10.1021_La061149c",
+            "adsorbent_name": "SWNTs-700",
+            "material_class": "SWCNT",
+            "T_min_K": 77.0,
+            "span_K": 218.0,
+            "q_st_low_kJ_mol": 3.3025329709011544,
+            "q_st_low_sd_kJ_mol": 0.6711993252772744,
+            "ppc_p_value": 0.4896875,
+            "aed_converged": true
+          },
+          {
+            "material_id": "9cd97617ea2d__10.1021_La061149c",
+            "adsorbent_name": "SWNTs-Pr",
+            "material_class": "SWCNT",
+            "T_min_K": 77.0,
+            "span_K": 218.0,
+            "q_st_low_kJ_mol": 3.352498754959405,
+            "q_st_low_sd_kJ_mol": 0.31538212426226014,
+            "ppc_p_value": 0.5013125,
+            "aed_converged": true
+          },
+          {
+            "material_id": "453276ee992e__10.1021_La302050m",
+            "adsorbent_name": "Carbon",
+            "material_class": "carbon_other",
+            "T_min_K": 77.0,
+            "span_K": 221.0,
+            "q_st_low_kJ_mol": 5.54672243026608,
+            "q_st_low_sd_kJ_mol": 0.29191156392807605,
+            "ppc_p_value": 0.473,
+            "aed_converged": true
+          },
+          {
+            "material_id": "453276ee992e__10.1039_C2jm15890f",
+            "adsorbent_name": "Carbon",
+            "material_class": "carbon_other",
+            "T_min_K": 77.0,
+            "span_K": 221.0,
+            "q_st_low_kJ_mol": 8.060360283061847,
+            "q_st_low_sd_kJ_mol": 0.8988734968727797,
+            "ppc_p_value": 0.8114375,
+            "aed_converged": true
+          }
+        ],
         "n_materials_in_summary": 21,
         "excluded_by_reason": {
           "single_temperature": 0,
           "no_temperature_at_or_below_anchor": 5,
           "span_below_minimum": 1,
-          "ppc_fail_or_missing": 15
+          "ppc_fail_or_missing": 0
         },
         "qualification": {
           "min_temperature_span_K": 23.0,
@@ -319,7 +485,7 @@
         ]
       },
       "metric": "median low-loading isosteric heat over carbons with isotherms spanning >= 23 K including a temperature <= 100 K and a passing posterior predictive check within [4.0, 8.0] kJ/mol (n >= 3)",
-      "summary": "no qualifying material (span >= 23 K, PPC pass); activated carbons n=0; graphitic n=0 vs [4.0, 8.0]; three are needed"
+      "summary": "15 qualifying material(s) (span >= 23 K, PPC pass): median 4.7 kJ/mol; activated carbons n=2 median 6.2; graphitic n=5 median 4.4 vs [4.0, 8.0]"
     },
     {
       "id": "B5",
