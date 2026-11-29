@@ -1,8 +1,8 @@
 {
   "tier": "T1",
   "package_version": "0.1.0",
-  "n_anchors": 12,
-  "n_records": 56,
+  "n_anchors": 13,
+  "n_records": 62,
   "classes": [
     "basal",
     "carbonyl_pair",
@@ -14,6 +14,7 @@
     "edge_zigzag",
     "epoxide",
     "hydroxyl",
+    "mixed_vacancy_cnt",
     "monovacancy",
     "stone_wales"
   ],
@@ -89,6 +90,13 @@
       "wall_s": 17750.530925208004
     },
     {
+      "key": "mixed_vacancy_cnt/swcnt_10_0_x3_vacancy/seq1",
+      "n_atoms": 120,
+      "converged": true,
+      "E_bind_H_atom_PBE_D3": -3.8456858973148504,
+      "wall_s": 31096.862988333014
+    },
+    {
       "key": "monovacancy/monovacancy_6x6/seq1",
       "n_atoms": 72,
       "converged": true,
@@ -103,9 +111,9 @@
       "wall_s": 11218.666441334004
     }
   ],
-  "wall_s_total": 162801.32640453902,
+  "wall_s_total": 193898.18939287204,
   "failed": [],
   "files": {
-    "anchors_tier1.parquet": "2053648777e06f6fa6fccd3f962623ff0384e65e9bda68357823e418461b5c48"
+    "anchors_tier1.parquet": "0ac49be74ec6249c4db05fc9aa853779e7c3f80524d3075ba81979c7532ba7b9"
   }
 }
