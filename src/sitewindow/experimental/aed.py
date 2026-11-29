@@ -925,8 +925,10 @@ def run_corpus(
     spread by the method of moments; partial pooling), or, with ``partial_pooling=False``, with
     the pooled scales fixed. With ``rhat_target`` the stage-2 fits follow the draw ``schedule``
     until the chains converge (``fit_until_converged``); ``draws`` and ``tune`` apply otherwise.
-    Finished materials are skipped on rerun. Returns the assembled report (also written as
-    ``aed_report.json``).
+    Finished materials are skipped on rerun, and a material being fitted by another worker (a
+    lock file beside its checkpoint) is skipped, so that several workers may share the stage-2
+    directory; the report assembles every checkpoint of the requested sets. Returns the
+    assembled report (also written as ``aed_report.json``).
     """
     out_dir = Path(out_dir)
     pore_volumes = pore_volumes or {}
@@ -957,6 +959,12 @@ def run_corpus(
             if p.exists():
                 results.append(json.loads(p.read_text()))
                 continue
+            lock = stage2_path / f"{ms.material_id}.lock"
+            if lock.exists():
+                log.info("stage 2 %s is being fitted by another worker; skipped", ms.material_id)
+                continue
+            stage2_path.mkdir(parents=True, exist_ok=True)
+            lock.touch()
             scales = pooled_scales(stage1, exclude_doi=ms.doi)
             log.info(
                 "stage 2 %s hierarchical scales a=%.3f (tau %.2f) b=%.3f (tau %.2f)",
@@ -967,12 +975,20 @@ def run_corpus(
                 grid_step=grid_step, lambda0=lambda0, chains=chains, cores=cores, parameterization=parameterization,
                 target_accept=target_accept, lambda_min=lambda_min,
             )
-            if rhat_target is not None:
-                res = fit_until_converged(ms, schedule=schedule, rhat_target=rhat_target, seed=seed, **common)
-            else:
-                res = fit_material(ms, draws=draws, tune=tune, seed=seed, **common)
-            _save(res, p)
+            try:
+                if rhat_target is not None:
+                    res = fit_until_converged(ms, schedule=schedule, rhat_target=rhat_target, seed=seed, **common)
+                else:
+                    res = fit_material(ms, draws=draws, tune=tune, seed=seed, **common)
+                _save(res, p)
+            finally:
+                lock.unlink(missing_ok=True)
             results.append(res.as_dict())
+        # Materials another worker finished meanwhile enter the report too.
+        done_ids = {r["material_id"] for r in results}
+        for q in sorted(stage2_path.glob("*.json")):
+            if q.stem not in done_ids and any(s.material_id == q.stem for s in sets):
+                results.append(json.loads(q.read_text()))
     report = assemble_report(results, stage1, out_dir)
     return report
 
