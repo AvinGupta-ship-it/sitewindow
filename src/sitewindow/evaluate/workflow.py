@@ -38,6 +38,7 @@ from sitewindow.evaluate.sites import chemisorption_landscapes
 from sitewindow.evaluate.sobol import run_sobol
 from sitewindow.theory.deliverable import bound_wt_percent
 from sitewindow.theory.entropy import ConstantEntropy
+from sitewindow.theory.selection import load_selection, model_set_selected_first, selected_entropy
 
 log = logging.getLogger(__name__)
 POPULATIONS_DRAWS = Path("data/processed/full/populations_draws.parquet")
@@ -57,7 +58,7 @@ def run_evaluation(
     out_dir.mkdir(parents=True, exist_ok=True)
     windows = load_windows()
     log.info("E3 window maps")
-    maps = run_maps(out_dir, *maps_grid)
+    maps = run_maps(out_dir, *maps_grid, models=model_set_selected_first())
     log.info("E4 class capacities")
     landscapes = chemisorption_landscapes()
     sampler = ReleaseSampler(landscapes, settings)
@@ -91,7 +92,7 @@ def run_evaluation(
     (out_dir / "hypotheses.json").write_text(json.dumps(hyp, indent=1, default=float))
     # Bound check over every computed value (acceptance G3) and the best class per window.
     bound_atomic = 100.0 * M_H_AMU / (M_C_AMU + M_H_AMU)
-    bounds = {w.name: {"atomic_ceiling_wt": bound_atomic, "molecular_D_max_wt": bound_wt_percent(w, "molecular", ConstantEntropy())["D_max_wt_percent"] if w.charging_mode == "H2_gas" else None} for w in windows}
+    bounds = {w.name: {"atomic_ceiling_wt": bound_atomic, "molecular_D_max_wt": bound_wt_percent(w, "molecular", selected_entropy())["D_max_wt_percent"] if w.charging_mode == "H2_gas" else None, "molecular_D_max_wt_constant_minus_8R": bound_wt_percent(w, "molecular", ConstantEntropy())["D_max_wt_percent"] if w.charging_mode == "H2_gas" else None} for w in windows}
     best = {}
     for w in windows:
         rows = table[(table["window"] == w.name) & (table["x_label"].isin(["L_D_min_1nm", "x1"]))]
@@ -107,6 +108,7 @@ def run_evaluation(
         "package_version": __version__,
         "settings": asdict(settings),
         "windows": [w.name for w in windows],
+        "molecular_channel_selection": load_selection(),
         "n_classes": len(landscapes),
         "classes": {k: v.as_dict() for k, v in landscapes.items()},
         "maps": maps,

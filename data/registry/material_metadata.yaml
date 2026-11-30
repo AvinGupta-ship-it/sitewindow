@@ -77,6 +77,12 @@ materials:
     sample_identity: ambiguous
     where_read: "title (Semantic Scholar and OpenAlex records): Marco-Lozar et al., International Journal of Hydrogen Energy 2012, MOF-5 and activated carbons as adsorbents for gas storage; several activated carbons"
     access: title only
+  - doi: 10.1016/j.ijhydene.2010.09.057
+    adsorbent_hashkey: NIST-MATDB-b115f450b14c267fb6593e3a1d4a4947
+    adsorbent_name: Carbon AX-21_33
+    where_read: "title (OpenAlex and Crossref records): Schlichtenmayer, Streppel and Hirscher, International Journal of Hydrogen Energy 36 (2011) 586, Hydrogen physisorption in high SSA microporous materials, a comparison between AX-21_33 and MOF-177 at cryogenic conditions; neither record carries an abstract, the publisher's page refuses automated clients, and no open record states the sample's surface area"
+    access: title only
+    notes: "the activated carbon AX-21 batch 33 of the Hirscher group; isotherms at 77, 87 and 298 K; without a readable area it serves the C1 molecular-scale comparison as a shape reference only (the ratio of its uptake at 298 K to its uptake at 77 K, which the area cancels); its two 298 K records differ by a factor of three at 20 bar"
   - doi: 10.1021/La061149c
     adsorbent_hashkey: NIST-MATDB-9cd97617ea2dc9025921c647ed538c12
     adsorbent_name: SWNTs-Pr
@@ -85,7 +91,7 @@ materials:
     value_source: primary
     where_read: "Poirier, Chahine, Benard et al., Langmuir 22 (2006) 8784, Table 1 (Mass and BET Surface Area of the Investigated Samples: SWNTs-Pr 0.1126 g, 801 m2/g) and Table 2 (Calculated Parameters for the DA Model: SWNTs-Pr Wo 0.33 cm3/g, E 3560 J/mol), read in the paper as reproduced in E. Poirier's doctoral thesis, Universite du Quebec a Trois-Rivieres, https://depot-e.uqtr.ca/id/eprint/1412/1/030000698.pdf, PDF pages 68 and 70"
     access: "open full text (author's thesis reproducing the paper, text layer checked)"
-    notes: "pristine single-walled nanotubes; the pore volume is the Dubinin-Astakhov limiting micropore volume fitted to the hydrogen isotherms (77 to 98 K), the paper reports no nitrogen pore volume, so it enters only as the centre of the pore-volume prior"
+    notes: "pristine single-walled nanotubes; the pore volume is the Dubinin-Astakhov limiting micropore volume fitted to the hydrogen isotherms (77 to 98 K), the paper reports no nitrogen pore volume, so it enters only as the centre of the pore-volume prior. The database records of this sample in cm3(STP)/g (77 to 98 K) are about 800 times below the mass-fraction records of the same sample and temperature (a loading of 0.12 in the record's unit where 183 cm3(STP)/g is measured), so the C1 molecular-scale comparison excludes the volumetric series with the reason logged and uses the mass-fraction series at 77 and 295 K"
   - doi: 10.1021/La061149c
     adsorbent_hashkey: NIST-MATDB-4427d7c1e998d6de7305e5fb0fa4541f
     adsorbent_name: SWNTs-700
@@ -94,7 +100,7 @@ materials:
     value_source: primary
     where_read: "Poirier et al., Langmuir 22 (2006) 8784, Table 1 (SWNTs-700 0.1103 g, 957 m2/g) and Table 2 (SWNTs-700 Wo 0.40 cm3/g, E 3400 J/mol), read in the reproduction in E. Poirier's doctoral thesis, https://depot-e.uqtr.ca/id/eprint/1412/1/030000698.pdf, PDF pages 68 and 70"
     access: "open full text (author's thesis reproducing the paper, text layer checked)"
-    notes: "the pristine sample heat-treated at 973 K under argon for 1.5 h; pore volume as for SWNTs-Pr"
+    notes: "the pristine sample heat-treated at 973 K under argon for 1.5 h; pore volume as for SWNTs-Pr; the volumetric database records (77 to 98 K) are excluded from the C1 comparison for the same unit inconsistency as SWNTs-Pr"
   - doi: 10.1016/j.micromeso.2008.09.029
     adsorbent_hashkey: NIST-MATDB-453276ee992ed07dc207ed08b2b221ce
     adsorbent_name: Carbon

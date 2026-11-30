@@ -9,8 +9,9 @@ displacement_threshold:
 thermal_smearing:
   debye_temperature_K: 1287.0            # out-of-plane Debye temperature of graphene, 12C (Meyer et al. 2012, citing Tewary and Yang 2009)
   isotope_scaling: "theta_D(13C) = sqrt(12/13) theta_D(12C)"
-  registered_formulation: component_momentum   # DERIVATIONS 6.2 as first written (per-component Debye variance)
-  adopted_formulation: source                  # the source's equations 4, 10 and 11, which reproduce the 80 keV tail; decision recorded in the manual
+  registered_formulation: source               # DERIVATIONS 6.2 as corrected: the source's equations 4, 10 and 11 (variance half of the full Debye mean-square velocity); decides B9
+  first_formulation: component_momentum        # DERIVATIONS 6.2 as first written (per-component Debye variance); superseded, its B9 failure kept on record (B9-first)
+  adopted_formulation: source                  # the population model uses the corrected form
   temperature_K: 300.0
 nanotube_threshold:
   # E_d(chi, d) = E_perp(d) + (E_par - E_perp(d)) sin^2 chi, chi the angle between the recoil (along the beam)

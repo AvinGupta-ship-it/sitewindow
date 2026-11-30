@@ -4,7 +4,8 @@ nanotubes (manual C5; DERIVATIONS 6.2-6.3; benchmark B9).
 Four formulations of the smearing are implemented and compared against the published 80 and
 100 keV values and the static onset (``compare_formulations``), none with a fitted parameter:
 
-``component_momentum`` (the form first registered in DERIVATIONS 6.2): the beam-direction
+``component_momentum`` (the form first written in DERIVATIONS 6.2, superseded by the correction
+to the source's variance convention and kept on record): the beam-direction
 velocity v_z is Gaussian with the per-component Debye variance <v_z^2> = (3/8) k_B theta_D / M at
 0 K plus the thermal term, and a nucleus moving toward the electron gains the lab-frame recoil
 energy T' = (sqrt(T_max) + sqrt(E_v))^2 with E_v = M v_z^2 / 2 (momentum addition);
@@ -52,7 +53,10 @@ FORMULATIONS: tuple[str, ...] = (
     "source_kinematics_component_variance",
     "isotropic_speed",
 )
-REGISTERED_FORMULATION = "component_momentum"
+REGISTERED_FORMULATION = "source"
+"""The formulation of DERIVATIONS 6.2 as corrected (the source's variance convention), which decides B9."""
+FIRST_FORMULATION = "component_momentum"
+"""The form first written in DERIVATIONS 6.2 (per-component variance), superseded and kept on record."""
 ADOPTED_FORMULATION = "source"
 EV_J = 1.602176634e-19
 M_C13_AMU = 13.003355
@@ -192,6 +196,7 @@ def compare_formulations(
             }[f],
         }
     out["registered_formulation"] = REGISTERED_FORMULATION
+    out["first_formulation"] = FIRST_FORMULATION
     out["adopted_formulation"] = ADOPTED_FORMULATION
     out["formulations_reproducing_80keV_tail"] = [f for f, r in out["formulations"].items() if r["reproduces_80keV_tail"]]  # type: ignore[union-attr]
     return out
@@ -234,6 +239,7 @@ def tube_cross_section_barn(
 
 
 __all__ = [
+    "FIRST_FORMULATION",
     "ADOPTED_FORMULATION",
     "FORMULATIONS",
     "REGISTERED_FORMULATION",

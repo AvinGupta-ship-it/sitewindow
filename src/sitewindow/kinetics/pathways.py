@@ -180,6 +180,25 @@ def graphane_network() -> Network:
     )
 
 
+def cluster_edge_network() -> Network:
+    """Hydrogen at the periphery of a cluster or graphane domain: the para and the ortho pair at
+    the edge of a same-side tetramer recombine in parallel (first order per channel), the lower
+    barrier dominating (coverage model of ``kinetics.coverage``)."""
+    return Network(
+        name="cluster_edge",
+        site_class="basal",
+        label="cluster-edge pairs of a same-side tetramer",
+        species=("e",),
+        h_per_unit={"e": 2},
+        steps=(
+            Step("cluster_para_recomb", "e", None, "basal/cluster_para_recomb", h2_released=1),
+            Step("cluster_ortho_recomb", "e", None, "basal/cluster_ortho_recomb", h2_released=1),
+        ),
+        initial={"e": 1.0},
+        notes="the edge channel of the saturated sheet; bracketed between the para dimer and the graphane pair until computed",
+    )
+
+
 def physisorption_network(site_class: str, site_id: str) -> Network:
     """Molecular desorption of physisorbed H2 from a site, with the site energy as the barrier."""
     key = f"physisorption/{site_class}/{site_id}"
@@ -196,6 +215,7 @@ def physisorption_network(site_class: str, site_id: str) -> Network:
 
 
 __all__ = [
+    "cluster_edge_network",
     "MONOMER_DESORPTION_KEY",
     "Network",
     "Step",

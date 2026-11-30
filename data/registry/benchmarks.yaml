@@ -78,6 +78,8 @@ B9:
   reference: { onset_keV: 108, sigma_100keV_barn: 0.2, sigma_80keV_barn: 1.0e-4, E_d_eV: 22, theta_D_K: 1287 }
   thresholds: { onset_keV: 2.0, factor_100keV: 2.0, decade_80keV: 1, digitized_points_within_errors_fraction: 0.8 }
   independence: external_parameter_free
+  derivation: "DERIVATIONS 6.2 as corrected: the Gaussian of the beam-direction velocity carries half of the full Debye mean-square velocity (the source's equations 10 and 11) with the moving-target transfer of its equation 4; the form first written (per-component variance, momentum addition) underestimated the 80 keV tail by two orders of magnitude with no fitted parameter and is kept on record as B9-first"
+  decision_log: "thresholds unchanged after the first result; the derivation was corrected to the source's convention because the source's own form reproduces both endpoints without a fitted parameter, which identifies the first form as a derivation error rather than a threshold choice (changelog)"
 B10:
   quantity: "Raman I_D/I_G vs L_D (2.41 eV) and I_D/I_D' by defect type"
   reference: { r_A_nm: 3.1, r_S_nm: 1.0, C_A: "160 E_L^-4", C_S: 0.0, ID_IDp: { sp3: 13, vacancy: 7, boundary: 3.5 } }

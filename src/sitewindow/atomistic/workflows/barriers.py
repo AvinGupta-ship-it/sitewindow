@@ -360,6 +360,21 @@ def pathways(spec: BarrierSpec) -> list[Pathway]:
             coordinate=(pair_c[0], n_sub + order[pair_c[0]]),
             pair=(n_sub + order[pair_c[0]], n_sub + order[pair_c[1]]), pair_carbons=pair_c,
         )
+    basal_cell = cat["basal"].recipe(spec.tier, spec.recipes.get("basal"))["supercell"]
+    tetramer = find("basal", "tetramer", {"supercell": basal_cell}, tier="full")
+    if tetramer is not None:
+        # Cluster-edge pathways (coverage model of C4): the para pair (ring positions 0 and 3)
+        # and the ortho pair (0 and 1) at the periphery of the same-side tetramer.
+        n_sub = len(tetramer.substrate)
+        hs = [int(c) for c, _ in tetramer.placements]
+        add(
+            "cluster_para_recomb", RECOMB, tetramer,
+            coordinate=(hs[0], n_sub), pair=(n_sub, n_sub + 2), pair_carbons=(hs[0], hs[2]),
+        )
+        add(
+            "cluster_ortho_recomb", RECOMB, tetramer,
+            coordinate=(hs[0], n_sub), pair=(n_sub, n_sub + 1), pair_carbons=(hs[0], hs[1]),
+        )
     add("dangling_pair_recomb", RECOMB, find("monovacancy", "seq2"))
     cnt_recipe = cat["cnt_armchair"].recipe(spec.tier, spec.recipes.get("cnt_armchair"))
     diameters = sorted({_nearest(cnt_recipe["diameters_nm"], d) for d in spec.tube_diameters_nm})

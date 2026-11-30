@@ -1,0 +1,15 @@
+# Selection of the molecular-channel entropy model and monolayer areal density from the per-area
+# isotherm comparison (sitewindow theory molecular-scale; manual C1). Read by the window theory and C7.
+entropy_model: harmonic_oscillator
+areal_density_nm2: 6.372
+areal_density_set: LJ:steele_buch_b3
+areal_density_range_nm2:
+- 6.372
+- 13.478
+commensurate_monolayer_nm2: 6.361
+layer_thickness_nm: 0.3
+evidence: data/processed/full/molecular_scale.json (manual C1, Execution and decisions)
+materials:
+- SWNTs-Pr
+- SWNTs-700
+- Carbon

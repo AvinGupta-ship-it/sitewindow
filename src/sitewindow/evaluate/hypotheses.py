@@ -32,6 +32,10 @@ def _dependencies(cl: ClassLandscape) -> list[str]:
         deps.append("barrier transferred from another diameter or class")
     if "path_maximum_not_a_saddle" in cl.barrier_flags:
         deps.append("release barrier is a path maximum")
+    if "cluster_edge_barrier_bracket" in cl.barrier_flags:
+        deps.append("cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)")
+    if "sheet_saturation_pathways_applied_to_tube" in cl.barrier_flags:
+        deps.append("saturation pathways of the sheet applied to the tube")
     return deps
 
 
@@ -135,10 +139,15 @@ def h3_statement(het: dict[str, Any], level: float = 0.95) -> dict[str, Any]:
 
 def h4_statement(table: pd.DataFrame, landscapes: dict[str, ClassLandscape], draws: pd.DataFrame | None, level: float = 0.9) -> dict[str, Any]:
     flat = None
+    regime = None
     if draws is not None:
-        f = draws[(draws.network == "basal") & (draws.isotope == "H")]["release_fraction"].to_numpy(dtype=float)
+        regime = "basal_saturated" if (draws.network == "basal_saturated").any() else "basal"
+        f = draws[(draws.network == regime) & (draws.isotope == "H")]["release_fraction"].to_numpy(dtype=float)
         f = f[np.isfinite(f)]
-        flat = {"p_f_below_half": float(np.mean(f < 0.5)), "p_f_above_half": float(np.mean(f > 0.5)), "f_q50": float(np.median(f)), "f_q05": float(np.quantile(f, 0.05)), "f_q95": float(np.quantile(f, 0.95))}
+        flat = {"regime": "saturated sheet (graphane pair and cluster-edge pathways)" if regime == "basal_saturated" else "dilute dimers", "p_f_below_half": float(np.mean(f < 0.5)), "p_f_above_half": float(np.mean(f > 0.5)), "f_q50": float(np.median(f)), "f_q05": float(np.quantile(f, 0.05)), "f_q95": float(np.quantile(f, 0.95))}
+        if regime == "basal_saturated":
+            fd = draws[(draws.network == "basal") & (draws.isotope == "H")]["release_fraction"].to_numpy(dtype=float)
+            flat["dilute_dimers_for_comparison"] = {"p_f_below_half": float(np.mean(fd < 0.5)), "f_q50": float(np.median(fd))}
     curved = {}
     rows = table[(table["window"] == "W4_473") & (table["x_label"].isin(["L_D_min_1nm", "x1"]))]
     for name, cl in landscapes.items():
@@ -160,8 +169,8 @@ def h4_statement(table: pd.DataFrame, landscapes: dict[str, ClassLandscape], dra
         "best_curved_or_vacancy_class": None if best is None else {"class": best[0], **best[1]},
         "status": "supported" if supported else "falsified at the registered criterion",
         "preliminary": True,
-        "depends_on": sorted({d for v in curved.values() for d in v["depends_on"]} | {"Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2)"}),
-        "note": "the flat-sheet statement is itself undetermined (neither P(f < 0.5) nor P(f > 0.5) reaches 0.9); the registered criterion is binary, so the outcome is recorded as not supported with both probabilities",
+        "depends_on": sorted({d for v in curved.values() for d in v["depends_on"]} | {"Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue)"} | ({"cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)"} if regime == "basal_saturated" else set())),
+        "note": ("the flat-sheet statement is evaluated at saturation (the W4 charging state) through the graphane pair and the cluster-edge pathways; " if regime == "basal_saturated" else "") + "the registered criterion is binary, so the outcome is recorded as supported or not with both probabilities",
     }
 
 

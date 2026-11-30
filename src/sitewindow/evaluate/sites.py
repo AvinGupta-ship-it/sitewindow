@@ -152,7 +152,7 @@ def _release_network(
     if cls == "basal":
         net = basal_network()
         keys = [k for k in barriers if k.startswith("basal/") and "graphane" not in k]
-        flags = sorted({f for k in keys for f in barriers[k]["flags"]})
+        flags = sorted({f for k in keys for f in barriers[k]["flags"]} | {"saturation_pathways_graphane_pair_and_cluster_edge"} | ({"cluster_edge_barrier_bracket"} if "basal/cluster_para_recomb" not in barriers else set()))
         return net, tuple(flags), any(barriers[k].get("tier1_pending") for k in keys), None
     if cls in ("cnt_armchair", "cnt_zigzag") and diameter is not None:
         # The computed exterior recombination barriers (0.68 and 1.36 nm) stand for the nearest
@@ -164,6 +164,7 @@ def _release_network(
             flags = list(barriers[key]["flags"]) + ([f"barrier_of_d{nearest:.2f}nm_tube"] if abs(nearest - diameter) > 0.05 else [])
             if cls == "cnt_zigzag":
                 flags.append("armchair_exterior_barrier_applied_to_zigzag")
+            flags += ["saturation_pathways_graphane_pair_and_cluster_edge", "sheet_saturation_pathways_applied_to_tube"] + (["cluster_edge_barrier_bracket"] if "basal/cluster_para_recomb" not in barriers else [])
             return tube_network(nearest), tuple(sorted(set(flags))), bool(barriers[key].get("tier1_pending")), None
         return None, ("barrier_prior_no_pathway",), False, BARRIER_PRIOR_RANGE_EV
     if cls in ("monovacancy", "mixed_vacancy_cnt"):

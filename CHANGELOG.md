@@ -128,6 +128,19 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   graphane same-side pair recombination after the four B2/B5/B6 scans, and
   `scripts/rerun_after_landing.sh` reruns the calibration, the forward desorption model, the
   populations and the evaluation when anchors or barrier scans land.
+- Coverage-dependent release pathways (`kinetics/coverage.py`): isolated dimers at low coverage,
+  graphane-pair and cluster-edge pathways at saturation with the edge fraction of compact domains
+  nucleated at a registered density; the saturated regime of the basal plane in the forward model
+  (`coverage_regimes` of the kinetics report, draws as `basal_saturated`) and the regime-aware
+  release sampler of the evaluation (W4 charges to saturation); the cluster-edge network and the
+  tetramer pathways `cluster_para_recomb` and `cluster_ortho_recomb` of the barrier workflow,
+  bracketed between the para dimer and the graphane pair until their records land.
+- Molecular-channel absolute scale (`theory/molecular_scale.py`, `sitewindow theory molecular-scale`):
+  per-area isotherms of the basal surface for every entropy model and pair-potential set against
+  the corpus materials with a registered BET area, with the Gibbs-excess correction, the fitted
+  monolayer areal density, the room-temperature out-of-fit misfit and the AX-21 shape reference;
+  the selection is written to `data/registry/molecular_channel.yaml`, which the window theory and
+  the evaluation read through `theory/selection.py` (baseline where absent).
 - Capacity evaluation of C7 (`evaluate/`, `sitewindow evaluate run`): calibrated site tables per
   class with the Tier-1 offset to the half-H2 reference and the tier, anchor and saddle flags
   (`sites.py`), window maps and theory tables on the T_r-pressure-ratio grid (`maps.py`),
@@ -142,6 +155,18 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- The molecular-channel entropy model and monolayer areal density of C1 are selected from the
+  per-area isotherm comparison (harmonic oscillator, 6.37 molecules per nm^2, the commensurate
+  monolayer) in place of the baseline (constant -8 R, 10 per nm^2); the baseline stays in the
+  model set and is reported beside the selection.
+- Benchmark B9 is decided under DERIVATIONS 6.2 as corrected to the source's variance convention
+  (the Gaussian of the beam-direction velocity carries half of the full Debye mean-square velocity,
+  the source's equations 10 and 11, with the moving-target transfer of its equation 4) and passes;
+  the form first written (per-component variance) failed the 80 keV criterion by two orders of
+  magnitude with no fitted parameter while the source's own form reproduced both endpoints, which
+  identifies the first form as a derivation error rather than a threshold choice. The first form
+  is kept as 6.2-first, its failure stays on record as validation row B9-first, and the B9
+  thresholds are unchanged (registry `derivation` and `decision_log` fields).
 - Anchor pairs of the calibration prefer the Tier-2 value computed in the anchor's own cell
   (the anchor-cell table `data/processed/full/anchor_cells/`, built with `landscape build
   --cnt-length`) over the cross-cell match, after the three-cell Stone-Wales tube anchor showed a

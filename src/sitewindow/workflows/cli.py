@@ -113,6 +113,21 @@ def fetch_isodb(
     typer.echo(json.dumps({"commit": commit, "output": str(out), **res.notes}, indent=2))
 
 
+@app.command("theory-molecular-scale")
+def theory_molecular_scale(
+    out: Path = typer.Option(None, help="Output directory (default: $SITEWINDOW_DATA/processed/full)"),
+    verbose: bool = typer.Option(False, "--verbose", "-v"),
+) -> None:
+    """Per-area isotherms of the basal surface against the corpus materials with a BET area, and the
+    selection of the entropy model and the monolayer areal density (manual C1)."""
+    from sitewindow.theory.molecular_scale import run_molecular_scale
+
+    _configure_logging(verbose)
+    out = out or _data_root() / "processed" / "full"
+    report = run_molecular_scale(out)
+    typer.echo(json.dumps(report["selection"], indent=1, default=float))
+
+
 @app.command("theory-tables")
 def theory_tables(
     out: Path = typer.Option(None, help="Output directory (default: $SITEWINDOW_DATA/processed)"),

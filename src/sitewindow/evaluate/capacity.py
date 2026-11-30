@@ -30,6 +30,8 @@ import yaml
 from sitewindow.constants import K_B_EV, M_C_AMU, M_H_AMU, N_A
 from sitewindow.defects.rates import amorphization_x_max
 from sitewindow.evaluate.sites import ClassLandscape
+from sitewindow.kinetics import coverage as cov
+from sitewindow.kinetics.pathways import cluster_edge_network, graphane_network
 from sitewindow.kinetics.workflow import (
     PriorSettings,
     RunSettings,
@@ -98,15 +100,64 @@ class ReleaseSampler:
         n = settings.n_samples
         self.tier_offsets = {t: self.rng.normal(0.0, sd, n) for t, sd in self.prior.tier_systematics.items()}
         nets = [cl.network for cl in landscapes.values() if cl.network is not None]
+        self._graphane = graphane_network()
+        self._cluster_edge = cluster_edge_network()
+        nets = [*nets, self._graphane, self._cluster_edge]
         self.estimates, _ = build_estimates(nets) if nets else ({}, [])
-        self._cache: dict[tuple[str, float, float], np.ndarray] = {}
+        self._cache: dict[tuple[str, float, float, float], np.ndarray] = {}
         self._prior_barrier = self.rng.uniform(0.0, 1.0, n)
         self._prior_lognu = self.rng.normal(0.0, 1.0, n)
+        self._x_nuc = cov.nucleation_density_draws(self.rng, n)
+        self._bracket_u = self.rng.uniform(0.0, 1.0, n)
+        self.coverage_regime_classes = ("basal", "cnt_armchair", "cnt_zigzag")
 
-    def release_fraction(self, cl: ClassLandscape, T_r: float, tau: float) -> np.ndarray:
-        key = (cl.name, float(T_r), float(tau))
+    def _network_release(self, net, T_r: float, tau: float, seed_key: str) -> np.ndarray | None:
+        usable, _ = usable_network(net, self.estimates)
+        if not usable.steps:
+            return None
+        run = RunSettings(n_samples=self.settings.n_samples, seed=self.settings.seed, tau_r_s=tau, T_r_K=T_r)
+        d = propagate_network(usable, self.estimates, self.tier_offsets, np.random.default_rng(self.settings.seed + hash(seed_key) % 10000), self.prior, run, want_ramp=False, want_t90=False)
+        return np.clip(d.release_fraction, 0.0, 1.0)
+
+    def saturation_release(self, T_r: float, tau: float) -> tuple[np.ndarray, np.ndarray, str]:
+        """Release of the hydrogen inside graphane-like domains and at their edges at (T_r, tau);
+        the edge channel is the computed cluster-edge network when its barriers exist and the
+        bracket between the lowest dimer recombination barrier and the graphane pair otherwise."""
+        key = ("__saturation__", float(T_r), float(tau), 0.0)
+        if key in self._cache:
+            return self._cache[key]  # type: ignore[return-value]
+        n = self.settings.n_samples
+        f_g = self._network_release(self._graphane, T_r, tau, f"graphane{T_r}{tau}")
+        if f_g is None:
+            f_g = np.zeros(n)
+        f_e = self._network_release(self._cluster_edge, T_r, tau, f"edge{T_r}{tau}")
+        source = "computed"
+        if f_e is None:
+            source = "bracket"
+            dimers = [k for k in ("basal/para_recomb", "basal/ortho_recomb", "basal/meta_recomb") if k in self.estimates]
+            e_g = self.estimates.get("basal/graphane_pair_recomb")
+            lo = min(self.estimates[k].value_eV for k in dimers) if dimers else 1.3
+            hi = e_g.value_eV if e_g is not None else 2.6
+            E = min(lo, hi) + abs(hi - lo) * self._bracket_u + (self.tier_offsets.get(e_g.tier, np.zeros(n)) if e_g is not None else 0.0)
+            f_e = cov.first_order_release(E, 13.0 + self.prior.nu_log10_sd * self._prior_lognu, T_r, tau)
+        out = (np.asarray(f_g), np.asarray(f_e), source)
+        self._cache[key] = out  # type: ignore[assignment]
+        return out
+
+    def release_fraction(self, cl: ClassLandscape, T_r: float, tau: float, theta: float = 0.0) -> np.ndarray:
+        """Release fraction of the class at coverage ``theta`` (hydrogen per carbon): the class's
+        own network for the dilute regime and, for the sheet and the tubes, the saturation
+        pathways (graphane pair and cluster edge) weighted by the coverage model."""
+        key = (cl.name, float(T_r), float(tau), float(theta))
         if key in self._cache:
             return self._cache[key]
+        base = cl.name.split("_d")[0] if cl.name.startswith("cnt_") else cl.name
+        if theta > 0.0 and base in self.coverage_regime_classes and cl.network is not None:
+            f_dil = self.release_fraction(cl, T_r, tau, 0.0)
+            f_g, f_e, _ = self.saturation_release(T_r, tau)
+            f = np.clip(cov.combine_release(theta, f_dil, f_e, f_g, self._x_nuc), 0.0, 1.0)
+            self._cache[key] = f
+            return f
         n = self.settings.n_samples
         if cl.network is not None:
             usable, _ = usable_network(cl.network, self.estimates)
@@ -228,7 +279,7 @@ def evaluate_classes(
         eps = np.column_stack([rng.normal(s.eps_mean_eV, s.eps_sd_eV, n) for s in cl.sites])
         grid = {"x1": 1.0} if cl.whole_material else {**{f"x{k}": float(v) for k, v in enumerate(np.linspace(0.0, max(x_am.values()), settings.x_grid_points))}, **x_am}
         for w in windows:
-            rel = sampler.release_fraction(cl, w.T_r, w.tau_r)
+            rel = sampler.release_fraction(cl, w.T_r, w.tau_r, theta=1.0 if w.charging_mode == "atomic_H_source" else 0.0)
             for gname, x_c in grid.items():
                 d = class_capacity(cl, w, x_c, eps, rel, bound_atomic)
                 thr = settings.threshold_wt_percent

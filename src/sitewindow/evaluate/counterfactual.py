@@ -34,6 +34,7 @@ from sitewindow.theory.deliverable import (
     monolayer_capacity_mol_per_kg,
 )
 from sitewindow.theory.entropy import DEFAULT_MODEL_SET, ConstantEntropy
+from sitewindow.theory.selection import selected_entropy
 from sitewindow.theory.window import W1, W2, W3, OperatingWindow
 
 BARRIER_REDUCTIONS_EV = (0.2, 0.5, 1.0)
@@ -64,6 +65,12 @@ def barrier_counterfactual(landscapes: dict[str, ClassLandscape], release_sample
 
 
 def _central_barrier(cl: ClassLandscape, barriers: dict[str, Any]) -> float | None:
+    """The class's central release barrier under W4: for the sheet and the tubes the saturation
+    pathway (graphane pair) since the atomic source saturates the sites, else the lowest
+    H2-releasing step of the network, else the midpoint of the prior."""
+    base = cl.name.split("_d")[0] if cl.name.startswith("cnt_") else cl.name
+    if base in ("basal", "cnt_armchair", "cnt_zigzag") and "basal/graphane_pair_recomb" in barriers:
+        return float(barriers["basal/graphane_pair_recomb"]["value_eV"])
     if cl.network is not None:
         keys = [s.barrier_key for s in cl.network.steps if s.h2_released > 0]
         vals = []
@@ -98,13 +105,17 @@ def negative_controls() -> dict[str, Any]:
     sites = physisorption_sites()
     n_total = basal_sites_per_C()
     best = strongest_physisorption_by_class(sites, W1.T_r)
-    pristine = {pset: capacity_two_site(0.5 * (s.eps_at(W1.T_c) + s.eps_at(W1.T_r)), 0.0, 0.0, W1, ConstantEntropy(), n_total) for pset, s in best["basal"].items()}
-    b = bound_wt_percent(W1, "molecular", ConstantEntropy())
+    model = selected_entropy()
+    pristine = {pset: capacity_two_site(0.5 * (s.eps_at(W1.T_c) + s.eps_at(W1.T_r)), 0.0, 0.0, W1, model, n_total) for pset, s in best["basal"].items()}
+    pristine_minus_8R = {pset: capacity_two_site(0.5 * (s.eps_at(W1.T_c) + s.eps_at(W1.T_r)), 0.0, 0.0, W1, ConstantEntropy(), n_total) for pset, s in best["basal"].items()}
+    b = bound_wt_percent(W1, "molecular", model)
     n_sites = monolayer_capacity_mol_per_kg() / 1000.0 * M_C_AMU
     t = SiteTable(np.array([b["eps_D_eV"]]), np.array([np.nan]), np.array([1e13]), np.array([1]), np.array([n_sites]), np.array([1.0]), np.array([0.0]), np.array([0]))
-    d_star = float(deliverable(t, W1, ConstantEntropy()).D_wt_percent)
+    d_star = float(deliverable(t, W1, model).D_wt_percent)
     return {
         "pristine_graphene_W1_wt_percent": pristine,
+        "pristine_graphene_W1_wt_percent_constant_minus_8R": pristine_minus_8R,
+        "entropy_model": model.name,
         "pristine_graphene_near_zero": bool(max(pristine.values()) < NEAR_ZERO_WT),
         "homogeneous_optimum_W1_wt_percent": d_star,
         "D_max_W1_wt_percent": b["D_max_wt_percent"],

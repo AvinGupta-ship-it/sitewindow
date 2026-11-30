@@ -36,6 +36,7 @@ import numpy as np
 import pandas as pd
 
 from sitewindow import __version__
+from sitewindow.kinetics import coverage as cov
 from sitewindow.kinetics.admissibility import classify_release
 from sitewindow.kinetics.barrier_sources import (
     BARRIER_ROOTS,
@@ -50,6 +51,7 @@ from sitewindow.kinetics.pathways import (
     MONOMER_DESORPTION_KEY,
     Network,
     basal_network,
+    cluster_edge_network,
     graphane_network,
     physisorption_network,
     tube_network,
@@ -217,7 +219,7 @@ def standard_networks(
 ) -> list[Network]:
     nets = [basal_network(settings.ortho_fraction)]
     nets += [tube_network(d) for d in settings.tube_diameters_nm]
-    nets += [vacancy_network(), graphane_network()]
+    nets += [vacancy_network(), graphane_network(), cluster_edge_network()]
     nets += [physisorption_network(cls, site_id) for cls, site_id, _, _ in physisorption]
     return nets
 
@@ -366,6 +368,89 @@ def median_ramp(
 # --------------------------------------------------------------------------- the run
 
 
+def saturated_regime(
+    networks: Sequence[Network],
+    estimates: Mapping[str, BarrierEstimate],
+    tier_offsets: Mapping[str, np.ndarray],
+    rng: np.random.Generator,
+    prior: PriorSettings,
+    settings: RunSettings,
+    results: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Release of the saturated basal plane (coverage one hydrogen per carbon, the W4 charging
+    state) through the graphane pair and the cluster-edge pathways of ``kinetics.coverage``:
+    release fraction at the window condition, T90, admissibility and the edge fraction, with the
+    dilute dimer regime referenced for comparison. The cluster-edge barrier is the computed
+    pathway when its record exists and otherwise the bracket between the lowest dimer
+    recombination barrier and the graphane pair barrier (flagged)."""
+    by_name = {n.name: n for n in networks}
+    gra, basal = by_name.get("graphane"), by_name.get("basal")
+    if gra is None or basal is None or "basal" not in results or "graphane" not in results:
+        return None
+    usable_g, _ = usable_network(gra, estimates)
+    if not usable_g.steps:
+        return None
+    n = settings.n_samples
+    key_g = _network_key(gra, "basal/graphane_pair_recomb")
+    e_g = estimates[key_g]
+    off_g = tier_offsets.get(e_g.tier, np.zeros(n))
+    E_g = e_g.value_eV + e_g.offset_applied_eV * 0.0 + off_g + rng.normal(0.0, e_g.sigma_independent_eV, n)
+    lognu_g = rng.normal(np.log10(prior.nu_median_s), prior.nu_log10_sd, n)
+    f_g = cov.first_order_release(E_g, lognu_g, settings.T_r_K, settings.tau_r_s)
+    edge = by_name.get("cluster_edge")
+    usable_e, _ = usable_network(edge, estimates) if edge is not None else (None, [])
+    dimer_keys = [k for k in ("basal/para_recomb", "basal/ortho_recomb", "basal/meta_recomb") if k in estimates]
+    E_dimer_min = min(estimates[k].value_eV for k in dimer_keys) if dimer_keys else float("nan")
+    if usable_e is not None and usable_e.steps:
+        keys_e = [_network_key(edge, st.barrier_key) for st in usable_e.steps]
+        draws_e = []
+        for k in keys_e:
+            e = estimates[k]
+            draws_e.append(e.value_eV + tier_offsets.get(e.tier, np.zeros(n)) + rng.normal(0.0, e.sigma_independent_eV, n))
+        E_e = np.min(np.column_stack(draws_e), axis=1)
+        edge_source = {"kind": "computed", "pathways": keys_e, "tiers": sorted({estimates[k].tier for k in keys_e})}
+        flags_e = sorted({f for k in keys_e for f in estimates[k].flags})
+    else:
+        E_e = cov.bracket_barrier_draws(E_dimer_min, e_g.value_eV, rng, n) + off_g
+        edge_source = {"kind": "bracket", "lower_eV": E_dimer_min, "upper_eV": e_g.value_eV, "pathways_queued": ["basal/cluster_para_recomb", "basal/cluster_ortho_recomb"]}
+        flags_e = ["cluster_edge_barrier_bracket"]
+    lognu_e = rng.normal(np.log10(prior.nu_median_s), prior.nu_log10_sd, n)
+    f_e = cov.first_order_release(E_e, lognu_e, settings.T_r_K, settings.tau_r_s)
+    x_nuc = cov.nucleation_density_draws(rng, n)
+    f_edge = cov.edge_fraction(cov.domain_size(1.0, x_nuc))
+    f_sat = cov.combine_release(1.0, np.zeros(n), f_e, f_g, x_nuc)
+    T90 = cov.saturated_release_temperature(f_edge, E_e, lognu_e, E_g, lognu_g, settings.tau_r_s)
+    status, p_ok = classify_release(f_sat, settings.eta_r)
+    dilute = results["basal"]["isotopes"].get("H", {})
+    draws = pd.DataFrame({
+        "sample": np.arange(n), "network": "basal_saturated", "isotope": "H", "T90_K": T90, "release_fraction": f_sat,
+        "T99_ramp_K": np.nan, "n_peaks": 0, "peak1_K": np.nan, "peak2_K": np.nan,
+    })
+    return {
+        "basal": {
+            "coverage_model": "kinetics.coverage: w_iso = (1 - theta)^4; domains of theta / x_nuc atoms with edge fraction 3.1 / sqrt(N); x_nuc log-uniform over the registered prior for the pristine sheet",
+            "nucleation_density_prior_per_C": list(cov.NUCLEATION_DENSITY_PRIOR),
+            "dilute": {"network": "basal", "release_fraction_at_window": dilute.get("release_fraction_at_window"), "T90_K": dilute.get("T90_K"), "admissibility": dilute.get("admissibility")},
+            "saturated": {
+                "theta": 1.0,
+                "edge_fraction": _q(f_edge),
+                "graphane_release_at_window": _q(f_g),
+                "cluster_edge_release_at_window": _q(f_e),
+                "cluster_edge_barrier_eV": _q(E_e),
+                "cluster_edge_barrier_source": edge_source,
+                "release_fraction_at_window": _q(f_sat),
+                "p_release_ge_eta": p_ok,
+                "p_release_above_half": float(np.mean(f_sat > 0.5)),
+                "T90_K": _q(T90),
+                "admissibility": status,
+                "flags": sorted(set(flags_e) | set(e_g.flags)),
+            },
+            "window": {"T_r_K": settings.T_r_K, "tau_r_s": settings.tau_r_s, "eta_r": settings.eta_r},
+        },
+        "draws": draws,
+    }
+
+
 def run_kinetics(
     out_dir: Path | str = Path("data/processed/full"),
     settings: RunSettings | None = None,
@@ -498,6 +583,9 @@ def run_kinetics(
             "T90_q50_K": {k: float(np.nanmedian(v)) for k, v in t90s.items()},
             "note": "one prefactor draw per elementary step shared across diameters; the registered propagation draws prefactors per network",
         }
+    coverage_regimes = saturated_regime(networks, estimates, tier_offsets, rng, prior, settings, results)
+    if coverage_regimes is not None:
+        draw_rows.append(coverage_regimes.pop("draws"))
     draws = pd.concat(draw_rows, ignore_index=True) if draw_rows else pd.DataFrame()
     release_rows = []
     for name, r in results.items():
@@ -525,6 +613,7 @@ def run_kinetics(
         "n_barrier_records": len(records),
         "omitted_steps": omitted,
         "networks": results,
+        "coverage_regimes": coverage_regimes,
         "sensitivity": sensitivity,
         "tpd_basal": tpd,
         "wall_s": time.perf_counter() - t_start,

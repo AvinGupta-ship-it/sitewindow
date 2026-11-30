@@ -14,7 +14,8 @@ from numpy.typing import NDArray
 
 from sitewindow.constants import GRAPHENE_SSA_M2_G, M_C_AMU, M_H2_AMU, M_H_AMU, N_A
 from sitewindow.kinetics.admissibility import release_admissible
-from sitewindow.theory.entropy import ConstantEntropy, EntropyModel
+from sitewindow.theory.entropy import EntropyModel
+from sitewindow.theory.selection import selected_areal_density, selected_entropy
 from sitewindow.theory.window import OperatingWindow, occupancy, optimum_energy
 
 
@@ -106,7 +107,7 @@ def deliverable(
     occupancy is taken as 1 (saturation by the atomic source) and the released occupancy as the
     kinetic residual; otherwise the dissociative Langmuir equilibrium is used on both sides.
     """
-    entropy = entropy or ConstantEntropy()
+    entropy = entropy or selected_entropy()
     mol = table.channel == 0
     atm = ~mol
     th_c = np.zeros_like(table.eps_eV)
@@ -190,15 +191,18 @@ def window_efficiency(
     window: OperatingWindow, entropy: EntropyModel | None = None
 ) -> tuple[float, float]:
     """eta(W) = sup over eps of the molecular swing, and the optimizing eps* (DERIVATIONS 5.4)."""
-    entropy = entropy or ConstantEntropy()
+    entropy = entropy or selected_entropy()
     eps_star, eta = optimum_energy(window, entropy)
     return eta, eps_star
 
 
 def monolayer_capacity_mol_per_kg(
-    areal_density_nm2: float = 10.0, ssa_m2_g: float = GRAPHENE_SSA_M2_G
+    areal_density_nm2: float | None = None, ssa_m2_g: float = GRAPHENE_SSA_M2_G
 ) -> float:
-    """Monolayer H2 capacity (mol kg^-1) for a given areal density and specific surface area."""
+    """Monolayer H2 capacity (mol kg^-1) for a given areal density (default: the C1 selection of
+    ``data/registry/molecular_channel.yaml``, else 10 nm^-2) and specific surface area."""
+    if areal_density_nm2 is None:
+        areal_density_nm2 = selected_areal_density()
     molecules_per_g = areal_density_nm2 * 1.0e18 * ssa_m2_g
     return molecules_per_g / N_A * 1000.0
 
@@ -208,7 +212,7 @@ def bound_wt_percent(
     channel: str,
     entropy: EntropyModel | None = None,
     *,
-    areal_density_nm2: float = 10.0,
+    areal_density_nm2: float | None = None,
     ssa_m2_g: float = GRAPHENE_SSA_M2_G,
     release_fraction: float = 1.0,
 ) -> dict[str, float]:
@@ -221,7 +225,7 @@ def bound_wt_percent(
     Atomic: N_max = 1 H per C (graphane) and eta given by the kinetic release fraction
     ``release_fraction`` (thermodynamic swing is ~1 for saturated charging).
     """
-    entropy = entropy or ConstantEntropy()
+    entropy = entropy or selected_entropy()
     if channel == "molecular":
         from scipy.optimize import minimize_scalar
 
@@ -273,7 +277,7 @@ def random_landscape_bound_check(
     entropy: EntropyModel | None = None,
 ) -> bool:
     """Randomized verification that no molecular landscape exceeds the bound (acceptance A4)."""
-    entropy = entropy or ConstantEntropy()
+    entropy = entropy or selected_entropy()
     bound = bound_wt_percent(window, "molecular", entropy)
     n_sites_max = monolayer_capacity_mol_per_kg() / 1000.0 * M_C_AMU  # sites per C equivalent
     for _ in range(n_trials):

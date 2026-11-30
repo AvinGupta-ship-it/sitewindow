@@ -52,12 +52,23 @@ def run_B8(reg: dict) -> dict:
     }
 
 
+def _b9_checks(r: dict, onset: float, ref: dict, thr: dict) -> dict:
+    return {
+        "onset": abs(onset - float(ref["onset_keV"])) < thr["onset_keV"],
+        "100keV_within_factor": 1 / thr["factor_100keV"] < r["sigma_100keV_barn"] / float(ref["sigma_100keV_barn"]) < thr["factor_100keV"],
+        "80keV_within_decade": 0.1 < r["sigma_80keV_barn"] / float(ref["sigma_80keV_barn"]) < 10.0,
+        "13C_below_12C": bool(r["13C_below_12C"]),
+    }
+
+
 def run_B9_endpoints(reg: dict) -> dict:
-    """Benchmark B9: the registered smearing formulation (DERIVATIONS 6.2 as first written) is
-    the prediction that passes or fails; every alternative formulation of the thermal-smearing
-    kinematics is evaluated beside it without a fitted parameter and the comparison recorded
-    (which reproduces the 80 keV tail, the 100 keV value and the isotope ordering)."""
+    """Benchmark B9 under DERIVATIONS 6.2 as corrected to the source's variance convention
+    (the Gaussian of the beam-direction velocity carries half of the full Debye mean-square
+    velocity): that formulation decides; every alternative is evaluated beside it without a
+    fitted parameter, and the form first written in 6.2 (per-component variance), whose failure
+    of the 80 keV criterion exposed the derivation error, is kept on record (``run_B9_first``)."""
     from sitewindow.defects.thermal import (
+        FIRST_FORMULATION,
         REGISTERED_FORMULATION,
         compare_formulations,
     )
@@ -67,13 +78,10 @@ def run_B9_endpoints(reg: dict) -> dict:
     cmp_ = compare_formulations(reference={"sigma_80keV_barn": float(ref["sigma_80keV_barn"]), "sigma_100keV_barn": float(ref["sigma_100keV_barn"]), "onset_keV": float(ref["onset_keV"])})
     onset = float(cmp_["static_onset_keV"])
     regd = cmp_["formulations"][REGISTERED_FORMULATION]
+    first = cmp_["formulations"][FIRST_FORMULATION]
     s100, s80, s100_13 = regd["sigma_100keV_barn"], regd["sigma_80keV_barn"], regd["sigma_100keV_13C_barn"]
-    checks = {
-        "onset": abs(onset - float(ref["onset_keV"])) < thr["onset_keV"],
-        "100keV_within_factor": 1 / thr["factor_100keV"] < s100 / float(ref["sigma_100keV_barn"]) < thr["factor_100keV"],
-        "80keV_within_decade": 0.1 < s80 / float(ref["sigma_80keV_barn"]) < 10.0,
-        "13C_below_12C": bool(regd["13C_below_12C"]),
-    }
+    checks = _b9_checks(regd, onset, ref, thr)
+    first_checks = _b9_checks(first, onset, ref, thr)
     alt = {
         f: {k: r[k] for k in ("sigma_80keV_barn", "sigma_100keV_barn", "reproduces_80keV_tail", "reproduces_100keV", "13C_below_12C", "velocity_sd_m_s", "variance_convention", "kinematics")}
         for f, r in cmp_["formulations"].items()
@@ -84,6 +92,7 @@ def run_B9_endpoints(reg: dict) -> dict:
         "passed": bool(all(checks.values())),
         "predicted": {
             "formulation": REGISTERED_FORMULATION,
+            "derivation": "DERIVATIONS 6.2 corrected to the source's variance convention; the first form is kept on record as B9-first",
             "onset_keV": onset,
             "sigma_100keV_barn": s100,
             "sigma_80keV_barn": s80,
@@ -91,15 +100,43 @@ def run_B9_endpoints(reg: dict) -> dict:
             "alternative_formulations": alt,
             "formulations_reproducing_80keV_tail": reproducing,
             "adopted_for_populations": cmp_["adopted_formulation"],
+            "first_derivation": {"formulation": FIRST_FORMULATION, "sigma_80keV_barn": first["sigma_80keV_barn"], "sigma_100keV_barn": first["sigma_100keV_barn"], "checks": first_checks, "passed": bool(all(first_checks.values()))},
+            "digitized_points_criterion": "not evaluated; the digitized points of the source's figures are not extracted",
         },
         "reference": {"onset_keV": float(ref["onset_keV"]), "sigma_100keV_barn": float(ref["sigma_100keV_barn"]), "sigma_80keV_barn": float(ref["sigma_80keV_barn"])},
-        "metric": "endpoint ratios; onset; registered formulation decides, alternatives recorded",
+        "metric": "endpoint ratios; onset; the corrected derivation decides, alternatives and the first derivation recorded",
         "checks": checks,
         "summary": (
-            f"registered formulation ({REGISTERED_FORMULATION}): onset {onset:.1f} keV; sigma(100 keV)={s100:.3f} barn (ref ~{ref['sigma_100keV_barn']}); "
+            f"corrected derivation ({REGISTERED_FORMULATION}): onset {onset:.1f} keV; sigma(100 keV)={s100:.3f} barn (ref ~{ref['sigma_100keV_barn']}); "
             f"sigma(80 keV)={s80:.1e} barn (ref ~{ref['sigma_80keV_barn']:.0e}); checks={checks}; "
             + "; ".join(f"{f}: 80 keV {r['sigma_80keV_barn']:.1e}, 100 keV {r['sigma_100keV_barn']:.3f} barn" for f, r in alt.items() if f != REGISTERED_FORMULATION)
-            + f"; the 80 keV tail is reproduced by {', '.join(reproducing) if reproducing else 'no formulation'}"
+            + f"; the 80 keV tail is reproduced by {', '.join(reproducing) if reproducing else 'no formulation'}; digitized-point criterion not evaluated"
+        ),
+    }
+
+
+def run_B9_first(reg: dict) -> dict:
+    """The B9 outcome under the form first written in DERIVATIONS 6.2 (per-component Debye
+    variance), kept on record after the correction: it fails the 80 keV criterion by two orders
+    of magnitude while passing the onset, the 100 keV factor and the isotope ordering."""
+    from sitewindow.defects.thermal import FIRST_FORMULATION, compare_formulations
+
+    thr = reg["B9"]["thresholds"]
+    ref = reg["B9"]["reference"]
+    cmp_ = compare_formulations(reference={"sigma_80keV_barn": float(ref["sigma_80keV_barn"]), "sigma_100keV_barn": float(ref["sigma_100keV_barn"]), "onset_keV": float(ref["onset_keV"])})
+    onset = float(cmp_["static_onset_keV"])
+    first = cmp_["formulations"][FIRST_FORMULATION]
+    checks = _b9_checks(first, onset, ref, thr)
+    return {
+        "id": "B9-first",
+        "passed": bool(all(checks.values())),
+        "predicted": {"formulation": FIRST_FORMULATION, "onset_keV": onset, "sigma_100keV_barn": first["sigma_100keV_barn"], "sigma_80keV_barn": first["sigma_80keV_barn"], "status": "superseded derivation, kept on record"},
+        "reference": {"onset_keV": float(ref["onset_keV"]), "sigma_100keV_barn": float(ref["sigma_100keV_barn"]), "sigma_80keV_barn": float(ref["sigma_80keV_barn"])},
+        "metric": "endpoint ratios; onset; the first derivation of 6.2, superseded",
+        "checks": checks,
+        "summary": (
+            f"first derivation of 6.2 ({FIRST_FORMULATION}, per-component variance; superseded, kept on record): sigma(80 keV)={first['sigma_80keV_barn']:.1e} barn (ref ~{ref['sigma_80keV_barn']:.0e}), "
+            f"sigma(100 keV)={first['sigma_100keV_barn']:.3f} barn; checks={checks}"
         ),
     }
 
@@ -1048,6 +1085,7 @@ def run_all(tier: str = "verify") -> dict:
     results = [
         run_B8(reg),
         run_B9_endpoints(reg),
+        run_B9_first(reg),
         run_B10(reg),
         run_B1_T2(reg, tier),
         run_B1_T3(reg, tier),
@@ -1071,6 +1109,7 @@ __all__ = [
     "run_all",
     "run_B8",
     "run_B9_endpoints",
+    "run_B9_first",
     "run_B10",
     "run_B1_T2",
     "run_B1_T3",

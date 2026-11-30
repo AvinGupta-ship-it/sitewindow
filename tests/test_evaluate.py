@@ -77,7 +77,9 @@ def test_release_sampler_prior_and_evaluation_table():
 
 def test_heterogeneity_capacity_and_threshold_direction():
     n_total = het.basal_sites_per_C()
-    assert 0.4 < n_total < 0.7
+    from sitewindow.theory.selection import selected_areal_density
+
+    assert 0.2 < n_total < 0.7 and n_total == pytest.approx(selected_areal_density() * 2630.0e18 / 6.02214076e23 * 12.011, rel=1e-3)  # sites per C at the selected areal density on both faces
     from sitewindow.theory.entropy import ConstantEntropy
 
     eps1 = -0.04
@@ -154,4 +156,4 @@ def test_workflow_runs_end_to_end(tmp_path):
     assert "W1" in report["best_class_by_window"] and "W4_473" in report["best_class_by_window"]
     assert all(h["status"] for h in report["hypotheses"].values())
     assert (tmp_path / "theory_window_tables.parquet").exists() and (tmp_path / "regime_diagram.parquet").exists()
-    assert (tmp_path / "pareto.parquet").exists() and report["pareto_frontier_points"]["stability_margin"] >= 1
+    assert (tmp_path / "pareto.parquet").exists() and all(v >= 1 for v in report["pareto_frontier_points"].values())

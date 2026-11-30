@@ -24,6 +24,23 @@
   "W4_473",
   "W4_573"
  ],
+ "molecular_channel_selection": {
+  "entropy_model": "harmonic_oscillator",
+  "areal_density_nm2": 6.372,
+  "areal_density_set": "LJ:steele_buch_b3",
+  "areal_density_range_nm2": [
+   6.372,
+   13.478
+  ],
+  "commensurate_monolayer_nm2": 6.361,
+  "layer_thickness_nm": 0.3,
+  "evidence": "data/processed/full/molecular_scale.json (manual C1, Execution and decisions)",
+  "materials": [
+   "SWNTs-Pr",
+   "SWNTs-700",
+   "Carbon"
+  ]
+ },
  "n_classes": 29,
  "classes": {
   "basal": {
@@ -44,8 +61,10 @@
    ],
    "network": "basal",
    "barrier_flags": [
+    "cluster_edge_barrier_bracket",
     "composite_binding_plus_sticking",
     "path_maximum_not_a_saddle",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -287,6 +306,9 @@
    ],
    "network": "cnt_armchair_d1.36",
    "barrier_flags": [
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -321,6 +343,9 @@
    "network": "cnt_armchair_d1.36",
    "barrier_flags": [
     "barrier_of_d1.36nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -355,6 +380,9 @@
    "network": "cnt_armchair_d1.36",
    "barrier_flags": [
     "barrier_of_d1.36nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -389,6 +417,9 @@
    "network": "cnt_armchair_d1.36",
    "barrier_flags": [
     "barrier_of_d1.36nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -423,6 +454,9 @@
    "network": "cnt_armchair_d0.68",
    "barrier_flags": [
     "barrier_of_d0.68nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -457,6 +491,9 @@
    "network": "cnt_armchair_d0.68",
    "barrier_flags": [
     "barrier_of_d0.68nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -491,6 +528,9 @@
    "network": "cnt_armchair_d0.68",
    "barrier_flags": [
     "barrier_of_d0.68nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -525,6 +565,9 @@
    "network": "cnt_armchair_d1.36",
    "barrier_flags": [
     "barrier_of_d1.36nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -560,6 +603,9 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d0.68nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -595,6 +641,9 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d0.68nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -630,6 +679,9 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d1.36nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -664,6 +716,9 @@
    "network": "cnt_armchair_d1.36",
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -699,6 +754,9 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d1.36nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -734,6 +792,9 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d1.36nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -769,6 +830,9 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d1.36nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -804,6 +868,9 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d0.68nm_tube",
+    "cluster_edge_barrier_bracket",
+    "saturation_pathways_graphane_pair_and_cluster_edge",
+    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
@@ -1004,8 +1071,8 @@
    "P_r_bar": 5.0
   },
   "models": [
-   "constant",
    "harmonic_oscillator",
+   "constant",
    "two_d_gas"
   ],
   "standard_windows": [
@@ -1016,12 +1083,12 @@
     "T_r_K": 298.15,
     "P_r_bar": 1.5,
     "pressure_ratio": 20.0,
-    "entropy_model": "constant",
-    "eta": 0.6345120047368816,
-    "eps_star_kJ_mol": -15.113380422406799,
-    "eps_D_kJ_mol": -15.008797699456917,
-    "D_max_molecular_wt_percent": 5.212516152689272,
-    "eps_c_kJ_mol": -24.42675973543926,
+    "entropy_model": "harmonic_oscillator",
+    "eta": 0.6345120047368848,
+    "eps_star_kJ_mol": -14.91431704106303,
+    "eps_D_kJ_mol": -14.846665118041686,
+    "D_max_molecular_wt_percent": 3.403805840881491,
+    "eps_c_kJ_mol": -24.02863343612445,
     "eps1_kJ_mol": -5.8
    },
    {
@@ -1031,12 +1098,12 @@
     "T_r_K": 298.15,
     "P_r_bar": 1.5,
     "pressure_ratio": 20.0,
-    "entropy_model": "harmonic_oscillator",
-    "eta": 0.6345120047368848,
-    "eps_star_kJ_mol": -14.91431704106303,
-    "eps_D_kJ_mol": -14.80973456712563,
-    "D_max_molecular_wt_percent": 5.212516152689271,
-    "eps_c_kJ_mol": -24.02863343612445,
+    "entropy_model": "constant",
+    "eta": 0.6345120047368816,
+    "eps_star_kJ_mol": -15.113380422406799,
+    "eps_D_kJ_mol": -15.0457282347193,
+    "D_max_molecular_wt_percent": 3.403805840881491,
+    "eps_c_kJ_mol": -24.42675973543926,
     "eps1_kJ_mol": -5.8
    },
    {
@@ -1049,24 +1116,9 @@
     "entropy_model": "two_d_gas",
     "eta": 0.6345120047368585,
     "eps_star_kJ_mol": -17.994549527021057,
-    "eps_D_kJ_mol": -17.889968689669452,
-    "D_max_molecular_wt_percent": 5.212516152689271,
+    "eps_D_kJ_mol": -17.926899228146695,
+    "D_max_molecular_wt_percent": 3.403805840881491,
     "eps_c_kJ_mol": -30.189101745119867,
-    "eps1_kJ_mol": -5.8
-   },
-   {
-    "window": "W1",
-    "T_c_K": 298.15,
-    "P_c_bar": 100.0,
-    "T_r_K": 298.15,
-    "P_r_bar": 5.0,
-    "pressure_ratio": 20.0,
-    "entropy_model": "constant",
-    "eta": 0.6432068342584669,
-    "eps_star_kJ_mol": -12.055945146956855,
-    "eps_D_kJ_mol": -11.951362600453438,
-    "D_max_molecular_wt_percent": 5.2820323341056765,
-    "eps_c_kJ_mol": -18.311889560033187,
     "eps1_kJ_mol": -5.8
    },
    {
@@ -1079,9 +1131,24 @@
     "entropy_model": "harmonic_oscillator",
     "eta": 0.6432068342584663,
     "eps_star_kJ_mol": -11.856882059742748,
-    "eps_D_kJ_mol": -11.752299458454681,
-    "D_max_molecular_wt_percent": 5.2820323341056765,
+    "eps_D_kJ_mol": -11.789230003698636,
+    "D_max_molecular_wt_percent": 3.4496372715471817,
     "eps_c_kJ_mol": -17.91376326115654,
+    "eps1_kJ_mol": -5.8
+   },
+   {
+    "window": "W1",
+    "T_c_K": 298.15,
+    "P_c_bar": 100.0,
+    "T_r_K": 298.15,
+    "P_r_bar": 5.0,
+    "pressure_ratio": 20.0,
+    "entropy_model": "constant",
+    "eta": 0.6432068342584669,
+    "eps_star_kJ_mol": -12.055945146956855,
+    "eps_D_kJ_mol": -11.988293128918793,
+    "D_max_molecular_wt_percent": 3.4496372715471817,
+    "eps_c_kJ_mol": -18.311889560033187,
     "eps1_kJ_mol": -5.8
    },
    {
@@ -1094,24 +1161,9 @@
     "entropy_model": "two_d_gas",
     "eta": 0.6432068342584676,
     "eps_star_kJ_mol": -14.937116095394083,
-    "eps_D_kJ_mol": -14.832533577196473,
-    "D_max_molecular_wt_percent": 5.2820323341056765,
+    "eps_D_kJ_mol": -14.869464124958192,
+    "D_max_molecular_wt_percent": 3.4496372715471817,
     "eps_c_kJ_mol": -24.07423157080096,
-    "eps1_kJ_mol": -5.8
-   },
-   {
-    "window": "W2",
-    "T_c_K": 233.15,
-    "P_c_bar": 100.0,
-    "T_r_K": 358.15,
-    "P_r_bar": 5.0,
-    "pressure_ratio": 20.0,
-    "entropy_model": "constant",
-    "eta": 0.8597486750634912,
-    "eps_star_kJ_mol": -11.99559255117896,
-    "eps_D_kJ_mol": -11.89736396013757,
-    "D_max_molecular_wt_percent": 6.987956108308787,
-    "eps_c_kJ_mol": -20.16252649242987,
     "eps1_kJ_mol": -5.8
    },
    {
@@ -1124,9 +1176,24 @@
     "entropy_model": "harmonic_oscillator",
     "eta": 0.8442340396445862,
     "eps_star_kJ_mol": -11.847931390881346,
-    "eps_D_kJ_mol": -11.749820213049881,
-    "D_max_molecular_wt_percent": 6.865177254959892,
+    "eps_D_kJ_mol": -11.784447285781358,
+    "D_max_molecular_wt_percent": 4.498951581583611,
     "eps_c_kJ_mol": -19.78536780258223,
+    "eps1_kJ_mol": -5.8
+   },
+   {
+    "window": "W2",
+    "T_c_K": 233.15,
+    "P_c_bar": 100.0,
+    "T_r_K": 358.15,
+    "P_r_bar": 5.0,
+    "pressure_ratio": 20.0,
+    "entropy_model": "constant",
+    "eta": 0.8597486750634912,
+    "eps_star_kJ_mol": -11.99559255117896,
+    "eps_D_kJ_mol": -11.932034408886993,
+    "D_max_molecular_wt_percent": 4.5801873506952875,
+    "eps_c_kJ_mol": -20.16252649242987,
     "eps1_kJ_mol": -5.8
    },
    {
@@ -1139,24 +1206,9 @@
     "entropy_model": "two_d_gas",
     "eta": 0.9170951117192055,
     "eps_star_kJ_mol": -14.578854643339316,
-    "eps_D_kJ_mol": -14.48023919330343,
-    "D_max_molecular_wt_percent": 7.440548670992972,
+    "eps_D_kJ_mol": -14.515053133475346,
+    "D_max_molecular_wt_percent": 4.8799292492570085,
     "eps_c_kJ_mol": -26.716580073030297,
-    "eps1_kJ_mol": -5.8
-   },
-   {
-    "window": "W3",
-    "T_c_K": 77.0,
-    "P_c_bar": 100.0,
-    "T_r_K": 77.0,
-    "P_r_bar": 5.0,
-    "pressure_ratio": 20.0,
-    "entropy_model": "constant",
-    "eta": 0.6214988272194534,
-    "eps_star_kJ_mol": -3.159886102831933,
-    "eps_D_kJ_mol": -3.1328770823866297,
-    "D_max_molecular_wt_percent": 5.108379576796187,
-    "eps_c_kJ_mol": NaN,
     "eps1_kJ_mol": -5.8
    },
    {
@@ -1169,8 +1221,23 @@
     "entropy_model": "harmonic_oscillator",
     "eta": 0.6214988272194741,
     "eps_star_kJ_mol": -3.401760229948546,
-    "eps_D_kJ_mol": -3.3747508964386768,
-    "D_max_molecular_wt_percent": 5.108379576796187,
+    "eps_D_kJ_mol": -3.3842885503887223,
+    "D_max_molecular_wt_percent": 3.335171434983912,
+    "eps_c_kJ_mol": NaN,
+    "eps1_kJ_mol": -5.8
+   },
+   {
+    "window": "W3",
+    "T_c_K": 77.0,
+    "P_c_bar": 100.0,
+    "T_r_K": 77.0,
+    "P_r_bar": 5.0,
+    "pressure_ratio": 20.0,
+    "entropy_model": "constant",
+    "eta": 0.6214988272194534,
+    "eps_star_kJ_mol": -3.159886102831933,
+    "eps_D_kJ_mol": -3.142414734110709,
+    "D_max_molecular_wt_percent": 3.335171434983912,
     "eps_c_kJ_mol": NaN,
     "eps1_kJ_mol": -5.8
    },
@@ -1184,19 +1251,19 @@
     "entropy_model": "two_d_gas",
     "eta": 0.6214988272194741,
     "eps_star_kJ_mol": -2.60390208661309,
-    "eps_D_kJ_mol": -2.5768927502986116,
-    "D_max_molecular_wt_percent": 5.108379576796187,
+    "eps_D_kJ_mol": -2.586430406028275,
+    "D_max_molecular_wt_percent": 3.335171434983912,
     "eps_c_kJ_mol": NaN,
     "eps1_kJ_mol": -5.8
    }
   ],
   "eta_range_by_model": {
-   "constant": [
-    0.17157287525378695,
-    0.8466057063497815
-   ],
    "harmonic_oscillator": [
     0.1715728752537909,
+    0.8466057063497815
+   ],
+   "constant": [
+    0.17157287525378695,
     0.8466057063497815
    ],
    "two_d_gas": [
@@ -1205,17 +1272,17 @@
    ]
   },
   "D_max_molecular_range_by_model": {
-   "constant": [
-    1.437028886886704,
-    6.893870214720008
-   ],
    "harmonic_oscillator": [
-    1.4370288868867038,
-    6.893870214720006
+    0.9320302677529615,
+    4.515623036155268
+   ],
+   "constant": [
+    0.9320302677529618,
+    4.515623036155267
    ],
    "two_d_gas": [
-    1.437028886886704,
-    6.893870214720006
+    0.9320302677529618,
+    4.515623036155267
    ]
   },
   "figure": "data/processed/full/evaluation/fig_window_maps.svg"
@@ -1223,31 +1290,38 @@
  "bounds_by_window": {
   "W1": {
    "atomic_ceiling_wt": 7.742283372149473,
-   "molecular_D_max_wt": 5.2820323341056765
+   "molecular_D_max_wt": 3.4496372715471817,
+   "molecular_D_max_wt_constant_minus_8R": 3.4496372715471817
   },
   "W2": {
    "atomic_ceiling_wt": 7.742283372149473,
-   "molecular_D_max_wt": 6.987956108308787
+   "molecular_D_max_wt": 4.498951581583611,
+   "molecular_D_max_wt_constant_minus_8R": 4.5801873506952875
   },
   "W3": {
    "atomic_ceiling_wt": 7.742283372149473,
-   "molecular_D_max_wt": 5.108379576796187
+   "molecular_D_max_wt": 3.335171434983912,
+   "molecular_D_max_wt_constant_minus_8R": 3.335171434983912
   },
   "W4_358": {
    "atomic_ceiling_wt": 7.742283372149473,
-   "molecular_D_max_wt": null
+   "molecular_D_max_wt": null,
+   "molecular_D_max_wt_constant_minus_8R": null
   },
   "W4_423": {
    "atomic_ceiling_wt": 7.742283372149473,
-   "molecular_D_max_wt": null
+   "molecular_D_max_wt": null,
+   "molecular_D_max_wt_constant_minus_8R": null
   },
   "W4_473": {
    "atomic_ceiling_wt": 7.742283372149473,
-   "molecular_D_max_wt": null
+   "molecular_D_max_wt": null,
+   "molecular_D_max_wt_constant_minus_8R": null
   },
   "W4_573": {
    "atomic_ceiling_wt": 7.742283372149473,
-   "molecular_D_max_wt": null
+   "molecular_D_max_wt": null,
+   "molecular_D_max_wt_constant_minus_8R": null
   }
  },
  "best_class_by_window": {
@@ -1257,7 +1331,7 @@
    "D_q95_wt": 0.0,
    "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;t2_uncalibrated;tier1_pending",
+   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
    "best_class_upper_bound": "stone_wales",
    "D_upper_q50_wt": 0.008266465163815538
   },
@@ -1267,7 +1341,7 @@
    "D_q95_wt": 0.0,
    "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;t2_uncalibrated;tier1_pending",
+   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
    "best_class_upper_bound": "stone_wales",
    "D_upper_q50_wt": 0.027425324480996154
   },
@@ -1277,93 +1351,90 @@
    "D_q95_wt": 0.0,
    "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;t2_uncalibrated;tier1_pending",
+   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
    "best_class_upper_bound": "stone_wales",
    "D_upper_q50_wt": 3.1080119945561824e-07
   },
   "W4_358": {
    "best_class": "basal",
    "D_q50_wt": 0.0,
-   "D_q95_wt": 7.58031321672682,
+   "D_q95_wt": 0.0,
    "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;t2_uncalibrated;tier1_pending",
-   "best_class_upper_bound": "basal",
-   "D_upper_q50_wt": 0.013464065293577248
+   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
+   "best_class_upper_bound": "stone_wales",
+   "D_upper_q50_wt": 3.4033665272304003e-12
   },
   "W4_423": {
    "best_class": "basal",
    "D_q50_wt": 0.0,
-   "D_q95_wt": 7.742283372149473,
+   "D_q95_wt": 0.0,
    "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;t2_uncalibrated;tier1_pending",
-   "best_class_upper_bound": "basal",
-   "D_upper_q50_wt": 3.422128145852885
+   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
+   "best_class_upper_bound": "stone_wales",
+   "D_upper_q50_wt": 5.617341951107281e-08
   },
   "W4_473": {
    "best_class": "basal",
-   "D_q50_wt": 7.315256559261233,
-   "D_q95_wt": 7.742283372149473,
+   "D_q50_wt": 0.0,
+   "D_q95_wt": 0.0,
    "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;t2_uncalibrated;tier1_pending",
-   "best_class_upper_bound": "basal",
-   "D_upper_q50_wt": 7.315256559261233
+   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
+   "best_class_upper_bound": "stone_wales",
+   "D_upper_q50_wt": 1.6322714285580127e-05
   },
   "W4_573": {
    "best_class": "basal",
-   "D_q50_wt": 7.742283372149473,
-   "D_q95_wt": 7.742283372149473,
-   "limiting_mechanism": "kinetic_release",
+   "D_q50_wt": 0.0,
+   "D_q95_wt": 0.0,
+   "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;t2_uncalibrated;tier1_pending",
-   "best_class_upper_bound": "basal",
-   "D_upper_q50_wt": 7.742283372149473
+   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
+   "best_class_upper_bound": "stone_wales",
+   "D_upper_q50_wt": 0.06672291071204281
   }
  },
- "pareto_frontier_points": {
-  "release_temperature": 2,
-  "stability_margin": 2
- },
+ "pareto_frontier_points": {},
  "heterogeneity": {
   "H3": {
    "W1": {
     "p_delta_D_below_half_wt_all_adjacent_classes": 1.0,
-    "max_delta_D_g6_q95": 0.2287348039464982,
+    "max_delta_D_g6_q95": 0.23140671172720978,
     "all_adjacent_sites_between_basal_and_eps_c": false,
     "surface_classes_D_q50": {
-     "pore_slit": 5.092053547094986,
-     "cnt_interior": 5.158284763697306,
-     "cnt_interstitial": 5.089477080228437,
-     "cnt_groove": 4.856935906983995
+     "pore_slit": 3.3189259417492805,
+     "cnt_interior": 3.363639127381551,
+     "cnt_interstitial": 3.3286270308110226,
+     "cnt_groove": 3.158917822931056
     }
    },
    "W2": {
     "p_delta_D_below_half_wt_all_adjacent_classes": 1.0,
-    "max_delta_D_g6_q95": 0.2964076856335045,
+    "max_delta_D_g6_q95": 0.30241162985966485,
     "all_adjacent_sites_between_basal_and_eps_c": false,
     "surface_classes_D_q50": {
-     "pore_slit": 6.8454218596327046,
-     "cnt_interior": 7.413204639782073,
-     "cnt_interstitial": 7.363099197824061,
-     "cnt_groove": 6.573637162472153
+     "pore_slit": 4.480912457765798,
+     "cnt_interior": 4.86051676311436,
+     "cnt_interstitial": 4.825414365235091,
+     "cnt_groove": 4.296575231380862
     }
    },
    "W3": {
     "p_delta_D_below_half_wt_all_adjacent_classes": 1.0,
-    "max_delta_D_g6_q95": 0.3715334224581608,
+    "max_delta_D_g6_q95": 0.3821029271274022,
     "all_adjacent_sites_between_basal_and_eps_c": false,
     "surface_classes_D_q50": {
-     "pore_slit": 0.2070354916438134,
-     "cnt_interior": 0.0028234948145336573,
-     "cnt_interstitial": 0.004384236210462738,
-     "cnt_groove": 0.29816711742394236
+     "pore_slit": 0.13590710832426123,
+     "cnt_interior": 0.001853541955046555,
+     "cnt_interstitial": 0.0028781222481532786,
+     "cnt_groove": 0.19572609835775936
     }
    }
   },
   "x_amorph": 0.008332719533607084,
-  "basal_sites_per_C": 0.5245334218989595
+  "basal_sites_per_C": 0.33423269643401693
  },
  "mixture_bound": {
   "n_conditions": 1512,
@@ -1391,7 +1462,7 @@
     "window": "W2",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0001,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0003,
     "both_zero": true,
     "pending": false
    },
@@ -1417,7 +1488,7 @@
     "window": "W4_358",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.001,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0009,
     "both_zero": true,
     "pending": false
    },
@@ -1430,7 +1501,7 @@
     "window": "W4_423",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0065,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0064,
     "both_zero": true,
     "pending": false
    },
@@ -1443,7 +1514,7 @@
     "window": "W4_473",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0186,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0183,
     "both_zero": true,
     "pending": false
    },
@@ -1456,7 +1527,7 @@
     "window": "W4_573",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0869,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0865,
     "both_zero": true,
     "pending": false
    },
@@ -1555,13 +1626,19 @@
  },
  "negative_controls": {
   "pristine_graphene_W1_wt_percent": {
-   "LJ:steele_buch": 1.1750849652569895,
-   "LJ:steele_buch_b3": 2.0412684543356896,
-   "LJ:steele_darkrim_levesque": 1.2298666565577883
+   "LJ:steele_buch": 0.8044405054547327,
+   "LJ:steele_buch_b3": 1.3882608560829806,
+   "LJ:steele_darkrim_levesque": 0.8415996639676481
   },
+  "pristine_graphene_W1_wt_percent_constant_minus_8R": {
+   "LJ:steele_buch": 0.7521558617030615,
+   "LJ:steele_buch_b3": 1.3110483873958518,
+   "LJ:steele_darkrim_levesque": 0.7873887857223166
+  },
+  "entropy_model": "harmonic_oscillator",
   "pristine_graphene_near_zero": false,
-  "homogeneous_optimum_W1_wt_percent": 5.282032334105676,
-  "D_max_W1_wt_percent": 5.2820323341056765,
+  "homogeneous_optimum_W1_wt_percent": 3.449637271547182,
+  "D_max_W1_wt_percent": 3.4496372715471817,
   "homogeneous_optimum_recovers_bound": true,
   "near_zero_threshold_wt_percent": 0.5
  },
@@ -1599,10 +1676,12 @@
    "preliminary": true,
    "depends_on": [
     "Tier-1 barrier scan pending",
-    "Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2)",
+    "Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue)",
     "barrier transferred from another diameter or class",
+    "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
     "no computed release pathway (barrier prior)",
-    "release barrier is a path maximum"
+    "release barrier is a path maximum",
+    "saturation pathways of the sheet applied to the tube"
    ]
   },
   "H5": {
@@ -1656,5 +1735,5 @@
    "stone_wales"
   ]
  },
- "wall_s": 2364.8770944999997
+ "wall_s": 2752.9033991670003
 }

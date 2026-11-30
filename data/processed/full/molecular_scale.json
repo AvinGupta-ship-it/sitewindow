@@ -1,0 +1,512 @@
+{
+ "layer_thickness_nm": 0.3,
+ "fit": {
+  "cryogenic_T_max_K": 100.0,
+  "min_pressure_bar": 1.0,
+  "room_T_min_K": 280.0
+ },
+ "materials": [
+  {
+   "name": "SWNTs-Pr",
+   "doi": "10.1021/La061149c",
+   "bet_area_m2_g": 801.0,
+   "area_source": "primary",
+   "series": [
+    {
+     "T_K": 77.0,
+     "n": 10,
+     "units": "wt%",
+     "P_max_bar": 46.3703,
+     "excess_max_nm2": 6.155811736753426
+    },
+    {
+     "T_K": 295.0,
+     "n": 5,
+     "units": "wt%",
+     "P_max_bar": 57.9133,
+     "excess_max_nm2": 0.6680674883855217
+    }
+   ]
+  },
+  {
+   "name": "SWNTs-700",
+   "doi": "10.1021/La061149c",
+   "bet_area_m2_g": 957.0,
+   "area_source": "primary",
+   "series": [
+    {
+     "T_K": 77.0,
+     "n": 8,
+     "units": "wt%",
+     "P_max_bar": 29.8971,
+     "excess_max_nm2": 6.274064400681404
+    },
+    {
+     "T_K": 295.0,
+     "n": 6,
+     "units": "wt%",
+     "P_max_bar": 48.505,
+     "excess_max_nm2": 0.7792227487012661
+    }
+   ]
+  },
+  {
+   "name": "Carbon",
+   "doi": "10.1016/j.micromeso.2008.09.029",
+   "bet_area_m2_g": 1500.0,
+   "area_source": "secondary",
+   "series": [
+    {
+     "T_K": 77.0,
+     "n": 11,
+     "units": "mmol/g",
+     "P_max_bar": 46.8302,
+     "excess_max_nm2": 5.312009921580801
+    },
+    {
+     "T_K": 77.0,
+     "n": 11,
+     "units": "mmol/g",
+     "P_max_bar": 0.985153,
+     "excess_max_nm2": 3.4120686741663735
+    },
+    {
+     "T_K": 195.0,
+     "n": 11,
+     "units": "mmol/g",
+     "P_max_bar": 50.5626,
+     "excess_max_nm2": 2.2166857775878936
+    },
+    {
+     "T_K": 303.0,
+     "n": 14,
+     "units": "mmol/g",
+     "P_max_bar": 52.2528,
+     "excess_max_nm2": 1.54378782810752
+    },
+    {
+     "T_K": 77.0,
+     "n": 7,
+     "units": "mmol/g",
+     "P_max_bar": 0.162627,
+     "excess_max_nm2": 1.719020079942
+    },
+    {
+     "T_K": 195.0,
+     "n": 10,
+     "units": "mmol/g",
+     "P_max_bar": 30.6083,
+     "excess_max_nm2": 1.6240228168332536
+    },
+    {
+     "T_K": 303.0,
+     "n": 11,
+     "units": "mmol/g",
+     "P_max_bar": 57.6086,
+     "excess_max_nm2": 1.5493844042538134
+    }
+   ]
+  }
+ ],
+ "excluded_series": [
+  {
+   "material": "SWNTs-Pr",
+   "doi": "10.1021/La061149c",
+   "T_K": 77.0,
+   "record": "10.1021La061149c.Isotherm35",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": 0.0034248055441294524,
+   "reason": "loading inconsistent with the mass-based series of the same sample and temperature by more than a factor of ten; the volumetric unit of the database record is taken to be the error"
+  },
+  {
+   "material": "SWNTs-Pr",
+   "doi": "10.1021/La061149c",
+   "T_K": 83.0,
+   "record": "10.1021La061149c.Isotherm36",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-Pr",
+   "doi": "10.1021/La061149c",
+   "T_K": 83.0,
+   "record": "10.1021La061149c.Isotherm37",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-Pr",
+   "doi": "10.1021/La061149c",
+   "T_K": 88.0,
+   "record": "10.1021La061149c.Isotherm38",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-Pr",
+   "doi": "10.1021/La061149c",
+   "T_K": 88.0,
+   "record": "10.1021La061149c.Isotherm39",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-Pr",
+   "doi": "10.1021/La061149c",
+   "T_K": 93.0,
+   "record": "10.1021La061149c.Isotherm40",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-Pr",
+   "doi": "10.1021/La061149c",
+   "T_K": 93.0,
+   "record": "10.1021La061149c.Isotherm41",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-Pr",
+   "doi": "10.1021/La061149c",
+   "T_K": 98.0,
+   "record": "10.1021La061149c.Isotherm42",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-Pr",
+   "doi": "10.1021/La061149c",
+   "T_K": 98.0,
+   "record": "10.1021La061149c.Isotherm43",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-700",
+   "doi": "10.1021/La061149c",
+   "T_K": 77.0,
+   "record": "10.1021La061149c.Isotherm44",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": 0.0014425783815961775,
+   "reason": "loading inconsistent with the mass-based series of the same sample and temperature by more than a factor of ten; the volumetric unit of the database record is taken to be the error"
+  },
+  {
+   "material": "SWNTs-700",
+   "doi": "10.1021/La061149c",
+   "T_K": 77.0,
+   "record": "10.1021La061149c.Isotherm45",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": 0.001585612122215003,
+   "reason": "loading inconsistent with the mass-based series of the same sample and temperature by more than a factor of ten; the volumetric unit of the database record is taken to be the error"
+  },
+  {
+   "material": "SWNTs-700",
+   "doi": "10.1021/La061149c",
+   "T_K": 83.0,
+   "record": "10.1021La061149c.Isotherm46",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-700",
+   "doi": "10.1021/La061149c",
+   "T_K": 83.0,
+   "record": "10.1021La061149c.Isotherm47",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-700",
+   "doi": "10.1021/La061149c",
+   "T_K": 88.0,
+   "record": "10.1021La061149c.Isotherm48",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-700",
+   "doi": "10.1021/La061149c",
+   "T_K": 88.0,
+   "record": "10.1021La061149c.Isotherm49",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-700",
+   "doi": "10.1021/La061149c",
+   "T_K": 93.0,
+   "record": "10.1021La061149c.Isotherm50",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-700",
+   "doi": "10.1021/La061149c",
+   "T_K": 93.0,
+   "record": "10.1021La061149c.Isotherm51",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-700",
+   "doi": "10.1021/La061149c",
+   "T_K": 98.0,
+   "record": "10.1021La061149c.Isotherm52",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  },
+  {
+   "material": "SWNTs-700",
+   "doi": "10.1021/La061149c",
+   "T_K": 98.0,
+   "record": "10.1021La061149c.Isotherm53",
+   "units": "cm3(STP)/g",
+   "ratio_to_mass_based_series": null,
+   "reason": "same database unit as a series shown inconsistent at another temperature of this sample"
+  }
+ ],
+ "shape_reference": "Carbon AX-21_33",
+ "summary": [
+  {
+   "entropy_model": "constant",
+   "parameter_set": "LJ:steele_buch",
+   "eps_77K_kJ_mol": -3.7045733518934463,
+   "eps_298K_kJ_mol": -3.830299947609137,
+   "areal_density_nm2": 11.225638604157286,
+   "n_fit_points": 24,
+   "rms_log10_cryogenic": 0.1686406790334384,
+   "rms_log10_room": 0.38271799317356403,
+   "rms_log10_intermediate": 0.3351829079494584,
+   "bias_log10_room": -0.36466994434454947,
+   "bias_log10_intermediate": -0.3324359221390427,
+   "n_room": 32,
+   "n_intermediate": 19,
+   "shape_ratio_room_over_77K_measured": [
+    0.1183325772223359,
+    0.036252951251331544
+   ],
+   "shape_ratio_room_over_77K_predicted": 0.04448042350211624,
+   "shape_log10_misfit": -0.23996992578691248
+  },
+  {
+   "entropy_model": "constant",
+   "parameter_set": "LJ:steele_darkrim_levesque",
+   "eps_77K_kJ_mol": -3.835367072398171,
+   "eps_298K_kJ_mol": -3.9656105468669955,
+   "areal_density_nm2": 10.294447585853034,
+   "n_fit_points": 24,
+   "rms_log10_cryogenic": 0.1485119063047255,
+   "rms_log10_room": 0.4078650696459974,
+   "rms_log10_intermediate": 0.3400361535368961,
+   "bias_log10_room": -0.39087200958477497,
+   "bias_log10_intermediate": -0.33752070276786705,
+   "n_room": 32,
+   "n_intermediate": 19,
+   "shape_ratio_room_over_77K_measured": [
+    0.1183325772223359,
+    0.036252951251331544
+   ],
+   "shape_ratio_room_over_77K_predicted": 0.044177103296229286,
+   "shape_log10_misfit": -0.24294160366683878
+  },
+  {
+   "entropy_model": "constant",
+   "parameter_set": "LJ:steele_buch_b3",
+   "eps_77K_kJ_mol": -5.399076277932756,
+   "eps_298K_kJ_mol": -5.582311273184661,
+   "areal_density_nm2": 6.161243973090285,
+   "n_fit_points": 24,
+   "rms_log10_cryogenic": 0.06237706918599102,
+   "rms_log10_room": 0.3377917142209057,
+   "rms_log10_intermediate": 0.11961228276428751,
+   "bias_log10_room": -0.3157891522032388,
+   "bias_log10_intermediate": -0.11542098930960784,
+   "n_room": 32,
+   "n_intermediate": 19,
+   "shape_ratio_room_over_77K_measured": [
+    0.1183325772223359,
+    0.036252951251331544
+   ],
+   "shape_ratio_room_over_77K_predicted": 0.06196152177914589,
+   "shape_log10_misfit": -0.09601676381759165
+  },
+  {
+   "entropy_model": "harmonic_oscillator",
+   "parameter_set": "LJ:steele_buch",
+   "eps_77K_kJ_mol": -3.7045733518934463,
+   "eps_298K_kJ_mol": -3.830299947609137,
+   "areal_density_nm2": 13.478312651139024,
+   "n_fit_points": 24,
+   "rms_log10_cryogenic": 0.20610168680537683,
+   "rms_log10_room": 0.21399126422793552,
+   "rms_log10_intermediate": 0.28831970092365417,
+   "bias_log10_room": -0.18176372417397535,
+   "bias_log10_intermediate": -0.28477368895102156,
+   "n_room": 32,
+   "n_intermediate": 19,
+   "shape_ratio_room_over_77K_measured": [
+    0.1183325772223359,
+    0.036252951251331544
+   ],
+   "shape_ratio_room_over_77K_predicted": 0.054991254949615126,
+   "shape_log10_misfit": -0.14784520855403083
+  },
+  {
+   "entropy_model": "harmonic_oscillator",
+   "parameter_set": "LJ:steele_darkrim_levesque",
+   "eps_77K_kJ_mol": -3.835367072398171,
+   "eps_298K_kJ_mol": -3.9656105468669955,
+   "areal_density_nm2": 12.164042469372527,
+   "n_fit_points": 24,
+   "rms_log10_cryogenic": 0.18588927045874906,
+   "rms_log10_room": 0.24267156921888686,
+   "rms_log10_intermediate": 0.3021785686256033,
+   "bias_log10_room": -0.21466701663555932,
+   "bias_log10_intermediate": -0.2990200972577884,
+   "n_room": 32,
+   "n_intermediate": 19,
+   "shape_ratio_room_over_77K_measured": [
+    0.1183325772223359,
+    0.036252951251331544
+   ],
+   "shape_ratio_room_over_77K_predicted": 0.053683122864006345,
+   "shape_log10_misfit": -0.15830106758715412
+  },
+  {
+   "entropy_model": "harmonic_oscillator",
+   "parameter_set": "LJ:steele_buch_b3",
+   "eps_77K_kJ_mol": -5.399076277932756,
+   "eps_298K_kJ_mol": -5.582311273184661,
+   "areal_density_nm2": 6.371966417745905,
+   "n_fit_points": 24,
+   "rms_log10_cryogenic": 0.05267554829417624,
+   "rms_log10_room": 0.2650312162346477,
+   "rms_log10_intermediate": 0.152295895103925,
+   "bias_log10_room": -0.2378765642589138,
+   "bias_log10_intermediate": -0.14915140693112347,
+   "n_room": 32,
+   "n_intermediate": 19,
+   "shape_ratio_room_over_77K_measured": [
+    0.1183325772223359,
+    0.036252951251331544
+   ],
+   "shape_ratio_room_over_77K_predicted": 0.06775527974853096,
+   "shape_log10_misfit": -0.057195696598211596
+  },
+  {
+   "entropy_model": "two_d_gas",
+   "parameter_set": "LJ:steele_buch",
+   "eps_77K_kJ_mol": -3.7045733518934463,
+   "eps_298K_kJ_mol": -3.830299947609137,
+   "areal_density_nm2": 8.215448426473968,
+   "n_fit_points": 24,
+   "rms_log10_cryogenic": 0.08863419726299845,
+   "rms_log10_room": NaN,
+   "rms_log10_intermediate": 1.0091500575353973,
+   "bias_log10_room": NaN,
+   "bias_log10_intermediate": -1.0081846925508067,
+   "n_room": 0,
+   "n_intermediate": 19,
+   "shape_ratio_room_over_77K_measured": [
+    0.1183325772223359,
+    0.036252951251331544
+   ],
+   "shape_ratio_room_over_77K_predicted": 0.011630850573010847,
+   "shape_log10_misfit": -0.8225273631595214
+  },
+  {
+   "entropy_model": "two_d_gas",
+   "parameter_set": "LJ:steele_darkrim_levesque",
+   "eps_77K_kJ_mol": -3.835367072398171,
+   "eps_298K_kJ_mol": -3.9656105468669955,
+   "areal_density_nm2": 7.786037019956406,
+   "n_fit_points": 24,
+   "rms_log10_cryogenic": 0.0735434798303531,
+   "rms_log10_room": NaN,
+   "rms_log10_intermediate": 0.9757716333618467,
+   "bias_log10_room": NaN,
+   "bias_log10_intermediate": -0.9748333020159671,
+   "n_room": 0,
+   "n_intermediate": 19,
+   "shape_ratio_room_over_77K_measured": [
+    0.1183325772223359,
+    0.036252951251331544
+   ],
+   "shape_ratio_room_over_77K_predicted": 0.011911676935540105,
+   "shape_log10_misfit": -0.8121659332211787
+  },
+  {
+   "entropy_model": "two_d_gas",
+   "parameter_set": "LJ:steele_buch_b3",
+   "eps_77K_kJ_mol": -5.399076277932756,
+   "eps_298K_kJ_mol": -5.582311273184661,
+   "areal_density_nm2": 5.884050638862315,
+   "n_fit_points": 24,
+   "rms_log10_cryogenic": 0.08085909553411495,
+   "rms_log10_room": NaN,
+   "rms_log10_intermediate": 0.41898551594970906,
+   "bias_log10_room": NaN,
+   "bias_log10_intermediate": -0.41773579971960006,
+   "n_room": 0,
+   "n_intermediate": 19,
+   "shape_ratio_room_over_77K_measured": [
+    0.1183325772223359,
+    0.036252951251331544
+   ],
+   "shape_ratio_room_over_77K_predicted": 0.019860390214121865,
+   "shape_log10_misfit": -0.5901510621380608
+  }
+ ],
+ "selection": {
+  "entropy_model": "harmonic_oscillator",
+  "out_of_fit_rms_log10_by_model": {
+   "constant": 0.32053435354851817,
+   "harmonic_oscillator": 0.24408136905577546,
+   "two_d_gas": 0.8013024022823177
+  },
+  "areal_density_nm2": 6.371966417745905,
+  "areal_density_set": "LJ:steele_buch_b3",
+  "areal_density_set_cryogenic_rms_log10": 0.05267554829417624,
+  "areal_density_by_set_nm2": {
+   "LJ:steele_buch": 13.478312651139024,
+   "LJ:steele_darkrim_levesque": 12.164042469372527,
+   "LJ:steele_buch_b3": 6.371966417745905
+  },
+  "areal_density_range_nm2": [
+   6.371966417745905,
+   13.478312651139024
+  ],
+  "commensurate_monolayer_nm2": 6.361323155216285,
+  "dense_monolayer_nm2": 9.5,
+  "sets_exceeding_dense_monolayer": [
+   "LJ:steele_buch",
+   "LJ:steele_darkrim_levesque"
+  ],
+  "room_bias_log10_by_set": {
+   "LJ:steele_buch": -0.18176372417397535,
+   "LJ:steele_darkrim_levesque": -0.21466701663555932,
+   "LJ:steele_buch_b3": -0.2378765642589138
+  },
+  "shape_log10_misfit_by_model": {
+   "constant": -0.1929760977571143,
+   "harmonic_oscillator": -0.12111399091313219,
+   "two_d_gas": -0.7416147861729202
+  }
+ }
+}
