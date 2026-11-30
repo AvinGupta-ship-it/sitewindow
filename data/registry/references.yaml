@@ -1,224 +1,790 @@
 references:
 - key: BhatiaMyers2006
-  citation: S. K. Bhatia, A. L. Myers, "Optimum conditions for adsorptive storage,"
-    Langmuir 22, 1688–1700 (2006)
-  doi: null
+  citation: S. K. Bhatia, A. L. Myers, "Optimum conditions for adsorptive storage," Langmuir 22, 1688–1700
+    (2006)
+  doi: 10.1021/la0523816
   arxiv: null
-  verification: citing reference lists; author page
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Optimum Conditions for Adsorptive Storage
+    authors:
+    - Suresh K. Bhatia
+    - Alan L. Myers
+    container: Langmuir
+    volume: '22'
+    page: 1688-1700
+    year: 2006
+    type: journal-article
 - key: Dumi2022
-  citation: A. Dumi, S. Upadhyay, L. Bernasconi, H. Shin, A. Benali, K. D. Jordan,
-    J. Chem. Phys. 156, 144702 (2022)
+  citation: A. Dumi, S. Upadhyay, L. Bernasconi, H. Shin, A. Benali, K. D. Jordan, J. Chem. Phys. 156,
+    144702 (2022)
   doi: 10.1063/5.0085982
   arxiv: '2202.00194'
-  verification: OSTI; arXiv
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: The binding of atomic hydrogen on graphene from density functional theory and diffusion Monte
+      Carlo calculations
+    authors:
+    - Amanda Dumi
+    - Shiv Upadhyay
+    - Leonardo Bernasconi
+    - Hyeondeok Shin
+    - Anouar Benali
+    - Kenneth D. Jordan
+    container: The Journal of Chemical Physics
+    volume: '156'
+    page: '144702'
+    year: 2022
+    type: journal-article
 - key: Casolo2009
-  citation: S. Casolo, O. M. Løvvik, R. Martinazzo, G. F. Tantardini, "Understanding
-    adsorption of hydrogen atoms on graphene," J. Chem. Phys. 130, 054704 (2009)
+  citation: S. Casolo, O. M. Løvvik, R. Martinazzo, G. F. Tantardini, "Understanding adsorption of hydrogen
+    atoms on graphene," J. Chem. Phys. 130, 054704 (2009)
   doi: 10.1063/1.3072333
   arxiv: '0808.1312'
-  verification: publisher citation line in open copy; arXiv
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Understanding adsorption of hydrogen atoms on graphene
+    authors:
+    - Simone Casolo
+    - Ole Martin Løvvik
+    - Rocco Martinazzo
+    - Gian Franco Tantardini
+    container: The Journal of Chemical Physics
+    volume: '130'
+    page: '054704'
+    year: 2009
+    type: journal-article
 - key: ShaJackson2002
   citation: X. Sha, B. Jackson, Surf. Sci. 496, 318 (2002)
-  doi: null
+  title: First-principles study of the structural and energetic properties of H atoms on a graphite (0001)
+    surface
+  doi: 10.1016/S0039-6028(01)01602-8
   arxiv: null
-  verification: citing reference lists (multiple)
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: First-principles study of the structural and energetic properties of H atoms on a graphite
+      () surface
+    authors:
+    - Xianwei Sha
+    - Bret Jackson
+    container: Surface Science
+    volume: '496'
+    page: 318-330
+    year: 2002
+    type: journal-article
 - key: Zecho2002
-  citation: T. Zecho, A. Güttler, X. Sha, B. Jackson, J. Küppers, J. Chem. Phys. 117,
-    8486 (2002)
-  doi: null
+  citation: T. Zecho, A. Güttler, X. Sha, B. Jackson, J. Küppers, J. Chem. Phys. 117, 8486 (2002)
+  doi: 10.1063/1.1511729
   arxiv: null
-  verification: citing reference lists (multiple)
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Adsorption of hydrogen and deuterium atoms on the (0001) graphite surface
+    authors:
+    - Thomas Zecho
+    - Andreas Güttler
+    - Xianwei Sha
+    - Bret Jackson
+    - Jürgen Küppers
+    container: The Journal of Chemical Physics
+    volume: '117'
+    page: 8486-8492
+    year: 2002
+    type: journal-article
 - key: Hornekaer2006
   citation: L. Hornekær et al., Phys. Rev. Lett. 96, 156104 (2006)
   doi: 10.1103/PhysRevLett.96.156104
   arxiv: null
-  verification: APS landing page
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Metastable Structures and Recombination Pathways for Atomic Hydrogen on the Graphite (0001)
+      Surface
+    authors:
+    - L. Hornekær
+    - Ž. Šljivančanin
+    - W. Xu
+    - R. Otero
+    - E. Rauls
+    - I. Stensgaard
+    - E. Lægsgaard
+    - B. Hammer
+    - F. Besenbacher
+    container: Physical Review Letters
+    volume: '96'
+    page: '156104'
+    year: 2006
+    type: journal-article
 - key: Hornekaer2006b
   citation: L. Hornekær et al., Phys. Rev. Lett. 97, 186102 (2006)
-  doi: null
+  doi: 10.1103/PhysRevLett.97.186102
   arxiv: null
-  verification: citing reference lists
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Clustering of Chemisorbed H(D) Atoms on the Graphite (0001) Surface due to Preferential Sticking
+    authors:
+    - L. Hornekær
+    - E. Rauls
+    - W. Xu
+    - Ž. Šljivančanin
+    - R. Otero
+    - I. Stensgaard
+    - E. Lægsgaard
+    - B. Hammer
+    - F. Besenbacher
+    container: Physical Review Letters
+    volume: '97'
+    page: '186102'
+    year: 2006
+    type: journal-article
 - key: Boukhvalov2008
-  citation: D. W. Boukhvalov, M. I. Katsnelson, "Chemical functionalization of graphene
-    with defects," Nano Lett. 8, 4373 (2008)
-  doi: null
+  citation: D. W. Boukhvalov, M. I. Katsnelson, "Chemical functionalization of graphene with defects,"
+    Nano Lett. 8, 4373 (2008)
+  doi: 10.1021/nl802234n
   arxiv: '0807.3855'
-  verification: arXiv; citing reference list
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Chemical Functionalization of Graphene with Defects
+    authors:
+    - D. W. Boukhvalov
+    - M. I. Katsnelson
+    container: Nano Letters
+    volume: '8'
+    page: 4373-4379
+    year: 2008
+    type: journal-article
 - key: Nikitin2005
-  citation: A. Nikitin et al., "Hydrogenation of single-walled carbon nanotubes,"
-    Phys. Rev. Lett. 95, 225507 (2005)
-  doi: null
+  citation: A. Nikitin et al., "Hydrogenation of single-walled carbon nanotubes," Phys. Rev. Lett. 95,
+    225507 (2005)
+  doi: 10.1103/PhysRevLett.95.225507
   arxiv: cond-mat/0510399
-  verification: arXiv; citing reference list
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Hydrogenation of Single-Walled Carbon Nanotubes
+    authors:
+    - A. Nikitin
+    - H. Ogasawara
+    - D. Mann
+    - R. Denecke
+    - Z. Zhang
+    - H. Dai
+    - K. Cho
+    - A. Nilsson
+    container: Physical Review Letters
+    volume: '95'
+    page: '225507'
+    year: 2005
+    type: journal-article
 - key: Nikitin2008
-  citation: A. Nikitin, X. Li, Z. Zhang, H. Ogasawara, H. Dai, A. Nilsson, "Hydrogen
-    storage in carbon nanotubes through the formation of stable C–H bonds," Nano Lett.
-    8, 162–167 (2008)
+  citation: A. Nikitin, X. Li, Z. Zhang, H. Ogasawara, H. Dai, A. Nilsson, "Hydrogen storage in carbon
+    nanotubes through the formation of stable C–H bonds," Nano Lett. 8, 162–167 (2008)
   doi: 10.1021/nl072325k
   arxiv: null
-  verification: citation index record
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Hydrogen Storage in Carbon Nanotubes through the Formation of Stable C−H Bonds
+    authors:
+    - Anton Nikitin
+    - Xiaolin Li
+    - Zhiyong Zhang
+    - Hirohito Ogasawara
+    - Hongjie Dai
+    - Anders Nilsson
+    container: Nano Letters
+    volume: '8'
+    page: 162-167
+    year: 2007
+    type: journal-article
 - key: Kocman2015
   citation: M. Kocman et al., Phys. Chem. Chem. Phys. 17, 6423 (2015)
   doi: 10.1039/C4CP04354E
   arxiv: null
-  verification: publisher
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: 'Choosing a density functional for modeling adsorptive hydrogen storage: reference quantum
+      mechanical calculations and a comparison of dispersion-corrected density functionals'
+    authors:
+    - Mikuláš Kocman
+    - Petr Jurečka
+    - Matúš Dubecký
+    - Michal Otyepka
+    - Yeonchoo Cho
+    - Kwang S. Kim
+    container: Physical Chemistry Chemical Physics
+    volume: '17'
+    page: 6423-6432
+    year: 2015
+    type: journal-article
 - key: Meyer2012
   citation: J. C. Meyer et al., Phys. Rev. Lett. 108, 196102 (2012)
   doi: 10.1103/PhysRevLett.108.196102
   arxiv: '1203.2372'
-  verification: APS; arXiv
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Accurate Measurement of Electron Beam Induced Displacement Cross Sections for Single-Layer
+      Graphene
+    authors:
+    - Jannik C. Meyer
+    - Franz Eder
+    - Simon Kurasch
+    - Viera Skakalova
+    - Jani Kotakoski
+    - Hye Jin Park
+    - Siegmar Roth
+    - Andrey Chuvilin
+    - Sören Eyhusen
+    - Gerd Benner
+    - Arkady V. Krasheninnikov
+    - Ute Kaiser
+    container: Physical Review Letters
+    volume: '108'
+    page: '196102'
+    year: 2012
+    type: journal-article
 - key: Krasheninnikov2010
   citation: A. V. Krasheninnikov, K. Nordlund, J. Appl. Phys. 107, 071301 (2010)
   doi: 10.1063/1.3318261
   arxiv: null
-  verification: journal page header in open copy
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Ion and electron irradiation-induced effects in nanostructured materials
+    authors:
+    - A. V. Krasheninnikov
+    - K. Nordlund
+    container: Journal of Applied Physics
+    volume: '107'
+    page: '071301'
+    year: 2010
+    type: journal-article
 - key: Jones2010
-  citation: J. D. Jones, K. K. Mahajan, W. H. Williams, P. A. Ecton, Y. Mo, J. M.
-    Perez, "Formation of graphane and partially hydrogenated graphene by electron
-    irradiation of adsorbates on graphene," Carbon 48, 2335–2340 (2010)
+  citation: J. D. Jones, K. K. Mahajan, W. H. Williams, P. A. Ecton, Y. Mo, J. M. Perez, "Formation of
+    graphane and partially hydrogenated graphene by electron irradiation of adsorbates on graphene," Carbon
+    48, 2335–2340 (2010)
   doi: 10.1016/j.carbon.2010.03.010
   arxiv: null
-  verification: citation index record
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Formation of graphane and partially hydrogenated graphene by electron irradiation of adsorbates
+      on graphene
+    authors:
+    - J.D. Jones
+    - K.K. Mahajan
+    - W.H. Williams
+    - P.A. Ecton
+    - Y. Mo
+    - J.M. Perez
+    container: Carbon
+    volume: '48'
+    page: 2335-2340
+    year: 2010
+    type: journal-article
 - key: Lucchese2010
   citation: M. M. Lucchese et al., Carbon 48, 1592–1597 (2010)
   doi: 10.1016/j.carbon.2009.12.057
   arxiv: null
-  verification: citing reference list with DOI
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Quantifying ion-induced defects and Raman relaxation length in graphene
+    authors:
+    - M.M. Lucchese
+    - F. Stavale
+    - E.H. Martins Ferreira
+    - C. Vilani
+    - M.V.O. Moutinho
+    - Rodrigo B. Capaz
+    - C.A. Achete
+    - A. Jorio
+    container: Carbon
+    volume: '48'
+    page: 1592-1597
+    year: 2010
+    type: journal-article
 - key: Cancado2011
   citation: L. G. Cançado et al., Nano Lett. 11, 3190–3196 (2011)
   doi: 10.1021/nl201432g
   arxiv: '1105.0175'
-  verification: arXiv; index record
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Quantifying Defects in Graphene via Raman Spectroscopy at Different Excitation Energies
+    authors:
+    - L. G. Cançado
+    - A. Jorio
+    - E. H. Martins Ferreira
+    - F. Stavale
+    - C. A. Achete
+    - R. B. Capaz
+    - M. V. O. Moutinho
+    - A. Lombardo
+    - T. S. Kulmala
+    - A. C. Ferrari
+    container: Nano Letters
+    volume: '11'
+    page: 3190-3196
+    year: 2011
+    type: journal-article
 - key: Eckmann2012
   citation: A. Eckmann et al., Nano Lett. 12, 3925–3930 (2012)
   doi: 10.1021/nl300901a
   arxiv: '1207.2058'
-  verification: index record; arXiv
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Probing the Nature of Defects in Graphene by Raman Spectroscopy
+    authors:
+    - Axel Eckmann
+    - Alexandre Felten
+    - Artem Mishchenko
+    - Liam Britnell
+    - Ralph Krupke
+    - Kostya S. Novoselov
+    - Cinzia Casiraghi
+    container: Nano Letters
+    volume: '12'
+    page: 3925-3930
+    year: 2012
+    type: journal-article
 - key: Elias2009
   citation: D. C. Elias et al., Science 323, 610 (2009)
-  doi: null
+  doi: 10.1126/science.1167130
   arxiv: null
-  verification: citing reference lists (multiple)
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: 'Control of Graphene''s Properties by Reversible Hydrogenation: Evidence for Graphane'
+    authors:
+    - D. C. Elias
+    - R. R. Nair
+    - T. M. G. Mohiuddin
+    - S. V. Morozov
+    - P. Blake
+    - M. P. Halsall
+    - A. C. Ferrari
+    - D. W. Boukhvalov
+    - M. I. Katsnelson
+    - A. K. Geim
+    - K. S. Novoselov
+    container: Science
+    volume: '323'
+    page: 610-613
+    year: 2009
+    type: journal-article
 - key: Tozzini2013
-  citation: V. Tozzini, V. Pellegrini, "Prospects for hydrogen storage in graphene,"
-    Phys. Chem. Chem. Phys. 15, 80 (2013)
+  citation: V. Tozzini, V. Pellegrini, "Prospects for hydrogen storage in graphene," Phys. Chem. Chem.
+    Phys. 15, 80 (2013)
   doi: 10.1039/C2CP42538F
   arxiv: '1207.5703'
-  verification: publisher; arXiv
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Prospects for hydrogen storage in graphene
+    authors:
+    - Valentina Tozzini
+    - Vittorio Pellegrini
+    container: Phys. Chem. Chem. Phys.
+    volume: '15'
+    page: 80-89
+    year: 2013
+    type: journal-article
 - key: Tozzini2010
   citation: V. Tozzini, V. Pellegrini, Phys. Rev. B 81, 113404 (2010)
-  doi: null
+  doi: 10.1103/PhysRevB.81.113404
   arxiv: null
-  verification: reference list of Tozzini2013
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Electronic structure and Peierls instability in graphene nanoribbons sculpted in graphane
+    authors:
+    - Valentina Tozzini
+    - Vittorio Pellegrini
+    container: Physical Review B
+    volume: '81'
+    page: '113404'
+    year: 2010
+    type: journal-article
 - key: Chahine1994
   citation: R. Chahine, T. K. Bose, Int. J. Hydrogen Energy 19, 161 (1994)
-  doi: null
+  doi: 10.1016/0360-3199(94)90121-X
   arxiv: null
-  verification: reference list of BhatiaMyers2006
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Low-pressure adsorption storage of hydrogen
+    authors:
+    - R Chahine
+    - T Bose
+    container: International Journal of Hydrogen Energy
+    volume: '19'
+    page: 161-164
+    year: 1994
+    type: journal-article
 - key: Dillon1997
   citation: A. C. Dillon et al., Nature 386, 377 (1997)
-  doi: null
+  doi: 10.1038/386377a0
   arxiv: null
-  verification: citing reference lists
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Storage of hydrogen in single-walled carbon nanotubes
+    authors:
+    - A. C. Dillon
+    - K. M. Jones
+    - T. A. Bekkedahl
+    - C. H. Kiang
+    - D. S. Bethune
+    - M. J. Heben
+    container: Nature
+    volume: '386'
+    page: 377-379
+    year: 1997
+    type: journal-article
 - key: Knight2020
-  citation: E. W. Knight et al., "Determination of the enthalpy of adsorption of hydrogen
-    in activated carbon at room temperature," Int. J. Hydrogen Energy (2020)
-  doi: null
+  citation: E. W. Knight et al., "Determination of the enthalpy of adsorption of hydrogen in activated
+    carbon at room temperature," Int. J. Hydrogen Energy (2020)
+  doi: 10.1016/j.ijhydene.2020.04.037
   arxiv: null
-  verification: journal front matter in open copy
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Determination of the enthalpy of adsorption of hydrogen in activated carbon at room temperature
+    authors:
+    - E.W. Knight
+    - A.K. Gillespie
+    - M.J. Prosniewski
+    - D. Stalla
+    - E. Dohnke
+    - T.A. Rash
+    - P. Pfeifer
+    - C. Wexler
+    container: International Journal of Hydrogen Energy
+    volume: '45'
+    page: 15541-15552
+    year: 2020
+    type: journal-article
 - key: Langlois2025
-  citation: P. Langlois, C. Chilev, F. Lamari, "Reassessed ability of carbon-based
-    physisorbing materials to keep pace with evolving practical targets for hydrogen
-    storage," preprint (Dec 2025) with peer-reviewed version in C (MDPI)
-  doi: 10.20944/preprints202512.1196.v1
+  citation: P. Langlois, C. Chilev, F. Lamari, "Reassessed ability of carbon-based physisorbing materials
+    to keep pace with evolving practical targets for hydrogen storage," C 12, 9 (2026)
+  doi: 10.3390/c12010009
+  preprint_doi: 10.20944/preprints202512.1196.v1
   arxiv: null
-  verification: preprint server; index record
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Reassessed Ability of Carbon-Based Physisorbing Materials to Keep Pace with Evolving Practical
+      Targets for Hydrogen Storage
+    authors:
+    - Patrick L. Langlois
+    - Chavdar P. Chilev
+    - Farida D. Lamari
+    container: C
+    volume: '12'
+    page: '9'
+    year: 2026
+    type: journal-article
 - key: Sunnardianto2021
   citation: G. K. Sunnardianto et al., Int. J. Hydrogen Energy 46, 5485–5494 (2021)
-  doi: null
+  doi: 10.1016/j.ijhydene.2020.11.068
   arxiv: null
-  verification: journal header in open copy
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: 'Efficient hydrogen storage in defective graphene and its mechanical stability: A combined
+      density functional theory and molecular dynamics simulation study'
+    authors:
+    - Gagus Ketut Sunnardianto
+    - George Bokas
+    - Abdelrahman Hussein
+    - Carey Walters
+    - Othonas A. Moultos
+    - Poulumi Dey
+    container: International Journal of Hydrogen Energy
+    volume: '46'
+    page: 5485-5494
+    year: 2021
+    type: journal-article
 - key: NIST-ISODB
   citation: NIST/ARPA-E Database of Novel and Emerging Adsorbent Materials
   doi: 10.18434/T43882
   arxiv: null
-  verification: data.gov record
+  verification: DataCite record of the DOI agrees with the citation
+  record:
+    source: DataCite
+    title: NIST/ARPA-E Database of Novel and Emerging Adsorbent Materials
+    authors:
+    - Daniel Siderius
+    container: National Institute of Standards and Technology
+    volume: null
+    page: null
+    year: 2020
+    type: dataset
 - key: Lehtinen2004
   citation: P. O. Lehtinen et al., Phys. Rev. Lett. 93, 187202 (2004)
-  doi: null
+  doi: 10.1103/PhysRevLett.93.187202
   arxiv: null
-  verification: reference list of Krasheninnikov & Banhart (Nat. Mater. 2007)
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: 'Irradiation-Induced Magnetism in Graphite: A Density Functional Study'
+    authors:
+    - P. O. Lehtinen
+    - A. S. Foster
+    - Yuchen Ma
+    - A. V. Krasheninnikov
+    - R. M. Nieminen
+    container: Physical Review Letters
+    volume: '93'
+    page: '187202'
+    year: 2004
+    type: journal-article
 - key: KrasheninnikovBanhart2007
   citation: A. V. Krasheninnikov, F. Banhart, Nat. Mater. 6, 723 (2007)
   doi: 10.1038/nmat1996
   arxiv: null
-  verification: doi.org landing
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Engineering of nanostructured carbon materials with electron or ion beams
+    authors:
+    - A. V. Krasheninnikov
+    - F. Banhart
+    container: Nature Materials
+    volume: '6'
+    page: 723-733
+    year: 2007
+    type: journal-article
 - key: Gavardi2009
-  citation: E. Gavardi, H. M. Cuppen, L. Hornekær, "A kinetic Monte Carlo study of
-    desorption of H₂ from graphite (0001)," Chem. Phys. Lett. (2009)
-  doi: null
+  citation: E. Gavardi, H. M. Cuppen, L. Hornekær, "A kinetic Monte Carlo study of desorption of H₂ from
+    graphite (0001)," Chem. Phys. Lett. 477, 285 (2009)
+  doi: 10.1016/j.cplett.2009.07.003
   arxiv: '0907.3361'
-  verification: arXiv
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: A kinetic Monte Carlo study of desorption of H2 from graphite (0 0 0 1)
+    authors:
+    - E. Gavardi
+    - H.M. Cuppen
+    - L. Hornekær
+    container: Chemical Physics Letters
+    volume: '477'
+    page: 285-289
+    year: 2009
+    type: journal-article
 - key: BoukhvalovKatsnelsonLichtenstein2008
-  citation: "D. W. Boukhvalov, M. I. Katsnelson, A. I. Lichtenstein, 'Hydrogen on graphene: Electronic structure, total energy, structural distortions and magnetism from first-principles calculations,' Phys. Rev. B 77, 035427 (2008)"
+  citation: 'D. W. Boukhvalov, M. I. Katsnelson, A. I. Lichtenstein, ''Hydrogen on graphene: Electronic
+    structure, total energy, structural distortions and magnetism from first-principles calculations,''
+    Phys. Rev. B 77, 035427 (2008)'
   doi: 10.1103/PhysRevB.77.035427
   arxiv: '0710.1971'
-  verification: arXiv full text read; DOI from the arXiv record
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: 'Hydrogen on graphene: Electronic structure, total energy, structural distortions and magnetism
+      from first-principles calculations'
+    authors:
+    - D. W. Boukhvalov
+    - M. I. Katsnelson
+    - A. I. Lichtenstein
+    container: Physical Review B
+    volume: '77'
+    page: '035427'
+    year: 2008
+    type: journal-article
 - key: Koskinen2008
-  citation: P. Koskinen, S. Malola, H. Häkkinen, "Self-passivating edge reconstructions of
-    graphene," Phys. Rev. Lett. 101, 115502 (2008)
+  citation: P. Koskinen, S. Malola, H. Häkkinen, "Self-passivating edge reconstructions of graphene,"
+    Phys. Rev. Lett. 101, 115502 (2008)
   doi: 10.1103/PhysRevLett.101.115502
   arxiv: '0802.2623'
-  verification: arXiv full text read; DOI from the arXiv record
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Self-Passivating Edge Reconstructions of Graphene
+    authors:
+    - Pekka Koskinen
+    - Sami Malola
+    - Hannu Häkkinen
+    container: Physical Review Letters
+    volume: '101'
+    page: '115502'
+    year: 2008
+    type: journal-article
 - key: Wassmann2008
-  citation: T. Wassmann, A. P. Seitsonen, A. M. Saitta, M. Lazzeri, F. Mauri, "Structure,
-    stability, edge states, and aromaticity of graphene ribbons," Phys. Rev. Lett. 101, 096402 (2008)
+  citation: T. Wassmann, A. P. Seitsonen, A. M. Saitta, M. Lazzeri, F. Mauri, "Structure, stability, edge
+    states, and aromaticity of graphene ribbons," Phys. Rev. Lett. 101, 096402 (2008)
   doi: 10.1103/PhysRevLett.101.096402
   arxiv: '0808.2283'
-  verification: arXiv full text read; DOI from the arXiv record
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Structure, Stability, Edge States, and Aromaticity of Graphene Ribbons
+    authors:
+    - Tobias Wassmann
+    - Ari P. Seitsonen
+    - A. Marco Saitta
+    - Michele Lazzeri
+    - Francesco Mauri
+    container: Physical Review Letters
+    volume: '101'
+    page: 096402
+    year: 2008
+    type: journal-article
 - key: Sljivancanin2011
-  citation: Ž. Šljivančanin, M. Andersen, L. Hornekær, B. Hammer, "Structure and stability of
-    small H clusters on graphene," Phys. Rev. B 83, 205426 (2011)
-  doi: null
+  citation: Ž. Šljivančanin, M. Andersen, L. Hornekær, B. Hammer, "Structure and stability of small H
+    clusters on graphene," Phys. Rev. B 83, 205426 (2011)
+  doi: 10.1103/PhysRevB.83.205426
   arxiv: '1102.4984'
-  verification: arXiv full text read (journal reference from the arXiv comment field)
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Structure and stability of small H clusters on graphene
+    authors:
+    - Željko Šljivančanin
+    - Mie Andersen
+    - Liv Hornekær
+    - Bjørk Hammer
+    container: Physical Review B
+    volume: '83'
+    page: '205426'
+    year: 2011
+    type: journal-article
 - key: Casartelli2014
-  citation: M. Casartelli, S. Casolo, G. F. Tantardini, R. Martinazzo, "Structure and stability
-    of hydrogenated carbon atom vacancies in graphene," Carbon 77, 165 (2014)
-  doi: null
+  citation: M. Casartelli, S. Casolo, G. F. Tantardini, R. Martinazzo, "Structure and stability of hydrogenated
+    carbon atom vacancies in graphene," Carbon 77, 165 (2014)
+  doi: 10.1016/j.carbon.2014.05.018
   arxiv: '1312.7143'
-  verification: arXiv full text read
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Structure and stability of hydrogenated carbon atom vacancies in graphene
+    authors:
+    - Marina Casartelli
+    - Simone Casolo
+    - Gian Franco Tantardini
+    - Rocco Martinazzo
+    container: Carbon
+    volume: '77'
+    page: 165-174
+    year: 2014
+    type: journal-article
 - key: Thomas2022
-  citation: J. A. Thomas, A. M. Asiri, N. D. Drummond, "Point defect formation energies in
-    graphene from diffusion quantum Monte Carlo and density functional theory," Phys. Rev. B 105, 214106 (2022)
-  doi: null
+  citation: D. M. Thomas, Y. Asiri, N. D. Drummond, "Point defect formation energies in graphene from
+    diffusion quantum Monte Carlo and density functional theory," Phys. Rev. B 105, 184114 (2022)
+  doi: 10.1103/PhysRevB.105.184114
   arxiv: '2112.11539'
-  verification: arXiv full text read
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Point defect formation energies in graphene from diffusion quantum Monte Carlo and density
+      functional theory
+    authors:
+    - D. M. Thomas
+    - Y. Asiri
+    - N. D. Drummond
+    container: Physical Review B
+    volume: '105'
+    page: '184114'
+    year: 2022
+    type: journal-article
 - key: Duplock2004
-  citation: E. J. Duplock, M. Scheffler, P. J. D. Lindan, "Hallmark of perfect graphene,"
-    Phys. Rev. Lett. 92, 225502 (2004)
+  citation: E. J. Duplock, M. Scheffler, P. J. D. Lindan, "Hallmark of perfect graphene," Phys. Rev. Lett.
+    92, 225502 (2004)
   doi: 10.1103/PhysRevLett.92.225502
   arxiv: null
-  verification: full text read in the public Max Planck Society repository copy (pure.mpg.de item 739379)
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Hallmark of Perfect Graphene
+    authors:
+    - Elizabeth J. Duplock
+    - Matthias Scheffler
+    - Philip J. D. Lindan
+    container: Physical Review Letters
+    volume: '92'
+    page: '225502'
+    year: 2004
+    type: journal-article
 - key: Yildirim2001
-  citation: T. Yildirim, O. Gülseren, S. Ciraci, "Exohydrogenated single-wall carbon nanotubes,"
-    Phys. Rev. B 64, 075404 (2001)
+  citation: T. Yildirim, O. Gülseren, S. Ciraci, "Exohydrogenated single-wall carbon nanotubes," Phys.
+    Rev. B 64, 075404 (2001)
   doi: 10.1103/PhysRevB.64.075404
   arxiv: cond-mat/0105244
-  verification: arXiv full text read; DOI from the arXiv record
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Exohydrogenated single-wall carbon nanotubes
+    authors:
+    - T. Yildirim
+    - O. Gülseren
+    - S. Ciraci
+    container: Physical Review B
+    volume: '64'
+    page: '075404'
+    year: 2001
+    type: journal-article
 - key: Gulseren2001
-  citation: O. Gülseren, T. Yildirim, S. Ciraci, "Tunable adsorption on carbon nanotubes,"
-    Phys. Rev. Lett. 87, 116802 (2001)
+  citation: O. Gülseren, T. Yildirim, S. Ciraci, "Tunable adsorption on carbon nanotubes," Phys. Rev.
+    Lett. 87, 116802 (2001)
   doi: 10.1103/PhysRevLett.87.116802
   arxiv: cond-mat/0107485
-  verification: arXiv full text read; DOI from the arXiv record
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: Tunable Adsorption on Carbon Nanotubes
+    authors:
+    - O. Gülseren
+    - T. Yildirim
+    - S. Ciraci
+    container: Physical Review Letters
+    volume: '87'
+    page: '116802'
+    year: 2001
+    type: journal-article
 - key: Gulseren2002
-  citation: "O. Gülseren, T. Yildirim, S. Ciraci, 'Effects of hydrogen adsorption on single-wall carbon nanotubes: Metallic hydrogen decoration,' Phys. Rev. B 66, 121401 (2002)"
+  citation: 'O. Gülseren, T. Yildirim, S. Ciraci, ''Effects of hydrogen adsorption on single-wall carbon
+    nanotubes: Metallic hydrogen decoration,'' Phys. Rev. B 66, 121401 (2002)'
   doi: 10.1103/PhysRevB.66.121401
   arxiv: cond-mat/0208510
-  verification: arXiv full text read; DOI from the arXiv record
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: 'Effects of hydrogen adsorption on single-wall carbon nanotubes: Metallic hydrogen decoration'
+    authors:
+    - O. Gülseren
+    - T. Yildirim
+    - S. Ciraci
+    container: Physical Review B
+    volume: '66'
+    page: '121401'
+    year: 2002
+    type: journal-article
 - key: LiReichRobertson2005
-  citation: "L. Li, S. Reich, J. Robertson, 'Defect energies of graphite: Density-functional calculations,' Phys. Rev. B 72, 184109 (2005)"
+  citation: 'L. Li, S. Reich, J. Robertson, ''Defect energies of graphite: Density-functional calculations,''
+    Phys. Rev. B 72, 184109 (2005)'
   doi: 10.1103/PhysRevB.72.184109
   arxiv: null
-  verification: abstract text from the OpenAlex metadata record of the DOI; full text not open
+  verification: Crossref record of the DOI agrees with the citation
+  record:
+    source: Crossref
+    title: 'Defect energies of graphite: Density-functional calculations'
+    authors:
+    - L. Li
+    - S. Reich
+    - J. Robertson
+    container: Physical Review B
+    volume: '72'
+    page: '184109'
+    year: 2005
+    type: journal-article
