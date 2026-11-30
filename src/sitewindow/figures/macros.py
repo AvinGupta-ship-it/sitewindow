@@ -213,9 +213,10 @@ def build_macros(out_dir: Path | str) -> dict[str, Any]:
     add("TransferA", pt["a_eV"], "calibration_report.json", 3)
     add("TransferB", pt["b"], "calibration_report.json", 3)
     add("TransferResidual", pt["residual_sd_eV"], "calibration_report.json", 3)
-    add("LooCoverage", cal["T2"]["loo"]["coverage"], "calibration_report.json")
-    add("LooN", cal["T2"]["loo"]["n"], "calibration_report.json", 0)
-    add("LooRmse", cal["T2"]["loo"]["rmse_eV"], "calibration_report.json")
+    loo = cal["T2"]["loo"]
+    add("LooCoverage", loo.get("coverage"), "calibration_report.json")
+    add("LooN", loo["n"], "calibration_report.json", 0)
+    add("LooRmse", loo.get("rmse_eV"), "calibration_report.json")
     sds = R.calibrated
     t2 = sds[(sds.tier == "T2") & (sds.quantity == "E_bind_H_atom")]
     add("PredSdMin", t2.calibrated_sd_T1_eV.min(), "landscape_calibrated.parquet")
@@ -475,7 +476,7 @@ def build_macros(out_dir: Path | str) -> dict[str, Any]:
     h6 = hyp["H6"]
     add(
         "HsixMinP",
-        min(h6["min_p_mixture_bound_holds_by_window"].values()),
+        min(h6["min_p_mixture_bound_holds_by_window"].values(), default=None),
         "hypotheses.json",
         2,
         ("hypothesis_H6",),

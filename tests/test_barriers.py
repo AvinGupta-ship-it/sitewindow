@@ -392,6 +392,55 @@ def test_relax_retries_a_failed_scf_with_the_robust_calculator(tmp_path):
     assert res2.cached and res2.scf_retried
 
 
+def test_relax_retries_once_without_symmetry_and_keeps_the_key(tmp_path):
+    class SymmetryBrokenError(Exception):
+        pass
+
+    attached = []
+
+    @dataclass
+    class SymmetricCalculator(EMTCalculator):
+        name: str = "symmetric"
+        point_group: bool = True
+        recover: bool = True
+
+        def attach(self, atoms):
+            from ase.calculators.emt import EMT
+
+            attached.append(self.point_group)
+            broken = self.point_group or not self.recover
+
+            class Maybe(EMT):
+                def calculate(self, *args, **kwargs):
+                    if broken:
+                        raise SymmetryBrokenError
+                    super().calculate(*args, **kwargs)
+
+            atoms.calc = Maybe()
+
+        def without_symmetry(self):
+            return SymmetricCalculator(point_group=False, recover=self.recover)
+
+    relaxed, res = relax(hydrogen_molecule(), SymmetricCalculator(), tmp_path, fmax=0.05)
+    assert attached == [True, False] and res.converged and res.scf_retried
+    _, cached = relax(hydrogen_molecule(), SymmetricCalculator(), tmp_path, fmax=0.05)
+    assert cached.cached and len(attached) == 2
+    from sitewindow.errors import ConvergenceError
+
+    with pytest.raises(ConvergenceError):
+        relax(hydrogen_molecule(), SymmetricCalculator(recover=False), tmp_path / "x", fmax=0.05)
+
+
+def test_gpaw_without_symmetry_keeps_its_settings():
+    from sitewindow.atomistic.calculators.gpaw_adapter import GPAWCalculator
+
+    c = GPAWCalculator()
+    w = c.without_symmetry()
+    assert w.extra["symmetry"] == {"point_group": False} and w.settings() == c.settings()
+    both = c.robust().without_symmetry()
+    assert "mixer" in both.extra and both.settings() == c.settings()
+
+
 def test_profile_seed_returns_the_located_transition_structure(tmp_path):
     import io
     import json

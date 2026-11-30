@@ -73,6 +73,17 @@ class GPAWCalculator:
             _report_settings=self.settings(),
         )
 
+    def without_symmetry(self) -> GPAWCalculator:
+        """The same Hamiltonian without point-group symmetry, for a relaxation whose starting
+        geometry was more symmetric than the structures it passes through (a hydrogen lifted
+        from a threefold site); symmetry only reduces the k-points, so the result is cached under
+        the original key."""
+        return replace(
+            self,
+            extra={**self.extra, "symmetry": {"point_group": False}},
+            _report_settings=self.settings(),
+        )
+
     def kpoints(self, atoms: Atoms) -> tuple[int, int, int]:
         if self.kmesh is not None:
             return self.kmesh

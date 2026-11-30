@@ -317,6 +317,14 @@ def t4_bounds(R: Results, out: Path) -> dict[str, Any]:
     return _write(pd.DataFrame(rows), "tab4_bounds", out, cap, "tab:bounds", font=r"\scriptsize")
 
 
+def _h6_text(h6: dict[str, Any]) -> str:
+    holds = min(h6["min_p_mixture_bound_holds_by_window"].values(), default=None)
+    exceed = h6["max_p_mixed_exceeds_best_pure"]
+    bound = "not evaluated" if holds is None else f"{holds:.2f}"
+    mixed = "no mixed class in the landscape" if exceed is None else f"{exceed:.2f}"
+    return f"min P(mixture bound holds) = {bound}; max P(mixed class exceeds best pure by 20 %) = {mixed}"
+
+
 def t5_hypotheses(R: Results, out: Path) -> dict[str, Any]:
     h = R.hypotheses
     rows = []
@@ -361,7 +369,9 @@ def t5_hypotheses(R: Results, out: Path) -> dict[str, Any]:
     h5 = h["H5"]
     add(
         "H5",
-        f"{h5['fraction_with_at_most_10_percent_above_10kJ']:.2f} of {h5['converged_materials']} converged materials place at most 10 % of site capacity above 10 kJ/mol",
+        "no converged material"
+        if h5["fraction_with_at_most_10_percent_above_10kJ"] is None
+        else f"{h5['fraction_with_at_most_10_percent_above_10kJ']:.2f} of {h5['converged_materials']} converged materials place at most 10 % of site capacity above 10 kJ/mol",
         h5["status"],
         h5["preliminary"],
         h5["depends_on"],
@@ -369,7 +379,7 @@ def t5_hypotheses(R: Results, out: Path) -> dict[str, Any]:
     h6 = h["H6"]
     add(
         "H6",
-        f"min P(mixture bound holds) = {min(h6['min_p_mixture_bound_holds_by_window'].values()):.2f}; max P(mixed class exceeds best pure by 20 %) = {h6['max_p_mixed_exceeds_best_pure']:.2f}; {h6_tube(R)}",
+        _h6_text(h6) + f"; {h6_tube(R)}",
         h6["status"],
         h6["preliminary"],
         h6["depends_on"],

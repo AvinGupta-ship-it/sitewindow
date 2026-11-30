@@ -758,7 +758,7 @@ def figS_calibration(R: Results, out: Path) -> dict[str, Any]:
     apply_style()
     cal = R.calibration_report
     pairs = pd.DataFrame(cal["T2"]["anchor_pairs"])
-    loo = pd.DataFrame(cal["T2"]["loo"]["anchors"])
+    loo = pd.DataFrame(cal["T2"]["loo"].get("anchors", []))
     pt = cal["T2"]["calibration"]["pooled_transfer"]
     fig, axes = plt.subplots(1, 2, figsize=(DOUBLE_IN, 2.6))
     ax = axes[0]
@@ -784,20 +784,29 @@ def figS_calibration(R: Results, out: Path) -> dict[str, Any]:
     ax.legend(fontsize=6.5)
     panel_label(ax, "a")
     ax = axes[1]
-    ax.errorbar(
-        loo.E_T1, loo.predicted, yerr=1.645 * loo.sd, fmt="o", color=OKABE_ITO[2], capsize=1.5, ms=3
-    )
-    lim = [
-        min(loo.E_T1.min(), loo.predicted.min()) - 0.3,
-        max(loo.E_T1.max(), loo.predicted.max()) + 0.3,
-    ]
-    ax.plot(lim, lim, color="k", lw=0.7)
     ax.set_xlabel("Tier-1 anchor (eV)")
     ax.set_ylabel("leave-one-anchor-out prediction (eV)")
-    ax.set_title(
-        f"coverage {cal['T2']['loo']['coverage']:.2f} over {cal['T2']['loo']['n']} anchors",
-        fontsize=7.5,
-    )
+    if len(loo):
+        ax.errorbar(
+            loo.E_T1,
+            loo.predicted,
+            yerr=1.645 * loo.sd,
+            fmt="o",
+            color=OKABE_ITO[2],
+            capsize=1.5,
+            ms=3,
+        )
+        lim = [
+            min(loo.E_T1.min(), loo.predicted.min()) - 0.3,
+            max(loo.E_T1.max(), loo.predicted.max()) + 0.3,
+        ]
+        ax.plot(lim, lim, color="k", lw=0.7)
+        ax.set_title(
+            f"coverage {cal['T2']['loo']['coverage']:.2f} over {cal['T2']['loo']['n']} anchors",
+            fontsize=7.5,
+        )
+    else:
+        ax.set_title("fewer than two anchor pairs: nothing to withhold", fontsize=7.5)
     panel_label(ax, "b")
     fig.tight_layout()
     text = "Multi-fidelity calibration. (a) Tier-1 anchors against the Tier-2 energy of the same configuration (same-cell pairs where the anchor-cell table holds one) with the pooled linear transfer. (b) Leave-one-anchor-out predictions with 90 % intervals against the withheld anchors."

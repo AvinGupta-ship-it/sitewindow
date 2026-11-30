@@ -74,6 +74,18 @@ def _robust(calc: Calculator) -> Calculator | None:
     return robust() if callable(robust) else None
 
 
+def _fallback(calc: Calculator, exc: BaseException) -> tuple[Calculator | None, str]:
+    """The variant of ``calc`` that answers a failure and what it changes: the damped mixer for a
+    self-consistent field that did not converge, and no point-group symmetry for a structure that
+    lost the symmetry its starting geometry had. Both keep the Hamiltonian and the cache key."""
+    if is_symmetry_failure(exc):
+        without = getattr(calc, "without_symmetry", None)
+        return (without() if callable(without) else None), "without point-group symmetry"
+    return _robust(calc), "with the damped mixer"
+
+
+MAX_FALLBACKS = 2
+SYMMETRY_FAILURE_NAMES = frozenset({"SymmetryBrokenError"})
 SCF_FAILURE_NAMES = frozenset(
     {"CalculationFailed", "KohnShamConvergenceError", "ConvergenceError", "TooFewBandsError"}
 )
@@ -86,6 +98,11 @@ def is_scf_failure(exc: BaseException) -> bool:
     if isinstance(exc, CalculationFailed):
         return True
     return any(c.__name__ in SCF_FAILURE_NAMES for c in type(exc).__mro__)
+
+
+def is_symmetry_failure(exc: BaseException) -> bool:
+    """Whether an engine reports that a structure no longer has the symmetry it started with."""
+    return any(c.__name__ in SYMMETRY_FAILURE_NAMES for c in type(exc).__mro__)
 
 
 def final_magnetic_moments(atoms: Atoms) -> list[float] | None:
@@ -230,27 +247,26 @@ def relax(
         a.set_constraint(list(constraints))
     calc.attach(a)
     t0 = time.perf_counter()
-    opt = (BFGS if optimizer == "BFGS" else FIRE)(a, logfile=None)
-    retried = False
-    try:
-        converged = bool(opt.run(fmax=fmax, steps=steps))
-    except Exception as exc:
-        if not is_scf_failure(exc):
-            raise
-        robust = _robust(calc)
-        if robust is None:
-            raise ConvergenceError(f"relax {key}: {exc}") from exc
-        log.warning("relax %s: SCF failed, retrying with the damped mixer", key)
-        retried = True
-        robust.attach(a)
-        done = int(opt.get_number_of_steps())
+    current, retried, done = calc, False, 0
+    used: set[str] = set()
+    for attempt in range(MAX_FALLBACKS + 1):
         opt = (BFGS if optimizer == "BFGS" else FIRE)(a, logfile=None)
         try:
-            converged = bool(opt.run(fmax=fmax, steps=max(steps - done, 1)))
-        except Exception as exc2:
-            if not is_scf_failure(exc2):
+            converged = bool(opt.run(fmax=fmax, steps=max(steps - done, 1 if attempt else 0)))
+            break
+        except Exception as exc:
+            if not (is_scf_failure(exc) or is_symmetry_failure(exc)):
                 raise
-            raise ConvergenceError(f"relax {key}: {exc2} (after the damped-mixer retry)") from exc2
+            nxt, what = _fallback(current, exc)
+            if nxt is None or what in used:
+                after = f" (after the retry {what})" if attempt else ""
+                raise ConvergenceError(f"relax {key}: {exc}{after}") from exc
+            log.warning("relax %s: %s, retrying %s", key, type(exc).__name__, what)
+            retried = True
+            used.add(what)
+            done += int(opt.get_number_of_steps())
+            current = nxt
+            current.attach(a)
     e = float(a.get_potential_energy())
     fmax_final = float(np.linalg.norm(a.get_forces(), axis=1).max()) if len(a) > 1 else 0.0
     moments = final_magnetic_moments(a)
@@ -266,7 +282,7 @@ def relax(
     res = RelaxResult(
         float(scalars[0]),
         float(scalars[1]),
-        int(scalars[2]),
+        done + int(scalars[2]),
         bool(scalars[3]),
         structure_hash(atoms),
         spec.settings_hash,
@@ -311,26 +327,24 @@ def single_point(
     a = atoms.copy()
     calc.attach(a)
     t0 = time.perf_counter()
-    retried = False
-    try:
-        e_local = a.get_potential_energy()
-    except Exception as exc:
-        if not is_scf_failure(exc):
-            raise
-        robust = _robust(calc)
-        if robust is None:
-            raise ConvergenceError(f"single point {key}: {exc}") from exc
-        log.warning("single point %s: SCF failed, retrying with the damped mixer", key)
-        retried = True
-        robust.attach(a)
+    current, retried = calc, False
+    used: set[str] = set()
+    for attempt in range(MAX_FALLBACKS + 1):
         try:
             e_local = a.get_potential_energy()
-        except Exception as exc2:
-            if not is_scf_failure(exc2):
+            break
+        except Exception as exc:
+            if not (is_scf_failure(exc) or is_symmetry_failure(exc)):
                 raise
-            raise ConvergenceError(
-                f"single point {key}: {exc2} (after the damped-mixer retry)"
-            ) from exc2
+            nxt, what = _fallback(current, exc)
+            if nxt is None or what in used:
+                after = f" (after the retry {what})" if attempt else ""
+                raise ConvergenceError(f"single point {key}: {exc}{after}") from exc
+            log.warning("single point %s: %s, retrying %s", key, type(exc).__name__, what)
+            retried = True
+            used.add(what)
+            current = nxt
+            current.attach(a)
     e = float(broadcast_array([e_local])[0])
     moments = final_magnetic_moments(a)
     total = final_total_moment(a)
