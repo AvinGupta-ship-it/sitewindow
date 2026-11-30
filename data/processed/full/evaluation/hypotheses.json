@@ -1,0 +1,1384 @@
+{
+ "H1": {
+  "hypothesis": "H1",
+  "form": "H1 is supported for a class if P(D_class(W1) < 1 wt%) > 0.95 and P(D_class(W2) < 1 wt%) > 0.95 under the calibrated landscape; falsified for a class if P(D_class(W) > 1 wt%) > 0.95 for either window; intermediate cases undetermined",
+  "per_class": {
+   "basal": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 1.0253846513762286e-25,
+      "D_upper_q95": 1.7410831301632724e-19,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": -4.308301028415246e-23,
+      "D_upper_q95": -2.242412617091724e-28,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "monovacancy": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 0.0,
+      "D_upper_q95": 0.0,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 0.0,
+      "D_upper_q95": 1.9080010563742682e-14,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "amorphization bound (L_D,min = 1 nm)"
+   },
+   "divacancy_585": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 0.0016615702237350017,
+      "D_upper_q95": 0.1716774894281718,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 0.004282227547532035,
+      "D_upper_q95": 0.25357868333162675,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "amorphization bound (L_D,min = 1 nm)"
+   },
+   "divacancy_555777": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 0.0013750047444396744,
+      "D_upper_q95": 0.1704417703470871,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 0.008304027363214908,
+      "D_upper_q95": 0.2527859897554593,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "amorphization bound (L_D,min = 1 nm)"
+   },
+   "stone_wales": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 0.008266465163815538,
+      "D_upper_q95": 0.1632591959183881,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 0.027425324480996154,
+      "D_upper_q95": 0.256375894473214,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "amorphization bound (L_D,min = 1 nm)"
+   },
+   "edge_zigzag": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 1.9017785641471758e-30,
+      "D_upper_q95": 1.648238954301829e-20,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": -2.222525649687613e-27,
+      "D_upper_q95": -1.2120328776704598e-35,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "amorphization bound (L_D,min = 1 nm)"
+   },
+   "edge_armchair": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 4.347942955654021e-18,
+      "D_upper_q95": 4.743921288400955e-07,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": -7.2653062883846e-18,
+      "D_upper_q95": 1.77458712151391e-08,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": true,
+    "depends_on": [
+     "anchor pending"
+    ],
+    "x_c": "amorphization bound (L_D,min = 1 nm)"
+   },
+   "cnt_armchair_d1.36": {
+    "windows": {
+     "W1": {
+      "p_below": 0.9989,
+      "p_above": 0.0011,
+      "D_upper_q50": 2.5468572134293282e-17,
+      "D_upper_q95": 2.3489419172270068e-08,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 0.9985,
+      "p_above": 0.0015,
+      "D_upper_q50": -2.483668629733049e-16,
+      "D_upper_q95": -6.3640130941815034e-24,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_armchair_d1.76": {
+    "windows": {
+     "W1": {
+      "p_below": 0.9994,
+      "p_above": 0.0006,
+      "D_upper_q50": 5.360064454538289e-18,
+      "D_upper_q95": 6.7326898080920236e-09,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 0.9991,
+      "p_above": 0.0009,
+      "D_upper_q50": -7.243122349212814e-17,
+      "D_upper_q95": -4.5227818291698746e-24,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_armchair_d2.03": {
+    "windows": {
+     "W1": {
+      "p_below": 0.9998,
+      "p_above": 0.0002,
+      "D_upper_q50": 3.768923441988821e-18,
+      "D_upper_q95": 2.4902359445738542e-09,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 0.9996,
+      "p_above": 0.0004,
+      "D_upper_q50": -5.970531582895528e-17,
+      "D_upper_q95": -5.994930248734367e-24,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_armchair_d2.44": {
+    "windows": {
+     "W1": {
+      "p_below": 0.9996,
+      "p_above": 0.0004,
+      "D_upper_q50": 2.7451033802095864e-18,
+      "D_upper_q95": 1.215867529735444e-09,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 0.9993,
+      "p_above": 0.0007,
+      "D_upper_q50": -4.824504132567845e-17,
+      "D_upper_q95": -6.408643499876238e-24,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_armchair_d0.54": {
+    "windows": {
+     "W1": {
+      "p_below": 0.9677,
+      "p_above": 0.0323,
+      "D_upper_q50": 8.029126700518557e-09,
+      "D_upper_q95": 0.28739107851564527,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 0.9518,
+      "p_above": 0.0482,
+      "D_upper_q50": -7.937942065015638e-12,
+      "D_upper_q95": 0.8739475925899048,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_armchair_d0.81": {
+    "windows": {
+     "W1": {
+      "p_below": 0.9997,
+      "p_above": 0.0003,
+      "D_upper_q50": 4.627593349940529e-15,
+      "D_upper_q95": 6.305268092724508e-08,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 0.9993,
+      "p_above": 0.0007,
+      "D_upper_q50": -2.1088672449831366e-14,
+      "D_upper_q95": -7.189989734922498e-21,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_armchair_d0.95": {
+    "windows": {
+     "W1": {
+      "p_below": 0.9989,
+      "p_above": 0.0011,
+      "D_upper_q50": 5.955988313262322e-16,
+      "D_upper_q95": 1.3115550176912326e-07,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 0.998,
+      "p_above": 0.002,
+      "D_upper_q50": -3.12683037962771e-15,
+      "D_upper_q95": -1.2581025509801918e-22,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_armchair_d1.22": {
+    "windows": {
+     "W1": {
+      "p_below": 0.9992,
+      "p_above": 0.0008,
+      "D_upper_q50": 3.926336237323303e-17,
+      "D_upper_q95": 5.604904986867632e-08,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 0.9989,
+      "p_above": 0.0011,
+      "D_upper_q50": -3.762751635318116e-16,
+      "D_upper_q95": -1.1394245155012317e-23,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_zigzag_d0.78": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 5.862588490591612e-16,
+      "D_upper_q95": 6.636276601761064e-10,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": -4.884218736883111e-15,
+      "D_upper_q95": -4.4718622724529014e-20,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_zigzag_d1.02": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 7.721680653336357e-18,
+      "D_upper_q95": 3.160554963617113e-10,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": -1.3323933543178907e-16,
+      "D_upper_q95": -1.0624527033063616e-22,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_zigzag_d1.17": {
+    "windows": {
+     "W1": {
+      "p_below": 0.9999,
+      "p_above": 0.0001,
+      "D_upper_q50": 2.3508525768155263e-18,
+      "D_upper_q95": 3.091941506861004e-10,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 0.9999,
+      "p_above": 0.0001,
+      "D_upper_q50": -4.405572040294817e-17,
+      "D_upper_q95": -1.26285587992376e-23,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_zigzag_d1.41": {
+    "windows": {
+     "W1": {
+      "p_below": 0.9998,
+      "p_above": 0.0002,
+      "D_upper_q50": 7.141999302718164e-19,
+      "D_upper_q95": 2.445067170070228e-10,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 0.9998,
+      "p_above": 0.0002,
+      "D_upper_q50": -1.6305859000783843e-17,
+      "D_upper_q95": -2.8706052903001938e-24,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_zigzag_d1.72": {
+    "windows": {
+     "W1": {
+      "p_below": 0.9998,
+      "p_above": 0.0002,
+      "D_upper_q50": 3.6976076911553527e-19,
+      "D_upper_q95": 2.514487337779877e-10,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 0.9996,
+      "p_above": 0.0004,
+      "D_upper_q50": -9.519385526989507e-18,
+      "D_upper_q95": -9.609568717589846e-25,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_zigzag_d2.04": {
+    "windows": {
+     "W1": {
+      "p_below": 0.9998,
+      "p_above": 0.0002,
+      "D_upper_q50": 2.3892428807598026e-19,
+      "D_upper_q95": 1.4653661473656733e-10,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 0.9998,
+      "p_above": 0.0002,
+      "D_upper_q50": -6.6111385995609414e-18,
+      "D_upper_q95": -9.175493170241949e-25,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_zigzag_d2.51": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 1.581908760881593e-19,
+      "D_upper_q95": 5.912618450081409e-11,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": -5.0480563107073205e-18,
+      "D_upper_q95": -1.3724432246392903e-24,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "cnt_zigzag_d0.63": {
+    "windows": {
+     "W1": {
+      "p_below": 0.9942,
+      "p_above": 0.0058,
+      "D_upper_q50": 4.1228078484847076e-12,
+      "D_upper_q95": 0.00014119810233529533,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 0.9913,
+      "p_above": 0.0087,
+      "D_upper_q50": -1.382615022685768e-12,
+      "D_upper_q95": 2.4553986349264424e-05,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "whole material"
+   },
+   "epoxide": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 2.4739357469548274e-16,
+      "D_upper_q95": 3.337036166620385e-10,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": -1.4484411018055335e-15,
+      "D_upper_q95": -1.1752040890646802e-20,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "amorphization bound (L_D,min = 1 nm)"
+   },
+   "hydroxyl": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 1.3090022752310835e-07,
+      "D_upper_q95": 0.039236070646696694,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": -2.2848177257222897e-12,
+      "D_upper_q95": 0.10058846239638311,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "amorphization bound (L_D,min = 1 nm)"
+   },
+   "carbonyl_pair": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 1.294710951958774e-32,
+      "D_upper_q95": 8.480186338838831e-26,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": -3.9176055207864966e-29,
+      "D_upper_q95": -5.228639272845066e-35,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "amorphization bound (L_D,min = 1 nm)"
+   },
+   "carboxyl": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 3.0862299917228457e-09,
+      "D_upper_q95": 0.002975757070339901,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": -1.0420433036938082e-11,
+      "D_upper_q95": 0.004208637968229022,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "amorphization bound (L_D,min = 1 nm)"
+   },
+   "mixed_vacancy_cnt": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 0.0,
+      "D_upper_q95": 0.0,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 0.0,
+      "D_upper_q95": 8.281537036819871e-15,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "amorphization bound (L_D,min = 1 nm)"
+   },
+   "mixed_sw_cnt": {
+    "windows": {
+     "W1": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 0.00011241762603366648,
+      "D_upper_q95": 0.08253938280993058,
+      "D_q50_release_restricted": 0.0
+     },
+     "W2": {
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 0.0001797888507068928,
+      "D_upper_q95": 0.1243381910128599,
+      "D_q50_release_restricted": 0.0
+     }
+    },
+    "status": "supported",
+    "preliminary": false,
+    "depends_on": [],
+    "x_c": "amorphization bound (L_D,min = 1 nm)"
+   }
+  },
+  "n_classes": 29,
+  "n_supported": 29,
+  "n_falsified": 0,
+  "n_undetermined": 0,
+  "overall": "supported for every class",
+  "status": "supported for every class",
+  "preliminary": true,
+  "depends_on": [
+   "anchor pending"
+  ],
+  "preliminary_classes": [
+   "edge_armchair"
+  ],
+  "note": "the capacity with the H2 dissociative charging taken as admissible bounds the deliverable capacity from above, so a class supported here is supported whatever its charging and release kinetics; the landscape does not contain the H2 dissociation barrier, which the manual labels non-cyclable on the basal plane"
+ },
+ "H2": {
+  "hypothesis": "H2",
+  "form": "Supported if the posterior predictive T90 for the flat limit lies within +/-50 K of the benchmark high-temperature desorption peak region (560 K) and the predicted ordering of release temperatures across 1 nm and 2 nm tubes matches the published ordering; falsified if the flat-limit prediction misses by more than 100 K or the diameter ordering is reversed with posterior probability > 0.9",
+  "diameters_nm": [
+   0.68,
+   1.36
+  ],
+  "T90_K": {
+   "cnt_armchair_d0.68": {
+    "q05": 669.7818773797104,
+    "q50": 790.9995641272658,
+    "q95": 917.8356876124667,
+    "p_undefined": 0.0
+   },
+   "cnt_armchair_d1.36": {
+    "q05": 726.638510022278,
+    "q50": 845.8431010211302,
+    "q95": 968.9653511790746,
+    "p_undefined": 0.0
+   }
+  },
+  "p_T90_decreasing_with_curvature": 0.862,
+  "p_ordering_reversed": 0.138,
+  "p_ordering_shared_prefactor_sensitivity": 0.988,
+  "flat_limit_high_temperature_peak_K": {
+   "q05": 404.7,
+   "q50": 530.0,
+   "q95": 659.3,
+   "p_undefined": 0.31200000000000006
+  },
+  "p_flat_peak_within_50K_of_560K": 0.32899999999999996,
+  "p_flat_peak_misses_by_more_than_100K": 0.48600000000000004,
+  "status": "undetermined",
+  "preliminary": true,
+  "depends_on": [
+   "Tier-1 barrier scans pending (recombination barriers at Tier 2)",
+   "only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed",
+   "the flat limit uses the second TPD peak of the basal network as the high-temperature peak"
+  ]
+ },
+ "H3": {
+  "hypothesis": "H3",
+  "form": "the empirical part is supported if the posterior for the window-occupying site density across classes gives P(Delta D < 0.5 wt%) > 0.95 in W1 and W2; the derivation is verified by analytic limits and numerical tests",
+  "P_delta_D_below_half_wt": {
+   "W1": 1.0,
+   "W2": 1.0
+  },
+  "all_adjacent_sites_between_basal_and_eps_c": {
+   "W1": false,
+   "W2": false,
+   "W3": false
+  },
+  "max_delta_D_g6_q95_wt": {
+   "W1": 0.2287348039464982,
+   "W2": 0.2964076856335045,
+   "W3": 0.3715334224581608
+  },
+  "surface_geometries_D_q50_wt": {
+   "W1": {
+    "pore_slit": 5.092053547094986,
+    "cnt_interior": 5.158284763697306,
+    "cnt_interstitial": 5.089477080228437,
+    "cnt_groove": 4.856935906983995
+   },
+   "W2": {
+    "pore_slit": 6.8454218596327046,
+    "cnt_interior": 7.413204639782073,
+    "cnt_interstitial": 7.363099197824061,
+    "cnt_groove": 6.573637162472153
+   },
+   "W3": {
+    "pore_slit": 0.2070354916438134,
+    "cnt_interior": 0.0028234948145336573,
+    "cnt_interstitial": 0.004384236210462738,
+    "cnt_groove": 0.29816711742394236
+   }
+  },
+  "status": "supported",
+  "preliminary": false,
+  "depends_on": [
+   "pair-potential site energies (benchmarks B3 and B4 fail for the literature sets; the B3-calibrated set is one of the three)"
+  ],
+  "note": "the pore and tube geometries are whole-surface alternatives, not minority additions, and are reported beside the test"
+ },
+ "H4": {
+  "hypothesis": "H4",
+  "form": "Supported if posterior P(f_flat(473 K) < 0.5) > 0.9 and at least one curved or vacancy-derived class has P(f(473 K) > 0.5) > 0.9; falsified otherwise",
+  "flat_sheet_release_473K": {
+   "p_f_below_half": 0.3,
+   "p_f_above_half": 0.7,
+   "f_q50": 0.9301676536541534,
+   "f_q05": 0.006995359257514344,
+   "f_q95": 1.0
+  },
+  "curved_and_vacancy_classes": {
+   "monovacancy": {
+    "p_f_above_half": 0.025,
+    "release_q50": 2.144855448446129e-08,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "release barrier is a path maximum"
+    ]
+   },
+   "divacancy_585": {
+    "p_f_above_half": 0.1672,
+    "release_q50": 1.683612991610052e-05,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "no computed release pathway (barrier prior)"
+    ]
+   },
+   "divacancy_555777": {
+    "p_f_above_half": 0.1672,
+    "release_q50": 1.683612991610052e-05,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "no computed release pathway (barrier prior)"
+    ]
+   },
+   "cnt_armchair_d1.36": {
+    "p_f_above_half": 0.0,
+    "release_q50": 1.4162471739857446e-12,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending"
+    ]
+   },
+   "cnt_armchair_d1.76": {
+    "p_f_above_half": 0.0,
+    "release_q50": 1.5433447641084978e-12,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_armchair_d2.03": {
+    "p_f_above_half": 0.0,
+    "release_q50": 1.4020707415307533e-12,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_armchair_d2.44": {
+    "p_f_above_half": 0.0,
+    "release_q50": 1.3694837411199918e-12,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_armchair_d0.54": {
+    "p_f_above_half": 0.0,
+    "release_q50": 7.354863853905328e-11,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_armchair_d0.81": {
+    "p_f_above_half": 0.0,
+    "release_q50": 7.006286798174786e-11,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_armchair_d0.95": {
+    "p_f_above_half": 0.0,
+    "release_q50": 7.142757130575162e-11,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_armchair_d1.22": {
+    "p_f_above_half": 0.0,
+    "release_q50": 1.383365757543079e-12,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_zigzag_d0.78": {
+    "p_f_above_half": 0.0,
+    "release_q50": 6.994493290712e-11,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_zigzag_d1.02": {
+    "p_f_above_half": 0.0,
+    "release_q50": 6.80361531916949e-11,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_zigzag_d1.17": {
+    "p_f_above_half": 0.0,
+    "release_q50": 1.475438450521776e-12,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_zigzag_d1.41": {
+    "p_f_above_half": 0.0,
+    "release_q50": 1.414527659496882e-12,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_zigzag_d1.72": {
+    "p_f_above_half": 0.0,
+    "release_q50": 1.4622690406783771e-12,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_zigzag_d2.04": {
+    "p_f_above_half": 0.0,
+    "release_q50": 1.3914075556636348e-12,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_zigzag_d2.51": {
+    "p_f_above_half": 0.0,
+    "release_q50": 1.4760918038295347e-12,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "cnt_zigzag_d0.63": {
+    "p_f_above_half": 0.0,
+    "release_q50": 6.744170387850278e-11,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class"
+    ]
+   },
+   "mixed_vacancy_cnt": {
+    "p_f_above_half": 0.0265,
+    "release_q50": 2.2191224995108837e-08,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "barrier transferred from another diameter or class",
+     "release barrier is a path maximum"
+    ]
+   },
+   "mixed_sw_cnt": {
+    "p_f_above_half": 0.1672,
+    "release_q50": 1.683612991610052e-05,
+    "D_dischargeable_q50": 0.0,
+    "depends_on": [
+     "no computed release pathway (barrier prior)"
+    ]
+   }
+  },
+  "best_curved_or_vacancy_class": {
+   "class": "divacancy_585",
+   "p_f_above_half": 0.1672,
+   "release_q50": 1.683612991610052e-05,
+   "D_dischargeable_q50": 0.0,
+   "depends_on": [
+    "no computed release pathway (barrier prior)"
+   ]
+  },
+  "status": "falsified at the registered criterion",
+  "preliminary": true,
+  "depends_on": [
+   "Tier-1 barrier scan pending",
+   "Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2)",
+   "barrier transferred from another diameter or class",
+   "no computed release pathway (barrier prior)",
+   "release barrier is a path maximum"
+  ],
+  "note": "the flat-sheet statement is itself undetermined (neither P(f < 0.5) nor P(f > 0.5) reaches 0.9); the registered criterion is binary, so the outcome is recorded as not supported with both probabilities"
+ },
+ "H5": {
+  "hypothesis": "H5",
+  "form": "exploratory: the fraction of materials whose inferred adsorption-energy distribution places less than 10 % of site capacity above 10 kJ/mol, reported with its posterior and the metadata features of the materials that appear to violate it; no pre-registered threshold",
+  "converged_materials": 60,
+  "fraction_with_at_most_10_percent_above_10kJ": 0.7666666666666667,
+  "fraction_with_cryogenic_data": 0.925,
+  "n_above_5_percent_quantile": 8,
+  "apparent_violations": [
+   {
+    "material_id": "453276ee992e__10.1007_s10450_013_9527_2",
+    "adsorbent_name": "Carbon",
+    "material_class": "carbon_other",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.6373135665229392,
+    "outlier_features": "single_T_entropy_fixed;digitized_only;generic_adsorbent_name;quality_flags:nonmonotonic;unclassified_carbon"
+   },
+   {
+    "material_id": "0430f3ede7fd__10.1007_s10450_013_9527_2",
+    "adsorbent_name": "Norit R1 Extra",
+    "material_class": "activated_carbon",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.14776319120983525,
+    "outlier_features": "single_T_entropy_fixed"
+   },
+   {
+    "material_id": "9a40e70fe6ac__10.1007_s10450_013_9558_8",
+    "adsorbent_name": "GX31 superactivated carbon (Method V)",
+    "material_class": "activated_carbon",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.7290980322495082,
+    "outlier_features": "single_T_entropy_fixed;digitized_only"
+   },
+   {
+    "material_id": "8e536609d980__10.1007_s10450_013_9558_8",
+    "adsorbent_name": "GX31 superactivated carbon (Method BC)",
+    "material_class": "activated_carbon",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.7401534652389019,
+    "outlier_features": "single_T_entropy_fixed;digitized_only"
+   },
+   {
+    "material_id": "b71c538618c1__10.1007_s10450_013_9558_8",
+    "adsorbent_name": "GX31 superactivated carbon (Method DM-V)",
+    "material_class": "activated_carbon",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.7321723904372549,
+    "outlier_features": "single_T_entropy_fixed;digitized_only"
+   },
+   {
+    "material_id": "30902499223a__10.1007_s10450_013_9558_8",
+    "adsorbent_name": "GX31 superactivated carbon (Method DM-BC)",
+    "material_class": "activated_carbon",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.7374627671851107,
+    "outlier_features": "single_T_entropy_fixed;digitized_only"
+   },
+   {
+    "material_id": "d2b3e82a885e__10.1016_j.carbon.2005.03.037",
+    "adsorbent_name": "Purified SWCNTs",
+    "material_class": "SWCNT",
+    "label": "multi_T",
+    "strong_fraction_q50": 0.207150018019912,
+    "outlier_features": "digitized_only"
+   },
+   {
+    "material_id": "453276ee992e__10.1016_j.carbon.2010.04.025",
+    "adsorbent_name": "Carbon",
+    "material_class": "carbon_other",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.10257261694133671,
+    "outlier_features": "single_T_entropy_fixed;digitized_only;generic_adsorbent_name;unclassified_carbon"
+   },
+   {
+    "material_id": "b2cbe7a27aa1__10.1016_j.carbon.2013.07.061",
+    "adsorbent_name": "Activated Carbon",
+    "material_class": "activated_carbon",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.8525230585854587,
+    "outlier_features": "single_T_entropy_fixed;digitized_only;generic_adsorbent_name"
+   },
+   {
+    "material_id": "4144e097d2fa__10.1016_j.jcat.2014.07.010",
+    "adsorbent_name": "AC",
+    "material_class": "activated_carbon",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.7650050751188167,
+    "outlier_features": "single_T_entropy_fixed;digitized_only;generic_adsorbent_name;low_coverage_only"
+   },
+   {
+    "material_id": "ec0558cb21d8__10.1021_ie00068a032",
+    "adsorbent_name": "Activated carbon: PCB",
+    "material_class": "activated_carbon",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.3501684436847732,
+    "outlier_features": "single_T_entropy_fixed;digitized_only"
+   },
+   {
+    "material_id": "5904b6104904__10.1021_jp048169c",
+    "adsorbent_name": "purified SWNT",
+    "material_class": "SWCNT",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.6491991312689813,
+    "outlier_features": "single_T_entropy_fixed;digitized_only"
+   },
+   {
+    "material_id": "3cf0b5c01f91__10.1021_jp048169c",
+    "adsorbent_name": "raw SWNT",
+    "material_class": "SWCNT",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.7558323187039071,
+    "outlier_features": "single_T_entropy_fixed;digitized_only"
+   },
+   {
+    "material_id": "453276ee992e__10.1021_Jp0563538",
+    "adsorbent_name": "Carbon",
+    "material_class": "carbon_other",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.11314788447471794,
+    "outlier_features": "single_T_entropy_fixed;digitized_only;generic_adsorbent_name;unclassified_carbon"
+   },
+   {
+    "material_id": "4427d7c1e998__10.1021_La061149c",
+    "adsorbent_name": "SWNTs-700",
+    "material_class": "SWCNT",
+    "label": "multi_T",
+    "strong_fraction_q50": 0.21881349386616236,
+    "outlier_features": "digitized_only;quality_flags:nonmonotonic"
+   },
+   {
+    "material_id": "75d324fa468d__10.1021_la4004998",
+    "adsorbent_name": "Phenol-Formaldehyde Resin-based Activated Carbon",
+    "material_class": "activated_carbon",
+    "label": "multi_T",
+    "strong_fraction_q50": 0.9309541912241982,
+    "outlier_features": "digitized_only"
+   },
+   {
+    "material_id": "1201974f149c__10.1021_la4004998",
+    "adsorbent_name": "AC AP3-60",
+    "material_class": "activated_carbon",
+    "label": "multi_T",
+    "strong_fraction_q50": 0.14595958760026825,
+    "outlier_features": "digitized_only"
+   },
+   {
+    "material_id": "453276ee992e__10.1021_la4004998",
+    "adsorbent_name": "Carbon",
+    "material_class": "carbon_other",
+    "label": "multi_T",
+    "strong_fraction_q50": 0.9514414983296309,
+    "outlier_features": "digitized_only;generic_adsorbent_name;unclassified_carbon"
+   },
+   {
+    "material_id": "453276ee992e__10.1063_1.1621073",
+    "adsorbent_name": "Carbon",
+    "material_class": "carbon_other",
+    "label": "single_T_entropy_fixed",
+    "strong_fraction_q50": 0.13262083277210837,
+    "outlier_features": "single_T_entropy_fixed;digitized_only;generic_adsorbent_name;unclassified_carbon"
+   }
+  ],
+  "status": "consistent with the statement for the large majority of converged materials; the apparent violations are digitized, single-temperature or room-temperature-only sets",
+  "preliminary": false,
+  "depends_on": []
+ },
+ "H6": {
+  "hypothesis": "H6",
+  "form": "Supported if the mixture bound holds within posterior uncertainty for all simulated conditions; falsified if a mixed class with P > 0.9 exceeds the best pure class by more than 20 % per site",
+  "min_p_mixture_bound_holds_by_window": {
+   "W1": 1.0,
+   "W2": 1.0,
+   "W3": 1.0,
+   "W4_358": 1.0,
+   "W4_423": 1.0,
+   "W4_473": 1.0,
+   "W4_573": 1.0
+  },
+  "mixed_class_tests": [
+   {
+    "mixed_class": "mixed_vacancy_cnt",
+    "pure_classes": [
+     "monovacancy",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W1",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
+    "both_zero": true,
+    "pending": false
+   },
+   {
+    "mixed_class": "mixed_vacancy_cnt",
+    "pure_classes": [
+     "monovacancy",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W2",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0001,
+    "both_zero": true,
+    "pending": false
+   },
+   {
+    "mixed_class": "mixed_vacancy_cnt",
+    "pure_classes": [
+     "monovacancy",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W3",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
+    "both_zero": true,
+    "pending": false
+   },
+   {
+    "mixed_class": "mixed_vacancy_cnt",
+    "pure_classes": [
+     "monovacancy",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W4_358",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.001,
+    "both_zero": true,
+    "pending": false
+   },
+   {
+    "mixed_class": "mixed_vacancy_cnt",
+    "pure_classes": [
+     "monovacancy",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W4_423",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0065,
+    "both_zero": true,
+    "pending": false
+   },
+   {
+    "mixed_class": "mixed_vacancy_cnt",
+    "pure_classes": [
+     "monovacancy",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W4_473",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0186,
+    "both_zero": true,
+    "pending": false
+   },
+   {
+    "mixed_class": "mixed_vacancy_cnt",
+    "pure_classes": [
+     "monovacancy",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W4_573",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0869,
+    "both_zero": true,
+    "pending": false
+   },
+   {
+    "mixed_class": "mixed_sw_cnt",
+    "pure_classes": [
+     "stone_wales",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W1",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
+    "both_zero": true,
+    "pending": true
+   },
+   {
+    "mixed_class": "mixed_sw_cnt",
+    "pure_classes": [
+     "stone_wales",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W2",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
+    "both_zero": true,
+    "pending": true
+   },
+   {
+    "mixed_class": "mixed_sw_cnt",
+    "pure_classes": [
+     "stone_wales",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W3",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
+    "both_zero": true,
+    "pending": true
+   },
+   {
+    "mixed_class": "mixed_sw_cnt",
+    "pure_classes": [
+     "stone_wales",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W4_358",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
+    "both_zero": true,
+    "pending": true
+   },
+   {
+    "mixed_class": "mixed_sw_cnt",
+    "pure_classes": [
+     "stone_wales",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W4_423",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
+    "both_zero": true,
+    "pending": true
+   },
+   {
+    "mixed_class": "mixed_sw_cnt",
+    "pure_classes": [
+     "stone_wales",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W4_473",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
+    "both_zero": true,
+    "pending": true
+   },
+   {
+    "mixed_class": "mixed_sw_cnt",
+    "pure_classes": [
+     "stone_wales",
+     "cnt_zigzag_d0.78"
+    ],
+    "window": "W4_573",
+    "per_site_delivered_mixed_q50": 0.0,
+    "per_site_delivered_best_pure_q50": 0.0,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
+    "both_zero": true,
+    "pending": true
+   }
+  ],
+  "max_p_mixed_exceeds_best_pure": 0.0869,
+  "dD_dIDIG_graphene_100keV_W4_473_wt_per_unit": -0.06253520620812769,
+  "status": "supported",
+  "preliminary": true,
+  "depends_on": [
+   "Tier-1 barrier scans pending",
+   "anchor pending (mixed Stone-Wales tube, armchair edge)",
+   "no computed release pathway for the divacancies, the Stone-Wales defect and the mixed Stone-Wales tube (barrier priors)"
+  ],
+  "note": "the mixture functional is linear in the class densities apart from the mass denominator, so the bound holds by construction for the knock-on populations; the content of the test is the explicit comparison of the mixed configuration classes with the pure classes per site"
+ },
+ "summary": {
+  "H1": {
+   "status": "supported for every class",
+   "preliminary": true,
+   "depends_on": [
+    "anchor pending"
+   ]
+  },
+  "H2": {
+   "status": "undetermined",
+   "preliminary": true,
+   "depends_on": [
+    "Tier-1 barrier scans pending (recombination barriers at Tier 2)",
+    "only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed",
+    "the flat limit uses the second TPD peak of the basal network as the high-temperature peak"
+   ]
+  },
+  "H3": {
+   "status": "supported",
+   "preliminary": false,
+   "depends_on": [
+    "pair-potential site energies (benchmarks B3 and B4 fail for the literature sets; the B3-calibrated set is one of the three)"
+   ]
+  },
+  "H4": {
+   "status": "falsified at the registered criterion",
+   "preliminary": true,
+   "depends_on": [
+    "Tier-1 barrier scan pending",
+    "Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2)",
+    "barrier transferred from another diameter or class",
+    "no computed release pathway (barrier prior)",
+    "release barrier is a path maximum"
+   ]
+  },
+  "H5": {
+   "status": "consistent with the statement for the large majority of converged materials; the apparent violations are digitized, single-temperature or room-temperature-only sets",
+   "preliminary": false,
+   "depends_on": []
+  },
+  "H6": {
+   "status": "supported",
+   "preliminary": true,
+   "depends_on": [
+    "Tier-1 barrier scans pending",
+    "anchor pending (mixed Stone-Wales tube, armchair edge)",
+    "no computed release pathway for the divacancies, the Stone-Wales defect and the mixed Stone-Wales tube (barrier priors)"
+   ]
+  }
+ }
+}

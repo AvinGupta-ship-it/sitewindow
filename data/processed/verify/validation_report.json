@@ -624,7 +624,7 @@
             ]
           },
           "basal/monomer_atom_desorption": {
-            "value_eV": 1.0791422445626282,
+            "value_eV": 1.0789274206464814,
             "tier": "T2",
             "saddle_located": true,
             "calibrated": true,
@@ -805,7 +805,7 @@
           "T_K": 723.0,
           "tau_s": 86400.0
         },
-        "pending_tier1": false,
+        "pending_tier1": true,
         "barriers": {
           "basal/graphane_pair_recomb": {
             "value_eV": 4.610213279212985,
@@ -813,7 +813,8 @@
             "saddle_located": true,
             "calibrated": false,
             "flags": [
-              "t2_uncalibrated"
+              "t2_uncalibrated",
+              "tier1_pending"
             ]
           }
         },

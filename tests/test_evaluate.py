@@ -3,6 +3,7 @@
 import json
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from sitewindow.constants import M_C_AMU, M_H_AMU
@@ -124,6 +125,22 @@ def test_sobol_models_and_small_study():
     assert set(study["stability"]) == set(sb.PROBLEM_A["names"]) and len(study["top_three_total_order"]) == 3
 
 
+def test_pareto_frontiers_mark_the_undominated_points():
+    from sitewindow.evaluate.pareto import _frontier, pareto_frontiers
+
+    f = _frontier(np.array([1.0, 2.0, 2.0, 0.5, 0.0]), np.array([0.0, 1.0, 0.5, 0.0, -1.0]))
+    assert f.tolist() == [True, False, True, False, False]
+    x_am = 1.0 / (np.pi * 38.2)
+    rows = []
+    for cls, whole, xs, D in (("a", False, [0.0, x_am / 2, x_am], [0.0, 0.1, 0.2]), ("b", True, [1.0], [0.05])):
+        for x, d in zip(xs, D):
+            rows.append({"window": "W4_473", "charging_mode": "atomic_H_source", "class": cls, "x_c": x, "x_label": "x1" if whole else ("L_D_min_1nm" if x == x_am else f"x{x}"), "whole_material": whole, "T_r_K": 473.15, "D_q50": d, "D_q95": d, "D_dischargeable_q50": d, "D_dischargeable_q95": d, "pending_tier1": False, "barrier_flags": ""})
+    p = pareto_frontiers(pd.DataFrame(rows))
+    sm = p[p.kind == "stability_margin"].set_index(["class", "x_c"])["frontier"]
+    assert sm[("a", x_am)] and sm[("b", 1.0)] and not sm[("a", 0.0)]  # the full-margin whole material and the largest D are undominated; a point without capacity never is
+    assert set(p.kind) == {"stability_margin", "release_temperature"}
+
+
 def test_workflow_runs_end_to_end(tmp_path):
     from sitewindow.evaluate.workflow import run_evaluation
 
@@ -137,3 +154,4 @@ def test_workflow_runs_end_to_end(tmp_path):
     assert "W1" in report["best_class_by_window"] and "W4_473" in report["best_class_by_window"]
     assert all(h["status"] for h in report["hypotheses"].values())
     assert (tmp_path / "theory_window_tables.parquet").exists() and (tmp_path / "regime_diagram.parquet").exists()
+    assert (tmp_path / "pareto.parquet").exists() and report["pareto_frontier_points"]["stability_margin"] >= 1

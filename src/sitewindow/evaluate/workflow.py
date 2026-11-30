@@ -1,4 +1,4 @@
-"""The C7 workflow: window maps (E3), class-resolved capacity versus defect density (E4), the
+"""The C7 workflow: window maps (E3), class-resolved capacity versus defect density with its Pareto frontiers (E4), the
 heterogeneity threshold (E5), the population-resolved capacity and mixture bound (E7), the
 counterfactual and regime analysis with the negative controls (E9), Sobol sensitivity, and the
 hypothesis statements H1 to H6, written under ``data/processed/full/evaluation``.
@@ -33,6 +33,7 @@ from sitewindow.evaluate.heterogeneity import heterogeneity_analysis
 from sitewindow.evaluate.hypotheses import hypotheses
 from sitewindow.evaluate.irradiation import mixed_class_test, mixture_capacity_draws
 from sitewindow.evaluate.maps import run_maps
+from sitewindow.evaluate.pareto import write_pareto
 from sitewindow.evaluate.sites import chemisorption_landscapes
 from sitewindow.evaluate.sobol import run_sobol
 from sitewindow.theory.deliverable import bound_wt_percent
@@ -62,6 +63,7 @@ def run_evaluation(
     sampler = ReleaseSampler(landscapes, settings)
     table, at_bounds = evaluate_classes(landscapes, windows, settings, sampler)
     table.to_parquet(out_dir / "class_capacity.parquet", index=False)
+    pareto = write_pareto(table, out_dir)
     log.info("E5 heterogeneity")
     het = heterogeneity_analysis(windows, n_samples=settings.n_samples, seed=settings.seed)
     het["table"].to_parquet(out_dir / "heterogeneity.parquet", index=False)
@@ -110,6 +112,7 @@ def run_evaluation(
         "maps": maps,
         "bounds_by_window": bounds,
         "best_class_by_window": best,
+        "pareto_frontier_points": {k: int(v) for k, v in pareto[pareto["frontier"]].groupby("kind").size().items()} if len(pareto) else {},
         "heterogeneity": {"H3": het["H3"], "x_amorph": het["x_amorph"], "basal_sites_per_C": het["basal_sites_per_C"]},
         "mixture_bound": {"n_conditions": int(len(mix)), "min_p_holds": float(mix["p_mixture_bound_holds"].min()) if len(mix) else None, "mixed_class_tests": mixed_tests},
         "negative_controls": controls,

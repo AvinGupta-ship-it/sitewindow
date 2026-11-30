@@ -52,12 +52,14 @@
  "tier1": {
   "records_present": false,
   "queue": [
+   "graphane_pair_recomb",
    "monomer_stick",
    "ortho_exterior_recomb",
    "ortho_recomb",
    "para_recomb"
   ],
   "pending_pathways": [
+   "basal/graphane_pair_recomb",
    "basal/monomer_atom_desorption",
    "basal/monomer_stick",
    "basal/ortho_recomb",
@@ -285,13 +287,14 @@
    "reverse_barrier_eV": 0.21387847171172325,
    "source": "basal/graphene_6x6/graphane_pair_recomb@ci_neb (data/processed/verify/c4_recomb/barriers_verify.parquet)",
    "flags": [
-    "t2_uncalibrated"
+    "t2_uncalibrated",
+    "tier1_pending"
    ],
    "alternatives": {
     "T2:ci_neb:tblite:GFN2-xTB": 4.610213279212985,
     "T3:ci_neb:mace": 2.5616488079779174
    },
-   "tier1_pending": false
+   "tier1_pending": true
   },
   "basal/monomer_stick": {
    "key": "basal/monomer_stick",
@@ -318,8 +321,8 @@
   },
   "basal/monomer_atom_desorption": {
    "key": "basal/monomer_atom_desorption",
-   "value_eV": 1.0791422445626282,
-   "sigma_independent_eV": 0.2262341109249118,
+   "value_eV": 1.0789274206464814,
+   "sigma_independent_eV": 0.2331484763991262,
    "tier": "T2",
    "engine": "landscape(T1 scale)+tblite:GFN2-xTB",
    "method": "composite",
@@ -328,7 +331,7 @@
    "offset_applied_eV": 0.0,
    "reaction_energy_eV": null,
    "reverse_barrier_eV": null,
-   "source": "calibrated basal monomer binding -0.827 +/- 0.221 eV plus basal/graphene_10x10/monomer_stick@constrained_scan (data/processed/verify/barriers_verify.parquet)",
+   "source": "calibrated basal monomer binding -0.827 +/- 0.228 eV plus basal/graphene_10x10/monomer_stick@constrained_scan (data/processed/verify/barriers_verify.parquet)",
    "flags": [
     "composite_binding_plus_sticking",
     "t2_uncalibrated",
@@ -576,7 +579,7 @@
     "H": {
      "T90_K": {
       "q05": 351.7102828544604,
-      "q50": 470.45712021488407,
+      "q50": 470.4571202317631,
       "q95": 589.405154856982,
       "p_undefined": 0.0
      },
@@ -589,7 +592,7 @@
      "p_release_ge_eta": 0.518,
      "admissibility": "undecided",
      "T99_ramp_K": {
-      "q05": 412.71924421296137,
+      "q05": 412.71924421296194,
       "q50": 545.8926248274629,
       "q95": 677.4108947933798,
       "p_undefined": 0.0040000000000000036
@@ -616,9 +619,9 @@
     },
     "D": {
      "T90_K": {
-      "q05": 361.8918752142796,
+      "q05": 361.8918752142797,
       "q50": 486.710397882465,
-      "q95": 614.8486150037915,
+      "q95": 614.8486150022883,
       "p_undefined": 0.0
      },
      "release_fraction_at_window": {
@@ -630,7 +633,7 @@
      "p_release_ge_eta": 0.43,
      "admissibility": "undecided",
      "T99_ramp_K": {
-      "q05": 423.88736078779016,
+      "q05": 423.88736085972755,
       "q50": 565.182076939054,
       "q95": 711.1514006927248,
       "p_undefined": 0.0030000000000000027
@@ -901,9 +904,10 @@
    "barrier_keys": {
     "graphane_pair_recomb": "basal/graphane_pair_recomb"
    },
-   "pending_tier1": false,
+   "pending_tier1": true,
    "flags": [
-    "t2_uncalibrated"
+    "t2_uncalibrated",
+    "tier1_pending"
    ],
    "initial": {
     "g": 1.0
@@ -5210,5 +5214,5 @@
    ]
   }
  },
- "wall_s": 1555.466998916003
+ "wall_s": 1299.4298101660097
 }

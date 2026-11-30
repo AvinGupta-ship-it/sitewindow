@@ -133,7 +133,8 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`sites.py`), window maps and theory tables on the T_r-pressure-ratio grid (`maps.py`),
   class-resolved deliverable, upper-bound and dischargeable capacity with posterior propagation of
   the site energies and of the release fractions from the C4 networks or from a barrier prior for
-  classes without a computed pathway (`capacity.py`), the heterogeneity threshold test
+  classes without a computed pathway (`capacity.py`), the Pareto frontiers against the stability
+  margin and the release temperature (`pareto.py`), the heterogeneity threshold test
   (`heterogeneity.py`), population-resolved capacity and the mixture bound (`irradiation.py`),
   barrier and molecular counterfactuals, negative controls and the regime diagram
   (`counterfactual.py`), Sobol sensitivity with bootstrap intervals over 2^10 to 2^14 samples
