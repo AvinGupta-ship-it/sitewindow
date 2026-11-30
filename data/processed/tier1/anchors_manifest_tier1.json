@@ -1,8 +1,8 @@
 {
   "tier": "T1",
   "package_version": "0.1.0",
-  "n_anchors": 14,
-  "n_records": 68,
+  "n_anchors": 15,
+  "n_records": 72,
   "classes": [
     "basal",
     "carbonyl_pair",
@@ -11,6 +11,7 @@
     "cnt_zigzag",
     "divacancy_555777",
     "divacancy_585",
+    "edge_armchair",
     "edge_zigzag",
     "epoxide",
     "hydroxyl",
@@ -70,6 +71,13 @@
       "wall_s": 20903.272258250014
     },
     {
+      "key": "edge_armchair/ribbon_armchair_10x3_bare_edge/edge_CH",
+      "n_atoms": 132,
+      "converged": true,
+      "E_bind_H_atom_PBE_D3": -4.909261351705353,
+      "wall_s": 23650.671015542
+    },
+    {
       "key": "edge_zigzag/ribbon_zigzag_6x4_bare_edge/edge_CH",
       "n_atoms": 56,
       "converged": true,
@@ -119,9 +127,9 @@
       "wall_s": 11218.666441334004
     }
   ],
-  "wall_s_total": 224482.38123849704,
+  "wall_s_total": 248133.05225403904,
   "failed": [],
   "files": {
-    "anchors_tier1.parquet": "f6be45817aba5130f764275988597b635377cbc235303ab1c520329a252db296"
+    "anchors_tier1.parquet": "530c22d6f3b330e8764159daf6f6a5d5f3b265c4b6d93592830d006e55104320"
   }
 }
