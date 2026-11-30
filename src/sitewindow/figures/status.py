@@ -17,7 +17,7 @@ ROOT = paths.results()
 
 
 def _load(p: Path) -> dict[str, Any]:
-    return json.loads(p.read_text()) if p.exists() else {}
+    return paths.without_label(json.loads(p.read_text())) if p.exists() else {}
 
 
 def preliminary_flags() -> dict[str, str]:

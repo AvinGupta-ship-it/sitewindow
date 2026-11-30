@@ -351,7 +351,9 @@ def t5_hypotheses(R: Results, out: Path) -> dict[str, Any]:
     h2 = h["H2"]
     add(
         "H2",
-        f"flat-limit peak {h2['flat_limit_high_temperature_peak_K']['q50']:.0f} K, P(within 50 K of 560 K) = {h2['p_flat_peak_within_50K_of_560K']:.2f}; P(T90 decreases with curvature) = {h2['p_T90_decreasing_with_curvature']:.2f}",
+        "not evaluated: fewer than two tube diameters with a release barrier"
+        if "flat_limit_high_temperature_peak_K" not in h2
+        else f"flat-limit peak {h2['flat_limit_high_temperature_peak_K']['q50']:.0f} K, P(within 50 K of 560 K) = {h2['p_flat_peak_within_50K_of_560K']:.2f}; P(T90 decreases with curvature) = {h2['p_T90_decreasing_with_curvature']:.2f}",
         h2["status"],
         h2["preliminary"],
         h2["depends_on"],

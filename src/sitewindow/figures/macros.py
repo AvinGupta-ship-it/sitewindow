@@ -327,7 +327,7 @@ def build_macros(out_dir: Path | str) -> dict[str, Any]:
                 ("tier1_barriers",) + (("cluster_edge",) if "cluster" in key else ()),
             )
             add(name + "Tier", bars[key]["tier"], "kinetics_report.json", 0)
-    tubes = {n: v for n, v in kin["networks"].items() if n.startswith("cnt_")}
+    tubes = {n: v for n, v in kin["networks"].items() if n.startswith("cnt_") and v.get("isotopes")}
     for n, v in tubes.items():
         tag = "Small" if "0.68" in n else "Large"
         add(
@@ -360,7 +360,7 @@ def build_macros(out_dir: Path | str) -> dict[str, Any]:
         )
     add(
         "TubeOrderingP",
-        kin["sensitivity"]["tube_ordering_shared_prefactor"]["p_ordering"],
+        (kin["sensitivity"].get("tube_ordering_shared_prefactor") or {}).get("p_ordering"),
         "kinetics_report.json",
         2,
         ("tier1_barriers",),
@@ -387,49 +387,49 @@ def build_macros(out_dir: Path | str) -> dict[str, Any]:
     h2 = hyp["H2"]
     add(
         "HtwoPeak",
-        h2["flat_limit_high_temperature_peak_K"]["q50"],
+        (h2.get("flat_limit_high_temperature_peak_K") or {}).get("q50"),
         "hypotheses.json",
         0,
         ("hypothesis_H2",),
     )
     add(
         "HtwoPeakLo",
-        h2["flat_limit_high_temperature_peak_K"]["q05"],
+        (h2.get("flat_limit_high_temperature_peak_K") or {}).get("q05"),
         "hypotheses.json",
         0,
         ("hypothesis_H2",),
     )
     add(
         "HtwoPeakHi",
-        h2["flat_limit_high_temperature_peak_K"]["q95"],
+        (h2.get("flat_limit_high_temperature_peak_K") or {}).get("q95"),
         "hypotheses.json",
         0,
         ("hypothesis_H2",),
     )
     add(
         "HtwoPWithin",
-        h2["p_flat_peak_within_50K_of_560K"],
+        h2.get("p_flat_peak_within_50K_of_560K"),
         "hypotheses.json",
         2,
         ("hypothesis_H2",),
     )
     add(
         "HtwoPMiss",
-        h2["p_flat_peak_misses_by_more_than_100K"],
+        h2.get("p_flat_peak_misses_by_more_than_100K"),
         "hypotheses.json",
         2,
         ("hypothesis_H2",),
     )
     add(
         "HtwoPCurvature",
-        h2["p_T90_decreasing_with_curvature"],
+        h2.get("p_T90_decreasing_with_curvature"),
         "hypotheses.json",
         2,
         ("hypothesis_H2",),
     )
     add(
         "HtwoPCurvatureShared",
-        h2["p_ordering_shared_prefactor_sensitivity"],
+        h2.get("p_ordering_shared_prefactor_sensitivity"),
         "hypotheses.json",
         2,
         ("hypothesis_H2",),

@@ -30,7 +30,7 @@ class Results:
 
     def _json(self, p: Path) -> dict[str, Any]:
         self.inputs.add(p)
-        return json.loads(p.read_text()) if p.exists() else {}
+        return paths.without_label(json.loads(p.read_text())) if p.exists() else {}
 
     def _yaml(self, p: Path) -> Any:
         self.inputs.add(p)

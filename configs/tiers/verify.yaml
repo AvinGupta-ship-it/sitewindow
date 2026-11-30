@@ -50,7 +50,7 @@ reproduce:
     atomistic:
       supercell: 4
       fmax_eV_A: 0.1
-      cnt: { diameters_nm: [0.68], length_armchair: 3, length_zigzag: 2 }
+      cnt: { diameters_nm: [0.68, 1.36], length_armchair: 3, length_zigzag: 2 }
       barriers:
         calculator_settings_tblite: { electronic_temperature: 3000.0 }
         stick: { supercell: 4, calculator_settings_tblite: { electronic_temperature: 300.0 } }

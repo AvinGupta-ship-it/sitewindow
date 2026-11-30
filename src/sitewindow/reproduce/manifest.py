@@ -17,11 +17,10 @@ from typing import Any
 import pyarrow.parquet as pq
 
 from sitewindow import __version__
-from sitewindow.paths import TIER_LABEL
+from sitewindow.paths import LABEL_KEY, TIER_LABEL
 from sitewindow.reproduce.canonical import canonical_hash, file_kind, raw_hash
 
 MANIFEST = "reproducibility_manifest.json"
-LABEL_KEY = "tier_label"
 _COMMENT = {".tex": "%", ".bib": "%", ".csv": "#", ".txt": "#"}
 
 

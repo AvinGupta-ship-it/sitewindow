@@ -8,9 +8,23 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import Any
 
 TIERS = ("verify", "full")
 TIER_LABEL = {"verify": "verification tier", "full": "full tier"}
+
+
+LABEL_KEY = "tier_label"
+"""Key under which a regenerated JSON document carries its tier label."""
+
+
+def without_label(data: Any) -> Any:
+    """A JSON document without its tier label, for readers that iterate over its keys."""
+    if isinstance(data, dict):
+        return {k: v for k, v in data.items() if k != LABEL_KEY}
+    if isinstance(data, list):
+        return [without_label(x) if isinstance(x, dict) else x for x in data]
+    return data
 
 
 def data_root() -> Path:
@@ -40,4 +54,14 @@ def registry() -> Path:
     return local if local.is_dir() else Path("data/registry")
 
 
-__all__ = ["TIERS", "TIER_LABEL", "data_root", "processed", "registry", "result_tier", "results"]
+__all__ = [
+    "LABEL_KEY",
+    "TIERS",
+    "TIER_LABEL",
+    "data_root",
+    "processed",
+    "registry",
+    "result_tier",
+    "results",
+    "without_label",
+]
