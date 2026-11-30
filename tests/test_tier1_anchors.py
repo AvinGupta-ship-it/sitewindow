@@ -237,8 +237,13 @@ def test_scf_failure_detection_matches_gpaw_errors_by_name():
     assert is_scf_failure(CalculationFailed("x"))
     assert not is_scf_failure(ValueError("x"))
     assert not is_scf_failure(AssertionError("x"))
-    source = "def findroot(x):\n    assert x < 1000\nfindroot(2000)\n"
-    for name, expected in (("gpaw/occupations.py", True), ("other/occupations.py", False)):
+    for function, name, expected in (
+        ("findroot", "gpaw/occupations.py", True),
+        ("iterate", "gpaw/new/scf.py", True),
+        ("other", "gpaw/new/scf.py", False),
+        ("findroot", "other/occupations.py", False),
+    ):
+        source = f"def {function}(x):\n    assert x < 1000\n{function}(2000)\n"
         try:
             exec(compile(source, name, "exec"), {})
         except AssertionError as exc:

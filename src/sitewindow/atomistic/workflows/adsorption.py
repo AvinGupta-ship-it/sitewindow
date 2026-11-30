@@ -86,6 +86,7 @@ def _fallback(calc: Calculator, exc: BaseException) -> tuple[Calculator | None, 
 
 
 MAX_FALLBACKS = 2
+GPAW_ASSERTIONS = frozenset({"findroot", "iterate"})
 SYMMETRY_FAILURE_NAMES = frozenset({"SymmetryBrokenError"})
 SCF_FAILURE_NAMES = frozenset(
     {"CalculationFailed", "KohnShamConvergenceError", "ConvergenceError", "TooFewBandsError"}
@@ -95,13 +96,15 @@ SCF_FAILURE_NAMES = frozenset(
 def is_scf_failure(exc: BaseException) -> bool:
     """Whether an exception reports a self-consistent field that did not converge: ASE's
     ``CalculationFailed`` (tblite) or GPAW's convergence errors, matched by class name so that
-    the engines stay optional imports, and GPAW's Fermi-level search on a diverged field."""
+    the engines stay optional imports, and GPAW's collective assertions on a field that diverged or whose
+    convergence its ranks judge differently."""
     if isinstance(exc, CalculationFailed):
         return True
     if isinstance(exc, AssertionError):
-        # GPAW asserts that its Fermi-level search ends; with diverged (NaN) eigenvalues it does not.
+        # Two assertions of GPAW that every rank raises together: its Fermi-level search does not
+        # end on diverged (NaN) eigenvalues, and the ranks disagree on whether a step converged.
         frames = [(f.f_code.co_filename, f.f_code.co_name) for f, _ in walk_tb(exc.__traceback__)]
-        return bool(frames) and frames[-1][1] == "findroot" and "gpaw" in frames[-1][0]
+        return bool(frames) and "gpaw" in frames[-1][0] and frames[-1][1] in GPAW_ASSERTIONS
     return any(c.__name__ in SCF_FAILURE_NAMES for c in type(exc).__mro__)
 
 
