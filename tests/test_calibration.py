@@ -479,3 +479,20 @@ def test_meta_analysis_fits_the_registry_with_pymc():
     assert any(
         e["effect"] == "gamma_cell_size" for e in res.method_effects.to_dict(orient="records")
     )
+
+
+def test_anchor_pairs_prefer_the_value_of_the_anchors_own_cell():
+    """A tube anchor pairs with the Tier-2 record of its own cell when the anchor-cell table holds
+    one, and across cells otherwise (the pairing is recorded per pair)."""
+    row = {
+        "site_class": "mixed_sw_cnt", "site_id": "rotated_bond", "n_H": 1,
+        "quantity": "E_bind_H_atom", "reference_state": "H_atom",
+    }
+    full = _landscape_frame([{**row, "value_eV": -2.155, "identifier": "mixed_sw_cnt/swcnt_10_0_x6_stone_wales/monomer", "supercell": "swcnt_10_0_x6_stone_wales"}])
+    cells = _landscape_frame([{**row, "value_eV": -1.408, "identifier": "mixed_sw_cnt/swcnt_10_0_x3_stone_wales/monomer", "supercell": "swcnt_10_0_x3_stone_wales"}])
+    anchors = _landscape_frame([{**row, "value_eV": -1.360, "identifier": "mixed_sw_cnt/swcnt_10_0_x3_stone_wales/monomer", "supercell": "swcnt_10_0_x3_stone_wales", "tier": "T1", "engine": cal.T1_ENGINE}])
+    cross = cal.anchor_pairs(anchors, [full])
+    assert len(cross) == 1 and cross["pairing"].iloc[0] == "cross_cell" and cross["E_t"].iloc[0] == pytest.approx(-2.155)
+    same = cal.anchor_pairs(anchors, [full, cells])
+    assert len(same) == 1 and same["pairing"].iloc[0] == "same_cell" and same["E_t"].iloc[0] == pytest.approx(-1.408)
+    assert same["supercell_t"].iloc[0] == "swcnt_10_0_x3_stone_wales"

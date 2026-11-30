@@ -56,6 +56,11 @@ anchors:
   # above the B11 reference while the Tier-2 cell series falls by 0.29 eV from 6x6 to 9x9; the
   # 9x9 anchor records the Tier-1 cell dependence instead of accepting the 6x6 value (manual C2).
   - {round: 2, site_class: stone_wales, configuration: monomer_rotated_bond, recipe: {supercell: 9}}
+  # round 2 (cell-length check): the three-cell (10,0) Stone-Wales tube anchor binds the monomer 0.79 eV
+  # less than the six-cell Tier-2 value while Tier 2 in the same three-cell tube agrees with it within
+  # 0.05 eV, so the three-cell period and not the tier sets that value; the six-cell anchor records the
+  # Tier-1 cell-length dependence (manual C2).
+  - {round: 2, site_class: mixed_sw_cnt, configuration: monomer, recipe: {tubes: [[10, 0]], length: 6}}
   # round 3
   - {round: 3, site_class: basal, configuration: para, recipe: {supercell: 5}}
   - {round: 3, site_class: monovacancy, configuration: seq3, recipe: {supercell: 6}}

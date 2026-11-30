@@ -77,8 +77,14 @@ def atomization_constant(anchors: pd.DataFrame, engine: str = T1_ENGINE) -> floa
 def companion_tables(processed_dir: Path, tier: str, sub: str | None = None) -> list[pd.DataFrame]:
     """Landscape tables of the other tiers of the same calculator (the verify set beside the full
     set and the reverse), read from the sibling directories of ``processed_dir``; they supply the
-    tier energy of anchor configurations the primary table lacks, such as the (5,5) tube."""
+    tier energy of anchor configurations the primary table lacks, such as the (5,5) tube. The
+    anchor-cell table ``<processed_dir>/anchor_cells/landscape_raw_<tier>.parquet``, the Tier-2
+    protocol run in the anchors' own cells, is searched first so that an anchor pairs with the
+    value of its own cell where one exists."""
     out: list[pd.DataFrame] = []
+    cells = processed_dir / "anchor_cells" / f"landscape_raw_{tier}.parquet"
+    if sub is None and cells.exists():
+        out.append(pd.read_parquet(cells))
     for other in ("verify", "full"):
         if other == tier:
             continue

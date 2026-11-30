@@ -6,7 +6,13 @@
 cd "$(dirname "$0")/.."
 PY=${SITEWINDOW_PYTHON:-.venv/bin}
 CORES=${SITEWINDOW_CORES:-2}
+# One chain at a time: a second invocation (the queue after the barrier scans, the landing watcher
+# after an anchor) waits for the running one so that the outputs are never written concurrently.
+LOCK=data/raw/rerun_after_landing.lock
+while ! mkdir "$LOCK" 2>/dev/null; do python3 -c "import time; time.sleep(60)"; done
+trap 'rmdir "$LOCK"' EXIT
 set -e
+export PYTHONUNBUFFERED=1
 $PY/sitewindow landscape calibrate --tier full --cores $CORES -v
 $PY/sitewindow kinetics run -v
 $PY/sitewindow defects populations -v

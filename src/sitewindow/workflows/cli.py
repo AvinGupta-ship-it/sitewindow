@@ -286,6 +286,11 @@ def landscape_build(
     restart_keys: str = typer.Option(
         None, help="Comma-separated configuration keys the restart applies to (default: all)"
     ),
+    cnt_length: int = typer.Option(
+        None,
+        help="Tube length in unit cells for every tube class, overriding the tier configuration "
+        "(the anchor-cell table pairs each tube anchor with the Tier-2 value of its own cell)",
+    ),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Relax every catalogue configuration of the tier and write landscape_raw_<tier>.parquet (E1)."""
@@ -319,6 +324,9 @@ def landscape_build(
         for name, length in lengths.items():
             if length is not None:
                 recipes.setdefault(name, {})["length"] = int(length)
+    if cnt_length is not None:
+        for name in ("cnt_armchair", "cnt_zigzag", "mixed_vacancy_cnt", "mixed_sw_cnt"):
+            recipes.setdefault(name, {})["length"] = int(cnt_length)
     spec = LandscapeSpec(
         tier=tier,
         classes=cls_list,
@@ -1133,7 +1141,7 @@ def defects_knockon_compare(
 @evaluate_app.command("run")
 def evaluate_run(
     out: Path = typer.Option(None, help="Output directory (default: $SITEWINDOW_DATA/processed/full/evaluation)"),
-    samples: int = typer.Option(2000, help="Posterior samples per class and window"),
+    samples: int = typer.Option(10000, help="Posterior samples per class and window (the manual's Monte Carlo size)"),
     seed: int = typer.Option(0),
     maps: int = typer.Option(60, help="Grid points per axis of the E3 window maps"),
     sobol_max_power: int = typer.Option(14, help="Largest Saltelli sample size as a power of two"),

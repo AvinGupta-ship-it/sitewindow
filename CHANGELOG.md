@@ -141,6 +141,10 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Anchor pairs of the calibration prefer the Tier-2 value computed in the anchor's own cell
+  (the anchor-cell table `data/processed/full/anchor_cells/`, built with `landscape build
+  --cnt-length`) over the cross-cell match, after the three-cell Stone-Wales tube anchor showed a
+  0.75 eV cell-length dependence of that configuration at Tier 2; the pairing is recorded per pair.
 - The B9 runner decides the benchmark with the registered smearing formulation and records the
   three alternative formulations, which of them reproduce the 80 keV tail and which the population
   model adopts; DERIVATIONS 6.2 keeps the registered form and adds the variance convention of the

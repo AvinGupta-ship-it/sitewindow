@@ -97,6 +97,7 @@ PAIR_COLUMNS = (
     "E_t",
     "supercell_T1",
     "supercell_t",
+    "pairing",
     "tier",
     *DESCRIPTORS,
 )
@@ -111,8 +112,12 @@ def anchor_pairs(
 ) -> pd.DataFrame:
     """Anchor configurations that a landscape table also holds, matched by class, substrate family
     (the same sheet defect, ribbon edge or tube chirality in any cell), configuration name and
-    hydrogen count, with the landscape descriptors of the site. Several tables are searched in
-    order, so that a tube of the verify tier can pair with an anchor the full tier lacks."""
+    hydrogen count, with the landscape descriptors of the site. A record computed in the anchor's
+    own cell (the anchor-cell table of the Tier-2 protocol) is preferred (``pairing`` equal to
+    ``same_cell``), so that the cell-length dependence of a configuration does not enter the tier
+    transfer; otherwise the tables are searched in order and the first match pairs across cells
+    (``cross_cell``), so that a tube of the verify tier can pair with an anchor the full tier
+    lacks."""
     tables = [landscapes] if isinstance(landscapes, pd.DataFrame) else list(landscapes)
     a = anchors[
         (anchors["quantity"] == quantity)
@@ -126,6 +131,7 @@ def anchor_pairs(
     keys = ["site_class", "substrate_family", "configuration", "n_H"]
     rows: list[dict[str, Any]] = []
     for _, anchor in a.iterrows():
+        candidates: list[pd.DataFrame] = []
         for t in tables:
             sel = t[(t["quantity"] == quantity) & (t["reference_state"] == reference_state)]
             if sel.empty:
@@ -136,21 +142,25 @@ def anchor_pairs(
                 & (sel["identifier"].map(configuration_name) == anchor["configuration"])
                 & (sel["supercell"].map(substrate_family) == anchor["substrate_family"])
             ]
-            if sel.empty:
-                continue
-            row = sel.iloc[0]
-            rows.append(
-                {
-                    **{k: anchor[k] for k in keys},
-                    "E_T1": float(anchor["value_eV"]),
-                    "E_t": float(row["value_eV"]),
-                    "supercell_T1": anchor["supercell"],
-                    "supercell_t": row["supercell"],
-                    "tier": row["tier"],
-                    **{d: float(row[d]) if pd.notna(row[d]) else float("nan") for d in DESCRIPTORS},
-                }
-            )
-            break
+            if not sel.empty:
+                candidates.append(sel)
+        if not candidates:
+            continue
+        same = [c[c["supercell"] == anchor["supercell"]] for c in candidates]
+        same = [c for c in same if not c.empty]
+        row = same[0].iloc[0] if same else candidates[0].iloc[0]
+        rows.append(
+            {
+                **{k: anchor[k] for k in keys},
+                "E_T1": float(anchor["value_eV"]),
+                "E_t": float(row["value_eV"]),
+                "supercell_T1": anchor["supercell"],
+                "supercell_t": row["supercell"],
+                "pairing": "same_cell" if same else "cross_cell",
+                "tier": row["tier"],
+                **{d: float(row[d]) if pd.notna(row[d]) else float("nan") for d in DESCRIPTORS},
+            }
+        )
     return pd.DataFrame(rows, columns=list(PAIR_COLUMNS))
 
 

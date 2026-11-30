@@ -75,7 +75,7 @@ def dissociative_occupancy(eps_eV: np.ndarray, T: float, P_bar: float, delta_s_e
 
 @dataclass
 class EvalSettings:
-    n_samples: int = 2000
+    n_samples: int = 10000
     seed: int = 0
     x_grid_points: int = 9
     L_D_min_nm: tuple[float, float] = (1.0, 2.0)
@@ -149,6 +149,12 @@ def class_capacity(
     atomic channel only (the physisorption of adjacent sites enters through E5)."""
     g = np.array([s.multiplicity for s in cl.sites], dtype=float)
     sites_per_C = x_c * g  # (n_sites,)
+    # One hydrogen per carbon is the N_max of the atomic channel: where a class enumerates more
+    # sites per carbon than that (a tube's exterior and interior sites are alternatives for the
+    # same carbon), the sites share the budget in proportion to their multiplicities.
+    total = float(sites_per_C.sum())
+    if total > 1.0:
+        sites_per_C = sites_per_C / total
     dmass = x_c * cl.delta_mass_per_defect_amu
     n = eps_draws.shape[0]
     adm_r = release >= window.eta_r
