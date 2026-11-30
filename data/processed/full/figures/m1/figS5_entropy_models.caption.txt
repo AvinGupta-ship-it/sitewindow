@@ -1,0 +1,1 @@
+Entropy-model comparison on the window grid: (a) the molecular bound and (b) the optimum site energy against release temperature at a pressure ratio of 20 for the constant, harmonic-oscillator and two-dimensional-gas models. Results: full tier; inputs (sha256, first eight digits): window_maps.parquet 6347df7e.

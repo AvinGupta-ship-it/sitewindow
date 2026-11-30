@@ -61,11 +61,11 @@
    ],
    "network": "basal",
    "barrier_flags": [
-    "cluster_edge_barrier_bracket",
     "composite_binding_plus_sticking",
     "path_maximum_not_a_saddle",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "t2_uncalibrated",
+    "t3_uncalibrated",
     "tier1_pending"
    ],
    "pending_tier1": true,
@@ -306,7 +306,6 @@
    ],
    "network": "cnt_armchair_d1.36",
    "barrier_flags": [
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -343,7 +342,6 @@
    "network": "cnt_armchair_d1.36",
    "barrier_flags": [
     "barrier_of_d1.36nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -380,7 +378,6 @@
    "network": "cnt_armchair_d1.36",
    "barrier_flags": [
     "barrier_of_d1.36nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -417,7 +414,6 @@
    "network": "cnt_armchair_d1.36",
    "barrier_flags": [
     "barrier_of_d1.36nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -454,7 +450,6 @@
    "network": "cnt_armchair_d0.68",
    "barrier_flags": [
     "barrier_of_d0.68nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -491,7 +486,6 @@
    "network": "cnt_armchair_d0.68",
    "barrier_flags": [
     "barrier_of_d0.68nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -528,7 +522,6 @@
    "network": "cnt_armchair_d0.68",
    "barrier_flags": [
     "barrier_of_d0.68nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -565,7 +558,6 @@
    "network": "cnt_armchair_d1.36",
    "barrier_flags": [
     "barrier_of_d1.36nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -603,7 +595,6 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d0.68nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -641,7 +632,6 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d0.68nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -679,7 +669,6 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d1.36nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -716,7 +705,6 @@
    "network": "cnt_armchair_d1.36",
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -754,7 +742,6 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d1.36nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -792,7 +779,6 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d1.36nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -830,7 +816,6 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d1.36nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -868,7 +853,6 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d0.68nm_tube",
-    "cluster_edge_barrier_bracket",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
@@ -1088,6 +1072,7 @@
     "eps_star_kJ_mol": -14.91431704106303,
     "eps_D_kJ_mol": -14.846665118041686,
     "D_max_molecular_wt_percent": 3.403805840881491,
+    "D_max_molecular_per_1000_m2_g_wt_percent": 1.3302435396585113,
     "eps_c_kJ_mol": -24.02863343612445,
     "eps1_kJ_mol": -5.8
    },
@@ -1103,6 +1088,7 @@
     "eps_star_kJ_mol": -15.113380422406799,
     "eps_D_kJ_mol": -15.0457282347193,
     "D_max_molecular_wt_percent": 3.403805840881491,
+    "D_max_molecular_per_1000_m2_g_wt_percent": 1.330243539658511,
     "eps_c_kJ_mol": -24.42675973543926,
     "eps1_kJ_mol": -5.8
    },
@@ -1118,6 +1104,7 @@
     "eps_star_kJ_mol": -17.994549527021057,
     "eps_D_kJ_mol": -17.926899228146695,
     "D_max_molecular_wt_percent": 3.403805840881491,
+    "D_max_molecular_per_1000_m2_g_wt_percent": 1.3302435396585113,
     "eps_c_kJ_mol": -30.189101745119867,
     "eps1_kJ_mol": -5.8
    },
@@ -1133,6 +1120,7 @@
     "eps_star_kJ_mol": -11.856882059742748,
     "eps_D_kJ_mol": -11.789230003698636,
     "D_max_molecular_wt_percent": 3.4496372715471817,
+    "D_max_molecular_per_1000_m2_g_wt_percent": 1.3483487941404755,
     "eps_c_kJ_mol": -17.91376326115654,
     "eps1_kJ_mol": -5.8
    },
@@ -1148,6 +1136,7 @@
     "eps_star_kJ_mol": -12.055945146956855,
     "eps_D_kJ_mol": -11.988293128918793,
     "D_max_molecular_wt_percent": 3.4496372715471817,
+    "D_max_molecular_per_1000_m2_g_wt_percent": 1.3483487941404757,
     "eps_c_kJ_mol": -18.311889560033187,
     "eps1_kJ_mol": -5.8
    },
@@ -1163,6 +1152,7 @@
     "eps_star_kJ_mol": -14.937116095394083,
     "eps_D_kJ_mol": -14.869464124958192,
     "D_max_molecular_wt_percent": 3.4496372715471817,
+    "D_max_molecular_per_1000_m2_g_wt_percent": 1.3483487941404755,
     "eps_c_kJ_mol": -24.07423157080096,
     "eps1_kJ_mol": -5.8
    },
@@ -1178,6 +1168,7 @@
     "eps_star_kJ_mol": -11.847931390881346,
     "eps_D_kJ_mol": -11.784447285781358,
     "D_max_molecular_wt_percent": 4.498951581583611,
+    "D_max_molecular_per_1000_m2_g_wt_percent": 1.7653626911741165,
     "eps_c_kJ_mol": -19.78536780258223,
     "eps1_kJ_mol": -5.8
    },
@@ -1193,6 +1184,7 @@
     "eps_star_kJ_mol": -11.99559255117896,
     "eps_D_kJ_mol": -11.932034408886993,
     "D_max_molecular_wt_percent": 4.5801873506952875,
+    "D_max_molecular_per_1000_m2_g_wt_percent": 1.7975848867911461,
     "eps_c_kJ_mol": -20.16252649242987,
     "eps1_kJ_mol": -5.8
    },
@@ -1208,6 +1200,7 @@
     "eps_star_kJ_mol": -14.578854643339316,
     "eps_D_kJ_mol": -14.515053133475346,
     "D_max_molecular_wt_percent": 4.8799292492570085,
+    "D_max_molecular_per_1000_m2_g_wt_percent": 1.9166059866083491,
     "eps_c_kJ_mol": -26.716580073030297,
     "eps1_kJ_mol": -5.8
    },
@@ -1223,6 +1216,7 @@
     "eps_star_kJ_mol": -3.401760229948546,
     "eps_D_kJ_mol": -3.3842885503887223,
     "D_max_molecular_wt_percent": 3.335171434983912,
+    "D_max_molecular_per_1000_m2_g_wt_percent": 1.3031399858171315,
     "eps_c_kJ_mol": NaN,
     "eps1_kJ_mol": -5.8
    },
@@ -1238,6 +1232,7 @@
     "eps_star_kJ_mol": -3.159886102831933,
     "eps_D_kJ_mol": -3.142414734110709,
     "D_max_molecular_wt_percent": 3.335171434983912,
+    "D_max_molecular_per_1000_m2_g_wt_percent": 1.3031399858171315,
     "eps_c_kJ_mol": NaN,
     "eps1_kJ_mol": -5.8
    },
@@ -1253,6 +1248,7 @@
     "eps_star_kJ_mol": -2.60390208661309,
     "eps_D_kJ_mol": -2.586430406028275,
     "D_max_molecular_wt_percent": 3.335171434983912,
+    "D_max_molecular_per_1000_m2_g_wt_percent": 1.3031399858171315,
     "eps_c_kJ_mol": NaN,
     "eps1_kJ_mol": -5.8
    }
@@ -1291,37 +1287,51 @@
   "W1": {
    "atomic_ceiling_wt": 7.742283372149473,
    "molecular_D_max_wt": 3.4496372715471817,
-   "molecular_D_max_wt_constant_minus_8R": 3.4496372715471817
+   "molecular_D_max_wt_constant_minus_8R": 3.4496372715471817,
+   "molecular_D_max_wt_per_1000_m2_g": 1.3483487941404755,
+   "accessible_area_m2_g": 2630.0
   },
   "W2": {
    "atomic_ceiling_wt": 7.742283372149473,
    "molecular_D_max_wt": 4.498951581583611,
-   "molecular_D_max_wt_constant_minus_8R": 4.5801873506952875
+   "molecular_D_max_wt_constant_minus_8R": 4.5801873506952875,
+   "molecular_D_max_wt_per_1000_m2_g": 1.7653626911741165,
+   "accessible_area_m2_g": 2630.0
   },
   "W3": {
    "atomic_ceiling_wt": 7.742283372149473,
    "molecular_D_max_wt": 3.335171434983912,
-   "molecular_D_max_wt_constant_minus_8R": 3.335171434983912
+   "molecular_D_max_wt_constant_minus_8R": 3.335171434983912,
+   "molecular_D_max_wt_per_1000_m2_g": 1.3031399858171315,
+   "accessible_area_m2_g": 2630.0
   },
   "W4_358": {
    "atomic_ceiling_wt": 7.742283372149473,
    "molecular_D_max_wt": null,
-   "molecular_D_max_wt_constant_minus_8R": null
+   "molecular_D_max_wt_constant_minus_8R": null,
+   "molecular_D_max_wt_per_1000_m2_g": null,
+   "accessible_area_m2_g": 2630.0
   },
   "W4_423": {
    "atomic_ceiling_wt": 7.742283372149473,
    "molecular_D_max_wt": null,
-   "molecular_D_max_wt_constant_minus_8R": null
+   "molecular_D_max_wt_constant_minus_8R": null,
+   "molecular_D_max_wt_per_1000_m2_g": null,
+   "accessible_area_m2_g": 2630.0
   },
   "W4_473": {
    "atomic_ceiling_wt": 7.742283372149473,
    "molecular_D_max_wt": null,
-   "molecular_D_max_wt_constant_minus_8R": null
+   "molecular_D_max_wt_constant_minus_8R": null,
+   "molecular_D_max_wt_per_1000_m2_g": null,
+   "accessible_area_m2_g": 2630.0
   },
   "W4_573": {
    "atomic_ceiling_wt": 7.742283372149473,
    "molecular_D_max_wt": null,
-   "molecular_D_max_wt_constant_minus_8R": null
+   "molecular_D_max_wt_constant_minus_8R": null,
+   "molecular_D_max_wt_per_1000_m2_g": null,
+   "accessible_area_m2_g": 2630.0
   }
  },
  "best_class_by_window": {
@@ -1331,7 +1341,7 @@
    "D_q95_wt": 0.0,
    "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
+   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;t3_uncalibrated;tier1_pending",
    "best_class_upper_bound": "stone_wales",
    "D_upper_q50_wt": 0.008266465163815538
   },
@@ -1341,7 +1351,7 @@
    "D_q95_wt": 0.0,
    "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
+   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;t3_uncalibrated;tier1_pending",
    "best_class_upper_bound": "stone_wales",
    "D_upper_q50_wt": 0.027425324480996154
   },
@@ -1351,7 +1361,7 @@
    "D_q95_wt": 0.0,
    "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
+   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;t3_uncalibrated;tier1_pending",
    "best_class_upper_bound": "stone_wales",
    "D_upper_q50_wt": 3.1080119945561824e-07
   },
@@ -1361,9 +1371,9 @@
    "D_q95_wt": 0.0,
    "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
-   "best_class_upper_bound": "stone_wales",
-   "D_upper_q50_wt": 3.4033665272304003e-12
+   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;t3_uncalibrated;tier1_pending",
+   "best_class_upper_bound": "basal",
+   "D_upper_q50_wt": 0.44138475170639135
   },
   "W4_423": {
    "best_class": "basal",
@@ -1371,9 +1381,9 @@
    "D_q95_wt": 0.0,
    "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
-   "best_class_upper_bound": "stone_wales",
-   "D_upper_q50_wt": 5.617341951107281e-08
+   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;t3_uncalibrated;tier1_pending",
+   "best_class_upper_bound": "basal",
+   "D_upper_q50_wt": 0.6762140531297058
   },
   "W4_473": {
    "best_class": "basal",
@@ -1381,9 +1391,9 @@
    "D_q95_wt": 0.0,
    "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
-   "best_class_upper_bound": "stone_wales",
-   "D_upper_q50_wt": 1.6322714285580127e-05
+   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;t3_uncalibrated;tier1_pending",
+   "best_class_upper_bound": "basal",
+   "D_upper_q50_wt": 0.7377162583036143
   },
   "W4_573": {
    "best_class": "basal",
@@ -1391,9 +1401,321 @@
    "D_q95_wt": 0.0,
    "limiting_mechanism": "thermodynamic",
    "pending_tier1": true,
-   "barrier_flags": "cluster_edge_barrier_bracket;composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;tier1_pending",
-   "best_class_upper_bound": "stone_wales",
-   "D_upper_q50_wt": 0.06672291071204281
+   "barrier_flags": "composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;t2_uncalibrated;t3_uncalibrated;tier1_pending",
+   "best_class_upper_bound": "basal",
+   "D_upper_q50_wt": 0.7528894110015686
+  }
+ },
+ "coverage_optimum": {
+  "basal": {
+   "W4_358": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.15282860716231775
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 0.0001679281883844134,
+     "q50": 0.44138475170639135,
+     "q95": 1.9881890822046706
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_423": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.16754591415483086
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 0.1576580371436766,
+     "q50": 0.6762140531297058,
+     "q95": 2.1098559031401867
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_473": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.15544833173525147,
+     "q95": 0.16755911057654505
+    },
+    "theta_optimum_released": 0.25,
+    "D_released_at_optimum": {
+     "q05": 0.21960330470791012,
+     "q50": 0.7979245406933944,
+     "q95": 1.348528014405527
+    },
+    "gain_over_saturation_q50": 0.15544833173525147
+   },
+   "W4_573": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.16235679902725947,
+     "q95": 0.16755911057654505
+    },
+    "theta_optimum_released": 0.25,
+    "D_released_at_optimum": {
+     "q05": 0.7379199384897782,
+     "q50": 0.9066290100683765,
+     "q95": 1.4173887830908698
+    },
+    "gain_over_saturation_q50": 0.16235679902725947
+   }
+  },
+  "monovacancy": {
+   "W4_358": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 3.5623992353083555e-25,
+     "q50": 1.0792325507373269e-16,
+     "q95": 3.2431823938271765e-08
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_423": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 6.89637674335144e-19,
+     "q50": 8.688482041255527e-12,
+     "q95": 7.678276311394634e-05
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_473": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 2.286859605033324e-15,
+     "q50": 5.219794473318454e-09,
+     "q95": 0.012588261221387259
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_573": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.004230775855942049
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 3.522835004598008e-10,
+     "q50": 6.250559172209467e-05,
+     "q95": 0.2111011631620116
+    },
+    "gain_over_saturation_q50": 0.0
+   }
+  },
+  "stone_wales": {
+   "W4_358": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 2.0967048257305898e-20,
+     "q50": 3.4033665272304003e-12,
+     "q95": 0.0007232032862542874
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_423": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 6.160358577691666e-15,
+     "q50": 5.6173419511072814e-08,
+     "q95": 0.47117811813444144
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_473": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.019576098004029454
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 9.262846714897021e-12,
+     "q50": 1.6322714285580127e-05,
+     "q95": 0.9695051277770541
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_573": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.019576098004029464
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 4.3758224831804407e-07,
+     "q50": 0.06672291071204281,
+     "q95": 0.9695051277770548
+    },
+    "gain_over_saturation_q50": 0.0
+   }
+  },
+  "cnt_armchair_d1.36": {
+   "W4_358": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 0.0001679281883844134,
+     "q50": 0.44138475170639135,
+     "q95": 1.9881890822046706
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_423": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 0.1576580371436766,
+     "q50": 0.6762140531297058,
+     "q95": 2.1098559031401867
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_473": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 0.26540147349298615,
+     "q50": 0.7377162583036143,
+     "q95": 2.1320713009637338
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_573": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 0.2714591033584158,
+     "q50": 0.7528894110015686,
+     "q95": 2.135908954480469
+    },
+    "gain_over_saturation_q50": 0.0
+   }
+  },
+  "cnt_zigzag_d0.78": {
+   "W4_358": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 0.0001679281883844134,
+     "q50": 0.44138475170639135,
+     "q95": 1.9881890822046706
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_423": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 0.1576580371436766,
+     "q50": 0.6762140531297058,
+     "q95": 2.1098559031401867
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_473": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 0.26540147349298615,
+     "q50": 0.7377162583036143,
+     "q95": 2.1320713009637338
+    },
+    "gain_over_saturation_q50": 0.0
+   },
+   "W4_573": {
+    "theta_optimum": 0.02,
+    "D_dischargeable_at_optimum": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0
+    },
+    "theta_optimum_released": 1.0,
+    "D_released_at_optimum": {
+     "q05": 0.2714591033584158,
+     "q50": 0.7528894110015686,
+     "q95": 2.135908954480469
+    },
+    "gain_over_saturation_q50": 0.0
+   }
   }
  },
  "pareto_frontier_points": {},
@@ -1462,7 +1784,7 @@
     "window": "W2",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0003,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0002,
     "both_zero": true,
     "pending": false
    },
@@ -1488,7 +1810,7 @@
     "window": "W4_358",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0009,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0015,
     "both_zero": true,
     "pending": false
    },
@@ -1501,7 +1823,7 @@
     "window": "W4_423",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0064,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0054,
     "both_zero": true,
     "pending": false
    },
@@ -1514,7 +1836,7 @@
     "window": "W4_473",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0183,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0193,
     "both_zero": true,
     "pending": false
    },
@@ -1527,7 +1849,7 @@
     "window": "W4_573",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0865,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0823,
     "both_zero": true,
     "pending": false
    },
@@ -1735,5 +2057,5 @@
    "stone_wales"
   ]
  },
- "wall_s": 2752.9033991670003
+ "wall_s": 3538.841581124987
 }

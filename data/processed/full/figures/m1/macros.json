@@ -1,0 +1,2273 @@
+{
+ "macros": {
+  "DmaxWone": {
+   "value": "3.45",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "DmaxWonePerArea": {
+   "value": "1.35",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "DmaxWoneConstantEntropy": {
+   "value": "3.45",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "DmaxWtwo": {
+   "value": "4.50",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "DmaxWtwoPerArea": {
+   "value": "1.77",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "DmaxWtwoConstantEntropy": {
+   "value": "4.58",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "DmaxWthree": {
+   "value": "3.34",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "DmaxWthreePerArea": {
+   "value": "1.30",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "DmaxWthreeConstantEntropy": {
+   "value": "3.34",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "AtomicCeiling": {
+   "value": "7.74",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "AccessibleArea": {
+   "value": "2630",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "EtaBM": {
+   "value": "0.63",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "EpsStarBM": {
+   "value": "-14.9",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "EpsCBM": {
+   "value": "-24.0",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "EtaWone": {
+   "value": "0.64",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "EpsStarWone": {
+   "value": "-11.9",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "EpsCWone": {
+   "value": "-17.9",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "EtaWtwo": {
+   "value": "0.84",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "EpsStarWtwo": {
+   "value": "-11.8",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "EpsCWtwo": {
+   "value": "-19.8",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "EtaWthree": {
+   "value": "0.62",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "EpsStarWthree": {
+   "value": "-3.4",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "EtaGridMin": {
+   "value": "0.17",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "EtaGridMax": {
+   "value": "0.85",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "DmaxGridMin": {
+   "value": "0.93",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "DmaxGridMax": {
+   "value": "4.52",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SelectedEntropyModel": {
+   "value": "harmonic oscillator",
+   "source": "molecular_channel.yaml",
+   "flags": [],
+   "flag_text": []
+  },
+  "ArealDensity": {
+   "value": "6.37",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ArealDensitySet": {
+   "value": "steele buch b3",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ArealDensityRangeMin": {
+   "value": "6.4",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ArealDensityRangeMax": {
+   "value": "13.5",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "CommensurateMonolayer": {
+   "value": "6.36",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "OutOfFitRmsConstant": {
+   "value": "0.32",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "OutOfFitRmsHarmonicOscillator": {
+   "value": "0.24",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "OutOfFitRmsTwoDGas": {
+   "value": "0.80",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ShapeMisfitConstant": {
+   "value": "-0.19",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ShapeMisfitHarmonicOscillator": {
+   "value": "-0.12",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ShapeMisfitTwoDGas": {
+   "value": "-0.74",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "NMolecularScaleMaterials": {
+   "value": "3",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "NExcludedSeries": {
+   "value": "19",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "RoomBiasMin": {
+   "value": "-0.39",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "RoomBiasMax": {
+   "value": "-0.18",
+   "source": "molecular_scale.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ControlPristineMin": {
+   "value": "0.80",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ControlPristineMax": {
+   "value": "1.39",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ControlThreshold": {
+   "value": "0.5",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ControlPristineStatus": {
+   "value": "fails",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ControlOptimum": {
+   "value": "3.45",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "NClasses": {
+   "value": "29",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "NAnchors": {
+   "value": "14",
+   "source": "calibration_report.json",
+   "flags": [
+    "anchors"
+   ],
+   "flag_text": [
+    "Tier-1 anchors: 14 of 49 computed; the calibration is rerun as they land"
+   ]
+  },
+  "NAnchorsRegistered": {
+   "value": "49",
+   "source": "tier1_anchors.yaml",
+   "flags": [],
+   "flag_text": []
+  },
+  "TransferA": {
+   "value": "-0.299",
+   "source": "calibration_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "TransferB": {
+   "value": "1.010",
+   "source": "calibration_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "TransferResidual": {
+   "value": "0.262",
+   "source": "calibration_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "LooCoverage": {
+   "value": "1.00",
+   "source": "calibration_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "LooN": {
+   "value": "14",
+   "source": "calibration_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "LooRmse": {
+   "value": "0.28",
+   "source": "calibration_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "PredSdMin": {
+   "value": "0.22",
+   "source": "landscape_calibrated.parquet",
+   "flags": [],
+   "flag_text": []
+  },
+  "PredSdMax": {
+   "value": "0.42",
+   "source": "landscape_calibrated.parquet",
+   "flags": [],
+   "flag_text": []
+  },
+  "TierZeroOffset": {
+   "value": "-0.129",
+   "source": "calibration_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "NClassesAwaiting": {
+   "value": "1",
+   "source": "calibration_report.json",
+   "flags": [
+    "anchors_awaiting"
+   ],
+   "flag_text": [
+    "classes awaiting their first Tier-1 anchor: edge_armchair"
+   ]
+  },
+  "BasalDiluteRelease": {
+   "value": "0.93",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BasalDiluteReleaseLo": {
+   "value": "0.007",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BasalDiluteTNineZero": {
+   "value": "470",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BasalDiluteAdmissibility": {
+   "value": "undecided",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BasalSatRelease": {
+   "value": "0.09",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers",
+    "cluster_edge",
+    "coverage_model"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
+   ]
+  },
+  "BasalSatReleaseHi": {
+   "value": "0.27",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers",
+    "cluster_edge",
+    "coverage_model"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
+   ]
+  },
+  "BasalSatTNineZero": {
+   "value": "1479",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers",
+    "cluster_edge",
+    "coverage_model"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
+   ]
+  },
+  "BasalSatAdmissibility": {
+   "value": "inadmissible",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers",
+    "cluster_edge",
+    "coverage_model"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
+   ]
+  },
+  "EdgeFraction": {
+   "value": "0.09",
+   "source": "kinetics_report.json",
+   "flags": [
+    "coverage_model"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
+   ]
+  },
+  "EdgeFractionLo": {
+   "value": "0.036",
+   "source": "kinetics_report.json",
+   "flags": [
+    "coverage_model"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
+   ]
+  },
+  "EdgeFractionHi": {
+   "value": "0.27",
+   "source": "kinetics_report.json",
+   "flags": [
+    "coverage_model"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
+   ]
+  },
+  "ClusterEdgeBarrier": {
+   "value": "1.02",
+   "source": "kinetics_report.json",
+   "flags": [
+    "cluster_edge"
+   ],
+   "flag_text": [
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)"
+   ]
+  },
+  "ClusterEdgeSource": {
+   "value": "computed",
+   "source": "kinetics_report.json",
+   "flags": [
+    "cluster_edge"
+   ],
+   "flag_text": [
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)"
+   ]
+  },
+  "BarrierPara": {
+   "value": "1.34",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BarrierParaTier": {
+   "value": "T2",
+   "source": "kinetics_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BarrierOrtho": {
+   "value": "1.63",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BarrierOrthoTier": {
+   "value": "T2",
+   "source": "kinetics_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BarrierMeta": {
+   "value": "2.42",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BarrierMetaTier": {
+   "value": "T2",
+   "source": "kinetics_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BarrierGraphane": {
+   "value": "4.61",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BarrierGraphaneTier": {
+   "value": "T2",
+   "source": "kinetics_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BarrierVacancy": {
+   "value": "2.22",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BarrierVacancyTier": {
+   "value": "T2",
+   "source": "kinetics_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BarrierClusterPara": {
+   "value": "2.79",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers",
+    "cluster_edge"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)"
+   ]
+  },
+  "BarrierClusterParaTier": {
+   "value": "T3",
+   "source": "kinetics_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BarrierClusterOrtho": {
+   "value": "1.05",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers",
+    "cluster_edge"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)"
+   ]
+  },
+  "BarrierClusterOrthoTier": {
+   "value": "T3",
+   "source": "kinetics_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BarrierTubeSmall": {
+   "value": "2.46",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BarrierTubeSmallTier": {
+   "value": "T2",
+   "source": "kinetics_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BarrierTubeLarge": {
+   "value": "2.62",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BarrierTubeLargeTier": {
+   "value": "T2",
+   "source": "kinetics_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "TubeTninetySmall": {
+   "value": "791",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "TubeTninetySmallLo": {
+   "value": "670",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "TubeTninetySmallHi": {
+   "value": "918",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "TubeTninetynineSmall": {
+   "value": "898",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "TubeTninetyLarge": {
+   "value": "846",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "TubeTninetyLargeLo": {
+   "value": "727",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "TubeTninetyLargeHi": {
+   "value": "969",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "TubeTninetynineLarge": {
+   "value": "959",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "TubeOrderingP": {
+   "value": "0.98",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "PeakOneH": {
+   "value": "476",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "PeakTwoH": {
+   "value": "530",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "PeakOneD": {
+   "value": "488",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "PeakTwoD": {
+   "value": "542",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "GraphaneReleaseHold": {
+   "value": "$5.2 \\times 10^{-15}$",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "GraphaneTNineZero": {
+   "value": "1487",
+   "source": "kinetics_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "HoneSupported": {
+   "value": "29",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H1"
+   ],
+   "flag_text": [
+    "H1 preliminary (anchor pending)"
+   ]
+  },
+  "HoneClasses": {
+   "value": "29",
+   "source": "hypotheses.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "HoneStatus": {
+   "value": "supported for every class",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H1"
+   ],
+   "flag_text": [
+    "H1 preliminary (anchor pending)"
+   ]
+  },
+  "HtwoPeak": {
+   "value": "530",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H2"
+   ],
+   "flag_text": [
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+   ]
+  },
+  "HtwoPeakLo": {
+   "value": "405",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H2"
+   ],
+   "flag_text": [
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+   ]
+  },
+  "HtwoPeakHi": {
+   "value": "659",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H2"
+   ],
+   "flag_text": [
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+   ]
+  },
+  "HtwoPWithin": {
+   "value": "0.33",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H2"
+   ],
+   "flag_text": [
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+   ]
+  },
+  "HtwoPMiss": {
+   "value": "0.49",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H2"
+   ],
+   "flag_text": [
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+   ]
+  },
+  "HtwoPCurvature": {
+   "value": "0.86",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H2"
+   ],
+   "flag_text": [
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+   ]
+  },
+  "HtwoPCurvatureShared": {
+   "value": "0.98",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H2"
+   ],
+   "flag_text": [
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+   ]
+  },
+  "HtwoStatus": {
+   "value": "undetermined",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H2"
+   ],
+   "flag_text": [
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+   ]
+  },
+  "HthreePWone": {
+   "value": "1.00",
+   "source": "hypotheses.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "HthreePWtwo": {
+   "value": "1.00",
+   "source": "hypotheses.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "HthreeMaxGainWone": {
+   "value": "0.23",
+   "source": "hypotheses.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "HthreeMaxGainWtwo": {
+   "value": "0.30",
+   "source": "hypotheses.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "HthreeStatus": {
+   "value": "supported",
+   "source": "hypotheses.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SurfaceGeomWoneMin": {
+   "value": "3.16",
+   "source": "hypotheses.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SurfaceGeomWoneMax": {
+   "value": "3.36",
+   "source": "hypotheses.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SurfaceGeomWtwoMin": {
+   "value": "4.30",
+   "source": "hypotheses.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SurfaceGeomWtwoMax": {
+   "value": "4.86",
+   "source": "hypotheses.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "HfourPFlatBelowHalf": {
+   "value": "1.00",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H4"
+   ],
+   "flag_text": [
+    "H4 preliminary (Tier-1 barrier scan pending; Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue); barrier transferred from another diameter or class; cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3); no computed release pathway (barrier prior); release barrier is a path maximum; saturation pathways of the sheet applied to the tube)"
+   ]
+  },
+  "HfourFlatRegime": {
+   "value": "saturated sheet (graphane pair and cluster-edge pathways)",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H4"
+   ],
+   "flag_text": [
+    "H4 preliminary (Tier-1 barrier scan pending; Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue); barrier transferred from another diameter or class; cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3); no computed release pathway (barrier prior); release barrier is a path maximum; saturation pathways of the sheet applied to the tube)"
+   ]
+  },
+  "HfourFlatQfifty": {
+   "value": "0.090",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H4"
+   ],
+   "flag_text": [
+    "H4 preliminary (Tier-1 barrier scan pending; Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue); barrier transferred from another diameter or class; cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3); no computed release pathway (barrier prior); release barrier is a path maximum; saturation pathways of the sheet applied to the tube)"
+   ]
+  },
+  "HfourFlatQninetyfive": {
+   "value": "0.274",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H4"
+   ],
+   "flag_text": [
+    "H4 preliminary (Tier-1 barrier scan pending; Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue); barrier transferred from another diameter or class; cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3); no computed release pathway (barrier prior); release barrier is a path maximum; saturation pathways of the sheet applied to the tube)"
+   ]
+  },
+  "HfourDilutePBelowHalf": {
+   "value": "0.30",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H4"
+   ],
+   "flag_text": [
+    "H4 preliminary (Tier-1 barrier scan pending; Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue); barrier transferred from another diameter or class; cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3); no computed release pathway (barrier prior); release barrier is a path maximum; saturation pathways of the sheet applied to the tube)"
+   ]
+  },
+  "HfourBestClass": {
+   "value": "divacancy 585",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H4"
+   ],
+   "flag_text": [
+    "H4 preliminary (Tier-1 barrier scan pending; Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue); barrier transferred from another diameter or class; cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3); no computed release pathway (barrier prior); release barrier is a path maximum; saturation pathways of the sheet applied to the tube)"
+   ]
+  },
+  "HfourBestP": {
+   "value": "0.17",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H4"
+   ],
+   "flag_text": [
+    "H4 preliminary (Tier-1 barrier scan pending; Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue); barrier transferred from another diameter or class; cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3); no computed release pathway (barrier prior); release barrier is a path maximum; saturation pathways of the sheet applied to the tube)"
+   ]
+  },
+  "HfourStatus": {
+   "value": "falsified at the registered criterion",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H4"
+   ],
+   "flag_text": [
+    "H4 preliminary (Tier-1 barrier scan pending; Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue); barrier transferred from another diameter or class; cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3); no computed release pathway (barrier prior); release barrier is a path maximum; saturation pathways of the sheet applied to the tube)"
+   ]
+  },
+  "HfiveFraction": {
+   "value": "0.77",
+   "source": "hypotheses.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "HfiveN": {
+   "value": "60",
+   "source": "hypotheses.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "HfiveNViolations": {
+   "value": "19",
+   "source": "hypotheses.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "HsixMinP": {
+   "value": "1.00",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H6"
+   ],
+   "flag_text": [
+    "H6 preliminary (Tier-1 barrier scans pending; anchor pending (mixed Stone-Wales tube, armchair edge); no computed release pathway for the divacancies, the Stone-Wales defect and the mixed Stone-Wales tube (barrier priors))"
+   ]
+  },
+  "HsixMaxExceed": {
+   "value": "0.08",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H6"
+   ],
+   "flag_text": [
+    "H6 preliminary (Tier-1 barrier scans pending; anchor pending (mixed Stone-Wales tube, armchair edge); no computed release pathway for the divacancies, the Stone-Wales defect and the mixed Stone-Wales tube (barrier priors))"
+   ]
+  },
+  "HsixSlope": {
+   "value": "0.000",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H6"
+   ],
+   "flag_text": [
+    "H6 preliminary (Tier-1 barrier scans pending; anchor pending (mixed Stone-Wales tube, armchair edge); no computed release pathway for the divacancies, the Stone-Wales defect and the mixed Stone-Wales tube (barrier priors))"
+   ]
+  },
+  "HsixStatus": {
+   "value": "supported",
+   "source": "hypotheses.json",
+   "flags": [
+    "hypothesis_H6"
+   ],
+   "flag_text": [
+    "H6 preliminary (Tier-1 barrier scans pending; anchor pending (mixed Stone-Wales tube, armchair edge); no computed release pathway for the divacancies, the Stone-Wales defect and the mixed Stone-Wales tube (barrier priors))"
+   ]
+  },
+  "BestWoneClass": {
+   "value": "basal",
+   "source": "evaluation_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BestWoneD": {
+   "value": "0.00",
+   "source": "evaluation_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BestWoneDhi": {
+   "value": "0.00",
+   "source": "evaluation_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BestWtwoClass": {
+   "value": "basal",
+   "source": "evaluation_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BestWtwoD": {
+   "value": "0.00",
+   "source": "evaluation_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BestWtwoDhi": {
+   "value": "0.00",
+   "source": "evaluation_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BestWfourSevenThreeClass": {
+   "value": "basal",
+   "source": "evaluation_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BestWfourSevenThreeD": {
+   "value": "0.00",
+   "source": "evaluation_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BestWfourSevenThreeDhi": {
+   "value": "0.00",
+   "source": "evaluation_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BestWfourFiveSevenThreeClass": {
+   "value": "basal",
+   "source": "evaluation_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BestWfourFiveSevenThreeD": {
+   "value": "0.00",
+   "source": "evaluation_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "BestWfourFiveSevenThreeDhi": {
+   "value": "0.00",
+   "source": "evaluation_report.json",
+   "flags": [
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "WfourTopClass": {
+   "value": "stone wales",
+   "source": "class_capacity.parquet",
+   "flags": [
+    "barrier_prior",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, stone_wales",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "WfourTopDhi": {
+   "value": "0.97",
+   "source": "class_capacity.parquet",
+   "flags": [
+    "barrier_prior",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, stone_wales",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "WfourBasalDhi": {
+   "value": "0.00",
+   "source": "class_capacity.parquet",
+   "flags": [
+    "tier1_barriers",
+    "cluster_edge",
+    "coverage_model"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
+   ]
+  },
+  "WfourBasalDhiHot": {
+   "value": "0.00",
+   "source": "class_capacity.parquet",
+   "flags": [
+    "tier1_barriers",
+    "cluster_edge",
+    "coverage_model"
+   ],
+   "flag_text": [
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
+   ]
+  },
+  "WoneUpperMax": {
+   "value": "0.008",
+   "source": "class_capacity.parquet",
+   "flags": [],
+   "flag_text": []
+  },
+  "WtwoUpperMax": {
+   "value": "0.027",
+   "source": "class_capacity.parquet",
+   "flags": [],
+   "flag_text": []
+  },
+  "NClassesPrior": {
+   "value": "10",
+   "source": "evaluation_report.json",
+   "flags": [
+    "barrier_prior"
+   ],
+   "flag_text": [
+    "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, stone_wales"
+   ]
+  },
+  "GthreeHolds": {
+   "value": "holds",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "GtwoHolds": {
+   "value": "met",
+   "source": "evaluation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SobolANameOne": {
+   "value": "delta S over R",
+   "source": "sobol.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SobolAValueOne": {
+   "value": "0.86",
+   "source": "sobol.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SobolANameTwo": {
+   "value": "eps kJ mol",
+   "source": "sobol.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SobolAValueTwo": {
+   "value": "0.46",
+   "source": "sobol.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SobolANameThree": {
+   "value": "areal density nm2",
+   "source": "sobol.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SobolAValueThree": {
+   "value": "0.13",
+   "source": "sobol.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SobolBNameOne": {
+   "value": "T r K",
+   "source": "sobol.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SobolBValueOne": {
+   "value": "0.67",
+   "source": "sobol.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SobolBNameTwo": {
+   "value": "E para eV",
+   "source": "sobol.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SobolBValueTwo": {
+   "value": "0.37",
+   "source": "sobol.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SobolBNameThree": {
+   "value": "E ortho eV",
+   "source": "sobol.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SobolBValueThree": {
+   "value": "0.13",
+   "source": "sobol.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "CovOptBasalThetaFourSevenThree": {
+   "value": "0.02",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalDFourSevenThree": {
+   "value": "0.16",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalDloFourSevenThree": {
+   "value": "0.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalDhiFourSevenThree": {
+   "value": "0.17",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalThetaRelFourSevenThree": {
+   "value": "0.25",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalRelFourSevenThree": {
+   "value": "0.80",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalRelloFourSevenThree": {
+   "value": "0.22",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalRelhiFourSevenThree": {
+   "value": "1.35",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalThetaFiveSevenThree": {
+   "value": "0.02",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalDFiveSevenThree": {
+   "value": "0.16",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalDloFiveSevenThree": {
+   "value": "0.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalDhiFiveSevenThree": {
+   "value": "0.17",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalThetaRelFiveSevenThree": {
+   "value": "0.25",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalRelFiveSevenThree": {
+   "value": "0.91",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalRelloFiveSevenThree": {
+   "value": "0.74",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptBasalRelhiFiveSevenThree": {
+   "value": "1.42",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeThetaFourSevenThree": {
+   "value": "0.02",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeDFourSevenThree": {
+   "value": "0.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeDloFourSevenThree": {
+   "value": "0.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeDhiFourSevenThree": {
+   "value": "0.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeThetaRelFourSevenThree": {
+   "value": "1.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeRelFourSevenThree": {
+   "value": "0.74",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeRelloFourSevenThree": {
+   "value": "0.27",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeRelhiFourSevenThree": {
+   "value": "2.13",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeThetaFiveSevenThree": {
+   "value": "0.02",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeDFiveSevenThree": {
+   "value": "0.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeDloFiveSevenThree": {
+   "value": "0.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeDhiFiveSevenThree": {
+   "value": "0.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeThetaRelFiveSevenThree": {
+   "value": "1.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeRelFiveSevenThree": {
+   "value": "0.75",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeRelloFiveSevenThree": {
+   "value": "0.27",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptTubeLargeRelhiFiveSevenThree": {
+   "value": "2.14",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesThetaFourSevenThree": {
+   "value": "0.02",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesDFourSevenThree": {
+   "value": "0.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesDloFourSevenThree": {
+   "value": "0.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesDhiFourSevenThree": {
+   "value": "0.02",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesThetaRelFourSevenThree": {
+   "value": "1.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesRelFourSevenThree": {
+   "value": "$1.6 \\times 10^{-5}$",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesRelloFourSevenThree": {
+   "value": "$9.3 \\times 10^{-12}$",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesRelhiFourSevenThree": {
+   "value": "0.97",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesThetaFiveSevenThree": {
+   "value": "0.02",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesDFiveSevenThree": {
+   "value": "0.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesDloFiveSevenThree": {
+   "value": "0.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesDhiFiveSevenThree": {
+   "value": "0.02",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesThetaRelFiveSevenThree": {
+   "value": "1.00",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesRelFiveSevenThree": {
+   "value": "0.07",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesRelloFiveSevenThree": {
+   "value": "$4.4 \\times 10^{-7}$",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "CovOptStoneWalesRelhiFiveSevenThree": {
+   "value": "0.97",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_barriers"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+    "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value"
+   ]
+  },
+  "SigmaEightyRegistered": {
+   "value": "$7.59 \\times 10^{-5}$",
+   "source": "knockon_formulations.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SigmaHundredRegistered": {
+   "value": "0.255",
+   "source": "knockon_formulations.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SigmaEightyFirst": {
+   "value": "$9.99 \\times 10^{-7}$",
+   "source": "knockon_formulations.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SigmaHundredFirst": {
+   "value": "0.121",
+   "source": "knockon_formulations.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "StaticOnset": {
+   "value": "108.7",
+   "source": "knockon_formulations.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "FluenceBoundHundred": {
+   "value": "$6.7 \\times 10^{7}$",
+   "source": "populations_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "FluenceBoundTwoHundred": {
+   "value": "$1.5 \\times 10^{6}$",
+   "source": "populations_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SigmaVHundred": {
+   "value": "0.28",
+   "source": "populations_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "SigmaVEighty": {
+   "value": "$9.19 \\times 10^{-5}$",
+   "source": "populations_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ShareDVEighty": {
+   "value": "0.69",
+   "source": "populations_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ShareVHundred": {
+   "value": "0.75",
+   "source": "populations_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ThetaHSubthreshold": {
+   "value": "0.003",
+   "source": "populations_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "ThetaHSubthresholdHi": {
+   "value": "0.25",
+   "source": "populations_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "CorpusMaterials": {
+   "value": "79",
+   "source": "aed_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "CorpusConverged": {
+   "value": "60",
+   "source": "aed_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "CorpusMedianEnergy": {
+   "value": "5.7",
+   "source": "aed_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BfourcMedian": {
+   "value": "n/a",
+   "source": "validation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BenchBone": {
+   "value": "passes",
+   "source": "validation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BenchBtwo": {
+   "value": "is reported without decision",
+   "source": "validation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BenchBthree": {
+   "value": "fails",
+   "source": "validation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BenchBfour": {
+   "value": "fails",
+   "source": "validation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BenchBfourc": {
+   "value": "passes",
+   "source": "validation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BenchBfive": {
+   "value": "fails",
+   "source": "validation_report.json",
+   "flags": [
+    "benchmark_B5"
+   ],
+   "flag_text": [
+    "benchmark B5 decided on Tier-2 barriers and rerun when the Tier-1 scans land"
+   ]
+  },
+  "BenchBsix": {
+   "value": "fails",
+   "source": "validation_report.json",
+   "flags": [
+    "benchmark_B6"
+   ],
+   "flag_text": [
+    "benchmark B6 decided on Tier-2 barriers and rerun when the Tier-1 scans land"
+   ]
+  },
+  "BenchBseven": {
+   "value": "is reported without decision",
+   "source": "validation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BenchBeight": {
+   "value": "passes",
+   "source": "validation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BenchBnine": {
+   "value": "passes",
+   "source": "validation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BenchBninefirst": {
+   "value": "fails",
+   "source": "validation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BenchBten": {
+   "value": "passes",
+   "source": "validation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BenchBeleven": {
+   "value": "fails",
+   "source": "validation_report.json",
+   "flags": [],
+   "flag_text": []
+  },
+  "BenchBtwelve": {
+   "value": "fails",
+   "source": "validation_report.json",
+   "flags": [],
+   "flag_text": []
+  }
+ },
+ "flags": {
+  "anchors": "Tier-1 anchors: 14 of 49 computed; the calibration is rerun as they land",
+  "anchors_awaiting": "classes awaiting their first Tier-1 anchor: edge_armchair",
+  "tier1_barriers": "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); every barrier is an uncalibrated Tier-2 value",
+  "cluster_edge": "cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued)",
+  "barrier_prior": "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, stone_wales",
+  "hypothesis_H1": "H1 preliminary (anchor pending)",
+  "hypothesis_H2": "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)",
+  "hypothesis_H4": "H4 preliminary (Tier-1 barrier scan pending; Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue); barrier transferred from another diameter or class; cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3); no computed release pathway (barrier prior); release barrier is a path maximum; saturation pathways of the sheet applied to the tube)",
+  "hypothesis_H6": "H6 preliminary (Tier-1 barrier scans pending; anchor pending (mixed Stone-Wales tube, armchair edge); no computed release pathway for the divacancies, the Stone-Wales defect and the mixed Stone-Wales tube (barrier priors))",
+  "benchmark_B5": "benchmark B5 decided on Tier-2 barriers and rerun when the Tier-1 scans land",
+  "benchmark_B6": "benchmark B6 decided on Tier-2 barriers and rerun when the Tier-1 scans land",
+  "coverage_model": "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
+ },
+ "n_flagged": 128
+}

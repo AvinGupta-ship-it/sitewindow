@@ -1,0 +1,7 @@
+Hypothesis,Posterior statement,Status,Preliminary,Depends on
+H1,"P(D < 1 wt%) in W1 and W2: supported for 29 of 29 classes, 0 falsified, 0 undetermined",supported for every class,yes,anchor pending
+H2,"flat-limit peak 530 K, P(within 50 K of 560 K) = 0.33; P(T90 decreases with curvature) = 0.86",undetermined,yes,Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature serie
+H3,"P(ΔD < 0.5 wt%) = 1.00 (W1), 1.00 (W2)",supported,no,pair-potential site energies (benchmarks B3 and B4 fail for the literature sets; the B3-calibrated set is one of the three)
+H4,P(f_flat(473 K) < 0.5) = 1.00 (saturated sheet (graphane pair and cluster-edge pathways)); best curved or vacancy class divacancy 585 with P(f > 0.5) = 0.17,falsified at the registered criterion,yes,Tier-1 barrier scan pending; Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue); barrier transf
+H5,0.77 of 60 converged materials place at most 10 % of site capacity above 10 kJ/mol,"consistent with the statement for the large majority of converged materials; the apparent violations are digitized, single-temperature or room-temperature-only sets",no,
+H6,min P(mixture bound holds) = 1.00; max P(mixed class exceeds best pure by 20 %) = 0.08,supported,yes,"Tier-1 barrier scans pending; anchor pending (mixed Stone-Wales tube, armchair edge); no computed release pathway for the divacancies, the Stone-Wales defect an"

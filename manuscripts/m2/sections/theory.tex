@@ -1,0 +1,44 @@
+\section{Theory}
+\subsection{Definitions}
+An operating window is $W = (T_c, P_c, \tau_c; T_r, P_r, \tau_r)$: the charging temperature, pressure and time and the release temperature, pressure and time. A landscape is a density $\rho(\varepsilon, E_a^\dagger, E_d^\dagger)$ of sites per carbon atom (per unit host mass) over the site energy $\varepsilon$, the charging barrier $E_a^\dagger$ and the release barrier $E_d^\dagger$; a site carries a multiplicity $g$, a maximum occupancy $n_{max}$ and, through its defect, a lattice mass change $\Delta m$. The adsorbate has gas-phase fugacity $f(T, P)$, taken from a reference equation of state above 50~bar and equal to the pressure below.
+
+\subsection{Molecular channel}
+A Langmuir site in equilibrium with the gas has occupancy $\theta(\varepsilon, T, P) = Kf/(1 + Kf)$ with $K = P^{\circ -1}\exp[-(\varepsilon - T\Delta S)/RT]$, where $\varepsilon$ is the adsorption enthalpy (negative for binding) and $\Delta S$ the entropy of adsorption from an entropy model (constant $-8R$; a localized harmonic oscillator; a mobile two-dimensional gas). The swing is $\Delta\theta(\varepsilon; W) = \theta(T_c, P_c) - \theta(T_r, P_r)$.
+\begin{proposition}[Isothermal swing]
+For $T_c = T_r = T$ and pressure ratio $r = P_c/P_r$ (ideal gas), $\Delta\theta$ is maximal at $K = 1/\sqrt{P_c P_r}$ with $\Delta\theta_{max} = (\sqrt r - 1)/(\sqrt r + 1)$, attained at the optimum energy $\varepsilon^* = T\Delta S - RT\ln(\sqrt{P_c P_r}/P^\circ)$.
+\end{proposition}
+The proof is elementary: $\Delta\theta$ as a function of $u = \ln K$ is the difference of two logistic functions shifted by $\ln r$, symmetric about their midpoint, where its derivative vanishes. For $r = 20$, $\Delta\theta_{max} = 0.634$. For a window with a temperature swing the swing remains unimodal in $\varepsilon$ because both occupancies are monotone in $\varepsilon$ and their difference has one sign change of slope; the optimum is found by bracketing and Brent's method. The window efficiency is $\eta(W) = \sup_\varepsilon \Delta\theta(\varepsilon; W)\,A(\varepsilon, W)$ with $A$ the admissibility of Section~\ref{sec:kin}.
+
+\subsection{Dissociative channel}
+A dissociative site binds one atom per site in equilibrium with H$_2$: $\theta = \sqrt{Kf}/(1 + \sqrt{Kf})$ with $K = P^{\circ -1}\exp[-2(\varepsilon - T\Delta s)/RT]$, where $\varepsilon$ is the energy per atom relative to half a molecule and $\Delta s$ the entropy change per atom (half the molecular entropy of the gas is lost). The swing $\theta(T_c, P_c) - \theta(T_r, P_r)$ has the same unimodal form in $\varepsilon$ with a maximum of $(\sqrt[4]{r} - 1)/(\sqrt[4]{r} + 1)$ for an isothermal ratio $r$, narrower in energy than the molecular swing; for $\varepsilon$ of the order of $-1$~eV the site is full at every window condition and the swing vanishes, which is the thermodynamic statement behind the result of the application.
+
+\subsection{Kinetics and admissibility}\label{sec:kin}
+Release obeys $\mathrm d\theta/\mathrm dt = -\nu_n \theta^n \exp(-E_d^\dagger/k_B T)$. The isothermal release fraction within $\tau_r$ is $f = 1 - e^{-k\tau_r}$ for $n = 1$ and $f = k\theta_0\tau_r/(1 + k\theta_0\tau_r)$ for $n = 2$, with $k = \nu_n\exp(-E_d^\dagger/k_B T_r)$. A site is release-admissible when $f \ge \eta_r$ and charging-admissible when the charging rate reaches the occupancy within $\tau_c$; the baseline threshold is $\eta = 0.9$ and a logistic alternative in $\ln(k\tau)$ is used in sensitivity analysis. The release temperature at which $f = 0.9$ within $\tau_r$ is $T_{90} = E_d^\dagger/[k_B\ln(\nu\tau_r/\ln 10)]$ for first order. Multi-species networks (dimer populations that transform and recombine) are integrated with a stiff solver and recover the Redhead relation for a single species to 1~K.
+
+\subsection{Mass accounting and the functional}
+For a class $c$ of density $x_c$ with sites $s$ of multiplicity $g_s$ and occupancy $n_s$, the delivered hydrogen per carbon is $h_c = x_c \sum_s g_s n_s \Delta\theta_s A_s$ and the host mass per carbon is $m_C + x_c\Delta m_c$. The deliverable capacity is the mass fraction
+\begin{equation}
+D[\rho; W] = \frac{\sum_c h_c\, m_{H}}{m_C + \sum_c x_c \Delta m_c + \sum_c x_c \sum_s g_s n_s \theta_{s,c}(T_c, P_c)\, m_H},
+\end{equation}
+with the hydrogen mass of the denominator at the charged state and $m_H$ the mass of the delivered entity.
+
+\subsection{The variational bound}
+\begin{theorem}[Bound]
+For a fixed window and channel, $D[\rho; W] \le D_{max}(W) = \sup_\varepsilon d(\varepsilon)$, where $d(\varepsilon)$ is the mass-accounted deliverable fraction of a homogeneous landscape that places the maximum admissible site density of the channel at energy $\varepsilon$ (the monolayer on the accessible area for the molecular channel; one atom per carbon for the dissociative channel). Equality holds only for homogeneous admissible landscapes at the mass-accounted optimum $\varepsilon_D$.
+\end{theorem}
+The deliverable mass is a weighted sum of per-site swings, each at most the swing at $\varepsilon_D$, with weights bounded by the maximum site density; the mass of the charged hydrogen in the denominator shifts the optimum from the swing optimum $\varepsilon^*$ by about $10^{-3}$~eV. The bound was first stated as $w(n_{max})\,\eta(W)$, evaluating $d$ at $\varepsilon^*$, and lies below the supremum by $2.5 \times 10^{-4}$ of its value for W1; a randomized test over $10^4$ landscapes exposed the difference and the statement was corrected to the supremum.
+
+\subsection{The heterogeneity theorem}
+\begin{theorem}[Added strong sites]
+Let a landscape have a mean site energy above the optimum ($\varepsilon_1 > \varepsilon^*$, weaker binding) and let a fraction $\varphi$ of its sites be replaced by sites of energy $\varepsilon_2 < \varepsilon_1$. The capacity increases if and only if $\Delta\theta(\varepsilon_2) > \Delta\theta(\varepsilon_1)$ to first order in $\varphi$, that is for $\varepsilon_c(W) < \varepsilon_2 < \varepsilon_1$, where the threshold $\varepsilon_c$ is the energy on the strong side of the optimum at which the swing equals the swing of the mean site.
+\end{theorem}
+Unimodality of the swing makes the threshold unique, and the gain peaks when the added sites sit at the optimum. Sites stronger than $\varepsilon_c$ are irreversible traps within the window: they fill at charging and stay full at release.
+
+\subsection{Regimes}
+In the plane of site energy and release barrier a homogeneous dissociative landscape has four limiting mechanisms: thermodynamic (the swing itself small), kinetic release ($f < \eta_r$), kinetic charge (the sticking rate too slow within $\tau_c$), and mass limited (the lattice mass change of the defects dominating the denominator). The boundaries are the admissibility lines $E_d^\dagger = k_B T_r\ln(\nu\tau_r/\ln 10)$ and the swing contours.
+
+\subsection{Isotope and prefactor dependence}
+Deuterium enters through the prefactor, $\nu \to \nu\sqrt{m_H/m_D}$, and a zero-point shift of the barrier $\Delta_{ZPE} = \tfrac12 hc\tilde\nu_{CH}(1 - 1/\sqrt2)(1 - r_s)$ with $r_s$ the fraction of the stretch retained at the saddle; the release temperature shifts by $\Delta T_{90} = \Delta_{ZPE}/[k_B\ln(\nu\tau/\ln 10)] + T_{90}\ln\sqrt2/\ln(\nu\tau/\ln 10)$. A decade of prefactor moves $T_{90}$ by about 8\,\%.
+
+\subsection{The Bhatia--Myers limit}
+With $\Delta S = -8R$ and an isothermal swing the optimum enthalpy of the proposition is the Bhatia--Myers optimum; at 298~K between 30 and 1.5~bar it is $-15.1$~kJ~mol$^{-1}$, which the implementation reproduces to 0.1~kJ~mol$^{-1}$ (benchmark B8), together with the optimum temperature of about 115~K for carbon.

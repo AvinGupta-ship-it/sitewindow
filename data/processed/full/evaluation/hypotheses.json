@@ -682,7 +682,7 @@
   },
   "p_T90_decreasing_with_curvature": 0.862,
   "p_ordering_reversed": 0.138,
-  "p_ordering_shared_prefactor_sensitivity": 0.988,
+  "p_ordering_shared_prefactor_sensitivity": 0.983,
   "flat_limit_high_temperature_peak_K": {
    "q05": 404.7,
    "q50": 530.0,
@@ -750,9 +750,9 @@
    "regime": "saturated sheet (graphane pair and cluster-edge pathways)",
    "p_f_below_half": 1.0,
    "p_f_above_half": 0.0,
-   "f_q50": 1.3576147912960184e-18,
-   "f_q05": 4.692540072628368e-34,
-   "f_q95": 0.05438217239527728,
+   "f_q50": 0.09033287794797161,
+   "f_q05": 0.03469051268893198,
+   "f_q95": 0.2741465071416282,
    "dilute_dimers_for_comparison": {
     "p_f_below_half": 0.3,
     "f_q50": 0.9301676536541534
@@ -760,8 +760,8 @@
   },
   "curved_and_vacancy_classes": {
    "monovacancy": {
-    "p_f_above_half": 0.0279,
-    "release_q50": 2.2395068514622972e-08,
+    "p_f_above_half": 0.0278,
+    "release_q50": 2.4726507401157582e-08,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "release barrier is a path maximum"
@@ -785,182 +785,166 @@
    },
    "cnt_armchair_d1.36": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_armchair_d1.76": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_armchair_d2.03": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_armchair_d2.44": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_armchair_d0.54": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_armchair_d0.81": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_armchair_d0.95": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_armchair_d1.22": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_zigzag_d0.78": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_zigzag_d1.02": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_zigzag_d1.17": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_zigzag_d1.41": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_zigzag_d1.72": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_zigzag_d2.04": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_zigzag_d2.51": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "cnt_zigzag_d0.63": {
     "p_f_above_half": 0.0,
-    "release_q50": 2.851686762452882e-17,
+    "release_q50": 0.09528406838702466,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
      "saturation pathways of the sheet applied to the tube"
     ]
    },
    "mixed_vacancy_cnt": {
-    "p_f_above_half": 0.0263,
-    "release_q50": 2.0517961835908873e-08,
+    "p_f_above_half": 0.0266,
+    "release_q50": 2.2396528298282262e-08,
     "D_dischargeable_q50": 0.0,
     "depends_on": [
      "barrier transferred from another diameter or class",
@@ -1198,7 +1182,7 @@
     "window": "W2",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0003,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0002,
     "both_zero": true,
     "pending": false
    },
@@ -1224,7 +1208,7 @@
     "window": "W4_358",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0009,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0015,
     "both_zero": true,
     "pending": false
    },
@@ -1237,7 +1221,7 @@
     "window": "W4_423",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0064,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0054,
     "both_zero": true,
     "pending": false
    },
@@ -1250,7 +1234,7 @@
     "window": "W4_473",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0183,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0193,
     "both_zero": true,
     "pending": false
    },
@@ -1263,7 +1247,7 @@
     "window": "W4_573",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0865,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0823,
     "both_zero": true,
     "pending": false
    },
@@ -1359,7 +1343,7 @@
     "pending": true
    }
   ],
-  "max_p_mixed_exceeds_best_pure": 0.0865,
+  "max_p_mixed_exceeds_best_pure": 0.0823,
   "dD_dIDIG_graphene_100keV_W4_473_wt_per_unit": 0.0,
   "status": "supported",
   "preliminary": true,

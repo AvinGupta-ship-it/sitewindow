@@ -27,17 +27,33 @@ barrier of the same tier and flagged ``cluster_edge_barrier_bracket``.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
+import yaml
 
 from sitewindow.constants import K_B_EV
 
-Z_DIMER_NEIGHBOURS = 4
+REGISTRY = Path("data/registry/coverage_model.yaml")
+
+
+def _registry() -> dict:
+    try:
+        return yaml.safe_load(REGISTRY.read_text()) or {}
+    except (OSError, yaml.YAMLError):
+        return {}
+
+
+_REG = _registry()
+Z_DIMER_NEIGHBOURS = int(_REG.get("isolated_dimer_neighbours", {}).get("z", 4))
 """Carbons neighbouring a dimer on the honeycomb lattice (the first shell of the pair)."""
-BOND_LENGTH_NM = 0.142
-AREAL_CARBON_DENSITY_NM2 = 38.2
-NUCLEATION_DENSITY_PRIOR = (1.0e-4, 1.0e-2)
+BOND_LENGTH_NM = float(_REG.get("edge_fraction", {}).get("bond_length_nm", 0.142))
+AREAL_CARBON_DENSITY_NM2 = float(_REG.get("edge_fraction", {}).get("areal_carbon_density_nm2", 38.2))
+NUCLEATION_DENSITY_PRIOR = tuple(float(x) for x in _REG.get("domain_nucleation_density_per_C", {}).get("prior", (1.0e-4, 1.0e-2)))
 """Log-uniform prior on the domain nucleation density of a pristine sheet (domains per carbon):
-saturated domains of 100 to 10^4 hydrogen atoms."""
+saturated domains of 100 to 10^4 hydrogen atoms (registry ``data/registry/coverage_model.yaml``)."""
+ASSUMPTION_STATUS = {k: v.get("status") for k, v in _REG.items() if isinstance(v, dict)}
+"""Status of every constant of the model as registered (unanchored assumptions are listed on the limitations page)."""
 EDGE_FRACTION_COEFFICIENT = 2.0 * BOND_LENGTH_NM * float(np.sqrt(np.pi * AREAL_CARBON_DENSITY_NM2))
 """f_edge = min(1, coefficient / sqrt(N)) for a compact domain of N atoms (about 3.1)."""
 
@@ -110,6 +126,8 @@ def saturated_release_temperature(
 
 __all__ = [
     "AREAL_CARBON_DENSITY_NM2",
+    "ASSUMPTION_STATUS",
+    "REGISTRY",
     "BOND_LENGTH_NM",
     "EDGE_FRACTION_COEFFICIENT",
     "NUCLEATION_DENSITY_PRIOR",

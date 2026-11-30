@@ -1,0 +1,1 @@
+Prefactor and isotope dependence of the release temperature: (a) T₉₀ for first-order release within 10³ s against the barrier at three prefactors; (b) the deuterium shift of T₉₀ from the mass scaling of the prefactor and a zero-point barrier shift of 0.025, 0.040 and 0.055 eV. Analytic figure computed from the theory alone; no cached result file is read.

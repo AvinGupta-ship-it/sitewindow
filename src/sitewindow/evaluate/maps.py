@@ -52,6 +52,7 @@ def window_row(w: OperatingWindow, model: EntropyModel, eps1_kJ: float = BASAL_E
         "window": w.name, "T_c_K": w.T_c, "P_c_bar": w.P_c, "T_r_K": w.T_r, "P_r_bar": w.P_r, "pressure_ratio": w.P_c / w.P_r,
         "entropy_model": model.name, "eta": eta, "eps_star_kJ_mol": eps_star * EV_TO_KJ_PER_MOL,
         "eps_D_kJ_mol": b["eps_D_eV"] * EV_TO_KJ_PER_MOL, "D_max_molecular_wt_percent": b["D_max_wt_percent"],
+        "D_max_molecular_per_1000_m2_g_wt_percent": bound_wt_percent(w, "molecular", model, ssa_m2_g=1000.0)["D_max_wt_percent"],
         "eps_c_kJ_mol": None if eps_c is None else eps_c * EV_TO_KJ_PER_MOL, "eps1_kJ_mol": eps1_kJ,
     }
 

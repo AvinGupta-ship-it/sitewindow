@@ -65,6 +65,11 @@ def sha256(p: Path) -> str:
 def main(version: str) -> int:
     files = iter_files()
     problems = content_check(files)
+    for m in (1, 2):
+        mac = ROOT / "data" / "processed" / "full" / "figures" / f"m{m}" / "macros.json"
+        if mac.exists():
+            flagged = [k for k, v in json.loads(mac.read_text())["macros"].items() if v.get("flags")]
+            problems += [f"manuscript {m}: preliminary number macro {k}" for k in flagged]
     if problems:
         print("content check failed:")
         for p in problems:

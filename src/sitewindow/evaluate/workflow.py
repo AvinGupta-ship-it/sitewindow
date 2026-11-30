@@ -16,7 +16,7 @@ from typing import Any
 import pandas as pd
 
 from sitewindow import __version__
-from sitewindow.constants import M_C_AMU, M_H_AMU
+from sitewindow.constants import GRAPHENE_SSA_M2_G, M_C_AMU, M_H_AMU
 from sitewindow.evaluate.capacity import (
     EvalSettings,
     ReleaseSampler,
@@ -29,6 +29,7 @@ from sitewindow.evaluate.counterfactual import (
     negative_controls,
     regime_diagram,
 )
+from sitewindow.evaluate.coverage_map import coverage_map, write_coverage_map
 from sitewindow.evaluate.heterogeneity import heterogeneity_analysis
 from sitewindow.evaluate.hypotheses import hypotheses
 from sitewindow.evaluate.irradiation import mixed_class_test, mixture_capacity_draws
@@ -65,6 +66,9 @@ def run_evaluation(
     table, at_bounds = evaluate_classes(landscapes, windows, settings, sampler)
     table.to_parquet(out_dir / "class_capacity.parquet", index=False)
     pareto = write_pareto(table, out_dir)
+    log.info("W4 capacity versus charging coverage")
+    cov_table, cov_opt = coverage_map(landscapes, windows, settings, sampler)
+    write_coverage_map(cov_table, cov_opt, out_dir)
     log.info("E5 heterogeneity")
     het = heterogeneity_analysis(windows, n_samples=settings.n_samples, seed=settings.seed)
     het["table"].to_parquet(out_dir / "heterogeneity.parquet", index=False)
@@ -92,7 +96,7 @@ def run_evaluation(
     (out_dir / "hypotheses.json").write_text(json.dumps(hyp, indent=1, default=float))
     # Bound check over every computed value (acceptance G3) and the best class per window.
     bound_atomic = 100.0 * M_H_AMU / (M_C_AMU + M_H_AMU)
-    bounds = {w.name: {"atomic_ceiling_wt": bound_atomic, "molecular_D_max_wt": bound_wt_percent(w, "molecular", selected_entropy())["D_max_wt_percent"] if w.charging_mode == "H2_gas" else None, "molecular_D_max_wt_constant_minus_8R": bound_wt_percent(w, "molecular", ConstantEntropy())["D_max_wt_percent"] if w.charging_mode == "H2_gas" else None} for w in windows}
+    bounds = {w.name: {"atomic_ceiling_wt": bound_atomic, "molecular_D_max_wt": bound_wt_percent(w, "molecular", selected_entropy())["D_max_wt_percent"] if w.charging_mode == "H2_gas" else None, "molecular_D_max_wt_constant_minus_8R": bound_wt_percent(w, "molecular", ConstantEntropy())["D_max_wt_percent"] if w.charging_mode == "H2_gas" else None, "molecular_D_max_wt_per_1000_m2_g": bound_wt_percent(w, "molecular", selected_entropy(), ssa_m2_g=1000.0)["D_max_wt_percent"] if w.charging_mode == "H2_gas" else None, "accessible_area_m2_g": GRAPHENE_SSA_M2_G} for w in windows}
     best = {}
     for w in windows:
         rows = table[(table["window"] == w.name) & (table["x_label"].isin(["L_D_min_1nm", "x1"]))]
@@ -114,6 +118,7 @@ def run_evaluation(
         "maps": maps,
         "bounds_by_window": bounds,
         "best_class_by_window": best,
+        "coverage_optimum": {c: {w: {k: v[k] for k in ("theta_optimum", "D_dischargeable_at_optimum", "theta_optimum_released", "D_released_at_optimum", "gain_over_saturation_q50")} for w, v in d.items()} for c, d in cov_opt.items() if c in ("basal", "cnt_armchair_d1.36", "cnt_zigzag_d0.78", "monovacancy", "stone_wales")},
         "pareto_frontier_points": {k: int(v) for k, v in pareto[pareto["frontier"]].groupby("kind").size().items()} if len(pareto) else {},
         "heterogeneity": {"H3": het["H3"], "x_amorph": het["x_amorph"], "basal_sites_per_C": het["basal_sites_per_C"]},
         "mixture_bound": {"n_conditions": int(len(mix)), "min_p_holds": float(mix["p_mixture_bound_holds"].min()) if len(mix) else None, "mixed_class_tests": mixed_tests},

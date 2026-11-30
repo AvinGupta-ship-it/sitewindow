@@ -1,0 +1,1 @@
+Correspondence with the Bhatia-Myers limit: the optimum adsorption enthalpy of the 30 to 1.5 bar isothermal swing against temperature under the constant −8R entropy, recovering the published optimum at 298 K. Analytic figure computed from the theory alone; no cached result file is read.

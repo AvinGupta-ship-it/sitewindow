@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\tiny
+\caption{Benchmark report B1 to B12 at the current state of the inputs, with residuals as the runners report them; the thresholds are those of the registry, unchanged after any result. Results: verification tier; inputs (sha256, first eight digits): validation\_report.json 5ca284d3. Preliminary inputs: Tier-1 barrier scans pending (graphane\_pair\_recomb, monomer\_stick, ortho\_exterior\_recomb, ortho\_recomb, para\_recomb); every barrier is an uncalibrated Tier-2 value; benchmark B5 decided on Tier-2 barriers and rerun when the Tier-1 scans land; benchmark B6 decided on Tier-2 barriers and rerun when the Tier-1 scans land.}
+\label{tab:benchmarks}
+\begin{tabular}{p{1.3cm}p{1.1cm}p{12.5cm}}
+\toprule
+Benchmark & Result & Summary \\
+\midrule
+B8 & pass & dH*=-15.11 kJ/mol (ref -15.1), T\_opt=114 K (ref 115) \\
+B9 & pass & corrected derivation (source): onset 108.7 keV; sigma(100 keV)=0.255 barn (ref ~0.2); sigma(80 keV)=7.6e-05 barn (ref ~1e-04); checks=\{'onset': True, '100keV\_within\_factor': True, '80keV\_within\_decade': True, '13C\_below\_12C': True \\
+B9-first & fail & first derivation of 6.2 (component\_momentum, per-component variance; superseded, kept on record): sigma(80 keV)=1.0e-06 barn (ref ~1e-04), sigma(100 keV)=0.121 barn; checks=\{'onset': True, '100keV\_within\_factor': True, '80keV\_with \\
+B10 & pass & asymptote deviation 0.016; I\_D/I\_G maximum at L\_D=3.33 nm \\
+B1 & reported & T2 basal monomer -0.819 eV (12x12, 6000 K smearing, zero-temperature extrapolation) vs DMC -0.691 / PBE -0.821 eV: offsets -0.13 / +0.00 eV (input to C3 calibration) \\
+B1 & reported & T3 basal monomer -1.845 eV (12x12) vs DMC -0.691 / PBE -0.821 eV: offsets -1.15 / -1.02 eV (input to C3 calibration) \\
+B1 & pass & T1 PBE basal monomer -0.781 eV (5x5, 500 eV, k4x4) vs PBE ref -0.821 eV: deviation +0.040 eV \\
+B1 & pass & T1 convergence of the basal monomer PBE energy from the base (5x5, 500 eV, k4x4x1, 15 A): 6x6 cell, k3x3x1 -0.0199; k6x6x1 -0.0136; 600 eV -0.0023; 20 A vacuum -0.0011 eV; every change below 0.02 eV in magnitude \\
+B2 & reported & H sticking barrier on the basal plane, eV from H atom + substrate: T2:constrained\_scan:graphene\_10x10 +0.252; T3:constrained\_scan:graphene\_10x10 +0.238; T2:constrained\_scan:graphene\_11x11 +0.244 vs 0.2 eV (no Tier-1 saddle value;  \\
+B3 & fail & pair potential on coronene: steele\_buch -3.22; steele\_darkrim\_levesque -3.34 kJ/mol vs -4.7 (tol 1.0); calibrated set eps/k=45.1 K reproduces B3 by construction \\
+B4 & fail & B3-calibrated potential: basal 5.7, slit\_0.70nm 9.6, slit\_1.00nm 6.1 kJ/mol vs [4.0, 8.0]; literature sets within interval: steele\_buch=False, steele\_darkrim\_levesque=True \\
+B4-corpus & fail & activated\_carbon: n=6, median 10.8 kJ/mol; activated\_carbon\_cryogenic: n=2, median 6.2 kJ/mol; graphitic: n=5, median 4.4 kJ/mol; graphitic\_cryogenic: n=5, median 4.4 kJ/mol; all\_carbons: n=21, median 5.5 kJ/mol; all\_carbons\_cryog \\
+B4c & pass & 15 qualifying material(s) (span >= 23 K, PPC pass): median 4.7 kJ/mol; activated carbons n=2 median 6.2; graphitic n=5 median 4.4 vs [4.0, 8.0] \\
+B5 & fail & H2: peaks 476/530 K vs 445/560 K (P within 50 K 0.45/0.33; two peaks 0.69); D2: peaks 488/542 K vs 490/580 K (P within 50 K 0.45/0.29; two peaks 0.69); P(D peak above H peak) 0.63; depends on the pending Tier-1 barrier scans \\
+B6 & fail & T90 791 K at d = 0.68 nm vs 846 K at 1.36 nm, P(ordering) 0.86; complete release 959 K [826, 1097] at d = 1.36 nm, P(< 900 K) 0.25; P(ordering) 0.98 with one prefactor shared across diameters (sensitivity) (ramp to the anneal temp \\
+B7 & reported & 2 material(s) with a verified BET area and a 77 K isotherm reaching the plateau pressure; three are needed \\
+B11 & fail & defect formation energies, eV: T2:monovacancy:monovacancy\_12x12 7.69 ok; T2:stone\_wales:stone\_wales\_12x12 4.72 ok; T3:monovacancy:monovacancy\_12x12 5.68; T3:stone\_wales:stone\_wales\_12x12 4.22; T1:monovacancy:monovacancy\_6x6 7.69 o \\
+B12 & fail & graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1487 K; representative pair pathway at Tier 2, uncalibrated \\
+\bottomrule
+\end{tabular}
+\end{table}

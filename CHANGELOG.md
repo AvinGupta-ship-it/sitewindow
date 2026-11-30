@@ -141,6 +141,19 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   monolayer areal density, the room-temperature out-of-fit misfit and the AX-21 shape reference;
   the selection is written to `data/registry/molecular_channel.yaml`, which the window theory and
   the evaluation read through `theory/selection.py` (baseline where absent).
+- Figure, table and manuscript pipeline (`figures/`; `sitewindow figures --manuscript 1|2`,
+  `sitewindow manuscript-check`): the seven main and twelve supplementary figures and the six main
+  and five supplementary tables of Manuscript 1 and the six theory figures of Manuscript 2, generated
+  from the cached results with the conventions of manual Section 13, captions carrying the result
+  hashes, the tier label and the preliminary inputs from the status flags, number macros for every
+  quantity of the text (flagged when preliminary), the bibliography from the verified reference
+  registry, and the LaTeX sources of both manuscripts under `manuscripts/`; the release script
+  refuses an archive while a flagged number remains and the rerun chain regenerates the set.
+- W4 dischargeable capacity against the charging coverage (`evaluate/coverage_map.py`): the
+  optimum coverage and the capacity there with 90 % intervals per class and release temperature,
+  reported beside the registered saturation evaluation; the molecular bounds additionally per
+  1000 m^2/g of accessible area; the coverage-model constants registered with their status in
+  `data/registry/coverage_model.yaml`.
 - Capacity evaluation of C7 (`evaluate/`, `sitewindow evaluate run`): calibrated site tables per
   class with the Tier-1 offset to the half-H2 reference and the tier, anchor and saddle flags
   (`sites.py`), window maps and theory tables on the T_r-pressure-ratio grid (`maps.py`),

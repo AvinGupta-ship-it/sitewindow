@@ -1,0 +1,31 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Site-class catalogue: channel, enumerated sites with multiplicity and maximum occupancy per defect, lattice mass change per defect and the full-tier construction recipe. Analytic figure computed from the theory alone; no cached result file is read.}
+\label{tab:catalogue}
+\begin{tabular}{lllllll}
+\toprule
+Class & Channel & Sites & Multiplicity & n\_max & Delta m (amu) & Recipe \\
+\midrule
+basal & atomic & top & 1 & 1 & 0.0 & supercell 6 \\
+monovacancy & atomic & dangling; basal adjacent & 3; 6 & 1; 1 & -12.0 & supercell 6, max\_hydrogens 6 \\
+divacancy 585 & atomic & reconstruction & 4 & 1 & -24.0 & supercell 7 \\
+divacancy 555777 & atomic & reconstruction; rotated pair & 4; 2 & 1; 1 & -24.0 & supercell 7 \\
+stone wales & atomic & rotated bond; first neighbor; second neighbor a; second neighbor b & 2; 4; 4; 4 & 1; 1; 1; 1 & 0.0 & supercell 6 \\
+edge zigzag & atomic & edge bare; subedge basal & 1; 1 & 1; 1 & 1.0 & width 6, length 4 \\
+edge armchair & atomic & edge bare; subedge basal & 1; 1 & 1; 1 & 1.0 & width 10, length 3 \\
+cnt armchair & atomic & exterior top; interior top & 1; 1 & 1; 1 & 0.0 & diameters\_nm [0.6, 0.8, 1.0, 1.2, 1.4, 1.7, 2.0, 2.5], length 3 \\
+cnt zigzag & atomic & exterior top; interior top & 1; 1 & 1; 1 & 0.0 & diameters\_nm [0.6, 0.8, 1.0, 1.2, 1.4, 1.7, 2.0, 2.5], length 2 \\
+epoxide & atomic & adjacent & 4 & 1 & 16.0 & supercell 6 \\
+hydroxyl & atomic & adjacent & 3 & 1 & 17.0 & supercell 6 \\
+carbonyl pair & atomic & hole carbon & 2 & 1 & 8.0 & supercell 7 \\
+carboxyl & atomic & adjacent & 4 & 1 & 45.0 & supercell 6 \\
+mixed vacancy cnt & atomic & dangling & 3 & 1 & -12.0 & tubes [[10, 0], [8, 8]], length 3 \\
+mixed sw cnt & atomic & rotated bond & 2 & 1 & 0.0 & tubes [[10, 0], [8, 8]], length 3 \\
+pore slit & molecular &  &  &  & 0.0 & widths\_nm [0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2] \\
+cnt interior & molecular &  &  &  & 0.0 & diameters\_nm [0.8, 1.0, 1.2, 1.4, 1.7, 2.0, 2.5] \\
+cnt interstitial & molecular &  &  &  & 0.0 & diameters\_nm [1.0, 1.4, 2.0] \\
+cnt groove & molecular &  &  &  & 0.0 & diameters\_nm [1.0, 1.4, 2.0] \\
+\bottomrule
+\end{tabular}
+\end{table}

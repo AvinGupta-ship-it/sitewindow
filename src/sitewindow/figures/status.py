@@ -1,0 +1,66 @@
+"""Preliminary status of the results, assembled from the registries and the result files: the
+pending Tier-1 anchors and barrier scans, the cluster-edge barrier source, the barrier priors, the
+hypothesis flags and the benchmark decisions that depend on pending inputs. Captions and the
+manuscript macros state the status from these flags."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+ROOT = Path("data/processed/full")
+
+
+def _load(p: Path) -> dict[str, Any]:
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def preliminary_flags() -> dict[str, str]:
+    """Flag key -> statement, from the registries and the result files present."""
+    flags: dict[str, str] = {}
+    kin = _load(ROOT / "kinetics_report.json")
+    ev = _load(ROOT / "evaluation" / "evaluation_report.json")
+    hyp = _load(ROOT / "evaluation" / "hypotheses.json")
+    cal = _load(ROOT / "calibration_report.json")
+    reg = yaml.safe_load(Path("data/registry/tier1_anchors.yaml").read_text()) if Path("data/registry/tier1_anchors.yaml").exists() else {}
+    n_reg = len(reg.get("anchors", []))
+    n_done = cal.get("anchors", {}).get("n_anchor_configurations")
+    if n_done is not None and n_reg:
+        flags["anchors"] = f"Tier-1 anchors: {n_done} of {n_reg} computed; the calibration is rerun as they land"
+    awaiting = [c["site_class"] for c in cal.get("class_status", []) if c.get("status") == "awaiting_anchors"]
+    if awaiting:
+        flags["anchors_awaiting"] = "classes awaiting their first Tier-1 anchor: " + ", ".join(awaiting)
+    t1 = kin.get("tier1", {})
+    if t1 and not t1.get("records_present", False):
+        flags["tier1_barriers"] = "Tier-1 barrier scans pending (" + ", ".join(sorted(t1.get("queue", []))) + "); every barrier is an uncalibrated Tier-2 value"
+    cov = kin.get("coverage_regimes", {}).get("basal", {}).get("saturated", {})
+    src = cov.get("cluster_edge_barrier_source", {})
+    if src.get("kind") == "bracket":
+        flags["cluster_edge"] = "cluster-edge barrier bracketed between the para dimer and the graphane pair; its pathways are computing"
+    elif src.get("kind") == "computed":
+        tiers = ", ".join(src.get("tiers", []))
+        flags["cluster_edge"] = f"cluster-edge barriers from Tier {tiers.replace('T', '')} only (Tier 2 computing, Tier 1 not queued)"
+    pend = ev.get("pending_inputs", {})
+    if pend.get("classes_without_computed_release_pathway"):
+        flags["barrier_prior"] = "classes releasing through the uniform barrier prior for want of a computed pathway: " + ", ".join(pend["classes_without_computed_release_pathway"])
+    for h, v in (ev.get("hypotheses") or {}).items():
+        if v.get("preliminary"):
+            flags[f"hypothesis_{h}"] = f"{h} preliminary ({'; '.join(v.get('depends_on') or [])})"
+    val = _load(Path("data/processed/verify/validation_report.json"))
+    for b in val.get("benchmarks", []):
+        if "pending" in str(b.get("summary", "")).lower():
+            flags[f"benchmark_{b['id']}"] = f"benchmark {b['id']} decided on Tier-2 barriers and rerun when the Tier-1 scans land"
+    if hyp.get("H4", {}).get("flat_sheet_release_473K", {}).get("regime", "").startswith("saturated"):
+        flags["coverage_model"] = "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
+    return flags
+
+
+def flags_for(keys: list[str]) -> list[str]:
+    f = preliminary_flags()
+    return [f[k] for k in keys if k in f]
+
+
+__all__ = ["flags_for", "preliminary_flags"]

@@ -296,6 +296,48 @@
    },
    "tier1_pending": true
   },
+  "basal/cluster_para_recomb": {
+   "key": "basal/cluster_para_recomb",
+   "value_eV": 2.792510505817063,
+   "sigma_independent_eV": 0.05,
+   "tier": "T3",
+   "engine": "mace",
+   "method": "ci_neb",
+   "saddle_located": true,
+   "calibrated": false,
+   "offset_applied_eV": 0.0,
+   "reaction_energy_eV": -0.2431993013808551,
+   "reverse_barrier_eV": 3.035709807197918,
+   "source": "basal/graphene_9x9/cluster_para_recomb@ci_neb (data/processed/verify/tier3/c4_cluster/barriers_verify.parquet)",
+   "flags": [
+    "t3_uncalibrated"
+   ],
+   "alternatives": {
+    "T3:ci_neb:mace": 2.792510505817063
+   },
+   "tier1_pending": false
+  },
+  "basal/cluster_ortho_recomb": {
+   "key": "basal/cluster_ortho_recomb",
+   "value_eV": 1.0458509521499764,
+   "sigma_independent_eV": 0.05,
+   "tier": "T3",
+   "engine": "mace",
+   "method": "ci_neb",
+   "saddle_located": true,
+   "calibrated": false,
+   "offset_applied_eV": 0.0,
+   "reaction_energy_eV": -0.3931669881867492,
+   "reverse_barrier_eV": 1.4390179403367256,
+   "source": "basal/graphene_9x9/cluster_ortho_recomb@ci_neb (data/processed/verify/tier3/c4_cluster/barriers_verify.parquet)",
+   "flags": [
+    "t3_uncalibrated"
+   ],
+   "alternatives": {
+    "T3:ci_neb:mace": 1.0458509521499764
+   },
+   "tier1_pending": false
+  },
   "basal/monomer_stick": {
    "key": "basal/monomer_stick",
    "value_eV": 0.2523570965331601,
@@ -531,13 +573,8 @@
    "tier1_pending": false
   }
  },
- "n_barrier_records": 23,
- "omitted_steps": {
-  "cluster_edge": [
-   "cluster_para_recomb",
-   "cluster_ortho_recomb"
-  ]
- },
+ "n_barrier_records": 25,
+ "omitted_steps": {},
  "networks": {
   "basal": {
    "label": "basal dimers",
@@ -968,13 +1005,65 @@
    "label": "cluster-edge pairs of a same-side tetramer",
    "site_class": "basal",
    "diameter_nm": null,
-   "status": "not_computable",
-   "reason": "no barrier record for any step",
-   "omitted_steps": [
+   "steps": [
     "cluster_para_recomb",
     "cluster_ortho_recomb"
    ],
-   "steps": []
+   "omitted_steps": [],
+   "barrier_keys": {
+    "cluster_para_recomb": "basal/cluster_para_recomb",
+    "cluster_ortho_recomb": "basal/cluster_ortho_recomb"
+   },
+   "pending_tier1": false,
+   "flags": [
+    "t3_uncalibrated"
+   ],
+   "initial": {
+    "e": 1.0
+   },
+   "notes": "the edge channel of the saturated sheet; bracketed between the para dimer and the graphane pair until computed",
+   "isotopes": {
+    "H": {
+     "T90_K": {
+      "q05": 227.299931227589,
+      "q50": 329.90408540581006,
+      "q95": 445.7904819202197,
+      "p_undefined": 0.0
+     },
+     "release_fraction_at_window": {
+      "q05": 0.9999999442201856,
+      "q50": 1.0,
+      "q95": 1.0,
+      "p_undefined": 0.0
+     },
+     "p_release_ge_eta": 0.985,
+     "admissibility": "admissible",
+     "T99_ramp_K": {
+      "q05": 301.9800371280266,
+      "q50": 386.8267158214738,
+      "q95": 517.4815218941136,
+      "p_undefined": 0.015000000000000013
+     },
+     "p_T99_below_900K": 0.985,
+     "n_peaks": {
+      "0": 0.17,
+      "1": 0.83
+     },
+     "p_two_or_more_peaks": 0.0,
+     "peak1_K": {
+      "q05": 314.0,
+      "q50": 385.0,
+      "q95": 496.0,
+      "p_undefined": 0.17000000000000004
+     },
+     "peak2_K": {
+      "q05": NaN,
+      "q50": NaN,
+      "q95": NaN,
+      "p_undefined": 1.0
+     }
+    }
+   }
   },
   "physisorption_basal": {
    "label": "physisorbed H2, basal (physisorption_top)",
@@ -998,9 +1087,9 @@
    "isotopes": {
     "H": {
      "T90_K": {
-      "q05": 17.198490415014202,
-      "q50": 20.048173847265957,
-      "q95": 23.488677509705546,
+      "q05": 16.965615346805475,
+      "q50": 20.150447949496858,
+      "q95": 23.846286272911573,
       "p_undefined": 0.0
      },
      "release_fraction_at_window": {
@@ -1059,9 +1148,9 @@
    "isotopes": {
     "H": {
      "T90_K": {
-      "q05": 19.408931212888547,
-      "q50": 22.42403896866543,
-      "q95": 25.78062267433263,
+      "q05": 19.106361307204182,
+      "q50": 22.3908065509539,
+      "q95": 25.821344049175927,
       "p_undefined": 0.0
      },
      "release_fraction_at_window": {
@@ -1120,9 +1209,9 @@
    "isotopes": {
     "H": {
      "T90_K": {
-      "q05": 20.73174936329759,
-      "q50": 24.100888819789233,
-      "q95": 27.91199750063357,
+      "q05": 21.027189581324407,
+      "q50": 24.241010281801906,
+      "q95": 27.628868385258393,
       "p_undefined": 0.0
      },
      "release_fraction_at_window": {
@@ -1181,9 +1270,9 @@
    "isotopes": {
     "H": {
      "T90_K": {
-      "q05": 31.364991725937845,
-      "q50": 35.1927675300026,
-      "q95": 39.01560161658315,
+      "q05": 31.645024604296367,
+      "q50": 35.244517916915555,
+      "q95": 39.07559320988522,
       "p_undefined": 0.0
      },
      "release_fraction_at_window": {
@@ -1242,9 +1331,9 @@
    "isotopes": {
     "H": {
      "T90_K": {
-      "q05": 45.594910931614564,
-      "q50": 49.872525580663314,
-      "q95": 54.501874972115445,
+      "q05": 45.417813389452355,
+      "q50": 49.83221312452661,
+      "q95": 54.148325891731005,
       "p_undefined": 0.0
      },
      "release_fraction_at_window": {
@@ -1303,9 +1392,9 @@
    "isotopes": {
     "H": {
      "T90_K": {
-      "q05": 43.20105160799874,
-      "q50": 47.3269272199051,
-      "q95": 51.753235870494386,
+      "q05": 43.09250467235649,
+      "q50": 47.333024903119345,
+      "q95": 51.976697458105946,
       "p_undefined": 0.0
      },
      "release_fraction_at_window": {
@@ -1364,9 +1453,9 @@
    "isotopes": {
     "H": {
      "T90_K": {
-      "q05": 18.15547432034756,
-      "q50": 21.434345053142422,
-      "q95": 24.600174625930784,
+      "q05": 18.196279190795337,
+      "q50": 21.389294861151843,
+      "q95": 24.452645333227974,
       "p_undefined": 0.0
      },
      "release_fraction_at_window": {
@@ -1425,9 +1514,9 @@
    "isotopes": {
     "H": {
      "T90_K": {
-      "q05": 18.42161495899613,
-      "q50": 21.7717022018507,
-      "q95": 25.267827955373527,
+      "q05": 18.480285723502234,
+      "q50": 21.585737050022395,
+      "q95": 25.14828477368398,
       "p_undefined": 0.0
      },
      "release_fraction_at_window": {
@@ -1486,9 +1575,9 @@
    "isotopes": {
     "H": {
      "T90_K": {
-      "q05": 17.09274986297877,
-      "q50": 20.249812857720237,
-      "q95": 23.30720632252076,
+      "q05": 17.15310256436695,
+      "q50": 20.223560406104482,
+      "q95": 23.443387728842726,
       "p_undefined": 0.0
      },
      "release_fraction_at_window": {
@@ -1547,9 +1636,9 @@
    "isotopes": {
     "H": {
      "T90_K": {
-      "q05": 34.919575734311444,
-      "q50": 38.65195628556261,
-      "q95": 42.933521015059846,
+      "q05": 35.11455422367615,
+      "q50": 38.97714270007657,
+      "q95": 43.161175538667074,
       "p_undefined": 0.0
      },
      "release_fraction_at_window": {
@@ -1613,56 +1702,57 @@
    "saturated": {
     "theta": 1.0,
     "edge_fraction": {
-     "q05": 0.03491613615531591,
-     "q50": 0.10177922258206878,
-     "q95": 0.26941776719052196,
+     "q05": 0.03563376694239414,
+     "q50": 0.09121066812485604,
+     "q95": 0.2741465071416282,
      "p_undefined": 0.0
     },
     "graphane_release_at_window": {
-     "q05": 1.2805287919384277e-37,
-     "q50": 6.34160324191166e-34,
-     "q95": 4.895558748591095e-30,
+     "q05": 1.7458916956084715e-37,
+     "q50": 8.023612313063912e-34,
+     "q95": 8.725416026947988e-30,
      "p_undefined": 0.0
     },
     "cluster_edge_release_at_window": {
-     "q05": 2.6646139906862642e-33,
-     "q50": 1.5116923128507564e-17,
-     "q95": 0.9931983476906309,
+     "q05": 0.9999999857973157,
+     "q50": 1.0,
+     "q95": 1.0,
      "p_undefined": 0.0
     },
     "cluster_edge_barrier_eV": {
-     "q05": 1.4340367936888287,
-     "q50": 3.0656969525744344,
-     "q95": 4.564507987694624,
+     "q05": 0.7187205975183208,
+     "q50": 1.0233893436516492,
+     "q95": 1.3901528170119906,
      "p_undefined": 0.0
     },
     "cluster_edge_barrier_source": {
-     "kind": "bracket",
-     "lower_eV": 1.3351578306010197,
-     "upper_eV": 4.610213279212985,
-     "pathways_queued": [
+     "kind": "computed",
+     "pathways": [
       "basal/cluster_para_recomb",
       "basal/cluster_ortho_recomb"
+     ],
+     "tiers": [
+      "T3"
      ]
     },
     "release_fraction_at_window": {
-     "q05": 4.692540072628368e-34,
-     "q50": 1.3576147912960184e-18,
-     "q95": 0.05438217239527728,
+     "q05": 0.03469051268893198,
+     "q50": 0.09033287794797161,
+     "q95": 0.2741465071416282,
      "p_undefined": 0.0
     },
     "p_release_ge_eta": 0.0,
     "p_release_above_half": 0.0,
     "T90_K": {
-     "q05": 1344.963737612214,
-     "q50": 1483.7618189363557,
-     "q95": 1637.6957529760446,
+     "q05": 1333.341572048986,
+     "q50": 1478.7496152645103,
+     "q95": 1638.6959988698757,
      "p_undefined": 0.0
     },
     "admissibility": "inadmissible",
     "flags": [
-     "cluster_edge_barrier_bracket",
      "t2_uncalibrated",
+     "t3_uncalibrated",
      "tier1_pending"
     ]
    },
@@ -1679,10 +1769,10 @@
     "cnt_armchair_d0.68",
     "cnt_armchair_d1.36"
    ],
-   "p_ordering": 0.988,
+   "p_ordering": 0.983,
    "T90_q50_K": {
-    "cnt_armchair_d0.68": 794.6914708201681,
-    "cnt_armchair_d1.36": 843.3932107378314
+    "cnt_armchair_d0.68": 792.2056780181817,
+    "cnt_armchair_d1.36": 843.4405060478034
    },
    "note": "one prefactor draw per elementary step shared across diameters; the registered propagation draws prefactors per network"
   }
@@ -5317,5 +5407,5 @@
    ]
   }
  },
- "wall_s": 1309.2722194169764
+ "wall_s": 1526.2678120839992
 }

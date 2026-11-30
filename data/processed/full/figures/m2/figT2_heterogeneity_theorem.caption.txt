@@ -1,0 +1,1 @@
+The heterogeneity theorem: capacity gain under W1 when a fraction of the sites of a basal-like landscape (−5.8 kJ mol⁻¹) is replaced by stronger sites of energy ε₂, for three fractions; sites beyond the threshold ε_c (dotted) reduce the capacity, and the gain peaks at the optimum ε* (dashed). Analytic figure computed from the theory alone; no cached result file is read.

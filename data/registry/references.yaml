@@ -160,9 +160,7 @@ references:
   arxiv: '0907.3361'
   verification: arXiv
 - key: BoukhvalovKatsnelsonLichtenstein2008
-  citation: D. W. Boukhvalov, M. I. Katsnelson, A. I. Lichtenstein, "Hydrogen on graphene:
-    Electronic structure, total energy, structural distortions and magnetism from first-principles
-    calculations," Phys. Rev. B 77, 035427 (2008)
+  citation: "D. W. Boukhvalov, M. I. Katsnelson, A. I. Lichtenstein, 'Hydrogen on graphene: Electronic structure, total energy, structural distortions and magnetism from first-principles calculations,' Phys. Rev. B 77, 035427 (2008)"
   doi: 10.1103/PhysRevB.77.035427
   arxiv: '0710.1971'
   verification: arXiv full text read; DOI from the arXiv record
@@ -215,14 +213,12 @@ references:
   arxiv: cond-mat/0107485
   verification: arXiv full text read; DOI from the arXiv record
 - key: Gulseren2002
-  citation: O. Gülseren, T. Yildirim, S. Ciraci, "Effects of hydrogen adsorption on single-wall
-    carbon nanotubes: Metallic hydrogen decoration," Phys. Rev. B 66, 121401 (2002)
+  citation: "O. Gülseren, T. Yildirim, S. Ciraci, 'Effects of hydrogen adsorption on single-wall carbon nanotubes: Metallic hydrogen decoration,' Phys. Rev. B 66, 121401 (2002)"
   doi: 10.1103/PhysRevB.66.121401
   arxiv: cond-mat/0208510
   verification: arXiv full text read; DOI from the arXiv record
 - key: LiReichRobertson2005
-  citation: L. Li, S. Reich, J. Robertson, "Defect energies of graphite: Density-functional
-    calculations," Phys. Rev. B 72, 184109 (2005)
+  citation: "L. Li, S. Reich, J. Robertson, 'Defect energies of graphite: Density-functional calculations,' Phys. Rev. B 72, 184109 (2005)"
   doi: 10.1103/PhysRevB.72.184109
   arxiv: null
   verification: abstract text from the OpenAlex metadata record of the DOI; full text not open

@@ -1,0 +1,1 @@
+Tightness of the variational bound under W1: the deliverable capacity of random landscapes of one to five site energies at the monolayer density against their energy spread about the optimum; the bound is attained only by homogeneous landscapes at the optimum. Analytic figure computed from the theory alone; no cached result file is read.

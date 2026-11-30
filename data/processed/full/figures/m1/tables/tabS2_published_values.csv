@@ -1,0 +1,64 @@
+Id,System,Class,Quantity,Value,Reference state,Identifier
+PV-0001,graphene 5x5 supercell,basal,E_bind_H_atom,-0.691 eV,H_atom,10.1063/5.0085982
+PV-0002,graphene 5x5 supercell,basal,E_bind_H_atom,-0.82 eV,H_atom,10.1063/5.0085982
+PV-0003,graphene (literature compilation),basal,E_bind_H_atom,"[-0.98, -0.79] eV",H_atom,10.1063/5.0085982
+PV-0004,H2-coronene,basal,E_bind_H2,-4.7 kJ/mol,H2_molecule,10.1039/C4CP04354E
+PV-0005,H2 on boron/lithium-modified coronene,doped reference,E_bind_H2,-14.3 kJ/mol,H2_molecule,10.1039/C4CP04354E
+PV-0006,Ar+-bombarded graphene,None,raman_model_parameters,"{'r_A_nm': 3.1, 'r_S_nm': 1.0, 'C_A_prefactor': 160, 'C_A_prefactor_sigma': 48, 'C_S': 0.0, 'low_defect_factor': '4.3e3', 'low_defect_factor_sigma': '1.3e3'} mixed",None,10.1021/nl201432g
+PV-0007,"single-layer graphene (12C, 13C)",None,knockon_model_parameters,"{'E_d_eV': 22, 'theta_D_K': 1287, 'static_onset_keV': 108, 'sigma_80keV_barn': 0.0001, 'sigma_100keV_barn': 0.2} mixed",None,10.1103/PhysRevLett.108.196102
+PV-0008,graphite(0001),basal,tpd_peak_temperatures_K,"{'H2': [445, 560], 'D2': [490, 580]} K",None,
+PV-0009,SWCNT film,cnt,hydrogenation_and_release,"{'at_percent_H': 65, 'at_percent_H_sigma': 15, 'wt_percent': 5.1, 'wt_percent_sigma': 1.2, 'complete_CH_breaking_C': 600} mixed",None,arXiv:cond-mat/0510399
+PV-0010,SWCNT (diameter series),cnt,hydrogenation_diameter_dependence,"{'near_complete_hydrogenation_diameter_nm': 2.0, 'stable_at_room_temperature': True, 'capacity_wt_percent_gt': 7} mixed",None,10.1021/nl072325k
+PV-0011,"graphene 5x5 supercell, single H on top ",basal,E_bind_H_atom,-0.84 eV,H_atom,10.1063/1.3072333
+PV-0012,"graphene 4x4 supercell, single H (covera",basal,E_bind_H_atom,-0.79 eV,H_atom,10.1063/1.3072333
+PV-0013,"graphene 3x3 supercell, single H (covera",basal,E_bind_H_atom,-0.77 eV,H_atom,10.1063/1.3072333
+PV-0014,"graphene 2x2 supercell, single H (covera",basal,E_bind_H_atom,-0.75 eV,H_atom,10.1063/1.3072333
+PV-0015,"graphene 5x5, second H on the carbon adj",basal,E_sequential,-1.934 eV,H_atom,10.1063/1.3072333
+PV-0016,"graphene 5x5, second H on the para carbo",basal,E_sequential,-1.894 eV,H_atom,10.1063/1.3072333
+PV-0017,"graphene 5x5, second H on the meta carbo",basal,E_sequential,-0.802 eV,H_atom,10.1063/1.3072333
+PV-0018,"graphene, sticking barrier of a hydrogen",basal,E_barrier_stick,"[0.0, 0.2] eV",H_atom,10.1063/1.3072333
+PV-0019,"graphene, single H, 32 carbon atoms per ",basal,E_bind_H_half_H2,1.441 eV,half_H2,10.1103/PhysRevB.77.035427
+PV-0020,"graphene, H pair on neighbouring carbons",basal,E_bind_H_half_H2,0.909 eV,half_H2,10.1103/PhysRevB.77.035427
+PV-0021,"graphene, H pair on neighbouring carbons",basal,E_bind_H_half_H2,0.54 eV,half_H2,10.1103/PhysRevB.77.035427
+PV-0022,"graphene, H pair on next-nearest carbons",basal,E_bind_H_half_H2,1.406 eV,half_H2,10.1103/PhysRevB.77.035427
+PV-0023,"graphane (fully hydrogenated graphene, b",basal,E_bind_H_half_H2,0.42 eV,half_H2,10.1103/PhysRevB.77.035427
+PV-0024,graphene with a Stone-Wales defect (50 C,stone wales,E_bind_H_half_H2,0.3 eV,half_H2,arXiv:0807.3855
+PV-0025,graphene with a bivacancy (50 C supercel,divacancy 585,E_bind_H_half_H2,0.93 eV,half_H2,arXiv:0807.3855
+PV-0026,zigzag-edge graphene nanoribbon of width,edge zigzag,E_bind_H_half_H2,-2.39 eV,half_H2,arXiv:0807.3855
+PV-0027,zigzag-edge graphene nanoribbon of width,edge zigzag,E_bind_H_half_H2,-2.76 eV,half_H2,arXiv:0807.3855
+PV-0028,zigzag-edge graphene nanoribbon of width,edge zigzag,E_bind_H_half_H2,-2.82 eV,half_H2,arXiv:0807.3855
+PV-0029,"graphene 5x5 supercell, single H, Gaussi",basal,E_bind_H_atom,-0.871 eV,H_atom,10.1063/5.0085982
+PV-0030,"graphene 5x5 supercell, single H",basal,E_bind_H_atom,-0.851 eV,H_atom,10.1063/5.0085982
+PV-0031,"graphene 5x5 supercell, single H",basal,E_bind_H_atom,-0.794 eV,H_atom,10.1063/5.0085982
+PV-0032,"zigzag graphene edge, one H per edge car",edge zigzag,E_bind_H_atom,-5.36 eV,H_atom,10.1103/PhysRevLett.101.115502
+PV-0033,"armchair graphene edge, one H per edge c",edge armchair,E_bind_H_atom,-4.36 eV,H_atom,10.1103/PhysRevLett.101.115502
+PV-0034,"graphene 6x6 supercell (72 C), single H",basal,E_bind_H_atom,-0.77 eV,H_atom,arXiv:1102.4984
+PV-0035,"graphene 7x7 supercell (98 C), single H,",basal,E_bind_H_atom,-0.82 eV,H_atom,arXiv:1102.4984
+PV-0036,"graphene, ortho cis dimer (both H on the",basal,E_bind_H_atom,-1.365 eV,H_atom,arXiv:1102.4984
+PV-0037,"graphene, para cis dimer, per H (2.68 eV",basal,E_bind_H_atom,-1.34 eV,H_atom,arXiv:1102.4984
+PV-0038,"graphene, meta cis dimer, per H (1.58 eV",basal,E_bind_H_atom,-0.79 eV,H_atom,arXiv:1102.4984
+PV-0039,"graphene, ortho trans dimer (H on opposi",basal,E_bind_H_atom,-1.65 eV,H_atom,arXiv:1102.4984
+PV-0040,"graphene, H2 desorption from the para ci",basal,E_barrier_recomb,1.4 eV,adsorbed_state,arXiv:1102.4984
+PV-0041,"graphane (full coverage, both faces), pe",basal,E_bind_H_atom,-2.49 eV,H_atom,arXiv:1102.4984
+PV-0042,"graphene 6x6 with a monovacancy, first H",monovacancy,E_bind_H_atom,-4.24 eV,H_atom,arXiv:1312.7143
+PV-0043,"monovacancy, second H as the anti dimer ",monovacancy,E_sequential,-3.34 eV,H_atom,arXiv:1312.7143
+PV-0044,"monovacancy, second H as the syn dimer",monovacancy,E_sequential,-3.09 eV,H_atom,arXiv:1312.7143
+PV-0045,"monovacancy, second H geminal (same carb",monovacancy,E_sequential,-2.42 eV,H_atom,arXiv:1312.7143
+PV-0046,"monovacancy, third H (VH3 anti, most sta",monovacancy,E_sequential,-3.82 eV,H_atom,arXiv:1312.7143
+PV-0047,"monovacancy, fourth H (VH4 syn, most sta",monovacancy,E_sequential,-2.39 eV,H_atom,arXiv:1312.7143
+PV-0048,"monovacancy, fifth H (VH5)",monovacancy,E_sequential,-1.69 eV,H_atom,arXiv:1312.7143
+PV-0049,"monovacancy, sixth H (VH6)",monovacancy,E_sequential,-1.21 eV,H_atom,arXiv:1312.7143
+PV-0050,graphene monovacancy (Jahn-Teller recons,monovacancy,E_formation_defect,7.97 eV,pristine_cell,arXiv:2112.11539
+PV-0051,"graphene monovacancy, DMC-corrected form",monovacancy,E_formation_defect,9.0 eV,pristine_cell,arXiv:2112.11539
+PV-0052,graphene Stone-Wales defect (sine-like b,stone wales,E_formation_defect,4.32 eV,pristine_cell,arXiv:2112.11539
+PV-0053,"graphene Stone-Wales defect, DMC-correct",stone wales,E_formation_defect,4.9 eV,pristine_cell,arXiv:2112.11539
+PV-0054,"graphene monovacancy, dilute limit",monovacancy,E_formation_defect,8.25 eV,pristine_cell,arXiv:2112.11539
+PV-0055,"graphene Stone-Wales defect, dilute limi",stone wales,E_formation_defect,4.86 eV,pristine_cell,arXiv:2112.11539
+PV-0056,"graphene 4x4 supercell (32 C), single H",basal,E_bind_H_half_H2,1.53 eV,half_H2,10.1103/PhysRevLett.92.225502
+PV-0057,"planar graphene, dissociative chemisorpt",basal,E_bind_H_half_H2,1.005 eV,half_H2,10.1103/PhysRevLett.92.225502
+PV-0058,planar graphene with a Stone-Wales defec,stone wales,E_bind_H_half_H2,0.335 eV,half_H2,10.1103/PhysRevLett.92.225502
+PV-0059,"single H on the exterior of (n,0) and (n",cnt zigzag,E_bind_H_atom,"{'E0_graphene_limit_eV': -1.161, 'A_eV_A': -4.952} eV",H_atom,10.1103/PhysRevB.64.075404
+PV-0060,"fully exo-hydrogenated (n,0) and (n,n) S",cnt zigzag,E_bind_H_atom,"{'E0_graphene_limit_eV': -1.727, 'C_armchair_eV_A': 4.453, 'C_zigzag_eV_A': 4.617} eV",H_atom,10.1103/PhysRevB.64.075404
+PV-0061,"single H at the top site of (n,0) zigzag",cnt zigzag,E_bind_H_atom,"{'E0_graphene_limit_eV': -1.49, 'C_eV_A': -3.14} eV",H_atom,10.1103/PhysRevLett.87.116802
+PV-0062,"fully exo-hydrogenated (7,0) to (12,0) a",cnt zigzag,E_bind_H_atom,"{'E0_graphene_limit_eV': -1.75, 'C1_eV_A': -3.87} eV",H_atom,10.1103/PhysRevB.66.121401
+PV-0063,graphite single vacancy formation energy,monovacancy,E_formation_defect,7.6 eV,pristine_cell,10.1103/PhysRevB.72.184109

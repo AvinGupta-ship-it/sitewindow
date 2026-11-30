@@ -113,6 +113,36 @@ def fetch_isodb(
     typer.echo(json.dumps({"commit": commit, "output": str(out), **res.notes}, indent=2))
 
 
+@app.command("figures")
+def figures(
+    manuscript: int = typer.Option(1, "--manuscript", help="1 (application) or 2 (theory)"),
+    verbose: bool = typer.Option(False, "--verbose", "-v"),
+) -> None:
+    """Generate every figure, table, caption, number macro and the bibliography of a manuscript
+    from the cached results (manual Sections 13 and 14)."""
+    from sitewindow.figures.manuscript import build
+
+    _configure_logging(verbose)
+    m = build(manuscript)
+    typer.echo(json.dumps({"figures": [f["stem"] for f in m["figures"]], "tables": [t["stem"] for t in m["tables"]], "macros": m["macros"]["n_macros"], "flagged_macros": m["macros"]["n_flagged"], "bibliography": len(m["bibliography"]["included"]), "excluded_references": m["bibliography"]["excluded"]}, indent=1))
+
+
+@app.command("manuscript-check")
+def manuscript_check(
+    manuscript: int = typer.Option(1, "--manuscript"),
+    strict: bool = typer.Option(False, "--strict", help="Exit with status 1 when any number is flagged preliminary (release gate)"),
+) -> None:
+    """List every flagged (preliminary) number macro of a manuscript; with --strict, fail when any exists."""
+    from sitewindow.figures.manuscript import check
+
+    flagged = check(manuscript)
+    for line in flagged:
+        typer.echo(line)
+    typer.echo(f"{len(flagged)} flagged macro(s) in manuscript {manuscript}")
+    if strict and flagged:
+        raise typer.Exit(code=1)
+
+
 @app.command("theory-molecular-scale")
 def theory_molecular_scale(
     out: Path = typer.Option(None, help="Output directory (default: $SITEWINDOW_DATA/processed/full)"),

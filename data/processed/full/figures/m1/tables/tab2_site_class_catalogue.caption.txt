@@ -1,0 +1,1 @@
+Site-class catalogue: channel, enumerated sites with multiplicity and maximum occupancy per defect, lattice mass change per defect and the full-tier construction recipe. Analytic figure computed from the theory alone; no cached result file is read.

@@ -1,0 +1,1 @@
+The Raman relation of benchmark B10 as implemented: I_D/I_G against the mean inter-defect distance at 2.41 eV, with the interval of the amorphization bound shaded. Analytic figure computed from the theory alone; no cached result file is read.

@@ -1,0 +1,1 @@
+Admissibility surfaces: the release fraction within 10³ s over release barrier and temperature for (a) first-order and (b) second-order kinetics at a prefactor of 10¹³ s⁻¹, with the admissibility boundary (release fraction 0.9) in white. Analytic figure computed from the theory alone; no cached result file is read.

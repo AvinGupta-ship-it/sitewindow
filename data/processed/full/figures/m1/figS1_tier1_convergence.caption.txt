@@ -1,0 +1,1 @@
+Tier-1 convergence of the basal-monomer binding energy from the production protocol (5×5 cell, 500 eV, 4×4×1 k-mesh, 15 Å vacuum): the change for each variant, with the 0.02 eV bound of acceptance criterion B1 dashed. Results: full tier; inputs (sha256, first eight digits): tier1_convergence_basal_5x5.json 6a73c10b.

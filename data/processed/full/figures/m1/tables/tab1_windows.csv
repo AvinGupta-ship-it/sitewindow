@@ -1,0 +1,8 @@
+Window,T_c (K),P_c (bar),T_r (K),P_r (bar),tau_r (s),eta_r,Charging
+W1,298.1,100,298.1,5,1000,0.9,H2 gas
+W2,233.2,100,358.1,5,1000,0.9,H2 gas
+W3,77.0,100,77.0,5,1000,0.9,H2 gas
+W4_358,300.0,0,358.1,5,1000,0.9,atomic H source
+W4_423,300.0,0,423.1,5,1000,0.9,atomic H source
+W4_473,300.0,0,473.1,5,1000,0.9,atomic H source
+W4_573,300.0,0,573.1,5,1000,0.9,atomic H source

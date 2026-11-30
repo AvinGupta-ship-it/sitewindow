@@ -704,7 +704,7 @@
       "passed": false,
       "predicted": {
         "p_ordering": 0.862,
-        "p_ordering_shared_prefactor": 0.988,
+        "p_ordering_shared_prefactor": 0.983,
         "T90_K": {
           "cnt_armchair_d0.68": {
             "q05": 669.7818773797104,
@@ -774,7 +774,7 @@
         "ordering": "smaller d releases at lower T"
       },
       "metric": "P(T90 smaller d < T90 larger d) > 0.9 and P(complete release below 900 K) > 0.9 for d of 1 to 2 nm",
-      "summary": "T90 791 K at d = 0.68 nm vs 846 K at 1.36 nm, P(ordering) 0.86; complete release 959 K [826, 1097] at d = 1.36 nm, P(< 900 K) 0.25; P(ordering) 0.99 with one prefactor shared across diameters (sensitivity) (ramp to the anneal temperature; Tier-2 barriers); depends on the pending Tier-1 barrier scans"
+      "summary": "T90 791 K at d = 0.68 nm vs 846 K at 1.36 nm, P(ordering) 0.86; complete release 959 K [826, 1097] at d = 1.36 nm, P(< 900 K) 0.25; P(ordering) 0.98 with one prefactor shared across diameters (sensitivity) (ramp to the anneal temperature; Tier-2 barriers); depends on the pending Tier-1 barrier scans"
     },
     {
       "id": "B7",

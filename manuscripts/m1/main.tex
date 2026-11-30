@@ -1,0 +1,38 @@
+% Manuscript 1 (manual Section 14.1). Every number is a macro of figures/macros.tex, generated
+% from the cached results by `sitewindow figures --manuscript 1`; figures, tables and captions are
+% generated likewise. Nothing in this file states a numerical result directly.
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\input{figures/macros.tex}
+\input{figures/captions.tex}
+\renewcommand{\prelim}[1]{#1\textsuperscript{\dag}}
+\newcommand{\si}{\textsuperscript{SI}}
+\title{The deliverable-capacity limit of defect-engineered sp$^2$ carbon for hydrogen storage from calibrated site-energy landscapes}
+\author{Avin Gupta\\ University of North Texas}
+\date{}
+\begin{document}
+\maketitle
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/methods}
+\input{sections/availability}
+\section*{Status of the numbers}
+Numbers marked \textsuperscript{\dag} rest on inputs the registry flags as pending at this build (\NFlaggedMacros{} of the macros): \PreliminaryStatement. They are regenerated with every rerun of the evaluation chain and the release gate refuses an archive while any remains.
+\bibliographystyle{unsrtnat}
+\bibliography{figures/references}
+\end{document}

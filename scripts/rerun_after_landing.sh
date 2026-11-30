@@ -2,7 +2,8 @@
 # Rerun the whole evaluation chain once an anchor or a Tier-1 barrier scan has landed (manual C3,
 # C4, C5, C7): recalibrate the landscape, rerun the forward desorption model (which picks up Tier-1
 # barriers and zero-point corrections when present), the irradiation populations, the capacity
-# evaluation and the validation report. Safe to run by hand at any time; each step is resumable.
+# evaluation, the validation report and every figure, table and macro of the manuscripts. Safe to run
+# by hand at any time; each step is resumable.
 cd "$(dirname "$0")/.."
 PY=${SITEWINDOW_PYTHON:-.venv/bin}
 CORES=${SITEWINDOW_CORES:-2}
@@ -18,3 +19,6 @@ $PY/sitewindow kinetics run -v
 $PY/sitewindow defects populations -v
 $PY/sitewindow evaluate run -v
 $PY/sitewindow validate --tier verify --markdown docs/validation.md
+$PY/sitewindow figures --manuscript 1
+$PY/sitewindow figures --manuscript 2
+$PY/sitewindow manuscript-check --manuscript 1 > data/raw/manuscript_check_m1.log || true

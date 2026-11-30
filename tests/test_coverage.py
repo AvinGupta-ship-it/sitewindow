@@ -48,3 +48,27 @@ def test_cluster_edge_network_is_in_the_standard_set():
     assert "cluster_edge" in names and "graphane" in names
     net = cluster_edge_network()
     assert net.barrier_keys == ("basal/cluster_para_recomb", "basal/cluster_ortho_recomb") and net.initial_hydrogen == 2.0
+
+
+def test_coverage_map_reports_optima_and_saturation(tmp_path):
+    import json
+
+    import numpy as np
+
+    from sitewindow.evaluate import capacity as cap
+    from sitewindow.evaluate import sites
+    from sitewindow.evaluate.coverage_map import THETA_GRID, coverage_map, write_coverage_map
+    from sitewindow.theory.window import OperatingWindow
+
+    s = [sites.SiteEnergy("s", -1.5, 0.1, 3, "offset_calibrated")]
+    cl = sites.ClassLandscape("test", "test", s, -12.0, False, None, None, ("barrier_prior_no_pathway",), False, "offset_calibrated", (1.3, 2.6))
+    w = OperatingWindow("W4_473", T_c=300.0, P_c=0.0, T_r=473.15, P_r=5.0, charging_mode="atomic_H_source")
+    settings = cap.EvalSettings(n_samples=60, seed=1, x_grid_points=3)
+    sampler = cap.ReleaseSampler({"test": cl}, settings)
+    table, opt = coverage_map({"test": cl}, [w], settings, sampler)
+    assert len(table) == len(THETA_GRID) and set(table.theta) == set(THETA_GRID)
+    # a coverage-independent pathway releases the same fraction at every coverage, so the released hydrogen grows with theta
+    rel = table.sort_values("theta")["D_released_q50"].to_numpy()
+    assert np.all(np.diff(rel) >= -1e-12) and opt["test"]["W4_473"]["theta_optimum_released"] == 1.0
+    write_coverage_map(table, opt, tmp_path)
+    assert (tmp_path / "coverage_map.parquet").exists() and "classes" in json.loads((tmp_path / "coverage_optimum.json").read_text())
