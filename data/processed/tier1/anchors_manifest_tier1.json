@@ -1,8 +1,8 @@
 {
   "tier": "T1",
   "package_version": "0.1.0",
-  "n_anchors": 15,
-  "n_records": 72,
+  "n_anchors": 16,
+  "n_records": 80,
   "classes": [
     "basal",
     "carbonyl_pair",
@@ -27,6 +27,13 @@
       "converged": true,
       "E_bind_H_atom_PBE_D3": -0.8203430978185071,
       "wall_s": 4040.547406291
+    },
+    {
+      "key": "basal/graphene_5x5/ortho",
+      "n_atoms": 52,
+      "converged": true,
+      "E_bind_H_atom_PBE_D3": -1.3788998162744253,
+      "wall_s": 4461.024049333006
     },
     {
       "key": "carbonyl_pair/carbonyl_pair_7x7/monomer_hole",
@@ -127,9 +134,9 @@
       "wall_s": 11218.666441334004
     }
   ],
-  "wall_s_total": 248133.05225403904,
+  "wall_s_total": 252594.07630337204,
   "failed": [],
   "files": {
-    "anchors_tier1.parquet": "530c22d6f3b330e8764159daf6f6a5d5f3b265c4b6d93592830d006e55104320"
+    "anchors_tier1.parquet": "f23e3cef29c162c2bdbb1a6cfcfc8fe6a992132d78d0981e748d6fb5b715458f"
   }
 }

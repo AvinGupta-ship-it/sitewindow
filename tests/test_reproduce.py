@@ -132,6 +132,28 @@ def test_a_stage_without_its_engine_is_recorded_not_regenerated(tmp_path):
         wf.run_stage(wf.Stage("x", ("theory-tables",), engine="no_such_engine"), s, {})
 
 
+def test_stages_run_after_what_they_read_and_the_labels_precede_the_figures(tmp_path, monkeypatch):
+    cfg = wf.load_settings("verify")
+    s = wf.ReproduceSettings(root=tmp_path, workers=3)
+    plan = wf.stages(cfg, s, wf.derived_configs(cfg, tmp_path))
+    names = {p.name for p in plan}
+    assert all(set(p.after) <= names for p in plan)
+    order: list[str] = []
+    monkeypatch.setattr(
+        wf, "run_stage", lambda p, *_: (order.append(p.name), {"status": "regenerated"})[1]
+    )
+    monkeypatch.setattr(wf, "_label_outputs", lambda s, text=False: order.append("label"))
+    done: dict = {"theory": {"status": "regenerated"}}
+    wf.run_plan(plan, s, {}, done, tmp_path / "stages.json")
+    assert "theory" not in order and set(done) == names
+    for p in plan:
+        for d in p.after:
+            if d in order:
+                assert order.index(d) < order.index(p.name), (d, p.name)
+    assert order.index("label") > order.index("validate")
+    assert order.index("label") < order.index("figures_m1") and order[-1] == "label"
+
+
 def test_result_paths_follow_the_tier(monkeypatch):
     monkeypatch.setenv("SITEWINDOW_DATA", "root")
     monkeypatch.setenv("SITEWINDOW_TIER", "verify")
@@ -154,7 +176,7 @@ def test_closed_form_outputs_match_the_stored_reference(tmp_path):
     for p in plan:
         if p.name in ("theory", "knockon"):
             assert wf.run_stage(p, s, env)["status"] == "regenerated"
-    wf._label_outputs(s, 0.0, text=True)
+    wf._label_outputs(s, text=True)
     records = mf.file_records(s.root / "processed" / "verify", s.root, "verify")
     assert {"theory_window_tables.parquet", "knockon_formulations.json"} <= set(records)
     for name, r in records.items():

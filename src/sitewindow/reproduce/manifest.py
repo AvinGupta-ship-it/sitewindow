@@ -208,6 +208,10 @@ def reference(manifests: dict[str, dict[str, Any]]) -> dict[str, Any]:
         "settings_sha256",
         "stages",
         "wall_s",
+        "stage_wall_s",
+        "cpu_s",
+        "load_average",
+        "niceness",
         "not_regenerated",
     )
     return {

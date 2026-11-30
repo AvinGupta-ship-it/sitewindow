@@ -152,6 +152,7 @@ def reproduce_command(
         "without it the Tier-1 stage is recorded as not regenerated",
     ),
     niceness: int = typer.Option(10, help="Niceness of every stage (0: none)"),
+    workers: int = typer.Option(1, help="Stages run side by side, one thread each"),
     stages: str = typer.Option(None, help="Comma-separated stages to run (default: all)"),
     resume: bool = typer.Option(False, "--resume", help="Continue an interrupted regeneration"),
     check: Path = typer.Option(
@@ -178,6 +179,7 @@ def reproduce_command(
             isodb=isodb,
             gpaw=gpaw,
             niceness=niceness,
+            workers=workers,
             stages=tuple(x.strip() for x in stages.split(",")) if stages else None,
             resume=resume,
         )
@@ -189,7 +191,9 @@ def reproduce_command(
     unlabelled = [
         f"{k}/{f}" for k, v in ref["sets"].items() for f, r in v.items() if not r["labelled"]
     ]
-    typer.echo(f"{n} files in {len(ref['sets'])} output sets, wall time {ref['wall_s']:.0f} s")
+    typer.echo(
+        f"{n} files in {len(ref['sets'])} output sets, wall time {ref['wall_s']:.0f} s, processor time {ref['cpu_s']:.0f} s"
+    )
     for name in unlabelled:
         typer.echo(f"not labelled: {name}")
     if check is not None:

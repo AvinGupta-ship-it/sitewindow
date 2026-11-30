@@ -19,6 +19,7 @@ import shlex
 import subprocess
 import sys
 import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -43,6 +44,8 @@ class Stage:
     argv: tuple[str, ...]
     engine: str | None = None
     optional: bool = False
+    after: tuple[str, ...] = ()
+    """Stages whose outputs this one reads."""
 
 
 @dataclass
@@ -54,6 +57,8 @@ class ReproduceSettings:
     gpaw: str | None = None
     """Command prefix that runs a module under GPAW, such as ``gpaw python --module``."""
     niceness: int = 10
+    workers: int = 1
+    """Stages run side by side when their inputs are ready (one thread each)."""
     stages: tuple[str, ...] | None = None
     resume: bool = False
     env: dict[str, str] = field(default_factory=dict)
@@ -130,9 +135,13 @@ def stages(cfg: dict[str, Any], s: ReproduceSettings, configs: dict[str, Path]) 
         Stage("isodb", ("fetch-isodb", "--dest", str(s.root / "raw" / "isodb-library"))),
         Stage("theory", ("theory-tables", "--out", str(res))),
         Stage("knockon", ("defects", "knockon-compare")),
-        Stage("isosteric", ("corpus", "isosteric")),
+        Stage("isosteric", ("corpus", "isosteric"), after=("isodb",)),
         Stage("physisorption", ("landscape", "physisorption", "--tier", t)),
-        Stage("molecular_scale", ("theory-molecular-scale",)),
+        Stage(
+            "molecular_scale",
+            ("theory-molecular-scale",),
+            after=("isodb", "physisorption"),
+        ),
         Stage("atomistic_check", ("verify-atomistic",), engine="tblite"),
         Stage("landscape", ("landscape", "build", "--tier", t), engine="tblite"),
         Stage(
@@ -164,6 +173,7 @@ def stages(cfg: dict[str, Any], s: ReproduceSettings, configs: dict[str, Path]) 
                 *("--meta-chains", str(rep["calibrate"]["chains"])),
                 *("--recovery", str(rep["calibrate"]["recovery"])),
             ),
+            after=("landscape", "anchor_cells", "tier1_anchor", "physisorption"),
         ),
         Stage(
             "aed",
@@ -174,6 +184,7 @@ def stages(cfg: dict[str, Any], s: ReproduceSettings, configs: dict[str, Path]) 
                 *("--stage1-draws", str(corpus["stage1_draws"])),
                 *("--chains", str(corpus["chains"])),
             ),
+            after=("isodb", "isosteric"),
         ),
         Stage(
             "aed_recovery",
@@ -188,6 +199,7 @@ def stages(cfg: dict[str, Any], s: ReproduceSettings, configs: dict[str, Path]) 
         Stage(
             "kinetics",
             ("kinetics", "run", "--seed", seed, "--samples", str(rep["kinetics"]["samples"])),
+            after=("calibrate", "barriers", "physisorption"),
         ),
         Stage(
             "populations",
@@ -204,10 +216,17 @@ def stages(cfg: dict[str, Any], s: ReproduceSettings, configs: dict[str, Path]) 
                 *("--maps", str(rep["evaluate"]["maps"])),
                 *("--sobol-max-power", str(rep["evaluate"]["sobol_max_power"])),
             ),
+            after=("kinetics", "populations", "aed", "molecular_scale"),
         ),
-        Stage("validate", ("validate", "--tier", t, "--markdown", str(res / "validation.md"))),
-        Stage("figures_m1", ("figures", "--manuscript", "1")),
-        Stage("figures_m2", ("figures", "--manuscript", "2")),
+        Stage(
+            "validate",
+            ("validate", "--tier", t, "--markdown", str(res / "validation.md")),
+            after=("evaluate", "aed_recovery", "knockon", "theory", "atomistic_check"),
+        ),
+        *(
+            Stage(f"figures_m{m}", ("figures", "--manuscript", str(m)), after=("validate",))
+            for m in (1, 2)
+        ),
     ]
 
 
@@ -256,15 +275,15 @@ def _available(engine: str | None, s: ReproduceSettings) -> bool:
     return importlib.util.find_spec(engine) is not None
 
 
-def _label_outputs(s: ReproduceSettings, since: float, text: bool = False) -> None:
+def _label_outputs(s: ReproduceSettings, text: bool = False) -> None:
     for d in mf.output_sets(s.root / "processed"):
         for p in d.iterdir():
-            if p.is_file() and p.name != mf.MANIFEST and (text or p.stat().st_mtime >= since - 1):
+            if p.is_file() and p.name != mf.MANIFEST:
                 mf.label_file(p, s.tier, text=text)
 
 
 def run_stage(stage: Stage, s: ReproduceSettings, env: dict[str, str]) -> dict[str, Any]:
-    """Run one stage and label what it wrote; the output goes to ``logs/<stage>.log``."""
+    """Run one stage; the output goes to ``logs/<stage>.log``."""
     if not _available(stage.engine, s):
         if not stage.optional:
             raise RuntimeError(f"stage {stage.name} needs {stage.engine}, which is not installed")
@@ -275,17 +294,52 @@ def run_stage(stage: Stage, s: ReproduceSettings, env: dict[str, str]) -> dict[s
         prefix = [*shlex.split(s.gpaw), "sitewindow.workflows.cli"]
     if s.niceness:
         prefix = ["nice", "-n", str(s.niceness), *prefix]
-    t0, since = time.perf_counter(), time.time()
+    t0 = time.perf_counter()
     path = s.root / "logs" / f"{stage.name}.log"
     with path.open("w") as f:
-        p = subprocess.run([*prefix, *stage.argv], env=env, stdout=f, stderr=subprocess.STDOUT)
+        p = subprocess.Popen([*prefix, *stage.argv], env=env, stdout=f, stderr=subprocess.STDOUT)
+        _, status, usage = os.wait4(p.pid, 0)
+    code = os.waitstatus_to_exitcode(status)
+    p.returncode = code
     wall = time.perf_counter() - t0
-    if p.returncode != 0:
+    if code != 0:
         tail = "\n".join(path.read_text().splitlines()[-25:])
-        raise RuntimeError(f"stage {stage.name} failed with exit {p.returncode}:\n{tail}")
-    _label_outputs(s, since)
-    log.info("stage %s: %.0f s", stage.name, wall)
-    return {"status": "regenerated", "wall_s": wall}
+        raise RuntimeError(f"stage {stage.name} failed with exit {code}:\n{tail}")
+    cpu = usage.ru_utime + usage.ru_stime
+    log.info("stage %s: %.0f s wall, %.0f s processor", stage.name, wall, cpu)
+    return {"status": "regenerated", "wall_s": wall, "cpu_s": cpu}
+
+
+def run_plan(
+    plan: list[Stage],
+    s: ReproduceSettings,
+    env: dict[str, str],
+    done: dict[str, Any],
+    record_path: Path,
+) -> None:
+    """Run the stages that are not done, each once the stages it reads are, ``s.workers`` at a
+    time. Outputs are labelled while no stage runs: once everything the figures read has been
+    computed, so that the hashes in their captions are those of the labelled files, and at the
+    end."""
+    names = {p.name for p in plan}
+    figures = [p for p in plan if p.name.startswith("figures")]
+    for phase in ([p for p in plan if p not in figures], figures):
+        todo = [p for p in phase if done.get(p.name, {}).get("status") != "regenerated"]
+        running: dict[Any, Stage] = {}
+        with ThreadPoolExecutor(max_workers=max(s.workers, 1)) as pool:
+            while todo or running:
+                waiting = {p.name for p in todo} | {p.name for p in running.values()}
+                for p in list(todo):
+                    ready = not any(d in waiting for d in p.after if d in names)
+                    if ready and len(running) < max(s.workers, 1):
+                        todo.remove(p)
+                        running[pool.submit(run_stage, p, s, env)] = p
+                finished, _ = wait(running, return_when=FIRST_COMPLETED)
+                for f in finished:
+                    done[running.pop(f).name] = f.result()
+                    record_path.write_text(json.dumps(done, indent=1))
+        _label_outputs(s)
+    _label_outputs(s, text=True)
 
 
 def _load_average() -> list[float] | None:
@@ -314,13 +368,8 @@ def reproduce(s: ReproduceSettings) -> dict[str, Any]:
     )
     load = {"start": _load_average()}
     t0 = time.perf_counter()
-    for stage in plan:
-        if done.get(stage.name, {}).get("status") == "regenerated":
-            continue
-        done[stage.name] = run_stage(stage, s, env)
-        record_path.write_text(json.dumps(done, indent=1))
+    run_plan(plan, s, env, done, record_path)
     load["end"] = _load_average()
-    _label_outputs(s, 0.0, text=True)
     lock = mf.dependency_lock()
     rep = cfg["reproduce"]
     common = {
@@ -329,15 +378,16 @@ def reproduce(s: ReproduceSettings) -> dict[str, Any]:
         "dependency_lock": lock,
         "platform_signature": mf.platform_signature(lock),
         "hardware": mf.hardware(),
-        "cores_used": 1,
+        "cores_used": s.workers,
         "niceness": s.niceness,
         "load_average": load,
         "seeds": {"global": rep["seed"], "PYTHONHASHSEED": 0},
         "settings": cfg,
         "settings_sha256": mf.settings_hash(cfg),
         "stages": done,
-        "wall_s": sum(v.get("wall_s", 0.0) for v in done.values()),
-        "wall_s_this_invocation": time.perf_counter() - t0,
+        "stage_wall_s": sum(v.get("wall_s", 0.0) for v in done.values()),
+        "cpu_s": sum(v.get("cpu_s", 0.0) for v in done.values()),
+        "wall_s": time.perf_counter() - t0,
         "not_regenerated": {
             k: v["reason"] for k, v in done.items() if v["status"] == "not_regenerated"
         },
@@ -346,7 +396,7 @@ def reproduce(s: ReproduceSettings) -> dict[str, Any]:
     ref = mf.reference(manifests)
     (s.root / REFERENCE.format(tier=s.tier)).write_text(json.dumps(ref, indent=1, default=str))
     log.info(
-        "%s: %d output sets, %d files, %.0f s",
+        "%s: %d output sets, %d files, %.0f s wall",
         TIER_LABEL[s.tier],
         len(manifests),
         sum(len(m["files"]) for m in manifests.values()),
@@ -364,6 +414,7 @@ __all__ = [
     "load_settings",
     "prepare_root",
     "reproduce",
+    "run_plan",
     "run_stage",
     "stages",
 ]

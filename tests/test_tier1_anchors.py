@@ -236,6 +236,13 @@ def test_scf_failure_detection_matches_gpaw_errors_by_name():
     assert is_scf_failure(KohnShamConvergenceError())
     assert is_scf_failure(CalculationFailed("x"))
     assert not is_scf_failure(ValueError("x"))
+    assert not is_scf_failure(AssertionError("x"))
+    source = "def findroot(x):\n    assert x < 1000\nfindroot(2000)\n"
+    for name, expected in (("gpaw/occupations.py", True), ("other/occupations.py", False)):
+        try:
+            exec(compile(source, name, "exec"), {})
+        except AssertionError as exc:
+            assert is_scf_failure(exc) is expected
 
 
 def test_final_magnetic_moments_reads_the_dft_part_of_a_sum_calculator():

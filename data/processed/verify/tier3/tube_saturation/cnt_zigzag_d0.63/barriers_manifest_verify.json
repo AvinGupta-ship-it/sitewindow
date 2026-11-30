@@ -1,0 +1,66 @@
+{
+  "tier": "verify",
+  "calculator": {
+    "name": "mace",
+    "tier": "T3",
+    "settings": {
+      "model": "medium",
+      "device": "cpu",
+      "default_dtype": "float64",
+      "dispersion": false
+    },
+    "settings_hash": "0001941085bd4d81"
+  },
+  "stick_calculator_settings": {},
+  "stick_recipes": {
+    "basal": {
+      "supercell": 10
+    }
+  },
+  "stick_settings_hash": "0001941085bd4d81",
+  "methods": [
+    "constrained_scan",
+    "ci_neb"
+  ],
+  "primary_method": {
+    "stick": "constrained_scan",
+    "recomb": "ci_neb",
+    "migration": "ci_neb"
+  },
+  "graphane_supercell": 6,
+  "grid_step_A": 0.1,
+  "refine_step_A": 0.02,
+  "fmax_eV_A": 0.05,
+  "tube_radius_optimization": {
+    "swcnt_8_0_x3@0001941085bd4d81": {
+      "scale": 1.02154349,
+      "dE_eV": -0.9977985456598617,
+      "n_single_points": 11
+    },
+    "swcnt_8_0_x4@0001941085bd4d81": {
+      "scale": 1.02154349,
+      "dE_eV": -1.3303980608798156,
+      "n_single_points": 11
+    }
+  },
+  "neb_images": 7,
+  "neb_spring_eV_A": 0.1,
+  "refinement": null,
+  "seed_profiles": null,
+  "seed_pathways": null,
+  "reference_energies_eV": {
+    "E_H2": -6.524490106774508,
+    "E_H": -1.1589879653522108,
+    "H2_bond_A": 0.7472067800000008
+  },
+  "n_records": 3,
+  "n_pathways": 3,
+  "n_excluded": 0,
+  "package_version": "0.1.0",
+  "wall_s": 27759.81937099999,
+  "files": {
+    "barriers_verify.parquet": "045d721d1c4673ac650f74fc1c3d91f1c8fa2ab323ac9187c9d2e7d1f6993941",
+    "barrier_profiles_verify.json": "56d05c04f481a4d2f82e750eeff2c1b1e4dde673fe0a596cf3e2f5ece1767129",
+    "barriers_verify_excluded.csv": "9dcfdf55e8e366ffd2dcc504d24acf6deb74a82b73788fc0dcbeb6f1c4e37e6a"
+  }
+}

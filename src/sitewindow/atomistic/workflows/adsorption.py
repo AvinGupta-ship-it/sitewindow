@@ -19,6 +19,7 @@ import time
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from traceback import walk_tb
 from typing import Any
 
 import numpy as np
@@ -94,9 +95,13 @@ SCF_FAILURE_NAMES = frozenset(
 def is_scf_failure(exc: BaseException) -> bool:
     """Whether an exception reports a self-consistent field that did not converge: ASE's
     ``CalculationFailed`` (tblite) or GPAW's convergence errors, matched by class name so that
-    the engines stay optional imports."""
+    the engines stay optional imports, and GPAW's Fermi-level search on a diverged field."""
     if isinstance(exc, CalculationFailed):
         return True
+    if isinstance(exc, AssertionError):
+        # GPAW asserts that its Fermi-level search ends; with diverged (NaN) eigenvalues it does not.
+        frames = [(f.f_code.co_filename, f.f_code.co_name) for f, _ in walk_tb(exc.__traceback__)]
+        return bool(frames) and frames[-1][1] == "findroot" and "gpaw" in frames[-1][0]
     return any(c.__name__ in SCF_FAILURE_NAMES for c in type(exc).__mro__)
 
 
