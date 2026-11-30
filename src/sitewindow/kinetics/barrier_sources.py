@@ -12,7 +12,10 @@ Selection (``estimate_barriers``). A pathway is requested by site class and name
 diameter for tube pathways. Tiers are preferred in the order T1 (the plane-wave refinement of
 the Tier-1 scan where present, else the Tier-1 scan), T2, T3: Tier 2 is the calibration input
 of the landscape and Tier 3 is used only after validation (manual C2). A located saddle is
-preferred to a path maximum within a tier. When a class holds Tier-1 records for some of its
+preferred to a path maximum within a tier. A path known to end in another product than the
+pathway's own (``product_reached`` false in the profile) is the maximum of a different reaction: it
+ranks behind every record of the pathway that reaches the product, whatever the tier, and is
+flagged ``product_not_reached`` where nothing else exists. When a class holds Tier-1 records for some of its
 pathways, the Tier-2 values of its other pathways are shifted by the mean Tier-1 minus Tier-2
 difference over the paired pathways of that class (the class-offset calibration of C3 applied
 to barriers), with the residual spread of the pairs carried as an extra uncertainty; a pathway
@@ -75,6 +78,8 @@ class BarrierRecord:
     diameter_nm: float | None
     created: str
     source_file: str
+    product_reached: bool | None = None
+    """Whether the path ends in the pathway's own product; None when the profile does not say."""
 
     @property
     def key(self) -> str:
@@ -187,6 +192,7 @@ def load_barrier_records(roots: Sequence[str | Path] = BARRIER_ROOTS) -> list[Ba
                     diameter_nm=_diameter(row),
                     created=str(row.get("created", "")),
                     source_file=str(table),
+                    product_reached=mres.get("product_reached"),
                 )
                 k = (pathway, method, rec.engine, str(row.get("settings_hash", "")))
                 if k not in found or rec.created >= found[k].created:
@@ -224,10 +230,11 @@ def _matches(rec: BarrierRecord, req: BarrierRequest) -> bool:
     return abs(rec.diameter_nm - req.diameter_nm) < 0.05
 
 
-def _rank(rec: BarrierRecord) -> tuple[int, int, int]:
+def _rank(rec: BarrierRecord) -> tuple[int, int, int, int]:
+    product_rank = 1 if rec.product_reached is False else 0
     tier_rank = TIER_PREFERENCE.index(rec.tier) if rec.tier in TIER_PREFERENCE else 9
     method_rank = 0 if rec.method == REFINED_METHOD else 1
-    return (tier_rank, 0 if rec.saddle_located else 1, method_rank)
+    return (product_rank, tier_rank, 0 if rec.saddle_located else 1, method_rank)
 
 
 def estimate_barriers(
@@ -270,6 +277,8 @@ def estimate_barriers(
         calibrated = best.tier == "T1"
         if not best.saddle_located:
             flags.append("path_maximum_not_a_saddle")
+        if best.product_reached is False:
+            flags.append("product_not_reached")
         if best.tier == "T1":
             flags.append("tier1_anchor")
         elif best.tier == "T2" and req.site_class in offsets:

@@ -167,6 +167,12 @@ def resolve(
         if d is not None and abs(d - diameter_nm) < 0.02:
             skipped.setdefault(tier, {})[parts[2]] = reason
     partial = []
+    for r in mine:
+        if r.product_reached is False:
+            skipped.setdefault(r.tier, {}).setdefault(
+                r.name, "the path does not end in the product of the pathway"
+            )
+    mine = [r for r in mine if r.product_reached is not False]
     for tier in TIER_PREFERENCE:
         have = {r.name for r in mine if r.tier == tier}
         lost = {k: v for k, v in skipped.get(tier, {}).items() if k not in have}

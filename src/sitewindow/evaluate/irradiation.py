@@ -43,6 +43,16 @@ def per_defect_delivered_H(
     return np.minimum(h, x_c * sites_per_defect) / x_c
 
 
+POPULATION_CLASSES = {
+    "x_V": ("monovacancy",),
+    "x_DV": ("divacancy_585", "divacancy_555777"),
+    "x_SW": ("stone_wales",),
+}
+"""Landscape classes of each defect population; a population none of whose classes the landscape
+holds (the reduced class set of the verification tier) contributes no sites and is named in the
+``omitted_classes`` column."""
+
+
 def mixture_capacity_draws(
     pops: pd.DataFrame,
     class_draws: dict[str, dict[str, dict[str, ClassDraws]]],
@@ -64,24 +74,19 @@ def mixture_capacity_draws(
         x_grid_bound
     ]
     classes = {
-        "x_V": ["monovacancy"],
-        "x_DV": ["divacancy_585", "divacancy_555777"],
-        "x_SW": ["stone_wales"],
+        col: [n for n in names if n in landscapes] for col, names in POPULATION_CLASSES.items()
     }
+    omitted = sorted(
+        n for names in POPULATION_CLASSES.values() for n in names if n not in landscapes
+    )
     g_of = {
-        "x_V": landscapes["monovacancy"].sites_per_defect,
-        "x_DV": 0.5
-        * (
-            landscapes["divacancy_585"].sites_per_defect
-            + landscapes["divacancy_555777"].sites_per_defect
-        ),
-        "x_SW": landscapes["stone_wales"].sites_per_defect,
+        col: float(np.mean([landscapes[n].sites_per_defect for n in names])) if names else 0.0
+        for col, names in classes.items()
     }
-    dm_of = {
-        "x_V": landscapes["monovacancy"].delta_mass_per_defect_amu,
-        "x_DV": landscapes["divacancy_585"].delta_mass_per_defect_amu,
-        "x_SW": 0.0,
-    }
+    dm_of = {"x_V": -M_C_AMU, "x_DV": -2.0 * M_C_AMU, "x_SW": 0.0}
+    for col in ("x_V", "x_DV"):
+        if classes[col]:
+            dm_of[col] = landscapes[classes[col][0]].delta_mass_per_defect_amu
     for w in windows:
         per_site = {}
         for col, names in classes.items():
@@ -100,9 +105,10 @@ def mixture_capacity_draws(
                     / landscapes[nm].sites_per_defect
                 )
             per_site[col] = np.mean(vals, axis=0) if vals else None
-        if any(v is None for v in per_site.values()):
+        if any(per_site[col] is None for col, names in classes.items() if names):
             continue
-        n_draw = len(next(iter(per_site.values())))
+        n_draw = len(next(v for v in per_site.values() if v is not None))
+        per_site = {k: np.zeros(n_draw) if v is None else v for k, v in per_site.items()}
         host = class_draws.get("basal", {}).get(w.name, {}).get("whole")
         host_per_site = (
             np.minimum(
@@ -175,6 +181,7 @@ def mixture_capacity_draws(
                     if m.any()
                     else float("nan"),
                     "theta_H_q50": float(np.median(th)),
+                    "omitted_classes": ",".join(omitted),
                     "n_draws": int(k),
                     "n_admissible_draws": int(m.sum()),
                 }

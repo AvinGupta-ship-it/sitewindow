@@ -20,12 +20,13 @@ from sitewindow.kinetics.barrier_sources import BarrierRecord
 from sitewindow.theory.window import OperatingWindow
 
 
-def _record(cls, substrate, name, tier, value, located=True):
+def _record(cls, substrate, name, tier, value, located=True, product=None):
     return BarrierRecord(
         pathway=f"{cls}/{substrate}/{name}", site_class=cls, name=name, substrate=substrate,
         method="ci_neb", tier=tier, engine="e", value_eV=value, sigma_eV=0.05,
         saddle_located=located, quantity="E_barrier_recomb", reaction_energy_eV=None,
         reverse_barrier_eV=None, diameter_nm=0.54, created="", source_file="t",
+        product_reached=product,
     )  # fmt: skip
 
 
@@ -178,3 +179,33 @@ def test_paired_tier_spread_uses_located_pairs_only():
     ]
     s = sat.paired_tier_spread(recs)
     assert s["n_pairs"] == 1 and s["rms_eV"] == pytest.approx(1.0)
+
+
+def test_a_path_that_misses_its_product_never_replaces_one_that_reaches_it():
+    from sitewindow.kinetics.barrier_sources import BarrierRequest, estimate_barriers
+
+    req = [BarrierRequest("basal", "cluster_para_recomb")]
+    missed = _record("basal", "g", "cluster_para_recomb", "T2", 1.09, False, product=False)
+    reached = _record("basal", "g", "cluster_para_recomb", "T3", 2.79, True, product=True)
+    e = estimate_barriers([missed, reached], req)["basal/cluster_para_recomb"]
+    assert e.tier == "T3" and e.value_eV == pytest.approx(2.79)
+    assert any(v == pytest.approx(1.09) for v in e.alternatives.values())
+    alone = estimate_barriers([missed], req)["basal/cluster_para_recomb"]
+    assert "product_not_reached" in alone.flags
+    # A pathway whose path is not known to miss its product keeps the registered tier order.
+    located = _record("basal", "g", "cluster_para_recomb", "T2", 1.30, False, product=None)
+    assert estimate_barriers([located, reached], req)["basal/cluster_para_recomb"].tier == "T2"
+
+
+def test_a_tube_path_that_misses_its_product_counts_as_excluded():
+    sub = "swcnt_4_4_x4"
+    pair = _record("cnt_armchair", sub, "graphane_pair_recomb", "T3", 3.0)
+    para = _record("cnt_armchair", sub, "cluster_para_recomb", "T3", 1.1, False, product=False)
+    ortho = _record("cnt_armchair", sub, "cluster_ortho_recomb", "T3", 1.1)
+    own = sat.resolve("cnt_armchair", 0.542, [pair, para, ortho], {})
+    assert own.is_own and "cluster_para_recomb" in own.excluded
+    assert "cluster_para_recomb" not in own.estimates
+    lost_pair = _record(
+        "cnt_armchair", sub, "graphane_pair_recomb", "T3", 3.0, False, product=False
+    )
+    assert not sat.resolve("cnt_armchair", 0.542, [lost_pair, para, ortho], {}).is_own

@@ -46,11 +46,12 @@ reproduce:
   barriers:
     pathways: [monomer_stick, ortho_recomb, para_recomb, meta_recomb, monomer_hop, para_to_meta_hop, meta_to_ortho_hop, graphane_pair_recomb, cluster_para_recomb, cluster_ortho_recomb, dangling_pair_recomb, ortho_exterior_recomb]
     atomistic:
-      supercell: 5
+      supercell: 4
+      fmax_eV_A: 0.1
       cnt: { diameters_nm: [0.68], length_armchair: 3, length_zigzag: 2 }
       barriers:
         calculator_settings_tblite: { electronic_temperature: 3000.0 }
-        stick: { supercell: 5, calculator_settings_tblite: { electronic_temperature: 300.0 } }
+        stick: { supercell: 4, calculator_settings_tblite: { electronic_temperature: 300.0 } }
         graphane_supercell: 4
   corpus: { draws: 250, tune: 250, stage1_draws: 150, chains: 2, recovery_replicates: 1, recovery_designs: 4 }
   calibrate: { draws: 250, chains: 2, recovery: 10 }

@@ -349,6 +349,33 @@ def h4_statement(
     }
 
 
+H5_DATA_LIMITATIONS = ("single_T", "digitized_only", "room_temperature")
+"""Outlier features that mark a data limitation rather than a surface."""
+
+
+def h5_status(n: int, above: int, features: list[dict[str, Any]]) -> str:
+    """The exploratory outcome of H5 in the counts of the converged materials: how many place less
+    than 10 % of their capacity above 10 kJ/mol, and how many of the apparent violations carry a
+    recorded data limitation."""
+    if not n:
+        return "not evaluated: no converged material"
+    limited = [
+        f
+        for f in features
+        if any(
+            k in f"{f.get('label', '')};{f.get('outlier_features', '')}"
+            for k in H5_DATA_LIMITATIONS
+        )
+    ]
+    text = f"{n - above} of {n} converged materials are consistent with the statement"
+    if features:
+        text += (
+            f"; of the {len(features)} apparent violations in the whole corpus {len(limited)} rest on "
+            "single-temperature, room-temperature-only or digitized data"
+        )
+    return text
+
+
 def h5_statement(aed_report: dict[str, Any]) -> dict[str, Any]:
     c = aed_report.get("strong_sites_converged", {})
     n, above, cryo_above, n_cryo = (
@@ -367,7 +394,7 @@ def h5_statement(aed_report: dict[str, Any]) -> dict[str, Any]:
         else float((n_cryo - cryo_above) / n_cryo),
         "n_above_5_percent_quantile": c.get("n_above_q05"),
         "apparent_violations": aed_report.get("strong_sites", {}).get("features", []),
-        "status": "consistent with the statement for the large majority of converged materials; the apparent violations are digitized, single-temperature or room-temperature-only sets",
+        "status": h5_status(n, above, aed_report.get("strong_sites", {}).get("features", [])),
         "preliminary": False,
         "depends_on": [],
     }
