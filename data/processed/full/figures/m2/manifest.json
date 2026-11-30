@@ -216,7 +216,7 @@
   "path": "data/processed/full/figures/m2/references.bib"
  },
  "preliminary_flags": {
-  "anchors": "Tier-1 anchors: 15 of 49 computed; the calibration is rerun as they land",
+  "anchors": "Tier-1 anchors: 16 of 49 computed; the calibration is rerun as they land",
   "tier1_barriers": "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); the barriers of those pathways are uncalibrated Tier-2 values",
   "cluster_edge": "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
   "barrier_prior": "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, stone_wales",
@@ -229,5 +229,5 @@
   "tube_proxy": "15 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, armchair 2.44 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
   "tube_own": "tube saturation pathways at T2 for armchair 0.54 nm"
  },
- "wall_s": 16.129313667013776
+ "wall_s": 16.426796791958623
 }

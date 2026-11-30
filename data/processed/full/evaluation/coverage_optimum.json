@@ -32,7 +32,7 @@
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.016590171903876443
+     "q95": 0.016592692933539932
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -105,7 +105,7 @@
     "theta_optimum": 0.025,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
-     "q50": 0.18926106480490557,
+     "q50": 0.18925817208610746,
      "q95": 0.20936118728485453
     },
     "theta_optimum_released": 0.25,
@@ -124,7 +124,7 @@
      "q50": 0.6334172814535332,
      "q95": 2.0934167392097454
     },
-    "gain_over_saturation_q50": 0.18926106480490557,
+    "gain_over_saturation_q50": 0.18925817208610746,
     "optimum_at_grid_edge": false,
     "saturation_source": "not_applicable",
     "pending_tier1": true,

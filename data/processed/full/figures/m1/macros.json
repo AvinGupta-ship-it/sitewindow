@@ -289,13 +289,13 @@
    "flag_text": []
   },
   "NAnchors": {
-   "value": "15",
+   "value": "16",
    "source": "calibration_report.json",
    "flags": [
     "anchors"
    ],
    "flag_text": [
-    "Tier-1 anchors: 15 of 49 computed; the calibration is rerun as they land"
+    "Tier-1 anchors: 16 of 49 computed; the calibration is rerun as they land"
    ]
   },
   "NAnchorsRegistered": {
@@ -305,19 +305,19 @@
    "flag_text": []
   },
   "TransferA": {
-   "value": "-0.278",
+   "value": "-0.274",
    "source": "calibration_report.json",
    "flags": [],
    "flag_text": []
   },
   "TransferB": {
-   "value": "1.026",
+   "value": "1.027",
    "source": "calibration_report.json",
    "flags": [],
    "flag_text": []
   },
   "TransferResidual": {
-   "value": "0.255",
+   "value": "0.246",
    "source": "calibration_report.json",
    "flags": [],
    "flag_text": []
@@ -329,25 +329,25 @@
    "flag_text": []
   },
   "LooN": {
-   "value": "15",
+   "value": "16",
    "source": "calibration_report.json",
    "flags": [],
    "flag_text": []
   },
   "LooRmse": {
-   "value": "0.27",
+   "value": "0.26",
    "source": "calibration_report.json",
    "flags": [],
    "flag_text": []
   },
   "PredSdMin": {
-   "value": "0.21",
+   "value": "0.18",
    "source": "landscape_calibrated.parquet",
    "flags": [],
    "flag_text": []
   },
   "PredSdMax": {
-   "value": "0.35",
+   "value": "0.33",
    "source": "landscape_calibrated.parquet",
    "flags": [],
    "flag_text": []
@@ -1277,7 +1277,7 @@
    "flag_text": []
   },
   "WtwoUpperMax": {
-   "value": "0.029",
+   "value": "0.030",
    "source": "class_capacity.parquet",
    "flags": [],
    "flag_text": []
@@ -2229,7 +2229,7 @@
   }
  },
  "flags": {
-  "anchors": "Tier-1 anchors: 15 of 49 computed; the calibration is rerun as they land",
+  "anchors": "Tier-1 anchors: 16 of 49 computed; the calibration is rerun as they land",
   "tier1_barriers": "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); the barriers of those pathways are uncalibrated Tier-2 values",
   "cluster_edge": "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
   "barrier_prior": "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, stone_wales",
