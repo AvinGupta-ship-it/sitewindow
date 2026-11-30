@@ -149,7 +149,8 @@ def stages(cfg: dict[str, Any], s: ReproduceSettings, configs: dict[str, Path]) 
             (
                 *("tier1", "anchors", "--registry", str(configs["tier1_anchors"])),
                 *("--ecut", str(anchor["ecut_eV"]), "--vacuum", str(anchor["vacuum_A"])),
-                *("--fmax", str(anchor["fmax_eV_A"])),
+                *("--fmax", str(anchor["fmax_eV_A"]), "--relax-steps", str(anchor["relax_steps"])),
+                *("--kmesh", ",".join(str(k) for k in anchor["kmesh"])),
             ),
             engine="gpaw",
             optional=True,

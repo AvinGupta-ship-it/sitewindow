@@ -34,6 +34,9 @@ jobs:
         run: |
           sitewindow theory-tables
           sitewindow validate --tier verify
+      - name: Documentation site (strict)
+        if: matrix.python-version == '3.12'
+        run: mkdocs build --strict
       - name: Build distributions
         run: |
           pip install build twine

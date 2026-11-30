@@ -837,6 +837,9 @@ def tier1_anchors(
     vacuum: float = typer.Option(15.0),
     fmax: float = typer.Option(0.02),
     relax_steps: int = typer.Option(200),
+    kmesh: str = typer.Option(
+        None, help="Explicit k-mesh 'k1,k2,k3' (default: scaled from 4x4x1 on 5x5)"
+    ),
     dry_run: bool = typer.Option(False, "--dry-run", help="Print the ordered plan and exit"),
     retry_failed: bool = typer.Option(
         False, "--retry-failed", help="Run anchors recorded as failed again"
@@ -850,7 +853,10 @@ def tier1_anchors(
     from sitewindow.atomistic.workflows.tier1 import Tier1Settings, run_anchor_set
 
     _configure_logging(verbose)
-    settings = Tier1Settings(vacuum_A=vacuum, ecut_eV=ecut, fmax_eV_A=fmax, relax_steps=relax_steps)
+    km = tuple(int(x) for x in kmesh.split(",")) if kmesh else None
+    settings = Tier1Settings(
+        vacuum_A=vacuum, ecut_eV=ecut, fmax_eV_A=fmax, relax_steps=relax_steps, kmesh=km
+    )
     registry = registry or _registry() / "tier1_anchors.yaml"
     cache = cache or _data_root() / "raw" / "cache_tier1_gpaw"
     out = out or _data_root() / "processed" / "tier1"

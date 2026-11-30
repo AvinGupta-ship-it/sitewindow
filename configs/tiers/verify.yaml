@@ -41,8 +41,10 @@ reproduce:
     configuration: monomer
     supercell: 4
     ecut_eV: 400
+    kmesh: [3, 3, 1]
     vacuum_A: 12
-    fmax_eV_A: 0.05
+    fmax_eV_A: 0.1
+    relax_steps: 30
   barriers:
     pathways: [monomer_stick, ortho_recomb, para_recomb, meta_recomb, monomer_hop, para_to_meta_hop, meta_to_ortho_hop, graphane_pair_recomb, cluster_para_recomb, cluster_ortho_recomb, dangling_pair_recomb, ortho_exterior_recomb]
     atomistic:
