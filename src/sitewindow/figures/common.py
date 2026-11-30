@@ -102,12 +102,18 @@ class Inputs:
         )
 
 
-def tier_label(paths: list[Path]) -> str:
-    tiers = {"verification tier" if "verify" in p.parts else "full tier" for p in paths}
-    if tiers == {"full tier"}:
-        return "full tier"
+def tier_label(files: list[Path]) -> str:
+    """The tier of the results a caption rests on. Under the verification tier every result is a
+    verification-tier one; otherwise the results of the verification directories (the barrier
+    tables) are named beside the full-tier ones. Registries are inputs of every tier."""
+    if paths.result_tier() == "verify":
+        return paths.TIER_LABEL["verify"]
+    results = [p for p in files if "registry" not in p.parts]
+    tiers = {"verification tier" if "verify" in p.parts else "full tier" for p in results}
     if tiers == {"verification tier"}:
         return "verification tier"
+    if tiers <= {"full tier"}:
+        return "full tier"
     return "full tier with verification-tier barrier tables"
 
 

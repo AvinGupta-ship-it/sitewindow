@@ -57,6 +57,8 @@ def test_every_kind_of_result_file_can_carry_the_label(tmp_path):
     pd.DataFrame({"a": [1]}).to_parquet(tmp_path / "t.parquet")
     (tmp_path / "t.csv").write_text("a,b\n1,2\n")
     (tmp_path / "m.tex").write_text("\\newcommand{\\A}{1}\n")
+    (tmp_path / "r.md").write_text("# Report\n")
+    np.savez(tmp_path / "a.npz", x=np.array([1.0, 2.0]))
     for p in sorted(tmp_path.iterdir()):
         assert mf.label_file(p, "verify", text=True), p.name
         before = p.read_bytes()
@@ -65,6 +67,10 @@ def test_every_kind_of_result_file_can_carry_the_label(tmp_path):
     assert json.loads((tmp_path / "o.json").read_text())["a"] == 1
     assert pd.read_parquet(tmp_path / "t.parquet")["a"].tolist() == [1]
     assert pd.read_csv(tmp_path / "t.csv", comment="#")["b"].tolist() == [2]
+    assert np.load(tmp_path / "a.npz")["x"].tolist() == [1.0, 2.0]
+    np.savez(tmp_path / "b.npz", x=np.array([1.0 + 1e-12, 2.0]))
+    mf.label_file(tmp_path / "b.npz", "verify")
+    assert canonical_hash(tmp_path / "a.npz") == canonical_hash(tmp_path / "b.npz")
 
 
 def test_manifest_is_written_beside_every_output_set_and_compared(tmp_path):

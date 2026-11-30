@@ -3,8 +3,8 @@
 Two regenerations of a result agree when their numbers agree; wall times, dates, machine paths and
 the container details of a file (key order, compression, writer version) are not results. A file
 is therefore hashed in a canonical form: JSON with the volatile keys removed and every float
-rounded to a fixed number of significant digits, tables column by column under the same rounding,
-and text with the result-file hashes and the configured roots replaced. Figures are hashed as
+rounded to a fixed number of significant digits, tables column by column and array archives array
+by array under the same rounding, and text with the result-file hashes and the configured roots replaced. Figures are hashed as
 written (the workflow pins the timestamp their writers embed)."""
 
 from __future__ import annotations
@@ -111,6 +111,8 @@ def file_kind(path: Path) -> str:
         return "json"
     if s == ".parquet":
         return "table"
+    if s == ".npz":
+        return "arrays"
     if s in _FIGURES:
         return "figure"
     return "text" if s in _TEXT else "binary"
@@ -128,6 +130,10 @@ def canonical_hash(
         return hashlib.sha256(json.dumps(canon, sort_keys=True).encode()).hexdigest()
     if kind == "table":
         return _table_digest(pd.read_parquet(path), roots, digits)
+    if kind == "arrays":
+        with np.load(path) as z:
+            data = {k: canonical_value(z[k].tolist(), roots, digits) for k in sorted(z.files)}
+        return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
     if kind == "text":
         text = _HASH_TOKEN.sub("<hash>", canonical_text(path.read_text(), roots))
         return hashlib.sha256(text.encode()).hexdigest()

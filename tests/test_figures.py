@@ -37,6 +37,14 @@ def test_captions_carry_hashes_and_tier(tmp_path):
     assert latex_escape("a_b & 50%") == r"a\_b \& 50\%"
 
 
+def test_verification_tier_captions_never_claim_the_full_tier(tmp_path, monkeypatch):
+    registry = tmp_path / "registry" / "tier1_anchors.yaml"
+    table = tmp_path / "full" / "x.parquet"
+    assert tier_label([table, registry]) == "full tier" == tier_label([registry])
+    monkeypatch.setenv("SITEWINDOW_TIER", "verify")
+    assert tier_label([table, registry]) == "verification tier" == tier_label([])
+
+
 def _record(source="Crossref", **kw):
     rec = {
         "source": source,

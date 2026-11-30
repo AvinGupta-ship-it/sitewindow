@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pyarrow.parquet as pq
 
 from sitewindow import __version__
@@ -21,7 +22,7 @@ from sitewindow.paths import LABEL_KEY, TIER_LABEL
 from sitewindow.reproduce.canonical import canonical_hash, file_kind, raw_hash
 
 MANIFEST = "reproducibility_manifest.json"
-_COMMENT = {".tex": "%", ".bib": "%", ".csv": "#", ".txt": "#"}
+_COMMENT = {".tex": "% {}", ".bib": "% {}", ".csv": "# {}", ".txt": "# {}", ".md": "> {}\n"}
 
 
 def dependency_lock() -> dict[str, Any]:
@@ -104,7 +105,7 @@ def _labelled_json(data: Any, label: str) -> Any:
 
 def label_file(path: Path, tier: str, text: bool = False) -> bool:
     """Write the tier label into a result file: a key of a JSON document, the schema metadata of
-    a table and, with ``text`` (the last pass, when no later step reads the file), a leading
+    a table, an array of an archive and, with ``text`` (the last pass, when no later step reads the file), a leading
     comment of a text file. Figures carry the label through their writers. Returns whether the
     file now carries the label."""
     label = TIER_LABEL[tier]
@@ -121,10 +122,15 @@ def label_file(path: Path, tier: str, text: bool = False) -> bool:
         if meta.get(LABEL_KEY.encode()) != label.encode():
             meta[LABEL_KEY.encode()] = label.encode()
             pq.write_table(table.replace_schema_metadata(meta), path)
+    elif path.suffix == ".npz":
+        with np.load(path) as z:
+            arrays = {k: z[k] for k in z.files}
+        if str(arrays.get(LABEL_KEY, "")) != label:
+            np.savez_compressed(path, **{**arrays, LABEL_KEY: np.array(label)})
     elif text and path.suffix in _COMMENT:
         body = path.read_text()
         if label not in body:
-            path.write_text(f"{_COMMENT[path.suffix]} {label}\n{body}")
+            path.write_text(_COMMENT[path.suffix].format(label) + "\n" + body)
     return carries_label(path, tier)
 
 
@@ -137,6 +143,9 @@ def carries_label(path: Path, tier: str) -> bool:
     if path.suffix == ".parquet":
         meta = pq.read_schema(path).metadata or {}
         return bool(meta.get(LABEL_KEY.encode()) == label.encode())
+    if path.suffix == ".npz":
+        with np.load(path) as z:
+            return LABEL_KEY in z.files and str(z[LABEL_KEY]) == label
     return label.encode() in path.read_bytes()
 
 
