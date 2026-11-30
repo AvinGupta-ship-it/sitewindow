@@ -88,7 +88,9 @@ def velocity_variance(formulation: str, theta_D_K: float, T_K: float, mass_amu: 
     raise ValueError(f"unknown formulation {formulation!r}")
 
 
-def moving_target_tmax_eV(E_keV: float, v_m_s: NDArray[np.float64], mass_amu: float, kinematics: str) -> NDArray[np.float64]:
+def moving_target_tmax_eV(
+    E_keV: float, v_m_s: NDArray[np.float64], mass_amu: float, kinematics: str
+) -> NDArray[np.float64]:
     """Lab-frame recoil energy (eV) of a head-on collision with a target moving at v along the
     beam (positive toward the electron)."""
     E = E_keV * 1.0e3 * EV_J
@@ -107,7 +109,9 @@ def moving_target_tmax_eV(E_keV: float, v_m_s: NDArray[np.float64], mass_amu: fl
     raise ValueError(kinematics)
 
 
-def _mckinley_feshbach_from_transfer(E_keV: float, T_eV: NDArray[np.float64], E_d_eV: float, Z: int = 6) -> NDArray[np.float64]:
+def _mckinley_feshbach_from_transfer(
+    E_keV: float, T_eV: NDArray[np.float64], E_d_eV: float, Z: int = 6
+) -> NDArray[np.float64]:
     """McKinley-Feshbach cross section (barn) as a function of the maximum transfer ``T_eV``
     with the electron's beta at ``E_keV`` (equation 9 of the source); zero below threshold."""
     b2 = float(beta_squared(E_keV))
@@ -116,7 +120,9 @@ def _mckinley_feshbach_from_transfer(E_keV: float, T_eV: NDArray[np.float64], E_
     x = np.asarray(T_eV, dtype=float) / E_d_eV
     pref = np.pi * Z**2 * R_E_M**2 * (1.0 - b2) / b2**2
     with np.errstate(invalid="ignore", divide="ignore"):
-        bracket = (x - 1.0) - b2 * np.log(x) + np.pi * alpha * b * (2.0 * (np.sqrt(x) - 1.0) - np.log(x))
+        bracket = (
+            (x - 1.0) - b2 * np.log(x) + np.pi * alpha * b * (2.0 * (np.sqrt(x) - 1.0) - np.log(x))
+        )
     return np.where(x >= 1.0, pref * bracket, 0.0) / BARN_M2
 
 
@@ -134,7 +140,9 @@ def smeared_cross_section_barn(
     """Effective displacement cross section (barn) under one smearing formulation."""
     var = velocity_variance(formulation, theta_D_K, T_K, mass_amu)
     s = np.sqrt(var)
-    kinematics = "momentum" if formulation in ("component_momentum", "isotropic_speed") else "source"
+    kinematics = (
+        "momentum" if formulation in ("component_momentum", "isotropic_speed") else "source"
+    )
     if formulation == "isotropic_speed":
         # Speed of a three-dimensional Gaussian velocity with per-component variance var; the
         # recoil along the thermal velocity (upper bound).
@@ -163,17 +171,42 @@ def compare_formulations(
     """Cross sections of every formulation at the energies, the static onset, and the ratios to
     the published 80 and 100 keV values; records which formulations reproduce the 80 keV tail
     (within one order of magnitude of the reference) and the 100 keV value (within a factor of two)."""
-    ref = {"sigma_80keV_barn": 1.0e-4, "sigma_100keV_barn": 0.2, "onset_keV": 108.0, **(reference or {})}
+    ref = {
+        "sigma_80keV_barn": 1.0e-4,
+        "sigma_100keV_barn": 0.2,
+        "onset_keV": 108.0,
+        **(reference or {}),
+    }
     out: dict[str, object] = {
-        "energies_keV": list(energies_keV), "E_d_eV": E_d_eV, "T_K": T_K, "reference": ref,
-        "static_onset_keV": static_onset_keV(E_d_eV), "formulations": {},
+        "energies_keV": list(energies_keV),
+        "E_d_eV": E_d_eV,
+        "T_K": T_K,
+        "reference": ref,
+        "static_onset_keV": static_onset_keV(E_d_eV),
+        "formulations": {},
     }
     for f in FORMULATIONS:
-        sig = {float(E): smeared_cross_section_barn(float(E), E_d_eV, f, T_K=T_K) for E in energies_keV}
+        sig = {
+            float(E): smeared_cross_section_barn(float(E), E_d_eV, f, T_K=T_K) for E in energies_keV
+        }
         s80 = smeared_cross_section_barn(80.0, E_d_eV, f, T_K=T_K)
         s100 = smeared_cross_section_barn(100.0, E_d_eV, f, T_K=T_K)
-        s100_13 = smeared_cross_section_barn(100.0, E_d_eV, f, theta_D_K=THETA_D_GRAPHENE_K * np.sqrt(12.0 / 13.0), T_K=T_K, mass_amu=M_C13_AMU)
-        s95_13 = smeared_cross_section_barn(95.0, E_d_eV, f, theta_D_K=THETA_D_GRAPHENE_K * np.sqrt(12.0 / 13.0), T_K=T_K, mass_amu=M_C13_AMU)
+        s100_13 = smeared_cross_section_barn(
+            100.0,
+            E_d_eV,
+            f,
+            theta_D_K=THETA_D_GRAPHENE_K * np.sqrt(12.0 / 13.0),
+            T_K=T_K,
+            mass_amu=M_C13_AMU,
+        )
+        s95_13 = smeared_cross_section_barn(
+            95.0,
+            E_d_eV,
+            f,
+            theta_D_K=THETA_D_GRAPHENE_K * np.sqrt(12.0 / 13.0),
+            T_K=T_K,
+            mass_amu=M_C13_AMU,
+        )
         s95 = smeared_cross_section_barn(95.0, E_d_eV, f, T_K=T_K)
         var = velocity_variance(f, THETA_D_GRAPHENE_K, T_K, M_C12_AMU)
         out["formulations"][f] = {
@@ -187,7 +220,9 @@ def compare_formulations(
             "reproduces_100keV": bool(0.5 <= s100 / ref["sigma_100keV_barn"] <= 2.0),
             "13C_below_12C": bool(s100_13 < s100 and s95_13 < s95),
             "velocity_sd_m_s": float(np.sqrt(var)),
-            "kinematics": "momentum addition" if f in ("component_momentum", "isotropic_speed") else "source equation 4",
+            "kinematics": "momentum addition"
+            if f in ("component_momentum", "isotropic_speed")
+            else "source equation 4",
             "variance_convention": {
                 "component_momentum": "per-component Debye variance",
                 "source": "half of the full Debye mean-square velocity (source equations 10 and 11)",
@@ -198,7 +233,9 @@ def compare_formulations(
     out["registered_formulation"] = REGISTERED_FORMULATION
     out["first_formulation"] = FIRST_FORMULATION
     out["adopted_formulation"] = ADOPTED_FORMULATION
-    out["formulations_reproducing_80keV_tail"] = [f for f, r in out["formulations"].items() if r["reproduces_80keV_tail"]]  # type: ignore[union-attr]
+    out["formulations_reproducing_80keV_tail"] = [
+        f for f, r in out["formulations"].items() if r["reproduces_80keV_tail"]
+    ]  # type: ignore[union-attr]
     return out
 
 

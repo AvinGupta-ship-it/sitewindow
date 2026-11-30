@@ -116,13 +116,18 @@ from sitewindow.atomistic.workflows.adsorption import (
     single_point,
 )
 from sitewindow.io import sha256_file, write_table
-from sitewindow.landscape.classes import Configuration, catalogue
+from sitewindow.landscape.classes import (
+    Configuration,
+    catalogue,
+    tube_saturation_configurations,
+)
 from sitewindow.schema import (
     Extraction,
     Provenance,
     ProvenanceKind,
     Quantity,
     ReferenceState,
+    SiteClassName,
     SiteDescriptors,
     SiteEnergyRecord,
     Tier,
@@ -236,6 +241,19 @@ class BarrierSpec:
     at this supercell for every tier, the pathway being a representative pair)."""
     order: tuple[str, ...] | None = None
     """Pathway names in the order they are to run (default: the catalogue order)."""
+    tube_saturation: tuple[tuple[str, float], ...] = ()
+    """Tubes, as (site class, diameter in nm), whose saturated-regime pathways are computed: the
+    chair-hydrogenated tube's same-side pair and the two cluster-edge pairs of an exterior
+    tetramer. When set, only these pathways run."""
+    tube_chair_lengths: tuple[tuple[str, int], ...] = (("cnt_armchair", 4), ("cnt_zigzag", 3))
+    """Unit cells of the chair-hydrogenated tube (9.8 and 12.8 A): the hydrogenated tube is an
+    insulator, so the axial length only has to separate the pair from its images."""
+    tube_cluster_lengths: tuple[tuple[str, int], ...] = (("cnt_armchair", 6), ("cnt_zigzag", 4))
+    """Unit cells of the clean tube that carries the tetramer (the landscape's tube lengths, whose
+    Gamma-only sampling is converged at Tier 2)."""
+    saturated_steps: int = 1000
+    """Relaxation steps of the chair-hydrogenated tube, whose start (a clean tube with hydrogens
+    added) has to expand radially and pucker."""
     stick_recipes: dict[str, dict[str, Any]] = field(default_factory=dict)
     stick_calculator_settings: dict[str, Any] = field(default_factory=dict)
     seed_profiles: Path | None = None
@@ -310,6 +328,8 @@ def _nearest(values: Sequence[float], target: float) -> float:
 
 def pathways(spec: BarrierSpec) -> list[Pathway]:
     """The designated pathways of the manual for ``spec.tier``, built from the catalogue."""
+    if spec.tube_saturation:
+        return _ordered(tube_saturation_pathways(spec), spec)
     cat = catalogue()
     out: list[Pathway] = []
 
@@ -338,8 +358,11 @@ def pathways(spec: BarrierSpec) -> list[Pathway]:
         ring = hexagon(cfg.substrate, int(cfg.placements[0][0]))
         origin = int(cfg.placements[which][0])
         add(
-            name, MIGRATION, cfg,
-            coordinate=(origin, len(cfg.substrate) + which), target=int(ring[ring_target]),
+            name,
+            MIGRATION,
+            cfg,
+            coordinate=(origin, len(cfg.substrate) + which),
+            target=int(ring[ring_target]),
         )
 
     add("monomer_stick", STICK, find("basal", "monomer", spec.stick_recipes.get("basal")))
@@ -356,9 +379,12 @@ def pathways(spec: BarrierSpec) -> list[Pathway]:
         order = {int(c): k for k, (c, _) in enumerate(graphane.placements)}
         pair_c = (int(ring[0]), int(ring[2]))
         add(
-            "graphane_pair_recomb", RECOMB, graphane,
+            "graphane_pair_recomb",
+            RECOMB,
+            graphane,
             coordinate=(pair_c[0], n_sub + order[pair_c[0]]),
-            pair=(n_sub + order[pair_c[0]], n_sub + order[pair_c[1]]), pair_carbons=pair_c,
+            pair=(n_sub + order[pair_c[0]], n_sub + order[pair_c[1]]),
+            pair_carbons=pair_c,
         )
     basal_cell = cat["basal"].recipe(spec.tier, spec.recipes.get("basal"))["supercell"]
     tetramer = find("basal", "tetramer", {"supercell": basal_cell}, tier="full")
@@ -368,12 +394,20 @@ def pathways(spec: BarrierSpec) -> list[Pathway]:
         n_sub = len(tetramer.substrate)
         hs = [int(c) for c, _ in tetramer.placements]
         add(
-            "cluster_para_recomb", RECOMB, tetramer,
-            coordinate=(hs[0], n_sub), pair=(n_sub, n_sub + 2), pair_carbons=(hs[0], hs[2]),
+            "cluster_para_recomb",
+            RECOMB,
+            tetramer,
+            coordinate=(hs[0], n_sub),
+            pair=(n_sub, n_sub + 2),
+            pair_carbons=(hs[0], hs[2]),
         )
         add(
-            "cluster_ortho_recomb", RECOMB, tetramer,
-            coordinate=(hs[0], n_sub), pair=(n_sub, n_sub + 1), pair_carbons=(hs[0], hs[1]),
+            "cluster_ortho_recomb",
+            RECOMB,
+            tetramer,
+            coordinate=(hs[0], n_sub),
+            pair=(n_sub, n_sub + 1),
+            pair_carbons=(hs[0], hs[1]),
         )
     add("dangling_pair_recomb", RECOMB, find("monovacancy", "seq2"))
     cnt_recipe = cat["cnt_armchair"].recipe(spec.tier, spec.recipes.get("cnt_armchair"))
@@ -384,6 +418,11 @@ def pathways(spec: BarrierSpec) -> list[Pathway]:
         ):
             if cfg.name == "ortho_exterior":
                 add("ortho_exterior_recomb", RECOMB, cfg)
+    return _ordered(out, spec)
+
+
+def _ordered(out: list[Pathway], spec: BarrierSpec) -> list[Pathway]:
+    """The requested pathways in the requested order."""
     if spec.pathways:
         wanted = set(spec.pathways)
         out = [p for p in out if p.key in wanted or p.name in wanted]
@@ -391,6 +430,70 @@ def pathways(spec: BarrierSpec) -> list[Pathway]:
         rank = {name: k for k, name in enumerate(spec.order)}
         out.sort(key=lambda p: rank.get(p.name, rank.get(p.key, len(rank))))
     return out
+
+
+SATURATION_PATHWAYS = ("graphane_pair_recomb", "cluster_para_recomb", "cluster_ortho_recomb")
+
+
+def tube_saturation_pathways(spec: BarrierSpec) -> list[Pathway]:
+    """The saturated-regime pathways of the tubes of ``spec.tube_saturation``, under the names of
+    the sheet pathways and the tube's own site class: the recombination of a same-side exterior
+    (meta-type) pair of the chair-hydrogenated tube, and of the para and the ortho pair at the
+    periphery of an exterior same-side tetramer."""
+    chair_len, cluster_len = dict(spec.tube_chair_lengths), dict(spec.tube_cluster_lengths)
+    out: list[Pathway] = []
+    for cls, diameter in spec.tube_saturation:
+        kind = SiteClassName(cls)
+        configs = tube_saturation_configurations(
+            kind, float(diameter), chair_len[cls], cluster_len[cls]
+        )
+        chair, ring = configs["graphane"]
+        n_sub = len(chair.substrate)
+        order = {int(c): k for k, (c, _) in enumerate(chair.placements)}
+        pair_c = (int(ring[0]), int(ring[2]))
+        out.append(
+            Pathway(
+                "graphane_pair_recomb",
+                RECOMB,
+                chair,
+                (pair_c[0], n_sub + order[pair_c[0]]),
+                chair.tiers,
+                pair=(n_sub + order[pair_c[0]], n_sub + order[pair_c[1]]),
+                pair_carbons=pair_c,
+            )
+        )
+        tet, _ = configs["tetramer"]
+        n_sub = len(tet.substrate)
+        hs = [int(c) for c, _ in tet.placements]
+        for name, k in (("cluster_para_recomb", 2), ("cluster_ortho_recomb", 1)):
+            out.append(
+                Pathway(
+                    name,
+                    RECOMB,
+                    tet,
+                    (hs[0], n_sub),
+                    tet.tiers,
+                    pair=(n_sub, n_sub + k),
+                    pair_carbons=(hs[0], hs[k]),
+                )
+            )
+    return out
+
+
+INTACT_CH_A = 1.35
+
+
+def detached_hydrogens(
+    atoms: Atoms, placements: Sequence[tuple[int, Any]], cutoff_A: float = INTACT_CH_A
+) -> list[int]:
+    """Placement indices whose hydrogen is no longer bound to its own carbon in a relaxed
+    hydrogenated structure (hydrogens follow the substrate atoms in placement order)."""
+    n_sub = len(atoms) - len(placements)
+    return [
+        k
+        for k, (c, _) in enumerate(placements)
+        if atoms.get_distance(int(c), n_sub + k, mic=True) > cutoff_A
+    ]
 
 
 # --------------------------------------------------------------------------- coordinates
@@ -1061,7 +1164,12 @@ def build_barriers(
                 continue
             start = add_hydrogens(sub, cfg.placements)
             n_unp = int(np.sum(start.numbers)) % 2
-            init, init_res = relax_free(start, c)
+            if cfg.name == "graphane_chair":
+                init, init_res = relax(
+                    start, c, cache_dir, fmax=spec.fmax, steps=spec.saturated_steps
+                )
+            else:
+                init, init_res = relax_free(start, c)
         except (CalculationFailed, RuntimeError) as exc:
             exclusions.append(
                 {"key": pw.key, "reason": f"calculation failed: {str(exc).splitlines()[0]}"}
@@ -1071,6 +1179,18 @@ def build_barriers(
         if not init_res.converged:
             exclusions.append({"key": pw.key, "reason": "initial state did not converge"})
             continue
+        if spec.tube_saturation:
+            lost = detached_hydrogens(init, cfg.placements)
+            if lost:
+                exclusions.append(
+                    {
+                        "key": pw.key,
+                        "reason": f"{len(lost)} of {len(cfg.placements)} hydrogens left their "
+                        "carbon in the relaxed initial state",
+                    }
+                )
+                log.warning("pathway %s excluded: initial state not intact", pw.key)
+                continue
         chash = _hash(structure_hash(start), settings_hash, str(n_unp))
         i, j = pw.coordinate
         hydrogens = list(pw.hydrogens)
@@ -1089,8 +1209,13 @@ def build_barriers(
             else float(init.get_distance(i, j, mic=True))
         )
         product_of = functools.partial(
-            product_distance, pw.kind, coordinate=(i, j), hydrogens=hydrogens,
-            far_distance_A=spec.far_distance_A, h2_bond_A=refs["H2_bond_A"], target=target,
+            product_distance,
+            pw.kind,
+            coordinate=(i, j),
+            hydrogens=hydrogens,
+            far_distance_A=spec.far_distance_A,
+            h2_bond_A=refs["H2_bond_A"],
+            target=target,
             ch_bond_A=float(init.get_distance(i, j, mic=True)),
         )
         profile: dict[str, Any] = {
@@ -1127,7 +1252,12 @@ def build_barriers(
             t0 = time.perf_counter()
             if is_hop:
                 evaluate = _hop_evaluator(
-                    init, i, int(target), j, normal, functools.partial(relax_with, c=c)  # type: ignore[arg-type]
+                    init,
+                    i,
+                    int(target),
+                    j,
+                    normal,
+                    functools.partial(relax_with, c=c),  # type: ignore[arg-type]
                 )
                 end = -d0
             else:

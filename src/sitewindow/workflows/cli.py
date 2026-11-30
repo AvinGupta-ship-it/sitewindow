@@ -17,10 +17,18 @@ landscape_app = typer.Typer(help="Site-energy landscape construction (C2).")
 tier1_app = typer.Typer(help="Tier-1 density-functional anchors and convergence (C2, B1).")
 tier2_app = typer.Typer(help="Tier-2 (GFN2-xTB) protocol studies (C2).")
 schema_app = typer.Typer(help="Canonical data schema.")
-corpus_app = typer.Typer(help="Experimental corpus inference: isosteric heats and AED inversion (C6).")
-kinetics_app = typer.Typer(help="Kinetics and forward desorption model (C4; benchmarks B5, B6, B12).")
-defects_app = typer.Typer(help="Defect populations under irradiation and Raman coordinates (C5; E7; B9).")
-evaluate_app = typer.Typer(help="Deliverable-capacity evaluation, sensitivity and hypothesis tests (C7).")
+corpus_app = typer.Typer(
+    help="Experimental corpus inference: isosteric heats and AED inversion (C6)."
+)
+kinetics_app = typer.Typer(
+    help="Kinetics and forward desorption model (C4; benchmarks B5, B6, B12)."
+)
+defects_app = typer.Typer(
+    help="Defect populations under irradiation and Raman coordinates (C5; E7; B9)."
+)
+evaluate_app = typer.Typer(
+    help="Deliverable-capacity evaluation, sensitivity and hypothesis tests (C7)."
+)
 app.add_typer(landscape_app, name="landscape")
 app.add_typer(tier1_app, name="tier1")
 app.add_typer(tier2_app, name="tier2")
@@ -32,9 +40,21 @@ app.add_typer(evaluate_app, name="evaluate")
 
 
 def _data_root() -> Path:
-    import os
+    from sitewindow import paths
 
-    return Path(os.environ.get("SITEWINDOW_DATA", "data"))
+    return paths.data_root()
+
+
+def _results() -> Path:
+    from sitewindow import paths
+
+    return paths.results()
+
+
+def _registry() -> Path:
+    from sitewindow import paths
+
+    return paths.registry()
 
 
 def _tier_config(tier: str, config: Path | None) -> dict:
@@ -113,6 +133,78 @@ def fetch_isodb(
     typer.echo(json.dumps({"commit": commit, "output": str(out), **res.notes}, indent=2))
 
 
+@app.command("reproduce")
+def reproduce_command(
+    tier: str = typer.Option("verify", help="Tier whose outputs are regenerated"),
+    root: Path = typer.Option(
+        None, help="Fresh data root of the regeneration (default: data/reproduction/<tier>)"
+    ),
+    config: Path = typer.Option(
+        None, help="Tier configuration (default: configs/tiers/<tier>.yaml)"
+    ),
+    isodb: Path = typer.Option(
+        Path("data/raw/isodb-library"), help="Existing ISODB clone to link (else it is cloned)"
+    ),
+    gpaw: str = typer.Option(
+        None,
+        envvar="SITEWINDOW_GPAW",
+        help="Command prefix running a module under GPAW (for example 'gpaw python --module'); "
+        "without it the Tier-1 stage is recorded as not regenerated",
+    ),
+    niceness: int = typer.Option(10, help="Niceness of every stage (0: none)"),
+    stages: str = typer.Option(None, help="Comma-separated stages to run (default: all)"),
+    resume: bool = typer.Option(False, "--resume", help="Continue an interrupted regeneration"),
+    check: Path = typer.Option(
+        None, help="Reference file of an earlier regeneration that this one must match"
+    ),
+    write_reference: Path = typer.Option(
+        None, help="Also store the reference file of this regeneration here"
+    ),
+    verbose: bool = typer.Option(True, "--verbose/--quiet"),
+) -> None:
+    """Regenerate every processed table, figure and macro of a tier from the raw sources into a
+    fresh data root, label every output with the tier and write the reproducibility manifest beside
+    every output set; with --check, compare the canonical hashes with an earlier regeneration and
+    exit 1 on any difference (manual Section 12, acceptance criterion H5)."""
+    from sitewindow.reproduce.manifest import compare
+    from sitewindow.reproduce.workflow import ReproduceSettings, reproduce
+
+    _configure_logging(verbose)
+    ref = reproduce(
+        ReproduceSettings(
+            tier=tier,
+            root=root or Path("data/reproduction") / tier,
+            config=config,
+            isodb=isodb,
+            gpaw=gpaw,
+            niceness=niceness,
+            stages=tuple(x.strip() for x in stages.split(",")) if stages else None,
+            resume=resume,
+        )
+    )
+    if write_reference is not None:
+        write_reference.parent.mkdir(parents=True, exist_ok=True)
+        write_reference.write_text(json.dumps(ref, indent=1, default=str) + "\n")
+    n = sum(len(v) for v in ref["sets"].values())
+    unlabelled = [
+        f"{k}/{f}" for k, v in ref["sets"].items() for f, r in v.items() if not r["labelled"]
+    ]
+    typer.echo(f"{n} files in {len(ref['sets'])} output sets, wall time {ref['wall_s']:.0f} s")
+    for name in unlabelled:
+        typer.echo(f"not labelled: {name}")
+    if check is not None:
+        differences = compare(json.loads(check.read_text()), ref)
+        for d in differences:
+            typer.echo(d)
+        typer.echo(
+            "matches the reference" if not differences else f"{len(differences)} differences"
+        )
+        if differences:
+            raise typer.Exit(code=1)
+    if unlabelled:
+        raise typer.Exit(code=1)
+
+
 @app.command("figures")
 def figures(
     manuscript: int = typer.Option(1, "--manuscript", help="1 (application) or 2 (theory)"),
@@ -124,28 +216,53 @@ def figures(
 
     _configure_logging(verbose)
     m = build(manuscript)
-    typer.echo(json.dumps({"figures": [f["stem"] for f in m["figures"]], "tables": [t["stem"] for t in m["tables"]], "macros": m["macros"]["n_macros"], "flagged_macros": m["macros"]["n_flagged"], "bibliography": len(m["bibliography"]["included"]), "excluded_references": m["bibliography"]["excluded"]}, indent=1))
+    typer.echo(
+        json.dumps(
+            {
+                "figures": [f["stem"] for f in m["figures"]],
+                "tables": [t["stem"] for t in m["tables"]],
+                "macros": m["macros"]["n_macros"],
+                "flagged_macros": m["macros"]["n_flagged"],
+                "bibliography": len(m["bibliography"]["included"]),
+                "excluded_references": m["bibliography"]["excluded"],
+            },
+            indent=1,
+        )
+    )
 
 
 @app.command("manuscript-check")
 def manuscript_check(
     manuscript: int = typer.Option(1, "--manuscript"),
-    strict: bool = typer.Option(False, "--strict", help="Exit with status 1 when any number is flagged preliminary (release gate)"),
+    strict: bool = typer.Option(
+        False,
+        "--strict",
+        help="Exit with status 1 when any number is flagged preliminary (release gate)",
+    ),
 ) -> None:
     """List every flagged (preliminary) number macro of a manuscript; with --strict, fail when any exists."""
-    from sitewindow.figures.manuscript import check
+    from sitewindow.figures.bib import unverified_citations
+    from sitewindow.figures.manuscript import check, unavailable
 
     flagged = check(manuscript)
     for line in flagged:
         typer.echo(line)
     typer.echo(f"{len(flagged)} flagged macro(s) in manuscript {manuscript}")
-    if strict and flagged:
+    missing = unavailable(manuscript)
+    for name in missing:
+        typer.echo(f"macro without a value used in the text: {name}")
+    unverified = unverified_citations(Path("manuscripts") / f"m{manuscript}")
+    for key, files in unverified.items():
+        typer.echo(f"citation of an unverified entry: {key} ({', '.join(sorted(set(files)))})")
+    if missing or unverified or (strict and flagged):
         raise typer.Exit(code=1)
 
 
 @app.command("theory-molecular-scale")
 def theory_molecular_scale(
-    out: Path = typer.Option(None, help="Output directory (default: $SITEWINDOW_DATA/processed/full)"),
+    out: Path = typer.Option(
+        None, help="Output directory (default: $SITEWINDOW_DATA/processed/full)"
+    ),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Per-area isotherms of the basal surface against the corpus materials with a BET area, and the
@@ -153,7 +270,7 @@ def theory_molecular_scale(
     from sitewindow.theory.molecular_scale import run_molecular_scale
 
     _configure_logging(verbose)
-    out = out or _data_root() / "processed" / "full"
+    out = out or _results()
     report = run_molecular_scale(out)
     typer.echo(json.dumps(report["selection"], indent=1, default=float))
 
@@ -428,7 +545,9 @@ def landscape_calibrate(
         None, help="Tier-2 numerical uncertainty (eV); default from the calibration module"
     ),
     seed: int = typer.Option(0),
-    cores: int = typer.Option(None, help="Cores for the meta-analysis sampler (default: one per chain)"),
+    cores: int = typer.Option(
+        None, help="Cores for the meta-analysis sampler (default: one per chain)"
+    ),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Assemble landscape_calibrated.parquet from the anchors that exist and report the
@@ -438,7 +557,7 @@ def landscape_calibrate(
     _configure_logging(verbose)
     processed = processed or _data_root() / "processed" / tier
     anchors = anchors or _data_root() / "processed" / "tier1" / "anchors_tier1.parquet"
-    registry = registry or _data_root() / "registry" / "published_values.yaml"
+    registry = registry or _registry() / "published_values.yaml"
     result = assemble_calibrated(
         processed,
         tier=tier,
@@ -472,9 +591,13 @@ def landscape_sensitivity(
     processed: Path = typer.Option(None, help="Directory of the landscape tables"),
     anchors: Path = typer.Option(None, help="Tier-1 anchor table"),
     registry: Path = typer.Option(None, help="Published-value registry"),
-    out: Path = typer.Option(None, help="Output JSON (default: <processed>/calibration_sensitivity.json)"),
+    out: Path = typer.Option(
+        None, help="Output JSON (default: <processed>/calibration_sensitivity.json)"
+    ),
     prior: bool = typer.Option(True, help="Prior-scale study of the meta-analysis (PyMC)"),
-    kernel: bool = typer.Option(True, help="Kernel study of the calibration (Matérn-3/2 against 5/2)"),
+    kernel: bool = typer.Option(
+        True, help="Kernel study of the calibration (Matérn-3/2 against 5/2)"
+    ),
     draws: int = typer.Option(1000),
     tune: int = typer.Option(1000),
     chains: int = typer.Option(4),
@@ -488,11 +611,21 @@ def landscape_sensitivity(
     _configure_logging(verbose)
     processed = processed or _data_root() / "processed" / tier
     anchors = anchors or _data_root() / "processed" / "tier1" / "anchors_tier1.parquet"
-    registry = registry or _data_root() / "registry" / "published_values.yaml"
+    registry = registry or _registry() / "published_values.yaml"
     out = out or processed / "calibration_sensitivity.json"
     rep = run_sensitivity(
-        processed, anchors, registry, out, tier=tier, prior=prior, kernel=kernel, draws=draws,
-        tune=tune, chains=chains, seed=seed, cores=cores,
+        processed,
+        anchors,
+        registry,
+        out,
+        tier=tier,
+        prior=prior,
+        kernel=kernel,
+        draws=draws,
+        tune=tune,
+        chains=chains,
+        seed=seed,
+        cores=cores,
     )
     if "kernel" in rep:
         for t, v in rep["kernel"].get("tiers", {}).items():
@@ -533,6 +666,11 @@ def landscape_barriers(
     ),
     seed_pathways: str = typer.Option(None, help="Comma-separated pathway names or keys to seed"),
     seed_label: str = typer.Option("seeded", help="Label of the seeded band trajectories"),
+    tube_saturation: str = typer.Option(
+        None,
+        help="Comma-separated <class>:<diameter in nm> tubes whose saturated-regime pathways are "
+        "computed (for example cnt_armchair:0.54); only these pathways run",
+    ),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Sticking and recombination barriers along the designated pathways (C2; benchmark B2)."""
@@ -578,8 +716,21 @@ def landscape_barriers(
             tuple(x.strip() for x in seed_pathways.split(",")) if seed_pathways else None
         ),
         seed_label=seed_label,
+        graphane_supercell=int((cfg.get("barriers") or {}).get("graphane_supercell", 6)),
+        tube_saturation=tuple(
+            (t.split(":")[0].strip(), float(t.split(":")[1]))
+            for t in (tube_saturation or "").split(",")
+            if t.strip()
+        ),
     )
-    barrier_cfg = {**cfg, **{k: v for k, v in (cfg.get("barriers") or {}).items() if k != "stick"}}
+    barrier_cfg = {
+        **cfg,
+        **{
+            k: v
+            for k, v in (cfg.get("barriers") or {}).items()
+            if k not in ("stick", "graphane_supercell")
+        },
+    }
     calc = make_calculator(calculator, **_calculator_settings(barrier_cfg, calculator))
     cache = cache or _data_root() / "raw" / f"cache_{tier}_{calculator}"
     out = out or _data_root() / "processed" / tier
@@ -700,7 +851,7 @@ def tier1_anchors(
 
     _configure_logging(verbose)
     settings = Tier1Settings(vacuum_A=vacuum, ecut_eV=ecut, fmax_eV_A=fmax, relax_steps=relax_steps)
-    registry = registry or _data_root() / "registry" / "tier1_anchors.yaml"
+    registry = registry or _registry() / "tier1_anchors.yaml"
     cache = cache or _data_root() / "raw" / "cache_tier1_gpaw"
     out = out or _data_root() / "processed" / "tier1"
     res = run_anchor_set(
@@ -766,7 +917,7 @@ def tier1_barriers(
     from sitewindow.atomistic.workflows.tier1 import Tier1Settings, _require_gpaw
 
     _configure_logging(verbose)
-    registry = registry or _data_root() / "registry" / "tier1_anchors.yaml"
+    registry = registry or _registry() / "tier1_anchors.yaml"
     reg = yaml.safe_load(Path(registry).read_text()) or {}
     section = reg.get("barrier_anchors") or {}
     names = (
@@ -811,7 +962,8 @@ def tier1_barriers(
 @tier1_app.command("zpe")
 def tier1_zpe(
     profiles: Path = typer.Option(
-        None, help="Barrier profile file of the Tier-1 scans (default: tier1/barrier_profiles_full.json)"
+        None,
+        help="Barrier profile file of the Tier-1 scans (default: tier1/barrier_profiles_full.json)",
     ),
     pathways: str = typer.Option(None, help="Comma-separated pathway names (default: all)"),
     vacuum: float = typer.Option(15.0),
@@ -836,7 +988,10 @@ def tier1_zpe(
     out = out or _data_root() / "processed" / "tier1" / "zpe_corrections.json"
     settings = Tier1Settings(vacuum_A=vacuum, ecut_eV=ecut)
     doc = barrier_zpe_corrections(
-        profiles, settings.lcao(), cache, out,
+        profiles,
+        settings.lcao(),
+        cache,
+        out,
         pathways=[p.strip() for p in pathways.split(",")] if pathways else None,
     )
     if not _is_master():
@@ -958,8 +1113,8 @@ def corpus_isosteric(
 
     _configure_logging(verbose)
     processed = processed or _data_root() / "processed"
-    metadata = metadata or _data_root() / "registry" / "material_metadata.yaml"
-    out = out or processed / "full"
+    metadata = metadata or _registry() / "material_metadata.yaml"
+    out = out or _results()
     out.mkdir(parents=True, exist_ok=True)
     sets, excluded, _ = _corpus_sets(processed, metadata)
     curves, summary, log = corpus_isosteric_heats(sets, n_grid=grid, n_boot=boot, seed=seed)
@@ -974,7 +1129,13 @@ def corpus_isosteric(
         f"{len(excluded)} isotherms excluded with reasons"
     )
     if len(summary):
-        cols = ["adsorbent_name", "material_class", "n_temperatures", "q_st_low_kJ_mol", "q_st_low_sd_kJ_mol"]
+        cols = [
+            "adsorbent_name",
+            "material_class",
+            "n_temperatures",
+            "q_st_low_kJ_mol",
+            "q_st_low_sd_kJ_mol",
+        ]
         typer.echo(summary[cols].to_string(index=False, float_format=lambda x: f"{x:.2f}"))
 
 
@@ -992,6 +1153,11 @@ def corpus_aed(
     lambda0: float = typer.Option(1.0, help="Scale of the smoothness hyperprior"),
     grid_step: float = typer.Option(0.5, help="Energy grid spacing (kJ/mol)"),
     material: list[str] = typer.Option(None, help="Restrict to these material ids"),
+    max_materials: int = typer.Option(
+        None,
+        help="Restrict to this many materials, those with the most temperatures first (the "
+        "reduced corpus of the verification tier)",
+    ),
     seed: int = typer.Option(0),
     parameterization: str = typer.Option(
         "log_capacity", help="Sampled coordinates: log_capacity (default) or softmax"
@@ -1013,24 +1179,59 @@ def corpus_aed(
 
     _configure_logging(verbose)
     processed = processed or _data_root() / "processed"
-    metadata = metadata or _data_root() / "registry" / "material_metadata.yaml"
-    out = out or processed / "full"
+    metadata = metadata or _registry() / "material_metadata.yaml"
+    out = out or _results()
     out.mkdir(parents=True, exist_ok=True)
     sets, excluded, meta = _corpus_sets(processed, metadata)
     excluded.to_csv(out / "corpus_excluded_isotherms.csv", index=False)
+    if max_materials is not None:
+        sets = sorted(sets, key=lambda x: (-x.n_temperatures, x.material_id))[:max_materials]
     report = run_corpus(
-        sets, out, pore_volumes=pore_volumes(meta), stage=stage, draws=draws, tune=tune, chains=chains,
-        cores=cores, stage1_draws=stage1_draws, lambda0=lambda0, grid_step=grid_step, seed=seed,
-        only=set(material) if material else None, parameterization=parameterization,
-        rhat_target=rhat_target, schedule=tuple(int(x) for x in schedule.split(",")),
-        stage2_dir=stage2_dir, target_accept=target_accept, lambda_min=lambda_min,
+        sets,
+        out,
+        pore_volumes=pore_volumes(meta),
+        stage=stage,
+        draws=draws,
+        tune=tune,
+        chains=chains,
+        cores=cores,
+        stage1_draws=stage1_draws,
+        lambda0=lambda0,
+        grid_step=grid_step,
+        seed=seed,
+        only=set(material) if material else None,
+        parameterization=parameterization,
+        rhat_target=rhat_target,
+        schedule=tuple(int(x) for x in schedule.split(",")),
+        stage2_dir=stage2_dir,
+        target_accept=target_accept,
+        lambda_min=lambda_min,
     )
-    typer.echo(json.dumps({k: report[k] for k in ("n_materials", "convergence", "pooled_error_scales", "ppc_p_in_[0.05,0.95]", "strong_sites", "strong_sites_converged") if k in report}, indent=2, default=float))
+    typer.echo(
+        json.dumps(
+            {
+                k: report[k]
+                for k in (
+                    "n_materials",
+                    "convergence",
+                    "pooled_error_scales",
+                    "ppc_p_in_[0.05,0.95]",
+                    "strong_sites",
+                    "strong_sites_converged",
+                )
+                if k in report
+            },
+            indent=2,
+            default=float,
+        )
+    )
 
 
 @corpus_app.command("aed-recovery")
 def corpus_aed_recovery(
-    out: Path = typer.Option(None, help="Output JSON (default: $SITEWINDOW_DATA/processed/full/aed_recovery.json)"),
+    out: Path = typer.Option(
+        None, help="Output JSON (default: $SITEWINDOW_DATA/processed/full/aed_recovery.json)"
+    ),
     replicates: int = typer.Option(5),
     draws: int = typer.Option(1000),
     tune: int = typer.Option(1000),
@@ -1046,6 +1247,7 @@ def corpus_aed_recovery(
         "identifiable span of benchmark B4c, before the designs",
     ),
     parameterization: str = typer.Option("log_capacity", help="log_capacity or softmax"),
+    designs: int = typer.Option(None, help="Run only the first designs of the list"),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Synthetic recovery tests of the AED inversion (planted single-site and bimodal
@@ -1059,28 +1261,47 @@ def corpus_aed_recovery(
 
     _configure_logging(verbose)
     name = "aed_recovery_sensitivity.json" if sensitivity else "aed_recovery.json"
-    out = out or _data_root() / "processed" / "full" / name
+    out = out or _results() / name
     out.parent.mkdir(parents=True, exist_ok=True)
     if sensitivity:
         configs = [
-            ("bimodal", (77.0, 298.0), None, 0.5, 0.5), ("bimodal", (77.0, 298.0), None, 2.0, 0.5),
-            ("single", (77.0, 298.0), None, 0.5, 0.5), ("single", (77.0, 298.0), None, 2.0, 0.5),
-            ("single", (77.0, 298.0), None, 1.0, 1.0), ("single", (77.0, 298.0), None, 1.0, 0.25),
-            ("bimodal", (77.0, 298.0), None, 1.0, 1.0), ("bimodal", (77.0, 298.0), None, 1.0, 0.25),
+            ("bimodal", (77.0, 298.0), None, 0.5, 0.5),
+            ("bimodal", (77.0, 298.0), None, 2.0, 0.5),
+            ("single", (77.0, 298.0), None, 0.5, 0.5),
+            ("single", (77.0, 298.0), None, 2.0, 0.5),
+            ("single", (77.0, 298.0), None, 1.0, 1.0),
+            ("single", (77.0, 298.0), None, 1.0, 0.25),
+            ("bimodal", (77.0, 298.0), None, 1.0, 1.0),
+            ("bimodal", (77.0, 298.0), None, 1.0, 0.25),
         ]
     else:
         configs = [
-            ("single", (77.0, 87.0), None, 1.0, 0.5), ("bimodal", (77.0, 87.0), None, 1.0, 0.5),
-            ("single", (77.0, 87.0), False, 1.0, 0.5), ("bimodal", (77.0, 87.0), False, 1.0, 0.5),
-            ("single", (77.0, 298.0), None, 1.0, 0.5), ("bimodal", (77.0, 298.0), None, 1.0, 0.5),
-            ("single", (77.0,), None, 1.0, 0.5), ("bimodal", (77.0,), None, 1.0, 0.5),
-            ("single", (298.0, 318.0), None, 1.0, 0.5), ("bimodal", (298.0, 318.0), None, 1.0, 0.5),
+            ("single", (77.0, 87.0), None, 1.0, 0.5),
+            ("bimodal", (77.0, 87.0), None, 1.0, 0.5),
+            ("single", (77.0, 87.0), False, 1.0, 0.5),
+            ("bimodal", (77.0, 87.0), False, 1.0, 0.5),
+            ("single", (77.0, 298.0), None, 1.0, 0.5),
+            ("bimodal", (77.0, 298.0), None, 1.0, 0.5),
+            ("single", (77.0,), None, 1.0, 0.5),
+            ("bimodal", (77.0,), None, 1.0, 0.5),
+            ("single", (298.0, 318.0), None, 1.0, 0.5),
+            ("bimodal", (298.0, 318.0), None, 1.0, 0.5),
         ]
         if spans:
-            configs = [("single", temps, None, 1.0, 0.5) for temps in RECOVERY_SPAN_DESIGNS] + configs
+            configs = [
+                ("single", temps, None, 1.0, 0.5) for temps in RECOVERY_SPAN_DESIGNS
+            ] + configs
+    if designs is not None:
+        configs = configs[:designs]
     results = json.loads(out.read_text()) if out.exists() else []
     done = {
-        (r["kind"], tuple(r["temperatures_K"]), r["entropy"], r.get("lambda0", 1.0), r.get("grid_step_kJ", 0.5))
+        (
+            r["kind"],
+            tuple(r["temperatures_K"]),
+            r["entropy"],
+            r.get("lambda0", 1.0),
+            r.get("grid_step_kJ", 0.5),
+        )
         for r in results
     }
     for kind, temps, ef, lam0, step in configs:
@@ -1088,8 +1309,17 @@ def corpus_aed_recovery(
         if (kind, temps, entropy, lam0, step) in done:
             continue
         r = recovery_test(
-            kind, replicates=replicates, draws=draws, tune=tune, chains=chains, cores=cores,
-            temperatures=temps, entropy_free=ef, seed=seed, lambda0=lam0, grid_step=step,
+            kind,
+            replicates=replicates,
+            draws=draws,
+            tune=tune,
+            chains=chains,
+            cores=cores,
+            temperatures=temps,
+            entropy_free=ef,
+            seed=seed,
+            lambda0=lam0,
+            grid_step=step,
             parameterization=parameterization,
         )
         results.append(r)
@@ -1100,9 +1330,12 @@ def corpus_aed_recovery(
         )
     typer.echo(f"written {out}")
 
+
 @kinetics_app.command("run")
 def kinetics_run(
-    out: Path = typer.Option(None, help="Output directory (default: $SITEWINDOW_DATA/processed/full)"),
+    out: Path = typer.Option(
+        None, help="Output directory (default: $SITEWINDOW_DATA/processed/full)"
+    ),
     samples: int = typer.Option(1000, help="Posterior samples of barriers and prefactors"),
     seed: int = typer.Option(0),
     beta: float = typer.Option(1.0, help="Ramp rate of the TPD spectra (K/s)"),
@@ -1119,9 +1352,14 @@ def kinetics_run(
     from sitewindow.kinetics.workflow import RunSettings, run_kinetics
 
     _configure_logging(verbose)
-    out = out or _data_root() / "processed" / "full"
+    out = out or _results()
     settings = RunSettings(
-        n_samples=samples, seed=seed, beta_K_s=beta, ortho_fraction=ortho_fraction, tau_r_s=tau_r, T_r_K=t_r
+        n_samples=samples,
+        seed=seed,
+        beta_K_s=beta,
+        ortho_fraction=ortho_fraction,
+        tau_r_s=tau_r,
+        T_r_K=t_r,
     )
     report = run_kinetics(out, settings)
     rows = []
@@ -1129,9 +1367,12 @@ def kinetics_run(
         for iso, e in (r.get("isotopes") or {}).items():
             rows.append(
                 {
-                    "network": name, "isotope": iso, "T90_K": round(e["T90_K"]["q50"], 1),
+                    "network": name,
+                    "isotope": iso,
+                    "T90_K": round(e["T90_K"]["q50"], 1),
                     "release_at_window": round(e["release_fraction_at_window"]["q50"], 3),
-                    "status": e["admissibility"], "peaks_K": [round(e["peak1_K"]["q50"], 1), round(e["peak2_K"]["q50"], 1)],
+                    "status": e["admissibility"],
+                    "peaks_K": [round(e["peak1_K"]["q50"], 1), round(e["peak2_K"]["q50"], 1)],
                     "pending_tier1": r["pending_tier1"],
                 }
             )
@@ -1139,15 +1380,28 @@ def kinetics_run(
 
     if rows:
         typer.echo(pd.DataFrame(rows).to_string(index=False))
-    typer.echo(json.dumps({"omitted_steps": report["omitted_steps"], "tier1": report["tier1"], "wall_s": round(report["wall_s"], 1)}, indent=2))
+    typer.echo(
+        json.dumps(
+            {
+                "omitted_steps": report["omitted_steps"],
+                "tier1": report["tier1"],
+                "wall_s": round(report["wall_s"], 1),
+            },
+            indent=2,
+        )
+    )
 
 
 @defects_app.command("populations")
 def defects_populations(
-    out: Path = typer.Option(None, help="Output directory (default: $SITEWINDOW_DATA/processed/full)"),
+    out: Path = typer.Option(
+        None, help="Output directory (default: $SITEWINDOW_DATA/processed/full)"
+    ),
     samples: int = typer.Option(300, help="Parameter samples from the registry intervals"),
     seed: int = typer.Option(0),
-    formulation: str = typer.Option(None, help="Smearing formulation (default: the registry's adopted one)"),
+    formulation: str = typer.Option(
+        None, help="Smearing formulation (default: the registry's adopted one)"
+    ),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Experiment E7: defect-class populations versus beam energy and fluence for graphene and
@@ -1157,36 +1411,47 @@ def defects_populations(
     from sitewindow.defects.populations import run_populations
 
     _configure_logging(verbose)
-    out = out or _data_root() / "processed" / "full"
+    out = out or _results()
     report = run_populations(out, n_samples=samples, seed=seed, formulation=formulation)
     for key, e in report["entries"].items():
         f1 = e["fluence_to_bound_e_nm2"]["L_D_min_1nm"]
-        typer.echo(f"{key:24s} sigma_V {e['sigma_V_barn']['q50']:.3e} barn; fluence to the 1 nm bound {f1['q50']:.2e} e/nm2 (reached in {f1['p_reached']:.0%}); shares V/DV/SW at the bound {e['composition_at_bound']['L_D_min_1nm']['share_V_q50']:.2f}/{e['composition_at_bound']['L_D_min_1nm']['share_DV_q50']:.2f}/{e['composition_at_bound']['L_D_min_1nm']['share_SW_q50']:.2f}; I_D/I_G {e['composition_at_bound']['L_D_min_1nm']['ID_IG_q50']:.2f}")
+        typer.echo(
+            f"{key:24s} sigma_V {e['sigma_V_barn']['q50']:.3e} barn; fluence to the 1 nm bound {f1['q50']:.2e} e/nm2 (reached in {f1['p_reached']:.0%}); shares V/DV/SW at the bound {e['composition_at_bound']['L_D_min_1nm']['share_V_q50']:.2f}/{e['composition_at_bound']['L_D_min_1nm']['share_DV_q50']:.2f}/{e['composition_at_bound']['L_D_min_1nm']['share_SW_q50']:.2f}; I_D/I_G {e['composition_at_bound']['L_D_min_1nm']['ID_IG_q50']:.2f}"
+        )
     typer.echo(json.dumps(report["knockon_formulations"], indent=2))
 
 
 @defects_app.command("knockon-compare")
 def defects_knockon_compare(
-    out: Path = typer.Option(None, help="Output JSON (default: $SITEWINDOW_DATA/processed/full/knockon_formulations.json)"),
+    out: Path = typer.Option(
+        None,
+        help="Output JSON (default: $SITEWINDOW_DATA/processed/full/knockon_formulations.json)",
+    ),
 ) -> None:
     """Compare the thermal-smearing formulations of the knock-on cross section against the
     published 80 and 100 keV values and the static onset (benchmark B9), without fitting."""
     from sitewindow.defects.thermal import compare_formulations
 
     cmp_ = compare_formulations()
-    out = out or _data_root() / "processed" / "full" / "knockon_formulations.json"
+    out = out or _results() / "knockon_formulations.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(cmp_, indent=1, default=float))
     typer.echo(f"static onset {cmp_['static_onset_keV']:.1f} keV")
     for f, r in cmp_["formulations"].items():
-        typer.echo(f"{f:40s} 80 keV {r['sigma_80keV_barn']:.2e}  100 keV {r['sigma_100keV_barn']:.3f} barn  tail {r['reproduces_80keV_tail']}  100 keV {r['reproduces_100keV']}  13C below 12C {r['13C_below_12C']}")
+        typer.echo(
+            f"{f:40s} 80 keV {r['sigma_80keV_barn']:.2e}  100 keV {r['sigma_100keV_barn']:.3f} barn  tail {r['reproduces_80keV_tail']}  100 keV {r['reproduces_100keV']}  13C below 12C {r['13C_below_12C']}"
+        )
     typer.echo(f"written {out}")
 
 
 @evaluate_app.command("run")
 def evaluate_run(
-    out: Path = typer.Option(None, help="Output directory (default: $SITEWINDOW_DATA/processed/full/evaluation)"),
-    samples: int = typer.Option(10000, help="Posterior samples per class and window (the manual's Monte Carlo size)"),
+    out: Path = typer.Option(
+        None, help="Output directory (default: $SITEWINDOW_DATA/processed/full/evaluation)"
+    ),
+    samples: int = typer.Option(
+        10000, help="Posterior samples per class and window (the manual's Monte Carlo size)"
+    ),
     seed: int = typer.Option(0),
     maps: int = typer.Option(60, help="Grid points per axis of the E3 window maps"),
     sobol_max_power: int = typer.Option(14, help="Largest Saltelli sample size as a power of two"),
@@ -1200,14 +1465,36 @@ def evaluate_run(
     from sitewindow.evaluate.workflow import run_evaluation
 
     _configure_logging(verbose)
-    out = out or _data_root() / "processed" / "full" / "evaluation"
+    out = out or _results() / "evaluation"
     powers = tuple(p for p in (10, 12, 14) if p <= sobol_max_power) or (10,)
-    report = run_evaluation(out, EvalSettings(n_samples=samples, seed=seed), maps_grid=(maps, maps), sobol_powers=powers, skip_sobol=skip_sobol)
+    report = run_evaluation(
+        out,
+        EvalSettings(n_samples=samples, seed=seed),
+        maps_grid=(maps, maps),
+        sobol_powers=powers,
+        skip_sobol=skip_sobol,
+    )
     for w, b in report["best_class_by_window"].items():
-        typer.echo(f"{w:8s} best {b['best_class']:22s} D {b['D_q50_wt']:.3f} wt% [{b['limiting_mechanism']}] pending Tier-1 {b['pending_tier1']}")
+        typer.echo(
+            f"{w:8s} best {b['best_class']:22s} D {b['D_q50_wt']:.3f} wt% [{b['limiting_mechanism']}] pending Tier-1 {b['pending_tier1']}"
+        )
     for h, v in report["hypotheses"].items():
         typer.echo(f"{h}: {v['status']}{' (preliminary)' if v['preliminary'] else ''}")
-    typer.echo(json.dumps({"negative_controls": {k: v for k, v in report["negative_controls"].items() if k.endswith(("near_zero", "recovers_bound"))}, "bound_never_violated": report["bound_never_violated_G3"], "sobol_G2": report["sobol_G2"], "wall_s": round(report["wall_s"])}, indent=2))
+    typer.echo(
+        json.dumps(
+            {
+                "negative_controls": {
+                    k: v
+                    for k, v in report["negative_controls"].items()
+                    if k.endswith(("near_zero", "recovers_bound"))
+                },
+                "bound_never_violated": report["bound_never_violated_G3"],
+                "sobol_G2": report["sobol_G2"],
+                "wall_s": round(report["wall_s"]),
+            },
+            indent=2,
+        )
+    )
 
 
 @schema_app.command("export")

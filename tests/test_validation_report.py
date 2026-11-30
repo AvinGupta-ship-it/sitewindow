@@ -221,21 +221,47 @@ def test_b4c_qualifies_by_span_anchor_and_ppc():
         {
             "material_id": ["a", "b", "c", "d", "e", "f"],
             "adsorbent_name": list("abcdef"),
-            "material_class": ["activated_carbon", "activated_carbon", "graphene", "activated_carbon", "MWCNT", "activated_carbon"],
+            "material_class": [
+                "activated_carbon",
+                "activated_carbon",
+                "graphene",
+                "activated_carbon",
+                "MWCNT",
+                "activated_carbon",
+            ],
             "graphitic": [False, False, True, False, True, False],
-            "temperatures_K": [[77.0, 298.0], [293.0, 333.0], [77.0, 87.0], [77.0, 298.0], [77.0, 195.0, 303.0], [298.0]],
+            "temperatures_K": [
+                [77.0, 298.0],
+                [293.0, 333.0],
+                [77.0, 87.0],
+                [77.0, 298.0],
+                [77.0, 195.0, 303.0],
+                [298.0],
+            ],
             "n_temperatures": [2, 2, 2, 2, 3, 1],
             "q_st_low_kJ_mol": [5.0, 12.0, 4.5, 6.5, 4.0, 9.0],
             "q_st_low_sd_kJ_mol": [0.3] * 6,
         }
     )
-    aed = pd.DataFrame({"material_id": list("abcdef"), "ppc_p_value": [0.5, 0.5, 0.5, 0.02, 0.6, 0.5], "converged": [True] * 6})
+    aed = pd.DataFrame(
+        {
+            "material_id": list("abcdef"),
+            "ppc_p_value": [0.5, 0.5, 0.5, 0.02, 0.6, 0.5],
+            "converged": [True] * 6,
+        }
+    )
     r = evaluate_B4c(summary, aed, reg)
     ids = {m["material_id"] for m in r["predicted"]["qualifying_materials"]}
-    assert ids == {"a", "e"}  # b: room-temperature anchor; c: 10 K span; d: PPC fail; f: one temperature
+    assert ids == {
+        "a",
+        "e",
+    }  # b: room-temperature anchor; c: 10 K span; d: PPC fail; f: one temperature
     assert r["passed"] is None and "three are needed" in r["summary"]
     assert r["predicted"]["excluded_by_reason"] == {
-        "single_temperature": 1, "no_temperature_at_or_below_anchor": 1, "span_below_minimum": 1, "ppc_fail_or_missing": 1,
+        "single_temperature": 1,
+        "no_temperature_at_or_below_anchor": 1,
+        "span_below_minimum": 1,
+        "ppc_fail_or_missing": 1,
     }
     aed2 = aed.assign(ppc_p_value=[0.5] * 6)
     r2 = evaluate_B4c(summary, aed2, reg)

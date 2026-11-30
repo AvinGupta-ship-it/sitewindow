@@ -15,7 +15,7 @@ from typing import Any
 
 import pandas as pd
 
-from sitewindow import __version__
+from sitewindow import __version__, paths
 from sitewindow.constants import GRAPHENE_SSA_M2_G, M_C_AMU, M_H_AMU
 from sitewindow.evaluate.capacity import (
     EvalSettings,
@@ -42,11 +42,11 @@ from sitewindow.theory.entropy import ConstantEntropy
 from sitewindow.theory.selection import load_selection, model_set_selected_first, selected_entropy
 
 log = logging.getLogger(__name__)
-POPULATIONS_DRAWS = Path("data/processed/full/populations_draws.parquet")
+POPULATIONS_DRAWS = paths.results() / "populations_draws.parquet"
 
 
 def run_evaluation(
-    out_dir: Path | str = Path("data/processed/full/evaluation"),
+    out_dir: Path | str = paths.results() / "evaluation",
     settings: EvalSettings | None = None,
     maps_grid: tuple[int, int] = (60, 60),
     sobol_powers: tuple[int, ...] = (10, 12, 14),
@@ -74,14 +74,28 @@ def run_evaluation(
     het["table"].to_parquet(out_dir / "heterogeneity.parquet", index=False)
     het["thresholds"].to_parquet(out_dir / "heterogeneity_thresholds.parquet", index=False)
     log.info("E7 populations and the mixture bound")
-    pops = pd.read_parquet(populations_draws) if Path(populations_draws).exists() else pd.DataFrame()
-    mix = mixture_capacity_draws(pops, at_bounds, landscapes, windows) if len(pops) else pd.DataFrame()
+    pops = (
+        pd.read_parquet(populations_draws) if Path(populations_draws).exists() else pd.DataFrame()
+    )
+    mix = (
+        mixture_capacity_draws(pops, at_bounds, landscapes, windows)
+        if len(pops)
+        else pd.DataFrame()
+    )
     if len(mix):
         mix.to_parquet(out_dir / "population_capacity.parquet", index=False)
     mixed_tests = mixed_class_test(at_bounds, landscapes, windows)
     log.info("E9 counterfactuals, controls and the regime diagram")
     w4 = next(w for w in windows if w.name == "W4_473")
-    cf_barriers = pd.DataFrame(barrier_counterfactual(landscapes, sampler, w4, {k: v.as_dict() for k, v in sampler.estimates.items()}, n=settings.n_samples))
+    cf_barriers = pd.DataFrame(
+        barrier_counterfactual(
+            landscapes,
+            sampler,
+            w4,
+            {k: v.as_dict() for k, v in sampler.estimates.items()},
+            n=settings.n_samples,
+        )
+    )
     cf_barriers.to_parquet(out_dir / "counterfactual_barriers.parquet", index=False)
     cf_mol = pd.DataFrame(molecular_counterfactuals())
     cf_mol.to_parquet(out_dir / "counterfactual_molecular.parquet", index=False)
@@ -92,11 +106,32 @@ def run_evaluation(
     if sob is not None:
         (out_dir / "sobol.json").write_text(json.dumps(sob, indent=1, default=float))
     log.info("hypotheses")
-    hyp = hypotheses(table, landscapes, het, mix, mixed_tests)
+    hyp = hypotheses(table, landscapes, het, mix, mixed_tests, sampler=sampler)
     (out_dir / "hypotheses.json").write_text(json.dumps(hyp, indent=1, default=float))
     # Bound check over every computed value (acceptance G3) and the best class per window.
     bound_atomic = 100.0 * M_H_AMU / (M_C_AMU + M_H_AMU)
-    bounds = {w.name: {"atomic_ceiling_wt": bound_atomic, "molecular_D_max_wt": bound_wt_percent(w, "molecular", selected_entropy())["D_max_wt_percent"] if w.charging_mode == "H2_gas" else None, "molecular_D_max_wt_constant_minus_8R": bound_wt_percent(w, "molecular", ConstantEntropy())["D_max_wt_percent"] if w.charging_mode == "H2_gas" else None, "molecular_D_max_wt_per_1000_m2_g": bound_wt_percent(w, "molecular", selected_entropy(), ssa_m2_g=1000.0)["D_max_wt_percent"] if w.charging_mode == "H2_gas" else None, "accessible_area_m2_g": GRAPHENE_SSA_M2_G} for w in windows}
+    bounds = {
+        w.name: {
+            "atomic_ceiling_wt": bound_atomic,
+            "molecular_D_max_wt": bound_wt_percent(w, "molecular", selected_entropy())[
+                "D_max_wt_percent"
+            ]
+            if w.charging_mode == "H2_gas"
+            else None,
+            "molecular_D_max_wt_constant_minus_8R": bound_wt_percent(
+                w, "molecular", ConstantEntropy()
+            )["D_max_wt_percent"]
+            if w.charging_mode == "H2_gas"
+            else None,
+            "molecular_D_max_wt_per_1000_m2_g": bound_wt_percent(
+                w, "molecular", selected_entropy(), ssa_m2_g=1000.0
+            )["D_max_wt_percent"]
+            if w.charging_mode == "H2_gas"
+            else None,
+            "accessible_area_m2_g": GRAPHENE_SSA_M2_G,
+        }
+        for w in windows
+    }
     best = {}
     for w in windows:
         rows = table[(table["window"] == w.name) & (table["x_label"].isin(["L_D_min_1nm", "x1"]))]
@@ -105,9 +140,26 @@ def run_evaluation(
             continue
         r = rows.sort_values(col, ascending=False).iloc[0]
         ru = rows.sort_values("D_upper_q50", ascending=False).iloc[0]
-        best[w.name] = {"best_class": r["class"], "D_q50_wt": float(r[col]), "D_q95_wt": float(r[col.replace("q50", "q95")]), "limiting_mechanism": r["limiting_mechanism"], "pending_tier1": bool(r["pending_tier1"]), "barrier_flags": r["barrier_flags"], "best_class_upper_bound": ru["class"], "D_upper_q50_wt": float(ru["D_upper_q50"])}
-    mix_ok = bool((mix["D_mixture_q95"].dropna() <= bound_atomic * (1 + 1e-9)).all()) if len(mix) else True
-    g3 = bool((table["D_q95"] <= bound_atomic * (1 + 1e-9)).all() and (table["D_upper_q95"] <= bound_atomic * (1 + 1e-9)).all() and mix_ok)
+        best[w.name] = {
+            "best_class": r["class"],
+            "D_q50_wt": float(r[col]),
+            "D_q95_wt": float(r[col.replace("q50", "q95")]),
+            "limiting_mechanism": r["limiting_mechanism"],
+            "pending_tier1": bool(r["pending_tier1"]),
+            "barrier_flags": r["barrier_flags"],
+            "best_class_upper_bound": ru["class"],
+            "D_upper_q50_wt": float(ru["D_upper_q50"]),
+        }
+    mix_ok = (
+        bool((mix["D_mixture_q95"].dropna() <= bound_atomic * (1 + 1e-9)).all())
+        if len(mix)
+        else True
+    )
+    g3 = bool(
+        (table["D_q95"] <= bound_atomic * (1 + 1e-9)).all()
+        and (table["D_upper_q95"] <= bound_atomic * (1 + 1e-9)).all()
+        and mix_ok
+    )
     report = {
         "package_version": __version__,
         "settings": asdict(settings),
@@ -115,21 +167,59 @@ def run_evaluation(
         "molecular_channel_selection": load_selection(),
         "n_classes": len(landscapes),
         "classes": {k: v.as_dict() for k, v in landscapes.items()},
+        "tube_saturation": {
+            k: v.saturation.as_dict() for k, v in landscapes.items() if v.saturation is not None
+        },
         "maps": maps,
         "bounds_by_window": bounds,
         "best_class_by_window": best,
-        "coverage_optimum": {c: {w: {k: v[k] for k in ("theta_optimum", "D_dischargeable_at_optimum", "theta_optimum_released", "D_released_at_optimum", "gain_over_saturation_q50")} for w, v in d.items()} for c, d in cov_opt.items() if c in ("basal", "cnt_armchair_d1.36", "cnt_zigzag_d0.78", "monovacancy", "stone_wales")},
-        "pareto_frontier_points": {k: int(v) for k, v in pareto[pareto["frontier"]].groupby("kind").size().items()} if len(pareto) else {},
-        "heterogeneity": {"H3": het["H3"], "x_amorph": het["x_amorph"], "basal_sites_per_C": het["basal_sites_per_C"]},
-        "mixture_bound": {"n_conditions": int(len(mix)), "min_p_holds": float(mix["p_mixture_bound_holds"].min()) if len(mix) else None, "mixed_class_tests": mixed_tests},
+        "coverage_optimum": {
+            c: {
+                w: {
+                    k: v[k]
+                    for k in (
+                        "theta_optimum",
+                        "D_dischargeable_at_optimum",
+                        "theta_optimum_released",
+                        "D_released_at_optimum",
+                        "gain_over_saturation_q50",
+                    )
+                }
+                for w, v in d.items()
+            }
+            for c, d in cov_opt.items()
+            if c
+            in ("basal", "cnt_armchair_d1.36", "cnt_zigzag_d0.78", "monovacancy", "stone_wales")
+        },
+        "pareto_frontier_points": {
+            k: int(v) for k, v in pareto[pareto["frontier"]].groupby("kind").size().items()
+        }
+        if len(pareto)
+        else {},
+        "heterogeneity": {
+            "H3": het["H3"],
+            "x_amorph": het["x_amorph"],
+            "basal_sites_per_C": het["basal_sites_per_C"],
+        },
+        "mixture_bound": {
+            "n_conditions": int(len(mix)),
+            "min_p_holds": float(mix["p_mixture_bound_holds"].min()) if len(mix) else None,
+            "mixed_class_tests": mixed_tests,
+        },
         "negative_controls": controls,
-        "sobol_G2": None if sob is None else {k: v["G2_top_three_ci_width_below_0.1"] for k, v in sob.items()},
+        "sobol_G2": None
+        if sob is None
+        else {k: v["G2_top_three_ci_width_below_0.1"] for k, v in sob.items()},
         "bound_never_violated_G3": g3,
         "hypotheses": hyp["summary"],
         "pending_inputs": {
-            "anchors": sorted({k for k, v in landscapes.items() if v.anchor_status == "awaiting_anchors"}),
+            "anchors": sorted(
+                {k for k, v in landscapes.items() if v.anchor_status == "awaiting_anchors"}
+            ),
             "tier1_barrier_scans": sorted({k for k, v in landscapes.items() if v.pending_tier1}),
-            "classes_without_computed_release_pathway": sorted({k for k, v in landscapes.items() if "barrier_prior_no_pathway" in v.barrier_flags}),
+            "classes_without_computed_release_pathway": sorted(
+                {k for k, v in landscapes.items() if "barrier_prior_no_pathway" in v.barrier_flags}
+            ),
         },
         "wall_s": time.perf_counter() - t0,
     }

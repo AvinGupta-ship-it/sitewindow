@@ -46,4 +46,11 @@ def model_set_selected_first(path: Path | str = SELECTION_PATH) -> tuple[Entropy
     return (sel, *[m for m in DEFAULT_MODEL_SET if m.name != sel.name])
 
 
-__all__ = ["BASELINE_AREAL_DENSITY_NM2", "SELECTION_PATH", "load_selection", "model_set_selected_first", "selected_areal_density", "selected_entropy"]
+__all__ = [
+    "BASELINE_AREAL_DENSITY_NM2",
+    "SELECTION_PATH",
+    "load_selection",
+    "model_set_selected_first",
+    "selected_areal_density",
+    "selected_entropy",
+]

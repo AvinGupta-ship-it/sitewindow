@@ -28,3 +28,32 @@ theory:
 corpus:
   max_materials: 20
 posterior_samples: 500
+# Reduced settings of `sitewindow reproduce --tier verify` (manual Section 12): sample sizes and
+# cells that let a 2-core machine regenerate every output from the raw sources. The barrier scans
+# use constrained scans only, in the smallest sheet cells that keep the pair apart from its images
+# and do not fold the Dirac point onto Gamma; their values are verification-tier numbers and never
+# enter a full-tier result.
+reproduce:
+  seed: 0
+  tier1_anchor:
+    engine: gpaw
+    site_class: basal
+    configuration: monomer
+    supercell: 4
+    ecut_eV: 400
+    vacuum_A: 12
+    fmax_eV_A: 0.05
+  barriers:
+    pathways: [monomer_stick, ortho_recomb, para_recomb, meta_recomb, monomer_hop, para_to_meta_hop, meta_to_ortho_hop, graphane_pair_recomb, cluster_para_recomb, cluster_ortho_recomb, dangling_pair_recomb, ortho_exterior_recomb]
+    atomistic:
+      supercell: 5
+      cnt: { diameters_nm: [0.68], length_armchair: 3, length_zigzag: 2 }
+      barriers:
+        calculator_settings_tblite: { electronic_temperature: 3000.0 }
+        stick: { supercell: 5, calculator_settings_tblite: { electronic_temperature: 300.0 } }
+        graphane_supercell: 4
+  corpus: { draws: 250, tune: 250, stage1_draws: 150, chains: 2, recovery_replicates: 1, recovery_designs: 4 }
+  calibrate: { draws: 250, chains: 2, recovery: 10 }
+  kinetics: { samples: 60 }
+  populations: { samples: 40 }
+  evaluate: { samples: 500, maps: 24, sobol_max_power: 10 }

@@ -77,7 +77,9 @@ def _forces_on(
     key = None
     if cache_dir is not None:
         settings = json.dumps(calc.settings(), sort_keys=True, default=str)
-        key = hashlib.sha256(f"{structure_hash(a)}:{calc.name}:{settings}".encode()).hexdigest()[:20]
+        key = hashlib.sha256(f"{structure_hash(a)}:{calc.name}:{settings}".encode()).hexdigest()[
+            :20
+        ]
         p = Path(cache_dir) / "zpe" / f"{key}.json"
         if p.exists():
             return np.asarray(json.loads(p.read_text())["forces_eV_A"], dtype=float)
@@ -143,7 +145,9 @@ def pathway_zpe(
     out["delta_barrier_D_minus_H_eV"] = (
         out["D"]["zpe_barrier_correction_eV"] - out["H"]["zpe_barrier_correction_eV"]
     )
-    out["imaginary_modes_transition"] = int(np.sum(np.asarray(out["H"]["frequencies_transition_cm1"]) < 0))
+    out["imaginary_modes_transition"] = int(
+        np.sum(np.asarray(out["H"]["frequencies_transition_cm1"]) < 0)
+    )
     return out
 
 
@@ -193,8 +197,11 @@ def barrier_zpe_corrections(
         results[key] = r
         log.info(
             "%s: C-H stretch %.0f cm^-1, ZPE correction H %+.3f eV, D %+.3f eV, shift D-H %+.3f eV",
-            key, r["H"]["stretch_initial_cm1"] or 0.0, r["H"]["zpe_barrier_correction_eV"],
-            r["D"]["zpe_barrier_correction_eV"], r["delta_barrier_D_minus_H_eV"],
+            key,
+            r["H"]["stretch_initial_cm1"] or 0.0,
+            r["H"]["zpe_barrier_correction_eV"],
+            r["D"]["zpe_barrier_correction_eV"],
+            r["delta_barrier_D_minus_H_eV"],
         )
         _write(out_path, results, t_start)
     return _write(out_path, results, t_start)

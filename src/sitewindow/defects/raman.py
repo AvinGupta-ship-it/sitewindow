@@ -111,11 +111,18 @@ def population_raman(
     n_def = xv + xdv + xsw + th
     with np.errstate(divide="ignore", invalid="ignore"):
         L_D = np.where(n_def > 0, LD_from_defects_per_carbon(np.maximum(n_def, 1e-300)), np.inf)
-        ratio = np.where(np.isfinite(L_D), id_ig_ratio(np.where(np.isfinite(L_D), L_D, 1.0), E_L_eV, params), 0.0)
+        ratio = np.where(
+            np.isfinite(L_D), id_ig_ratio(np.where(np.isfinite(L_D), L_D, 1.0), E_L_eV, params), 0.0
+        )
         vac = xv + xdv + (xsw if stone_wales_class == "vacancy" else 0.0)
         sp3 = th + (xsw if stone_wales_class == "sp3" else 0.0)
         tot = vac + sp3
-        idp = np.where(tot > 0, (_ID_IDP_BY_TYPE["vacancy"] * vac + _ID_IDP_BY_TYPE["sp3"] * sp3) / np.where(tot > 0, tot, 1.0), np.nan)
+        idp = np.where(
+            tot > 0,
+            (_ID_IDP_BY_TYPE["vacancy"] * vac + _ID_IDP_BY_TYPE["sp3"] * sp3)
+            / np.where(tot > 0, tot, 1.0),
+            np.nan,
+        )
     return {"n_defects_per_C": n_def, "L_D_nm": L_D, "ID_IG": ratio, "ID_IDprime": idp}
 
 

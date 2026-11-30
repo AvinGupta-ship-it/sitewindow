@@ -131,7 +131,7 @@ def build_model(frame: pd.DataFrame, prior_scale: float = 1.0) -> tuple[Any, dic
 
 
 def _stack(post: Any, name: str) -> np.ndarray:
-    return post[name].stack(sample=("chain", "draw")).to_numpy()
+    return np.asarray(post[name].stack(sample=("chain", "draw")).to_numpy())
 
 
 def _interval_rows(
@@ -272,7 +272,7 @@ def fit_meta_analysis(
         "coverage_90": float(np.mean((y >= lo) & (y <= hi))),
         "mean_abs_residual_eV": float(np.mean(np.abs(y - yrep.mean(axis=1)))),
     }
-    diagnostics = {
+    diagnostics: dict[str, Any] = {
         "rhat_max": rhat_max,
         "ess_bulk_min": ess_min,
         "divergences": n_div,

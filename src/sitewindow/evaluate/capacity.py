@@ -20,6 +20,7 @@ the bound of DERIVATIONS 5.4 is checked against every computed value.
 from __future__ import annotations
 
 import math
+import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -31,6 +32,7 @@ from sitewindow.constants import K_B_EV, M_C_AMU, M_H_AMU, N_A
 from sitewindow.defects.rates import amorphization_x_max
 from sitewindow.evaluate.sites import ClassLandscape
 from sitewindow.kinetics import coverage as cov
+from sitewindow.kinetics import saturation as sat
 from sitewindow.kinetics.pathways import cluster_edge_network, graphane_network
 from sitewindow.kinetics.workflow import (
     PriorSettings,
@@ -52,9 +54,16 @@ def load_windows(path: Path | str = WINDOWS_FILE) -> list[OperatingWindow]:
     for w in doc["windows"]:
         out.append(
             OperatingWindow(
-                str(w["name"]), T_c=float(w["T_c"]), P_c=float(w["P_c"]), T_r=float(w["T_r"]), P_r=float(w["P_r"]),
-                tau_c=float(w.get("tau_c", 300.0)), tau_r=float(w.get("tau_r", 1.0e3)), eta_c=float(w.get("eta_c", 0.9)),
-                eta_r=float(w.get("eta_r", 0.9)), charging_mode=str(w.get("charging_mode", "H2_gas")),  # type: ignore[arg-type]
+                str(w["name"]),
+                T_c=float(w["T_c"]),
+                P_c=float(w["P_c"]),
+                T_r=float(w["T_r"]),
+                P_r=float(w["P_r"]),
+                tau_c=float(w.get("tau_c", 300.0)),
+                tau_r=float(w.get("tau_r", 1.0e3)),
+                eta_c=float(w.get("eta_c", 0.9)),
+                eta_r=float(w.get("eta_r", 0.9)),
+                charging_mode=str(w.get("charging_mode", "H2_gas")),  # type: ignore[arg-type]
             )
         )
     return out
@@ -67,7 +76,9 @@ def atomic_entropy_eV_K(T: float, P_bar: float) -> float:
     return float(-0.5 * s_gas / N_A / EV_J)
 
 
-def dissociative_occupancy(eps_eV: np.ndarray, T: float, P_bar: float, delta_s_eV_K: float) -> np.ndarray:
+def dissociative_occupancy(
+    eps_eV: np.ndarray, T: float, P_bar: float, delta_s_eV_K: float
+) -> np.ndarray:
     """theta = sqrt(KP)/(1 + sqrt(KP)) with K from the per-H free energy (DERIVATIONS 3.1), vectorized."""
     f = effective_pressure(T, P_bar, True)
     dg = eps_eV - T * delta_s_eV_K
@@ -82,7 +93,9 @@ class EvalSettings:
     x_grid_points: int = 9
     L_D_min_nm: tuple[float, float] = (1.0, 2.0)
     threshold_wt_percent: float = 1.0
-    tier_systematic_eV: dict[str, float] = field(default_factory=lambda: {"T1": 0.10, "T2": 0.20, "T3": 0.20})
+    tier_systematic_eV: dict[str, float] = field(
+        default_factory=lambda: {"T1": 0.10, "T2": 0.20, "T3": 0.20}
+    )
 
     @property
     def x_amorph(self) -> dict[str, float]:
@@ -93,12 +106,19 @@ class ReleaseSampler:
     """Posterior draws of the released fraction of a class within the window time at T_r,
     from the C4 networks (shared tier offsets across classes) or from the barrier prior."""
 
-    def __init__(self, landscapes: dict[str, ClassLandscape], settings: EvalSettings, prior: PriorSettings | None = None):
+    def __init__(
+        self,
+        landscapes: dict[str, ClassLandscape],
+        settings: EvalSettings,
+        prior: PriorSettings | None = None,
+    ):
         self.settings = settings
         self.prior = prior or PriorSettings()
         self.rng = np.random.default_rng(settings.seed + 7)
         n = settings.n_samples
-        self.tier_offsets = {t: self.rng.normal(0.0, sd, n) for t, sd in self.prior.tier_systematics.items()}
+        self.tier_offsets = {
+            t: self.rng.normal(0.0, sd, n) for t, sd in self.prior.tier_systematics.items()
+        }
         nets = [cl.network for cl in landscapes.values() if cl.network is not None]
         self._graphane = graphane_network()
         self._cluster_edge = cluster_edge_network()
@@ -111,12 +131,30 @@ class ReleaseSampler:
         self._bracket_u = self.rng.uniform(0.0, 1.0, n)
         self.coverage_regime_classes = ("basal", "cnt_armchair", "cnt_zigzag")
 
+    def _generator(self, *parts: object) -> np.random.Generator:
+        """A generator whose stream depends on the seed and the named quantity only, so that a
+        class keeps its barrier draws at every temperature and a rerun reproduces them."""
+        return np.random.default_rng(
+            [self.settings.seed, zlib.crc32("|".join(map(str, parts)).encode())]
+        )
+
     def _network_release(self, net, T_r: float, tau: float, seed_key: str) -> np.ndarray | None:
         usable, _ = usable_network(net, self.estimates)
         if not usable.steps:
             return None
-        run = RunSettings(n_samples=self.settings.n_samples, seed=self.settings.seed, tau_r_s=tau, T_r_K=T_r)
-        d = propagate_network(usable, self.estimates, self.tier_offsets, np.random.default_rng(self.settings.seed + hash(seed_key) % 10000), self.prior, run, want_ramp=False, want_t90=False)
+        run = RunSettings(
+            n_samples=self.settings.n_samples, seed=self.settings.seed, tau_r_s=tau, T_r_K=T_r
+        )
+        d = propagate_network(
+            usable,
+            self.estimates,
+            self.tier_offsets,
+            self._generator("network", seed_key),
+            self.prior,
+            run,
+            want_ramp=False,
+            want_t90=False,
+        )
         return np.clip(d.release_fraction, 0.0, 1.0)
 
     def saturation_release(self, T_r: float, tau: float) -> tuple[np.ndarray, np.ndarray, str]:
@@ -127,24 +165,63 @@ class ReleaseSampler:
         if key in self._cache:
             return self._cache[key]  # type: ignore[return-value]
         n = self.settings.n_samples
-        f_g = self._network_release(self._graphane, T_r, tau, f"graphane{T_r}{tau}")
+        f_g = self._network_release(self._graphane, T_r, tau, "graphane")
         if f_g is None:
             f_g = np.zeros(n)
-        f_e = self._network_release(self._cluster_edge, T_r, tau, f"edge{T_r}{tau}")
+        f_e = self._network_release(self._cluster_edge, T_r, tau, "cluster_edge")
         source = "computed"
         if f_e is None:
             source = "bracket"
-            dimers = [k for k in ("basal/para_recomb", "basal/ortho_recomb", "basal/meta_recomb") if k in self.estimates]
+            dimers = [
+                k
+                for k in ("basal/para_recomb", "basal/ortho_recomb", "basal/meta_recomb")
+                if k in self.estimates
+            ]
             e_g = self.estimates.get("basal/graphane_pair_recomb")
             lo = min(self.estimates[k].value_eV for k in dimers) if dimers else 1.3
             hi = e_g.value_eV if e_g is not None else 2.6
-            E = min(lo, hi) + abs(hi - lo) * self._bracket_u + (self.tier_offsets.get(e_g.tier, np.zeros(n)) if e_g is not None else 0.0)
-            f_e = cov.first_order_release(E, 13.0 + self.prior.nu_log10_sd * self._prior_lognu, T_r, tau)
+            E = (
+                min(lo, hi)
+                + abs(hi - lo) * self._bracket_u
+                + (self.tier_offsets.get(e_g.tier, np.zeros(n)) if e_g is not None else 0.0)
+            )
+            f_e = cov.first_order_release(
+                E, 13.0 + self.prior.nu_log10_sd * self._prior_lognu, T_r, tau
+            )
         out = (np.asarray(f_g), np.asarray(f_e), source)
         self._cache[key] = out  # type: ignore[assignment]
         return out
 
-    def release_fraction(self, cl: ClassLandscape, T_r: float, tau: float, theta: float = 0.0) -> np.ndarray:
+    def tube_saturation_release(
+        self, ts: sat.TubeSaturation, T_r: float, tau: float, extra_sd_eV: float = 0.0
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Release of the interior and of the edges of hydrogenated domains on a tube through the
+        tube's own pathways (the chair pair; the cluster-edge pairs in parallel), with the tier
+        offset shared with every other barrier of that tier. ``extra_sd_eV`` adds a further offset
+        shared by the tube's pathways (the sensitivity to the size of the tier systematic)."""
+        n = self.settings.n_samples
+        rng = self._generator("tube_saturation", ts.name)
+        offset = self.tier_offsets.get(ts.tier or "", np.zeros(n))
+        shared = rng.normal(0.0, 1.0, n) * extra_sd_eV
+        released: dict[str, np.ndarray] = {}
+        for key, e in sorted(ts.estimates.items()):
+            E = e.value_eV + offset + shared + rng.normal(0.0, e.sigma_independent_eV, n)
+            lognu = 13.0 + self.prior.nu_log10_sd * rng.normal(0.0, 1.0, n)
+            released[key] = cov.first_order_release(E, lognu, T_r, tau)
+        kept = np.ones(n)
+        for key in sat.CLUSTER:
+            if key in released:
+                kept *= 1.0 - released[key]
+        return released[sat.PAIR], 1.0 - kept
+
+    def combine_saturated(self, f_g: np.ndarray, f_e: np.ndarray) -> np.ndarray:
+        """Release at full coverage from the interior and edge channels of the domains."""
+        f = cov.combine_release(1.0, np.zeros_like(f_g), f_e, f_g, self._x_nuc)
+        return np.clip(f, 0.0, 1.0)
+
+    def release_fraction(
+        self, cl: ClassLandscape, T_r: float, tau: float, theta: float = 0.0
+    ) -> np.ndarray:
         """Release fraction of the class at coverage ``theta`` (hydrogen per carbon): the class's
         own network for the dilute regime and, for the sheet and the tubes, the saturation
         pathways (graphane pair and cluster edge) weighted by the coverage model."""
@@ -154,7 +231,10 @@ class ReleaseSampler:
         base = cl.name.split("_d")[0] if cl.name.startswith("cnt_") else cl.name
         if theta > 0.0 and base in self.coverage_regime_classes and cl.network is not None:
             f_dil = self.release_fraction(cl, T_r, tau, 0.0)
-            f_g, f_e, _ = self.saturation_release(T_r, tau)
+            if cl.saturation is not None and cl.saturation.is_own:
+                f_g, f_e = self.tube_saturation_release(cl.saturation, T_r, tau)
+            else:
+                f_g, f_e, _ = self.saturation_release(T_r, tau)
             f = np.clip(cov.combine_release(theta, f_dil, f_e, f_g, self._x_nuc), 0.0, 1.0)
             self._cache[key] = f
             return f
@@ -163,7 +243,16 @@ class ReleaseSampler:
             usable, _ = usable_network(cl.network, self.estimates)
             if usable.steps:
                 run = RunSettings(n_samples=n, seed=self.settings.seed, tau_r_s=tau, T_r_K=T_r)
-                d = propagate_network(usable, self.estimates, self.tier_offsets, np.random.default_rng(self.settings.seed + hash(key) % 10000), self.prior, run, want_ramp=False, want_t90=False)
+                d = propagate_network(
+                    usable,
+                    self.estimates,
+                    self.tier_offsets,
+                    self._generator("class", cl.name),
+                    self.prior,
+                    run,
+                    want_ramp=False,
+                    want_t90=False,
+                )
                 f = np.clip(d.release_fraction, 0.0, 1.0)
                 self._cache[key] = f
                 return f
@@ -222,7 +311,9 @@ def class_capacity(
         swing_sites = th_c - th_r
         delivered = np.where(adm_r[:, None], swing_sites, 0.0)
         delivered_upper = swing_sites
-        swing = (swing_sites * sites_per_C[None, :]).sum(axis=1) / max(float(sites_per_C.sum()), 1e-300)
+        swing = (swing_sites * sites_per_C[None, :]).sum(axis=1) / max(
+            float(sites_per_C.sum()), 1e-300
+        )
     h_charged = (sites_per_C[None, :] * th_c).sum(axis=1)
     m_charged = h_charged * M_H_AMU
     denom = M_C_AMU + dmass + m_charged
@@ -234,7 +325,12 @@ def class_capacity(
         D_dis = D
     else:
         # Dischargeable capacity of the same class under the atomic source at this T_r.
-        D_dis = 100.0 * (sites_per_C.sum() * release * (release >= window.eta_r)) * M_H_AMU / (M_C_AMU + dmass + sites_per_C.sum() * M_H_AMU)
+        D_dis = (
+            100.0
+            * (sites_per_C.sum() * release * (release >= window.eta_r))
+            * M_H_AMU
+            / (M_C_AMU + dmass + sites_per_C.sum() * M_H_AMU)
+        )
     charged_wt = 100.0 * m_charged / denom
     # Deficits (central values): the ideal takes every site at full swing and admissible.
     cap = float(sites_per_C.sum() * M_H_AMU)
@@ -244,7 +340,11 @@ def class_capacity(
     occ_def = max(ideal - thermo, 0.0)
     adm_def = max(thermo - kinetic, 0.0)
     mass_def = max(kinetic * (dmass / (M_C_AMU + dmass)) if dmass > 0 else 0.0, 0.0)
-    if window.charging_mode != "atomic_H_source" and cl.name.startswith(("basal", "cnt_")) and occ_def >= max(adm_def, mass_def):
+    if (
+        window.charging_mode != "atomic_H_source"
+        and cl.name.startswith(("basal", "cnt_"))
+        and occ_def >= max(adm_def, mass_def)
+    ):
         mech = "kinetic_charge" if thermo > 0.1 else "thermodynamic"
     elif adm_def >= max(occ_def, mass_def):
         mech = "kinetic_release"
@@ -253,12 +353,33 @@ def class_capacity(
     else:
         mech = "thermodynamic"
     if np.any(D > bound_atomic_wt * (1 + 1e-9) + 1e-9):
-        raise AssertionError(f"bound violated for {cl.name} at {window.name}: {D.max():.3f} > {bound_atomic_wt:.3f} wt%")
-    return ClassDraws(D, D_up, D_dis, release, swing, charged_wt, {"occupancy": occ_def, "admissibility": adm_def, "mass": mass_def, "ideal_wt_percent": ideal}, mech)
+        raise AssertionError(
+            f"bound violated for {cl.name} at {window.name}: {D.max():.3f} > {bound_atomic_wt:.3f} wt%"
+        )
+    return ClassDraws(
+        D,
+        D_up,
+        D_dis,
+        release,
+        swing,
+        charged_wt,
+        {
+            "occupancy": occ_def,
+            "admissibility": adm_def,
+            "mass": mass_def,
+            "ideal_wt_percent": ideal,
+        },
+        mech,
+    )
 
 
 def _q(x: np.ndarray) -> dict[str, float]:
-    return {"q05": float(np.quantile(x, 0.05)), "q50": float(np.quantile(x, 0.5)), "q95": float(np.quantile(x, 0.95)), "mean": float(np.mean(x))}
+    return {
+        "q05": float(np.quantile(x, 0.05)),
+        "q50": float(np.quantile(x, 0.5)),
+        "q95": float(np.quantile(x, 0.95)),
+        "mean": float(np.mean(x)),
+    }
 
 
 def evaluate_classes(
@@ -277,31 +398,64 @@ def evaluate_classes(
     x_am = settings.x_amorph
     for name, cl in landscapes.items():
         eps = np.column_stack([rng.normal(s.eps_mean_eV, s.eps_sd_eV, n) for s in cl.sites])
-        grid = {"x1": 1.0} if cl.whole_material else {**{f"x{k}": float(v) for k, v in enumerate(np.linspace(0.0, max(x_am.values()), settings.x_grid_points))}, **x_am}
+        grid = (
+            {"x1": 1.0}
+            if cl.whole_material
+            else {
+                **{
+                    f"x{k}": float(v)
+                    for k, v in enumerate(
+                        np.linspace(0.0, max(x_am.values()), settings.x_grid_points)
+                    )
+                },
+                **x_am,
+            }
+        )
         for w in windows:
-            rel = sampler.release_fraction(cl, w.T_r, w.tau_r, theta=1.0 if w.charging_mode == "atomic_H_source" else 0.0)
+            rel = sampler.release_fraction(
+                cl, w.T_r, w.tau_r, theta=1.0 if w.charging_mode == "atomic_H_source" else 0.0
+            )
             for gname, x_c in grid.items():
                 d = class_capacity(cl, w, x_c, eps, rel, bound_atomic)
                 thr = settings.threshold_wt_percent
                 rows.append(
                     {
-                        "class": name, "site_class": name.split("_d")[0] if name.startswith("cnt_") else name, "diameter_nm": cl.diameter_nm,
-                        "window": w.name, "charging_mode": w.charging_mode, "T_r_K": w.T_r, "x_c": x_c, "x_label": gname,
+                        "class": name,
+                        "site_class": name.split("_d")[0] if name.startswith("cnt_") else name,
+                        "diameter_nm": cl.diameter_nm,
+                        "window": w.name,
+                        "charging_mode": w.charging_mode,
+                        "T_r_K": w.T_r,
+                        "x_c": x_c,
+                        "x_label": gname,
                         "whole_material": cl.whole_material,
-                        **{f"D_{k}": v for k, v in _q(d.D_wt).items()}, **{f"D_upper_{k}": v for k, v in _q(d.D_upper_wt).items()},
+                        **{f"D_{k}": v for k, v in _q(d.D_wt).items()},
+                        **{f"D_upper_{k}": v for k, v in _q(d.D_upper_wt).items()},
                         **{f"D_dischargeable_{k}": v for k, v in _q(d.D_dischargeable_wt).items()},
                         **{f"release_{k}": v for k, v in _q(d.release_fraction).items()},
-                        "p_release_ge_eta": float(np.mean(d.release_fraction >= w.eta_r)), "p_release_gt_half": float(np.mean(d.release_fraction > 0.5)),
-                        "p_D_below_threshold": float(np.mean(d.D_wt < thr)), "p_D_upper_below_threshold": float(np.mean(d.D_upper_wt < thr)),
+                        "p_release_ge_eta": float(np.mean(d.release_fraction >= w.eta_r)),
+                        "p_release_gt_half": float(np.mean(d.release_fraction > 0.5)),
+                        "p_D_below_threshold": float(np.mean(d.D_wt < thr)),
+                        "p_D_upper_below_threshold": float(np.mean(d.D_upper_wt < thr)),
                         "p_D_upper_above_threshold": float(np.mean(d.D_upper_wt > thr)),
-                        "swing_mean_q50": float(np.median(d.swing_mean)), "charged_wt_q50": float(np.median(d.charged_wt)),
-                        "deficit_occupancy": d.deficits["occupancy"], "deficit_admissibility": d.deficits["admissibility"], "deficit_mass": d.deficits["mass"], "ideal_wt_percent": d.deficits["ideal_wt_percent"],
-                        "limiting_mechanism": d.limiting_mechanism, "barrier_flags": ";".join(cl.barrier_flags), "pending_tier1": cl.pending_tier1,
-                        "anchor_status": cl.anchor_status, "bound_atomic_wt_percent": bound_atomic,
+                        "swing_mean_q50": float(np.median(d.swing_mean)),
+                        "charged_wt_q50": float(np.median(d.charged_wt)),
+                        "deficit_occupancy": d.deficits["occupancy"],
+                        "deficit_admissibility": d.deficits["admissibility"],
+                        "deficit_mass": d.deficits["mass"],
+                        "ideal_wt_percent": d.deficits["ideal_wt_percent"],
+                        "limiting_mechanism": d.limiting_mechanism,
+                        "barrier_flags": ";".join(cl.barrier_flags),
+                        "saturation_source": cl.saturation_source,
+                        "pending_tier1": cl.pending_tier1,
+                        "anchor_status": cl.anchor_status,
+                        "bound_atomic_wt_percent": bound_atomic,
                     }
                 )
                 if gname in x_am or cl.whole_material:
-                    at_bounds.setdefault(name, {}).setdefault(w.name, {})[gname if not cl.whole_material else "whole"] = d
+                    at_bounds.setdefault(name, {}).setdefault(w.name, {})[
+                        gname if not cl.whole_material else "whole"
+                    ] = d
     return pd.DataFrame(rows), at_bounds
 
 

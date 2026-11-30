@@ -101,7 +101,9 @@ def isosteric_heat(
     if len(temps) < 2:
         return IsostericResult(ms.material_id, pd.DataFrame(), temps, "fewer than two temperatures")
     if max(temps) - min(temps) < MIN_TEMPERATURE_SPREAD_K:
-        return IsostericResult(ms.material_id, pd.DataFrame(), temps, "temperature spread below 5 K")
+        return IsostericResult(
+            ms.material_id, pd.DataFrame(), temps, "temperature spread below 5 K"
+        )
     ranges = []
     for iso in isos:
         f = _interpolant(iso, None)
@@ -123,7 +125,9 @@ def isosteric_heat(
             if b > a:
                 lo, hi = min(lo, a), max(hi, b)
     if not np.isfinite(lo) or hi <= lo:
-        return IsostericResult(ms.material_id, pd.DataFrame(), temps, "no overlapping loading range")
+        return IsostericResult(
+            ms.material_id, pd.DataFrame(), temps, "no overlapping loading range"
+        )
     grid = np.linspace(lo, hi, n_grid)
     central = _evaluate(isos, grid, None)
     rng = np.random.default_rng(seed)
@@ -151,7 +155,9 @@ def isosteric_heat(
     )
     table = table[np.isfinite(table["q_st_kJ_mol"])].reset_index(drop=True)
     if table.empty:
-        return IsostericResult(ms.material_id, table, temps, "no loading covered by two temperatures")
+        return IsostericResult(
+            ms.material_id, table, temps, "no loading covered by two temperatures"
+        )
     return IsostericResult(ms.material_id, table, temps)
 
 
@@ -192,8 +198,15 @@ def corpus_isosteric_heats(
             continue
         res = isosteric_heat(ms, n_grid=n_grid, n_boot=n_boot, seed=seed)
         if not res.usable:
-            log.append({"material_id": ms.material_id, "adsorbent_name": ms.adsorbent_name,
-                        "doi": ms.doi, "temperatures_K": ms.temperatures, "reason": res.reason})
+            log.append(
+                {
+                    "material_id": ms.material_id,
+                    "adsorbent_name": ms.adsorbent_name,
+                    "doi": ms.doi,
+                    "temperatures_K": ms.temperatures,
+                    "reason": res.reason,
+                }
+            )
             continue
         curves.append(res.table)
         summary.append(low_loading_summary(res, ms))

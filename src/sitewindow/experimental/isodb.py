@@ -161,7 +161,9 @@ def _is_h2(d: dict) -> bool:
 def classify_material(name: str) -> tuple[str, bool]:
     """Return (material_class, is_carbon_only) from an adsorbent name."""
     n = name.lower()
-    if re.search(r"zeolite[- ]templated carbon|\bztc\b", n) and not re.search(r"/|@|doped|loaded", n):
+    if re.search(r"zeolite[- ]templated carbon|\bztc\b", n) and not re.search(
+        r"/|@|doped|loaded", n
+    ):
         return "templated_carbon", True
     carbon = any(re.search(p, n) for p in _CARBON_PATTERNS)
     non = any(re.search(p, n) for p in _NON_CARBON_PATTERNS)

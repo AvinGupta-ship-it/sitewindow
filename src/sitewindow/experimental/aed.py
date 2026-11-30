@@ -92,8 +92,16 @@ TUNE_MAX = 2000
 LAMBDA_MIN_DEFAULT = 0.05
 TARGET_ACCEPT_DEFAULT = 0.95
 RECOVERY_SPAN_DESIGNS: tuple[tuple[float, ...], ...] = (
-    (77.0, 87.0), (77.0, 100.0), (77.0, 120.0), (77.0, 150.0), (77.0, 200.0), (77.0, 298.0),
-    (298.0, 318.0), (293.0, 333.0), (298.0, 348.0), (298.0, 398.0),
+    (77.0, 87.0),
+    (77.0, 100.0),
+    (77.0, 120.0),
+    (77.0, 150.0),
+    (77.0, 200.0),
+    (77.0, 298.0),
+    (298.0, 318.0),
+    (293.0, 333.0),
+    (298.0, 348.0),
+    (298.0, 398.0),
 )
 """Two-temperature designs of the recovery span series (single planted site, free entropy
 offset): spans of 10 to 221 K anchored at 77 K and of 20 to 100 K anchored near room
@@ -136,16 +144,18 @@ def energy_grid(step: float = GRID_STEP_KJ) -> np.ndarray:
     return GRID_MIN_KJ + step * np.arange(n)
 
 
-def log_kernel(eps_kJ: np.ndarray, T: np.ndarray, f_bar: np.ndarray, delta_s_J: float = 0.0) -> np.ndarray:
+def log_kernel(
+    eps_kJ: np.ndarray, T: np.ndarray, f_bar: np.ndarray, delta_s_J: float = 0.0
+) -> np.ndarray:
     """ln(K f) for every (point, grid energy): eps/(R T) + dS/R + ln f (DERIVATIONS 2.1, 9.1)."""
     dS = DS_BASELINE_MULTIPLE_OF_R * R_GAS + delta_s_J
-    return (
-        eps_kJ[None, :] * 1000.0 / (R_GAS * T[:, None]) + dS / R_GAS + np.log(f_bar)[:, None]
-    )
+    return eps_kJ[None, :] * 1000.0 / (R_GAS * T[:, None]) + dS / R_GAS + np.log(f_bar)[:, None]
 
 
 def occupancy_matrix(eps_kJ, T, f_bar, delta_s_J=0.0) -> np.ndarray:
-    x = log_kernel(np.asarray(eps_kJ, float), np.asarray(T, float), np.asarray(f_bar, float), delta_s_J)
+    x = log_kernel(
+        np.asarray(eps_kJ, float), np.asarray(T, float), np.asarray(f_bar, float), delta_s_J
+    )
     return 1.0 / (1.0 + np.exp(-x))
 
 
@@ -193,7 +203,9 @@ def material_data(
             span = float(iso.pressure_bar.max())
             dlnP.append(
                 np.minimum(
-                    np.maximum(scales.dig_pressure_axis * span / iso.pressure_bar, scales.dig_pressure_rel),
+                    np.maximum(
+                        scales.dig_pressure_axis * span / iso.pressure_bar, scales.dig_pressure_rel
+                    ),
                     scales.dig_pressure_cap,
                 )
             )
@@ -271,7 +283,10 @@ def build_model(
             # softmax form (see the module docstring).
             if centered:
                 v = pm.Flat("v", shape=J, initval=np.full(J, log_nm0 - math.log(J)))
-                pm.Potential("smoothness", pm.logp(pm.Normal.dist(0.0, lam), v[2:] - 2 * v[1:-1] + v[:-2]).sum())
+                pm.Potential(
+                    "smoothness",
+                    pm.logp(pm.Normal.dist(0.0, lam), v[2:] - 2 * v[1:-1] + v[:-2]).sum(),
+                )
             else:
                 # Non-centered random walk: the second differences are lam * z with z standard
                 # normal, the level and the first slope are free coordinates.
@@ -281,14 +296,19 @@ def build_model(
                 first = slope0 + pt.concatenate([pt.zeros(1), pt.cumsum(lam * z)])
                 v = pm.Deterministic("v", level + pt.concatenate([pt.zeros(1), pt.cumsum(first)]))
             v_c = v - pt.mean(v)
-            pm.Potential("logweight_prior", pm.logp(pm.Normal.dist(0.0, LOGWEIGHT_PRIOR_SD), v_c).sum())
+            pm.Potential(
+                "logweight_prior", pm.logp(pm.Normal.dist(0.0, LOGWEIGHT_PRIOR_SD), v_c).sum()
+            )
             log_nm = pm.Deterministic("log_nm", pt.logsumexp(v))
             pm.Potential("capacity_prior", pm.logp(pm.Normal.dist(log_nm0, 1.0), log_nm))
             w = pm.Deterministic("w", pt.exp(v - log_nm))
         elif parameterization == "softmax":
             if centered:
                 u = pm.Normal("z", 0.0, LOGWEIGHT_PRIOR_SD, shape=J)
-                pm.Potential("smoothness", pm.logp(pm.Normal.dist(0.0, lam), u[2:] - 2 * u[1:-1] + u[:-2]).sum())
+                pm.Potential(
+                    "smoothness",
+                    pm.logp(pm.Normal.dist(0.0, lam), u[2:] - 2 * u[1:-1] + u[:-2]).sum(),
+                )
             else:
                 z = pm.Normal("z", 0.0, 1.0, shape=J - 2)
                 c1 = pm.Normal("c1", 0.0, 1.0)
@@ -363,7 +383,9 @@ def _summ(x: np.ndarray) -> dict[str, float]:
     }
 
 
-def _occupancies(w: np.ndarray, grid: np.ndarray, delta_s: np.ndarray) -> dict[str, dict[str, float]]:
+def _occupancies(
+    w: np.ndarray, grid: np.ndarray, delta_s: np.ndarray
+) -> dict[str, dict[str, float]]:
     """Window-occupancy fractions per draw; the swing band is evaluated per unique entropy offset
     rounded to 0.1 J mol^-1 K^-1 so that the cost stays bounded."""
     out = {}
@@ -420,7 +442,9 @@ def summarize_posterior(
     derived = xr.Dataset(
         {
             "mean_energy": (w_da * grid_da).sum(w_da.dims[-1]),
-            "strong_fraction": w_da.where(grid_da > STRONG_SITE_THRESHOLD_KJ, 0.0).sum(w_da.dims[-1]),
+            "strong_fraction": w_da.where(grid_da > STRONG_SITE_THRESHOLD_KJ, 0.0).sum(
+                w_da.dims[-1]
+            ),
             "n_m": post["n_m"],
             "V_pore": post["V_pore"],
             "lam": post["lam"],
@@ -516,8 +540,15 @@ def fit_material(
     entropy_free = data.multi_temperature if entropy_free is None else entropy_free
     label = "multi_T" if entropy_free else "single_T_entropy_fixed"
     model = build_model(
-        data, grid, scales, free_scales=free_scales, lambda0=lambda0, entropy_free=entropy_free,
-        centered=centered, parameterization=parameterization, lambda_min=lambda_min,
+        data,
+        grid,
+        scales,
+        free_scales=free_scales,
+        lambda0=lambda0,
+        entropy_free=entropy_free,
+        centered=centered,
+        parameterization=parameterization,
+        lambda_min=lambda_min,
         lambda_fixed=lambda_fixed,
     )
     import warnings
@@ -555,8 +586,13 @@ def fit_material(
         "grid_step_kJ": grid_step,
         "eos": eos_provenance(),
         "sampler": {
-            "draws": draws, "tune": tune, "chains": chains, "target_accept": target_accept,
-            "parameterization": parameterization, "lambda_min": lambda_min, "lambda_fixed": lambda_fixed,
+            "draws": draws,
+            "tune": tune,
+            "chains": chains,
+            "target_accept": target_accept,
+            "parameterization": parameterization,
+            "lambda_min": lambda_min,
+            "lambda_fixed": lambda_fixed,
         },
     }
     return res
@@ -622,14 +658,23 @@ def fit_until_converged(
         d = res.diagnostics
         attempts.append(
             {
-                "draws": draws, "tune": tune, "seed": seed + k, "rhat_max": d["rhat_max"],
-                "rhat_derived_max": d["rhat_derived_max"], "ess_min": d["ess_min"],
+                "draws": draws,
+                "tune": tune,
+                "seed": seed + k,
+                "rhat_max": d["rhat_max"],
+                "rhat_derived_max": d["rhat_derived_max"],
+                "ess_min": d["ess_min"],
                 "divergences": d["divergences"],
             }
         )
         log.info(
             "%s: %d draws, rhat_max %.3f (derived %.3f), ess_min %.0f, divergences %d",
-            ms.material_id, draws, d["rhat_max"], d["rhat_derived_max"], d["ess_min"], d["divergences"],
+            ms.material_id,
+            draws,
+            d["rhat_max"],
+            d["rhat_derived_max"],
+            d["ess_min"],
+            d["divergences"],
         )
         if d["rhat_max"] < rhat_target:
             break
@@ -638,7 +683,9 @@ def fit_until_converged(
     res.diagnostics["convergence_attempts"] = attempts
     res.diagnostics["converged"] = bool(converged)
     res.diagnostics["rhat_target"] = rhat_target
-    res.diagnostics["convergence_reasons"] = [] if converged else convergence_diagnosis(res.as_dict(), rhat_target)
+    res.diagnostics["convergence_reasons"] = (
+        [] if converged else convergence_diagnosis(res.as_dict(), rhat_target)
+    )
     return res
 
 
@@ -663,7 +710,11 @@ def synthetic_material(
     """Isotherms generated from a planted distribution under the measurement-error model."""
     scales = scales or ErrorScales()
     rng = np.random.default_rng(seed)
-    P = np.logspace(-2, np.log10(50.0), 20) if pressures_bar is None else np.asarray(pressures_bar, float)
+    P = (
+        np.logspace(-2, np.log10(50.0), 20)
+        if pressures_bar is None
+        else np.asarray(pressures_bar, float)
+    )
     w = np.asarray(weights, float) / np.sum(weights)
     isos = []
     for k, T in enumerate(temperatures):
@@ -679,7 +730,11 @@ def synthetic_material(
             )
             s = np.sqrt((scales.a_dig * n_exc) ** 2 + scales.b_dig**2 + (slope * dlnP) ** 2)
         else:
-            s = np.sqrt((scales.a_tab * n_exc) ** 2 + scales.b_tab**2 + (slope * scales.tab_pressure_rel) ** 2)
+            s = np.sqrt(
+                (scales.a_tab * n_exc) ** 2
+                + scales.b_tab**2
+                + (slope * scales.tab_pressure_rel) ** 2
+            )
         y = n_exc + s * rng.standard_normal(len(P))
         isos.append(
             IsothermData(
@@ -727,7 +782,9 @@ def resolvable(eps_kJ: float, temperatures, pressures_bar, delta_s_J: float = 0.
     the site rather than a constant (saturated) or vanishing contribution."""
     P = np.asarray(pressures_bar, float)
     for T in temperatures:
-        th = occupancy_matrix(np.array([eps_kJ]), np.full(len(P), float(T)), effective_pressures_bar(T, P), delta_s_J)[:, 0]
+        th = occupancy_matrix(
+            np.array([eps_kJ]), np.full(len(P), float(T)), effective_pressures_bar(T, P), delta_s_J
+        )[:, 0]
         if np.any((th > 0.05) & (th < 0.95)):
             return True
     return False
@@ -770,11 +827,22 @@ def recovery_test(
     resolvable_modes = [resolvable(e, temperatures, pressures) for e, _ in modes]
     results = []
     for r in range(replicates):
-        ms = synthetic_material(w0, grid, temperatures=temperatures, seed=seed + r, name=f"{kind}_{r}")
+        ms = synthetic_material(
+            w0, grid, temperatures=temperatures, seed=seed + r, name=f"{kind}_{r}"
+        )
         res = fit_material(
-            ms, scales=ErrorScales(), free_scales=False, draws=draws, tune=tune, chains=chains,
-            cores=cores, seed=seed + r, entropy_free=entropy_free, lambda0=lambda0,
-            grid_step=grid_step, parameterization=parameterization,
+            ms,
+            scales=ErrorScales(),
+            free_scales=False,
+            draws=draws,
+            tune=tune,
+            chains=chains,
+            cores=cores,
+            seed=seed + r,
+            entropy_free=entropy_free,
+            lambda0=lambda0,
+            grid_step=grid_step,
+            parameterization=parameterization,
         )
         assert res.draws is not None
         energies = mode_energies(res.draws, grid, splits)
@@ -792,7 +860,9 @@ def recovery_test(
                 "p_within_tolerance": probs,
                 "strong_mode_weight_posterior_mean": fracs,
                 "passed": bool(all(passes)),
-                "passed_resolvable": bool(all(p for p, ok in zip(passes, resolvable_modes, strict=True) if ok)),
+                "passed_resolvable": bool(
+                    all(p for p, ok in zip(passes, resolvable_modes, strict=True) if ok)
+                ),
                 "rhat_max": res.diagnostics["rhat_max"],
                 "divergences": res.diagnostics["divergences"],
                 "ppc_p_value": res.ppc["chi2_p_value"],
@@ -801,7 +871,9 @@ def recovery_test(
     return {
         "kind": kind,
         "temperatures_K": list(temperatures),
-        "entropy": "free" if (len(temperatures) >= 2 if entropy_free is None else entropy_free) else "fixed",
+        "entropy": "free"
+        if (len(temperatures) >= 2 if entropy_free is None else entropy_free)
+        else "fixed",
         "lambda0": lambda0,
         "grid_step_kJ": grid_step,
         "parameterization": parameterization,
@@ -822,7 +894,11 @@ def recovery_test(
 
 def pooled_scales(stage1: list[dict[str, Any]], exclude_doi: str | None = None) -> ErrorScales:
     """Precision-weighted mean of the log posterior medians of (a_dig, b_dig) across materials."""
-    rows = [r for r in stage1 if r["metadata"].get("doi") != exclude_doi and r["error_scales"].get("estimated")]
+    rows = [
+        r
+        for r in stage1
+        if r["metadata"].get("doi") != exclude_doi and r["error_scales"].get("estimated")
+    ]
     if not rows:
         return ErrorScales(source="manual defaults (no stage-1 estimates)")
     vals, taus = {}, {}
@@ -941,11 +1017,25 @@ def run_corpus(
             if p.exists():
                 stage1.append(json.loads(p.read_text()))
                 continue
-            log.info("stage 1 %s (%d isotherms, %d temperatures)", ms.material_id, len(ms.isotherms), ms.n_temperatures)
+            log.info(
+                "stage 1 %s (%d isotherms, %d temperatures)",
+                ms.material_id,
+                len(ms.isotherms),
+                ms.n_temperatures,
+            )
             res = fit_material(
-                ms, scales=ErrorScales(), free_scales=True, pore_volume_cm3_g=pore_volumes.get(ms.material_id),
-                grid_step=grid_step, lambda0=lambda0, draws=stage1_draws, tune=stage1_draws, chains=chains,
-                cores=cores, seed=seed, parameterization=parameterization,
+                ms,
+                scales=ErrorScales(),
+                free_scales=True,
+                pore_volume_cm3_g=pore_volumes.get(ms.material_id),
+                grid_step=grid_step,
+                lambda0=lambda0,
+                draws=stage1_draws,
+                tune=stage1_draws,
+                chains=chains,
+                cores=cores,
+                seed=seed,
+                parameterization=parameterization,
             )
             res.draws = None
             _save(res, p)
@@ -968,16 +1058,29 @@ def run_corpus(
             scales = pooled_scales(stage1, exclude_doi=ms.doi)
             log.info(
                 "stage 2 %s hierarchical scales a=%.3f (tau %.2f) b=%.3f (tau %.2f)",
-                ms.material_id, scales.a_dig, scales.tau_a, scales.b_dig, scales.tau_b,
+                ms.material_id,
+                scales.a_dig,
+                scales.tau_a,
+                scales.b_dig,
+                scales.tau_b,
             )
             common = dict(
-                scales=scales, free_scales=partial_pooling, pore_volume_cm3_g=pore_volumes.get(ms.material_id),
-                grid_step=grid_step, lambda0=lambda0, chains=chains, cores=cores, parameterization=parameterization,
-                target_accept=target_accept, lambda_min=lambda_min,
+                scales=scales,
+                free_scales=partial_pooling,
+                pore_volume_cm3_g=pore_volumes.get(ms.material_id),
+                grid_step=grid_step,
+                lambda0=lambda0,
+                chains=chains,
+                cores=cores,
+                parameterization=parameterization,
+                target_accept=target_accept,
+                lambda_min=lambda_min,
             )
             try:
                 if rhat_target is not None:
-                    res = fit_until_converged(ms, schedule=schedule, rhat_target=rhat_target, seed=seed, **common)
+                    res = fit_until_converged(
+                        ms, schedule=schedule, rhat_target=rhat_target, seed=seed, **common
+                    )
                 else:
                     res = fit_material(ms, draws=draws, tune=tune, seed=seed, **common)
                 _save(res, p)
@@ -993,7 +1096,9 @@ def run_corpus(
     return report
 
 
-def assemble_report(results: list[dict[str, Any]], stage1: list[dict[str, Any]], out_dir: Path) -> dict[str, Any]:
+def assemble_report(
+    results: list[dict[str, Any]], stage1: list[dict[str, Any]], out_dir: Path
+) -> dict[str, Any]:
     """Material table, distribution table and the corpus report from the checkpoint records."""
     from sitewindow.io.tables import write_table
 
@@ -1019,24 +1124,34 @@ def assemble_report(results: list[dict[str, Any]], stage1: list[dict[str, Any]],
                 "strong_fraction_q95": r["strong_fraction"]["q95"],
                 "p_strong_fraction_above_0.10": None,
                 **{
-                    f"occupancy_{w}_mean": r["window_occupancy"][w]["mean"] for w in r["window_occupancy"]
+                    f"occupancy_{w}_mean": r["window_occupancy"][w]["mean"]
+                    for w in r["window_occupancy"]
                 },
-                **{f"occupancy_{w}_q95": r["window_occupancy"][w]["q95"] for w in r["window_occupancy"]},
+                **{
+                    f"occupancy_{w}_q95": r["window_occupancy"][w]["q95"]
+                    for w in r["window_occupancy"]
+                },
                 "n_m_q50": r["n_m"]["q50"],
                 "V_pore_q50": r["V_pore"]["q50"],
                 "V_pore_q05": r["V_pore"]["q05"],
                 "V_pore_q95": r["V_pore"]["q95"],
                 "delta_s_q50": r["delta_s"]["q50"],
                 "delta_s_sd": r["delta_s"]["sd"],
-                "a_dig": r["error_scales"]["a_dig"] if not isinstance(r["error_scales"]["a_dig"], dict) else r["error_scales"]["a_dig"]["q50"],
-                "b_dig": r["error_scales"]["b_dig"] if not isinstance(r["error_scales"]["b_dig"], dict) else r["error_scales"]["b_dig"]["q50"],
+                "a_dig": r["error_scales"]["a_dig"]
+                if not isinstance(r["error_scales"]["a_dig"], dict)
+                else r["error_scales"]["a_dig"]["q50"],
+                "b_dig": r["error_scales"]["b_dig"]
+                if not isinstance(r["error_scales"]["b_dig"], dict)
+                else r["error_scales"]["b_dig"]["q50"],
                 "rhat_max": r["diagnostics"]["rhat_max"],
                 "ess_min": r["diagnostics"]["ess_min"],
                 "rhat_derived_max": r["diagnostics"].get("rhat_derived_max"),
                 "ess_derived_min": r["diagnostics"].get("ess_derived_min"),
                 "divergences": r["diagnostics"]["divergences"],
                 "n_draws": r["diagnostics"].get("n_draws"),
-                "converged": bool(r["diagnostics"].get("converged", r["diagnostics"]["rhat_max"] < RHAT_TARGET)),
+                "converged": bool(
+                    r["diagnostics"].get("converged", r["diagnostics"]["rhat_max"] < RHAT_TARGET)
+                ),
                 "convergence_reasons": ";".join(r["diagnostics"].get("convergence_reasons", [])),
                 "n_attempts": len(r["diagnostics"].get("convergence_attempts", [])) or None,
                 "degenerate_fit": degenerate_fit(r),
@@ -1049,14 +1164,24 @@ def assemble_report(results: list[dict[str, Any]], stage1: list[dict[str, Any]],
             }
         )
         for e, m, lo, hi in zip(r["grid_kJ"], r["w_mean"], r["w_q05"], r["w_q95"], strict=True):
-            dist.append({"material_id": r["material_id"], "eps_kJ_mol": e, "w_mean": m, "w_q05": lo, "w_q95": hi})
+            dist.append(
+                {
+                    "material_id": r["material_id"],
+                    "eps_kJ_mol": e,
+                    "w_mean": m,
+                    "w_q05": lo,
+                    "w_q95": hi,
+                }
+            )
     table = pd.DataFrame(rows)
     dist_table = pd.DataFrame(dist)
     if not table.empty:
         write_table(table, out_dir / "aed_corpus.parquet")
         write_table(dist_table, out_dir / "aed_distributions.parquet")
     n = len(table)
-    ppc_ok = int(((table["ppc_p_value"] >= 0.05) & (table["ppc_p_value"] <= 0.95)).sum()) if n else 0
+    ppc_ok = (
+        int(((table["ppc_p_value"] >= 0.05) & (table["ppc_p_value"] <= 0.95)).sum()) if n else 0
+    )
     pooled = pooled_scales(stage1)
     conv = table[table["converged"]] if n else table
     nc = len(conv)
@@ -1072,57 +1197,145 @@ def assemble_report(results: list[dict[str, Any]], stage1: list[dict[str, Any]],
             "rhat_target": RHAT_TARGET,
             "n_converged": nc,
             "n_unconverged": n - nc,
-            "unconverged_by_label": table.loc[~table["converged"], "label"].value_counts().to_dict() if n else {},
+            "unconverged_by_label": table.loc[~table["converged"], "label"].value_counts().to_dict()
+            if n
+            else {},
             "reasons": reasons,
-            "unconverged_materials": table.loc[~table["converged"], ["material_id", "adsorbent_name", "label", "rhat_max", "rhat_derived_max", "n_draws", "convergence_reasons"]].to_dict(orient="records") if n else [],
-            "parameterization": sorted({str(r["diagnostics"].get("parameterization", "softmax")) for r in results}),
+            "unconverged_materials": table.loc[
+                ~table["converged"],
+                [
+                    "material_id",
+                    "adsorbent_name",
+                    "label",
+                    "rhat_max",
+                    "rhat_derived_max",
+                    "n_draws",
+                    "convergence_reasons",
+                ],
+            ].to_dict(orient="records")
+            if n
+            else [],
+            "parameterization": sorted(
+                {str(r["diagnostics"].get("parameterization", "softmax")) for r in results}
+            ),
         },
         "strong_sites_converged": {
             "n_materials": nc,
             "n_multi_temperature": int((conv["label"] == "multi_T").sum()) if nc else 0,
             "n_above": int(conv["outlier"].sum()) if nc else 0,
             "fraction_above": float(conv["outlier"].mean()) if nc else None,
-            "n_above_q05": int((conv["strong_fraction_q05"] > STRONG_FRACTION_THRESHOLD).sum()) if nc else 0,
-            "n_above_excluding_degenerate": int((conv["outlier"] & ~conv["degenerate_fit"]).sum()) if nc else 0,
-            "n_above_by_label": conv.loc[conv["outlier"], "label"].value_counts().to_dict() if nc else {},
-            "n_above_cryogenic": int((conv["outlier"] & conv["temperatures_K"].apply(lambda s: min(json.loads(s)) < 150.0)).sum()) if nc else 0,
-            "n_cryogenic": int(conv["temperatures_K"].apply(lambda s: min(json.loads(s)) < 150.0).sum()) if nc else 0,
-            "ppc_p_in_[0.05,0.95]": int(((conv["ppc_p_value"] >= 0.05) & (conv["ppc_p_value"] <= 0.95)).sum()) if nc else 0,
+            "n_above_q05": int((conv["strong_fraction_q05"] > STRONG_FRACTION_THRESHOLD).sum())
+            if nc
+            else 0,
+            "n_above_excluding_degenerate": int((conv["outlier"] & ~conv["degenerate_fit"]).sum())
+            if nc
+            else 0,
+            "n_above_by_label": conv.loc[conv["outlier"], "label"].value_counts().to_dict()
+            if nc
+            else {},
+            "n_above_cryogenic": int(
+                (
+                    conv["outlier"]
+                    & conv["temperatures_K"].apply(lambda s: min(json.loads(s)) < 150.0)
+                ).sum()
+            )
+            if nc
+            else 0,
+            "n_cryogenic": int(
+                conv["temperatures_K"].apply(lambda s: min(json.loads(s)) < 150.0).sum()
+            )
+            if nc
+            else 0,
+            "ppc_p_in_[0.05,0.95]": int(
+                ((conv["ppc_p_value"] >= 0.05) & (conv["ppc_p_value"] <= 0.95)).sum()
+            )
+            if nc
+            else 0,
             "mean_energy_median_kJ_mol": float(conv["mean_energy_kJ_mol"].median()) if nc else None,
             "window_occupancy_median_of_means": {
-                w.name: float(conv[f"occupancy_{w.name}_mean"].median()) if nc else None for w in STANDARD_WINDOWS
+                w.name: float(conv[f"occupancy_{w.name}_mean"].median()) if nc else None
+                for w in STANDARD_WINDOWS
             },
         },
         "n_multi_temperature": int((table["label"] == "multi_T").sum()) if n else 0,
-        "n_single_temperature_entropy_fixed": int((table["label"] == "single_T_entropy_fixed").sum()) if n else 0,
+        "n_single_temperature_entropy_fixed": int(
+            (table["label"] == "single_T_entropy_fixed").sum()
+        )
+        if n
+        else 0,
         "pooled_error_scales": asdict(pooled),
         "stage1_scale_spread": {
-            "a_dig_q50_range": [float(min(r["error_scales"]["a_dig"]["q50"] for r in stage1)), float(max(r["error_scales"]["a_dig"]["q50"] for r in stage1))] if stage1 else None,
-            "b_dig_q50_range": [float(min(r["error_scales"]["b_dig"]["q50"] for r in stage1)), float(max(r["error_scales"]["b_dig"]["q50"] for r in stage1))] if stage1 else None,
+            "a_dig_q50_range": [
+                float(min(r["error_scales"]["a_dig"]["q50"] for r in stage1)),
+                float(max(r["error_scales"]["a_dig"]["q50"] for r in stage1)),
+            ]
+            if stage1
+            else None,
+            "b_dig_q50_range": [
+                float(min(r["error_scales"]["b_dig"]["q50"] for r in stage1)),
+                float(max(r["error_scales"]["b_dig"]["q50"] for r in stage1)),
+            ]
+            if stage1
+            else None,
         },
-        "ppc_p_in_[0.05,0.95]": {"count": ppc_ok, "fraction": float(ppc_ok / n) if n else None, "criterion_0.80_met": bool(n and ppc_ok / n >= 0.80)},
+        "ppc_p_in_[0.05,0.95]": {
+            "count": ppc_ok,
+            "fraction": float(ppc_ok / n) if n else None,
+            "criterion_0.80_met": bool(n and ppc_ok / n >= 0.80),
+        },
         "diagnostics": {
             "rhat_max": float(table["rhat_max"].max()) if n else None,
             "n_rhat_above_1.01": int((table["rhat_max"] > 1.01).sum()) if n else 0,
             "ess_min": float(table["ess_min"].min()) if n else None,
             "n_with_divergences": int((table["divergences"] > 0).sum()) if n else 0,
-            "rhat_derived_max": float(table["rhat_derived_max"].max()) if n and table["rhat_derived_max"].notna().any() else None,
+            "rhat_derived_max": float(table["rhat_derived_max"].max())
+            if n and table["rhat_derived_max"].notna().any()
+            else None,
             "n_rhat_derived_above_1.01": int((table["rhat_derived_max"] > 1.01).sum()) if n else 0,
-            "ess_derived_min": float(table["ess_derived_min"].min()) if n and table["ess_derived_min"].notna().any() else None,
+            "ess_derived_min": float(table["ess_derived_min"].min())
+            if n and table["ess_derived_min"].notna().any()
+            else None,
             "n_ess_derived_below_400": int((table["ess_derived_min"] < 400).sum()) if n else 0,
         },
         "degenerate_fits": {
             "n": int(table["degenerate_fit"].sum()) if n else 0,
-            "materials": table.loc[table["degenerate_fit"], ["material_id", "adsorbent_name", "V_pore_q50", "mean_energy_kJ_mol", "ppc_p_value"]].to_dict(orient="records") if n else [],
+            "materials": table.loc[
+                table["degenerate_fit"],
+                [
+                    "material_id",
+                    "adsorbent_name",
+                    "V_pore_q50",
+                    "mean_energy_kJ_mol",
+                    "ppc_p_value",
+                ],
+            ].to_dict(orient="records")
+            if n
+            else [],
         },
         "strong_sites": {
             "threshold_kJ_mol": STRONG_SITE_THRESHOLD_KJ,
             "fraction_threshold": STRONG_FRACTION_THRESHOLD,
             "n_above": int(table["outlier"].sum()) if n else 0,
             "fraction_above": float(table["outlier"].mean()) if n else None,
-            "n_above_excluding_degenerate": int((table["outlier"] & ~table["degenerate_fit"]).sum()) if n else 0,
-            "n_above_q05": int((table["strong_fraction_q05"] > STRONG_FRACTION_THRESHOLD).sum()) if n else 0,
-            "features": table.loc[table["outlier"], ["material_id", "adsorbent_name", "material_class", "label", "strong_fraction_q50", "outlier_features"]].to_dict(orient="records") if n else [],
+            "n_above_excluding_degenerate": int((table["outlier"] & ~table["degenerate_fit"]).sum())
+            if n
+            else 0,
+            "n_above_q05": int((table["strong_fraction_q05"] > STRONG_FRACTION_THRESHOLD).sum())
+            if n
+            else 0,
+            "features": table.loc[
+                table["outlier"],
+                [
+                    "material_id",
+                    "adsorbent_name",
+                    "material_class",
+                    "label",
+                    "strong_fraction_q50",
+                    "outlier_features",
+                ],
+            ].to_dict(orient="records")
+            if n
+            else [],
         },
         "window_occupancy_corpus": {
             w.name: {

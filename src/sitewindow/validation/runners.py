@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 import yaml
 
+from sitewindow import paths
 from sitewindow.constants import EV_TO_KJ_PER_MOL
 
 if TYPE_CHECKING:
@@ -55,7 +56,9 @@ def run_B8(reg: dict) -> dict:
 def _b9_checks(r: dict, onset: float, ref: dict, thr: dict) -> dict:
     return {
         "onset": abs(onset - float(ref["onset_keV"])) < thr["onset_keV"],
-        "100keV_within_factor": 1 / thr["factor_100keV"] < r["sigma_100keV_barn"] / float(ref["sigma_100keV_barn"]) < thr["factor_100keV"],
+        "100keV_within_factor": 1 / thr["factor_100keV"]
+        < r["sigma_100keV_barn"] / float(ref["sigma_100keV_barn"])
+        < thr["factor_100keV"],
         "80keV_within_decade": 0.1 < r["sigma_80keV_barn"] / float(ref["sigma_80keV_barn"]) < 10.0,
         "13C_below_12C": bool(r["13C_below_12C"]),
     }
@@ -75,15 +78,37 @@ def run_B9_endpoints(reg: dict) -> dict:
 
     thr = reg["B9"]["thresholds"]
     ref = reg["B9"]["reference"]
-    cmp_ = compare_formulations(reference={"sigma_80keV_barn": float(ref["sigma_80keV_barn"]), "sigma_100keV_barn": float(ref["sigma_100keV_barn"]), "onset_keV": float(ref["onset_keV"])})
+    cmp_ = compare_formulations(
+        reference={
+            "sigma_80keV_barn": float(ref["sigma_80keV_barn"]),
+            "sigma_100keV_barn": float(ref["sigma_100keV_barn"]),
+            "onset_keV": float(ref["onset_keV"]),
+        }
+    )
     onset = float(cmp_["static_onset_keV"])
     regd = cmp_["formulations"][REGISTERED_FORMULATION]
     first = cmp_["formulations"][FIRST_FORMULATION]
-    s100, s80, s100_13 = regd["sigma_100keV_barn"], regd["sigma_80keV_barn"], regd["sigma_100keV_13C_barn"]
+    s100, s80, s100_13 = (
+        regd["sigma_100keV_barn"],
+        regd["sigma_80keV_barn"],
+        regd["sigma_100keV_13C_barn"],
+    )
     checks = _b9_checks(regd, onset, ref, thr)
     first_checks = _b9_checks(first, onset, ref, thr)
     alt = {
-        f: {k: r[k] for k in ("sigma_80keV_barn", "sigma_100keV_barn", "reproduces_80keV_tail", "reproduces_100keV", "13C_below_12C", "velocity_sd_m_s", "variance_convention", "kinematics")}
+        f: {
+            k: r[k]
+            for k in (
+                "sigma_80keV_barn",
+                "sigma_100keV_barn",
+                "reproduces_80keV_tail",
+                "reproduces_100keV",
+                "13C_below_12C",
+                "velocity_sd_m_s",
+                "variance_convention",
+                "kinematics",
+            )
+        }
         for f, r in cmp_["formulations"].items()
     }
     reproducing = cmp_["formulations_reproducing_80keV_tail"]
@@ -100,16 +125,30 @@ def run_B9_endpoints(reg: dict) -> dict:
             "alternative_formulations": alt,
             "formulations_reproducing_80keV_tail": reproducing,
             "adopted_for_populations": cmp_["adopted_formulation"],
-            "first_derivation": {"formulation": FIRST_FORMULATION, "sigma_80keV_barn": first["sigma_80keV_barn"], "sigma_100keV_barn": first["sigma_100keV_barn"], "checks": first_checks, "passed": bool(all(first_checks.values()))},
+            "first_derivation": {
+                "formulation": FIRST_FORMULATION,
+                "sigma_80keV_barn": first["sigma_80keV_barn"],
+                "sigma_100keV_barn": first["sigma_100keV_barn"],
+                "checks": first_checks,
+                "passed": bool(all(first_checks.values())),
+            },
             "digitized_points_criterion": "not evaluated; the digitized points of the source's figures are not extracted",
         },
-        "reference": {"onset_keV": float(ref["onset_keV"]), "sigma_100keV_barn": float(ref["sigma_100keV_barn"]), "sigma_80keV_barn": float(ref["sigma_80keV_barn"])},
+        "reference": {
+            "onset_keV": float(ref["onset_keV"]),
+            "sigma_100keV_barn": float(ref["sigma_100keV_barn"]),
+            "sigma_80keV_barn": float(ref["sigma_80keV_barn"]),
+        },
         "metric": "endpoint ratios; onset; the corrected derivation decides, alternatives and the first derivation recorded",
         "checks": checks,
         "summary": (
             f"corrected derivation ({REGISTERED_FORMULATION}): onset {onset:.1f} keV; sigma(100 keV)={s100:.3f} barn (ref ~{ref['sigma_100keV_barn']}); "
             f"sigma(80 keV)={s80:.1e} barn (ref ~{ref['sigma_80keV_barn']:.0e}); checks={checks}; "
-            + "; ".join(f"{f}: 80 keV {r['sigma_80keV_barn']:.1e}, 100 keV {r['sigma_100keV_barn']:.3f} barn" for f, r in alt.items() if f != REGISTERED_FORMULATION)
+            + "; ".join(
+                f"{f}: 80 keV {r['sigma_80keV_barn']:.1e}, 100 keV {r['sigma_100keV_barn']:.3f} barn"
+                for f, r in alt.items()
+                if f != REGISTERED_FORMULATION
+            )
             + f"; the 80 keV tail is reproduced by {', '.join(reproducing) if reproducing else 'no formulation'}; digitized-point criterion not evaluated"
         ),
     }
@@ -123,15 +162,31 @@ def run_B9_first(reg: dict) -> dict:
 
     thr = reg["B9"]["thresholds"]
     ref = reg["B9"]["reference"]
-    cmp_ = compare_formulations(reference={"sigma_80keV_barn": float(ref["sigma_80keV_barn"]), "sigma_100keV_barn": float(ref["sigma_100keV_barn"]), "onset_keV": float(ref["onset_keV"])})
+    cmp_ = compare_formulations(
+        reference={
+            "sigma_80keV_barn": float(ref["sigma_80keV_barn"]),
+            "sigma_100keV_barn": float(ref["sigma_100keV_barn"]),
+            "onset_keV": float(ref["onset_keV"]),
+        }
+    )
     onset = float(cmp_["static_onset_keV"])
     first = cmp_["formulations"][FIRST_FORMULATION]
     checks = _b9_checks(first, onset, ref, thr)
     return {
         "id": "B9-first",
         "passed": bool(all(checks.values())),
-        "predicted": {"formulation": FIRST_FORMULATION, "onset_keV": onset, "sigma_100keV_barn": first["sigma_100keV_barn"], "sigma_80keV_barn": first["sigma_80keV_barn"], "status": "superseded derivation, kept on record"},
-        "reference": {"onset_keV": float(ref["onset_keV"]), "sigma_100keV_barn": float(ref["sigma_100keV_barn"]), "sigma_80keV_barn": float(ref["sigma_80keV_barn"])},
+        "predicted": {
+            "formulation": FIRST_FORMULATION,
+            "onset_keV": onset,
+            "sigma_100keV_barn": first["sigma_100keV_barn"],
+            "sigma_80keV_barn": first["sigma_80keV_barn"],
+            "status": "superseded derivation, kept on record",
+        },
+        "reference": {
+            "onset_keV": float(ref["onset_keV"]),
+            "sigma_100keV_barn": float(ref["sigma_100keV_barn"]),
+            "sigma_80keV_barn": float(ref["sigma_80keV_barn"]),
+        },
         "metric": "endpoint ratios; onset; the first derivation of 6.2, superseded",
         "checks": checks,
         "summary": (
@@ -219,7 +274,7 @@ def _landscape_table(tier: str, sub: str = "") -> tuple[Path, dict | None] | Non
     import json
 
     for t in ("full", tier):
-        base = Path(f"data/processed/{t}") / sub if sub else Path(f"data/processed/{t}")
+        base = paths.results(t) / sub if sub else paths.results(t)
         table = base / f"landscape_raw_{t}.parquet"
         if table.exists():
             manifest = base / f"landscape_manifest_{t}.json"
@@ -258,7 +313,7 @@ def run_B1_T2(reg: dict, tier: str = "verify") -> dict:
     if found is not None:
         table, settings = found
         return evaluate_B1_T2(pd.read_parquet(table), reg, settings)
-    p = Path("data/processed/verify/atomistic_verify_T2.json")
+    p = paths.results("verify") / "atomistic_verify_T2.json"
     if not p.exists():
         return {
             "id": "B1",
@@ -291,8 +346,8 @@ def run_B1_T1(reg: dict, tier: str = "verify") -> dict:
     import json
 
     candidates = [
-        Path("data/processed/tier1/tier1_anchor_basal_5x5.json"),
-        Path(f"data/processed/{tier}/tier1/tier1_anchor_basal_4x4.json"),
+        paths.processed() / "tier1" / "tier1_anchor_basal_5x5.json",
+        paths.results(tier) / "tier1" / "tier1_anchor_basal_4x4.json",
     ]
     thr = reg["B1"]["thresholds"]["T1_PBE_abs_eV"]
     ref = reg["B1"]["reference"]
@@ -407,8 +462,8 @@ def run_B1_T1_convergence(reg: dict, tier: str = "verify") -> dict:
     import json
 
     candidates = [
-        Path("data/processed/tier1/tier1_convergence_basal_5x5.json"),
-        Path(f"data/processed/{tier}/tier1/tier1_convergence_basal_4x4.json"),
+        paths.processed() / "tier1" / "tier1_convergence_basal_5x5.json",
+        paths.results(tier) / "tier1" / "tier1_convergence_basal_4x4.json",
     ]
     thr = reg["B1"]["thresholds"]["T1_convergence_abs_eV"]
     for p in candidates:
@@ -477,14 +532,14 @@ def run_B2(reg: dict, tier: str = "verify") -> dict:
 
     frames = []
     for t in ("full", tier):
-        root = Path(f"data/processed/{t}")
+        root = paths.results(t)
         bases = [root, root / "tier3"]
         bases += sorted(root.glob("stick_cell_*")) + sorted((root / "tier3").glob("neb_images_*"))
         for base in bases:
             p = base / f"barriers_{t}.parquet"
             if p.exists():
                 frames.append(pd.read_parquet(p))
-    for p in sorted(Path("data/processed/tier1").glob("barriers*.parquet")):
+    for p in sorted((paths.processed() / "tier1").glob("barriers*.parquet")):
         frames.append(pd.read_parquet(p))
     if not frames:
         return {
@@ -576,7 +631,7 @@ def run_B11(reg: dict, tier: str = "verify") -> dict:
     found3 = _landscape_table(tier, "tier3")
     if found3 is not None:
         frames["T3"] = pd.read_parquet(found3[0])
-    anchors = Path("data/processed/tier1/anchors_tier1.parquet")
+    anchors = paths.processed() / "tier1" / "anchors_tier1.parquet"
     if anchors.exists():
         frames["T1"] = pd.read_parquet(anchors)
     return evaluate_B11(frames, reg)
@@ -650,7 +705,7 @@ def run_B4_computed(reg: dict) -> dict:
     }
 
 
-def _corpus_summary(path: Path = Path("data/processed/full/isosteric_heats_summary.parquet")):
+def _corpus_summary(path: Path = paths.results() / "isosteric_heats_summary.parquet"):
     import pandas as pd
 
     return pd.read_parquet(path) if path.exists() else None
@@ -691,7 +746,10 @@ def evaluate_B4_corpus(summary, reg: dict) -> dict:
         "id": "B4-corpus",
         "passed": passed,
         "predicted": out,
-        "reference": {"interval_kJ_mol": [lo, hi], "AX21_average": reg["B4"]["reference"]["AX21_average"]},
+        "reference": {
+            "interval_kJ_mol": [lo, hi],
+            "AX21_average": reg["B4"]["reference"]["AX21_average"],
+        },
         "metric": "corpus median of the low-loading isosteric heat (activated carbons) within the interval",
         "summary": "; ".join(
             f"{k}: n={v['n']}, median {v['median_kJ_mol']:.1f} kJ/mol"
@@ -784,7 +842,14 @@ def evaluate_B4c(summary, aed_table, reg: dict) -> dict:
         + f" within [{lo}, {hi}] kJ/mol (n >= 3)"
     )
     if summary is None or summary.empty:
-        return {"id": "B4c", "passed": None, "predicted": None, "reference": reg["B4c"]["reference"], "metric": metric, "summary": "isosteric-heat summary not present"}
+        return {
+            "id": "B4c",
+            "passed": None,
+            "predicted": None,
+            "reference": reg["B4c"]["reference"],
+            "metric": metric,
+            "summary": "isosteric-heat summary not present",
+        }
     t = summary.copy()
     t["span_K"] = t["temperatures_K"].apply(lambda x: float(max(x) - min(x)))
     t["T_min_K"] = t["temperatures_K"].apply(lambda x: float(min(x)))
@@ -797,9 +862,16 @@ def evaluate_B4c(summary, aed_table, reg: dict) -> dict:
         if "converged" in aed_table:
             converged = dict(zip(aed_table["material_id"], aed_table["converged"]))
     t["ppc_p_value"] = t["material_id"].map(ppc)
-    t["ppc_pass"] = t["ppc_p_value"].apply(lambda p: bool(p is not None and np.isfinite(p) and 0.05 <= p <= 0.95))
+    t["ppc_pass"] = t["ppc_p_value"].apply(
+        lambda p: bool(p is not None and np.isfinite(p) and 0.05 <= p <= 0.95)
+    )
     t["aed_converged"] = t["material_id"].map(converged)
-    t["qualifies"] = t["multi_T"] & t["anchored"] & (t["span_K"] >= span_min) & (t["ppc_pass"] if require_ppc else True)
+    t["qualifies"] = (
+        t["multi_T"]
+        & t["anchored"]
+        & (t["span_K"] >= span_min)
+        & (t["ppc_pass"] if require_ppc else True)
+    )
     qual = t[t["qualifies"]]
     n = int(len(qual))
     groups = {}
@@ -808,17 +880,41 @@ def evaluate_B4c(summary, aed_table, reg: dict) -> dict:
         ("activated_carbon", qual[qual["material_class"] == "activated_carbon"]),
         ("graphitic", qual[qual["graphitic"]]),
     ):
-        groups[name] = {"n": int(len(sel)), "median_kJ_mol": float(sel["q_st_low_kJ_mol"].median()) if len(sel) else None}
+        groups[name] = {
+            "n": int(len(sel)),
+            "median_kJ_mol": float(sel["q_st_low_kJ_mol"].median()) if len(sel) else None,
+        }
     median = groups["all_carbons"]["median_kJ_mol"]
     passed = None if n < 3 else bool(lo <= median <= hi)
     excluded = t[~t["qualifies"]]
     reasons = {
         "single_temperature": int((~excluded["multi_T"]).sum()),
-        "no_temperature_at_or_below_anchor": int((excluded["multi_T"] & ~excluded["anchored"]).sum()),
-        "span_below_minimum": int((excluded["multi_T"] & excluded["anchored"] & (excluded["span_K"] < span_min)).sum()),
-        "ppc_fail_or_missing": int((excluded["multi_T"] & excluded["anchored"] & (excluded["span_K"] >= span_min) & ~excluded["ppc_pass"]).sum()),
+        "no_temperature_at_or_below_anchor": int(
+            (excluded["multi_T"] & ~excluded["anchored"]).sum()
+        ),
+        "span_below_minimum": int(
+            (excluded["multi_T"] & excluded["anchored"] & (excluded["span_K"] < span_min)).sum()
+        ),
+        "ppc_fail_or_missing": int(
+            (
+                excluded["multi_T"]
+                & excluded["anchored"]
+                & (excluded["span_K"] >= span_min)
+                & ~excluded["ppc_pass"]
+            ).sum()
+        ),
     }
-    cols = ["material_id", "adsorbent_name", "material_class", "T_min_K", "span_K", "q_st_low_kJ_mol", "q_st_low_sd_kJ_mol", "ppc_p_value", "aed_converged"]
+    cols = [
+        "material_id",
+        "adsorbent_name",
+        "material_class",
+        "T_min_K",
+        "span_K",
+        "q_st_low_kJ_mol",
+        "q_st_low_sd_kJ_mol",
+        "ppc_p_value",
+        "aed_converged",
+    ]
     return {
         "id": "B4c",
         "passed": passed,
@@ -827,17 +923,40 @@ def evaluate_B4c(summary, aed_table, reg: dict) -> dict:
             "qualifying_materials": qual[cols].to_dict(orient="records"),
             "n_materials_in_summary": int(len(t)),
             "excluded_by_reason": reasons,
-            "qualification": {"min_temperature_span_K": span_min, "requires_temperature_at_or_below_K": t_anchor, "requires_ppc_pass": require_ppc, "source": q.get("source")},
+            "qualification": {
+                "min_temperature_span_K": span_min,
+                "requires_temperature_at_or_below_K": t_anchor,
+                "requires_ppc_pass": require_ppc,
+                "source": q.get("source"),
+            },
         },
         "reference": reg["B4c"]["reference"],
         "metric": metric,
         "summary": (
             f"{n} qualifying material(s) (span >= {span_min:.0f} K"
             + (", PPC pass" if require_ppc else "")
-            + f"): median {median:.1f} kJ/mol" if n else f"no qualifying material (span >= {span_min:.0f} K"
-            + (", PPC pass" if require_ppc else "") + ")"
+            + f"): median {median:.1f} kJ/mol"
+            if n
+            else f"no qualifying material (span >= {span_min:.0f} K"
+            + (", PPC pass" if require_ppc else "")
+            + ")"
         )
-        + (f"; activated carbons n={groups['activated_carbon']['n']}" + (f" median {groups['activated_carbon']['median_kJ_mol']:.1f}" if groups['activated_carbon']['n'] else "") + f"; graphitic n={groups['graphitic']['n']}" + (f" median {groups['graphitic']['median_kJ_mol']:.1f}" if groups['graphitic']['n'] else "") + f" vs [{lo}, {hi}]" + ("; three are needed" if n < 3 else "")),
+        + (
+            f"; activated carbons n={groups['activated_carbon']['n']}"
+            + (
+                f" median {groups['activated_carbon']['median_kJ_mol']:.1f}"
+                if groups["activated_carbon"]["n"]
+                else ""
+            )
+            + f"; graphitic n={groups['graphitic']['n']}"
+            + (
+                f" median {groups['graphitic']['median_kJ_mol']:.1f}"
+                if groups["graphitic"]["n"]
+                else ""
+            )
+            + f" vs [{lo}, {hi}]"
+            + ("; three are needed" if n < 3 else "")
+        ),
     }
 
 
@@ -849,7 +968,7 @@ def run_B4c(reg: dict) -> dict | None:
     if "B4c" not in reg:
         return None
     summary = _corpus_summary()
-    aed_path = Path("data/processed/full/aed_corpus.parquet")
+    aed_path = paths.results() / "aed_corpus.parquet"
     aed = pd.read_parquet(aed_path) if aed_path.exists() else None
     return evaluate_B4c(summary, aed, reg)
 
@@ -863,7 +982,7 @@ def b7_points(plateau_pressure_bar: float = 20.0):
     from sitewindow.experimental.metadata import load_metadata
     from sitewindow.units import mol_per_kg_to_wt_percent
 
-    path = Path("data/processed/isodb_carbon_h2.parquet")
+    path = paths.processed() / "isodb_carbon_h2.parquet"
     meta = load_metadata()
     if not path.exists() or not meta:
         return pd.DataFrame(columns=["material_id", "bet_area_m2_g", "uptake_wt_percent"])
@@ -900,8 +1019,8 @@ def run_B7(reg: dict) -> dict:
 
 # --------------------------------------------------------------------------- C4 benchmarks
 
-KINETICS_REPORT = Path("data/processed/full/kinetics_report.json")
-KINETICS_DRAWS = Path("data/processed/full/kinetics_draws.parquet")
+KINETICS_REPORT = paths.results() / "kinetics_report.json"
+KINETICS_DRAWS = paths.results() / "kinetics_draws.parquet"
 
 
 def kinetics_outputs(
@@ -933,7 +1052,14 @@ def _dependence(report: dict, network: str) -> dict:
     bars = report.get("barriers") or {}
     return {
         "pending_tier1": bool(net.get("pending_tier1")),
-        "barriers": {k: {kk: bars[k][kk] for kk in ("value_eV", "tier", "saddle_located", "calibrated", "flags")} for k in keys if k in bars},
+        "barriers": {
+            k: {
+                kk: bars[k][kk]
+                for kk in ("value_eV", "tier", "saddle_located", "calibrated", "flags")
+            }
+            for k in keys
+            if k in bars
+        },
         "omitted_steps": net.get("omitted_steps") or [],
     }
 
@@ -968,13 +1094,24 @@ def evaluate_B5(draws, report: dict, reg: dict, level: float = 0.9) -> dict:
             ok = np.isfinite(vals) & (np.abs(vals - r) <= tol)
             probs.append(float(np.mean(ok)))
             meds.append(float(np.nanmedian(vals)) if np.isfinite(vals).any() else float("nan"))
-        per_iso[iso] = {"reference_K": refs, "peak_median_K": meds, "p_within_tolerance": probs, "p_two_or_more_peaks": p_two}
+        per_iso[iso] = {
+            "reference_K": refs,
+            "peak_median_K": meds,
+            "p_within_tolerance": probs,
+            "p_two_or_more_peaks": p_two,
+        }
         checks += [p >= level for p in probs] + [p_two >= level]
-        parts.append(f"{key}: peaks {meds[0]:.0f}/{meds[1]:.0f} K vs {refs[0]:.0f}/{refs[1]:.0f} K (P within {tol:.0f} K {probs[0]:.2f}/{probs[1]:.2f}; two peaks {p_two:.2f})")
+        parts.append(
+            f"{key}: peaks {meds[0]:.0f}/{meds[1]:.0f} K vs {refs[0]:.0f}/{refs[1]:.0f} K (P within {tol:.0f} K {probs[0]:.2f}/{probs[1]:.2f}; two peaks {p_two:.2f})"
+        )
     p_order = None
     if {"H", "D"} <= set(per_iso):
-        h = draws[(draws["network"] == "basal") & (draws["isotope"] == "H")].set_index("sample")["peak1_K"]
-        dd = draws[(draws["network"] == "basal") & (draws["isotope"] == "D")].set_index("sample")["peak1_K"]
+        h = draws[(draws["network"] == "basal") & (draws["isotope"] == "H")].set_index("sample")[
+            "peak1_K"
+        ]
+        dd = draws[(draws["network"] == "basal") & (draws["isotope"] == "D")].set_index("sample")[
+            "peak1_K"
+        ]
         both = pd.concat([h, dd], axis=1, keys=["H", "D"]).dropna()
         p_order = float(np.mean(both["D"] > both["H"])) if not both.empty else None
         if p_order is not None:
@@ -985,10 +1122,22 @@ def evaluate_B5(draws, report: dict, reg: dict, level: float = 0.9) -> dict:
     return {
         "id": "B5",
         "passed": passed,
-        "predicted": {"isotopes": per_iso, "p_D_above_H": p_order, "ramp_rate_K_s": report["settings"]["beta_K_s"], **dep},
-        "reference": {"H2_K": ref["H2"], "D2_K": ref["D2"], "tolerance_K": tol, "ramp_rate_K_s": reg["B5"].get("conditions", {}).get("ramp_rate_K_s")},
+        "predicted": {
+            "isotopes": per_iso,
+            "p_D_above_H": p_order,
+            "ramp_rate_K_s": report["settings"]["beta_K_s"],
+            **dep,
+        },
+        "reference": {
+            "H2_K": ref["H2"],
+            "D2_K": ref["D2"],
+            "tolerance_K": tol,
+            "ramp_rate_K_s": reg["B5"].get("conditions", {}).get("ramp_rate_K_s"),
+        },
         "metric": metric,
-        "summary": "; ".join(parts) + ("; depends on the pending Tier-1 barrier scans" if dep["pending_tier1"] else "") + (f"; steps omitted: {', '.join(dep['omitted_steps'])}" if dep["omitted_steps"] else ""),
+        "summary": "; ".join(parts)
+        + ("; depends on the pending Tier-1 barrier scans" if dep["pending_tier1"] else "")
+        + (f"; steps omitted: {', '.join(dep['omitted_steps'])}" if dep["omitted_steps"] else ""),
     }
 
 
@@ -1004,14 +1153,25 @@ def evaluate_B6(draws, report: dict, reg: dict) -> dict:
     if draws is None:
         return _not_executed("B6", metric)
     tubes = sorted(
-        ((name, r) for name, r in (report.get("networks") or {}).items() if r.get("diameter_nm") is not None and r.get("isotopes")),
+        (
+            (name, r)
+            for name, r in (report.get("networks") or {}).items()
+            if r.get("diameter_nm") is not None and r.get("isotopes")
+        ),
         key=lambda x: x[1]["diameter_nm"],
     )
     if len(tubes) < 2:
-        return {**_not_executed("B6", metric), "summary": "fewer than two tube networks with barrier records"}
+        return {
+            **_not_executed("B6", metric),
+            "summary": "fewer than two tube networks with barrier records",
+        }
     small, large = tubes[0], tubes[-1]
-    ds = draws[(draws["network"] == small[0]) & (draws["isotope"] == "H")].set_index("sample")["T90_K"]
-    dl = draws[(draws["network"] == large[0]) & (draws["isotope"] == "H")].set_index("sample")["T90_K"]
+    ds = draws[(draws["network"] == small[0]) & (draws["isotope"] == "H")].set_index("sample")[
+        "T90_K"
+    ]
+    dl = draws[(draws["network"] == large[0]) & (draws["isotope"] == "H")].set_index("sample")[
+        "T90_K"
+    ]
     both = pd.concat([ds, dl], axis=1, keys=["small", "large"]).dropna()
     p_order = float(np.mean(both["small"] < both["large"])) if not both.empty else float("nan")
     in_range = [t for t in tubes if 1.0 <= t[1]["diameter_nm"] <= 2.0] or [large]
@@ -1024,15 +1184,34 @@ def evaluate_B6(draws, report: dict, reg: dict) -> dict:
     summary = (
         f"T90 {small[1]['isotopes']['H']['T90_K']['q50']:.0f} K at d = {small[1]['diameter_nm']:.2f} nm vs "
         f"{large[1]['isotopes']['H']['T90_K']['q50']:.0f} K at {large[1]['diameter_nm']:.2f} nm, P(ordering) {p_order:.2f}; "
-        + "; ".join(f"complete release {t99[k]['q50']:.0f} K [{t99[k]['q05']:.0f}, {t99[k]['q95']:.0f}] at d = {report['networks'][k]['diameter_nm']:.2f} nm, P(< {below:.0f} K) {p_complete[k]:.2f}" for k in p_complete)
-        + (f"; P(ordering) {shared['p_ordering']:.2f} with one prefactor shared across diameters (sensitivity)" if shared.get("p_ordering") is not None else "")
-        + (" (ramp to the anneal temperature; Tier-2 barriers)" if not report.get("tier1", {}).get("records_present") else "")
+        + "; ".join(
+            f"complete release {t99[k]['q50']:.0f} K [{t99[k]['q05']:.0f}, {t99[k]['q95']:.0f}] at d = {report['networks'][k]['diameter_nm']:.2f} nm, P(< {below:.0f} K) {p_complete[k]:.2f}"
+            for k in p_complete
+        )
+        + (
+            f"; P(ordering) {shared['p_ordering']:.2f} with one prefactor shared across diameters (sensitivity)"
+            if shared.get("p_ordering") is not None
+            else ""
+        )
+        + (
+            " (ramp to the anneal temperature; Tier-2 barriers)"
+            if not report.get("tier1", {}).get("records_present")
+            else ""
+        )
         + ("; depends on the pending Tier-1 barrier scans" if pending else "")
     )
     return {
         "id": "B6",
         "passed": passed,
-        "predicted": {"p_ordering": p_order, "p_ordering_shared_prefactor": shared.get("p_ordering"), "T90_K": {t[0]: t[1]["isotopes"]["H"]["T90_K"] for t in tubes}, "T99_ramp_K": t99, "p_complete_release_below_reference": p_complete, "diameters_nm": {t[0]: t[1]["diameter_nm"] for t in tubes}, "dependence": dep},
+        "predicted": {
+            "p_ordering": p_order,
+            "p_ordering_shared_prefactor": shared.get("p_ordering"),
+            "T90_K": {t[0]: t[1]["isotopes"]["H"]["T90_K"] for t in tubes},
+            "T99_ramp_K": t99,
+            "p_complete_release_below_reference": p_complete,
+            "diameters_nm": {t[0]: t[1]["diameter_nm"] for t in tubes},
+            "dependence": dep,
+        },
         "reference": reg["B6"]["reference"],
         "metric": metric,
         "summary": summary,
@@ -1049,19 +1228,35 @@ def evaluate_B12(draws, report: dict, reg: dict) -> dict:
     if draws is None or net is None:
         return _not_executed("B12", metric)
     if net.get("status") == "not_computable" or not net.get("isotopes"):
-        return {**_not_executed("B12", metric), "summary": "graphane pair pathway has no barrier record yet"}
-    d = draws[(draws["network"] == "graphane") & (draws["isotope"] == "H")]["release_fraction"].to_numpy(dtype=float)
+        return {
+            **_not_executed("B12", metric),
+            "summary": "graphane pair pathway has no barrier record yet",
+        }
+    d = draws[(draws["network"] == "graphane") & (draws["isotope"] == "H")][
+        "release_fraction"
+    ].to_numpy(dtype=float)
     p = float(np.mean(d > frac))
     e = net["isotopes"]["H"]
     dep = _dependence(report, "graphane")
     return {
         "id": "B12",
         "passed": bool(p >= level),
-        "predicted": {"p_release_gt": p, "release_fraction": e["release_fraction_at_window"], "T90_K": e["T90_K"], "hold": e.get("hold"), **dep},
+        "predicted": {
+            "p_release_gt": p,
+            "release_fraction": e["release_fraction_at_window"],
+            "T90_K": e["T90_K"],
+            "hold": e.get("hold"),
+            **dep,
+        },
         "reference": reg["B12"]["reference"],
         "metric": metric,
         "summary": f"graphane same-side pair: release {e['release_fraction_at_window']['q50']:.2f} [{e['release_fraction_at_window']['q05']:.2f}, {e['release_fraction_at_window']['q95']:.2f}] at 723 K over 8.6e4 s, P(> {frac}) {p:.2f}; T90 {e['T90_K']['q50']:.0f} K"
-        + ("; representative pair pathway at Tier 2, uncalibrated" if not dep["barriers"] or any("uncalibrated" in f for b in dep["barriers"].values() for f in b["flags"]) else ""),
+        + (
+            "; representative pair pathway at Tier 2, uncalibrated"
+            if not dep["barriers"]
+            or any("uncalibrated" in f for b in dep["barriers"].values() for f in b["flags"])
+            else ""
+        ),
     }
 
 

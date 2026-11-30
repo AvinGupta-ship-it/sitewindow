@@ -94,9 +94,16 @@ class Network:
         """A copy without the named steps (a step whose barrier has no record is omitted and
         the omission is recorded by the workflow)."""
         return Network(
-            self.name, self.site_class, self.label, self.species, dict(self.h_per_unit),
-            tuple(s for s in self.steps if s.name not in names), dict(self.initial),
-            self.diameter_nm, self.notes, dict(self.extra),
+            self.name,
+            self.site_class,
+            self.label,
+            self.species,
+            dict(self.h_per_unit),
+            tuple(s for s in self.steps if s.name not in names),
+            dict(self.initial),
+            self.diameter_nm,
+            self.notes,
+            dict(self.extra),
         )
 
 
@@ -147,7 +154,15 @@ def tube_network(diameter_nm: float, site_class: str = "cnt_armchair") -> Networ
         label=f"{site_class} exterior ortho dimer, d = {diameter_nm:.2f} nm",
         species=("o",),
         h_per_unit={"o": 2},
-        steps=(Step("ortho_exterior_recomb", "o", None, f"{site_class}/ortho_exterior_recomb", h2_released=1),),
+        steps=(
+            Step(
+                "ortho_exterior_recomb",
+                "o",
+                None,
+                f"{site_class}/ortho_exterior_recomb",
+                h2_released=1,
+            ),
+        ),
         initial={"o": 1.0},
         diameter_nm=diameter_nm,
     )
@@ -161,7 +176,11 @@ def vacancy_network() -> Network:
         label="monovacancy dangling-bond pair",
         species=("v",),
         h_per_unit={"v": 2},
-        steps=(Step("dangling_pair_recomb", "v", None, "monovacancy/dangling_pair_recomb", h2_released=1),),
+        steps=(
+            Step(
+                "dangling_pair_recomb", "v", None, "monovacancy/dangling_pair_recomb", h2_released=1
+            ),
+        ),
         initial={"v": 1.0},
     )
 
@@ -174,7 +193,9 @@ def graphane_network() -> Network:
         label="chair graphane same-side pair",
         species=("g",),
         h_per_unit={"g": 2},
-        steps=(Step("graphane_pair_recomb", "g", None, "basal/graphane_pair_recomb", h2_released=1),),
+        steps=(
+            Step("graphane_pair_recomb", "g", None, "basal/graphane_pair_recomb", h2_released=1),
+        ),
         initial={"g": 1.0},
         notes="one representative pair pathway of the hydrogenated sheet",
     )

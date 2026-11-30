@@ -27,6 +27,7 @@ from sitewindow.evaluate.sites import (
     physisorption_sites,
     strongest_physisorption_by_class,
 )
+from sitewindow.kinetics.saturation import PAIR
 from sitewindow.theory.deliverable import (
     SiteTable,
     bound_wt_percent,
@@ -41,7 +42,13 @@ BARRIER_REDUCTIONS_EV = (0.2, 0.5, 1.0)
 NEAR_ZERO_WT = 0.5
 
 
-def barrier_counterfactual(landscapes: dict[str, ClassLandscape], release_sampler: Any, window: OperatingWindow, estimates_barriers: dict[str, Any], n: int = 2000) -> list[dict[str, Any]]:
+def barrier_counterfactual(
+    landscapes: dict[str, ClassLandscape],
+    release_sampler: Any,
+    window: OperatingWindow,
+    estimates_barriers: dict[str, Any],
+    n: int = 2000,
+) -> list[dict[str, Any]]:
     """Dischargeable capacity per class under W4 at the window's T_r with the release barrier
     lowered by delta: a first-order step with the class's central barrier (the network's lowest
     recombination barrier, or the midpoint of the prior) and the prefactor prior."""
@@ -59,8 +66,28 @@ def barrier_counterfactual(landscapes: dict[str, ClassLandscape], release_sample
             E = max(E0 - delta, 0.0)
             k = 10**lognu * np.exp(-E / (K_B_EV * window.T_r))
             f = -np.expm1(-k * window.tau_r)
-            D = 100.0 * cap * f * (f >= window.eta_r) * M_H_AMU / (M_C_AMU + x * cl.delta_mass_per_defect_amu + cap * M_H_AMU)
-            out.append({"class": name, "window": window.name, "barrier_central_eV": E0, "delta_eV": delta, "barrier_eV": E, "release_q50": float(np.median(f)), "p_release_ge_eta": float(np.mean(f >= window.eta_r)), "D_dischargeable_q50": float(np.median(D)), "D_dischargeable_q95": float(np.quantile(D, 0.95))})
+            D = (
+                100.0
+                * cap
+                * f
+                * (f >= window.eta_r)
+                * M_H_AMU
+                / (M_C_AMU + x * cl.delta_mass_per_defect_amu + cap * M_H_AMU)
+            )
+            out.append(
+                {
+                    "class": name,
+                    "window": window.name,
+                    "barrier_central_eV": E0,
+                    "saturation_source": cl.saturation_source,
+                    "delta_eV": delta,
+                    "barrier_eV": E,
+                    "release_q50": float(np.median(f)),
+                    "p_release_ge_eta": float(np.mean(f >= window.eta_r)),
+                    "D_dischargeable_q50": float(np.median(D)),
+                    "D_dischargeable_q95": float(np.quantile(D, 0.95)),
+                }
+            )
     return out
 
 
@@ -69,6 +96,8 @@ def _central_barrier(cl: ClassLandscape, barriers: dict[str, Any]) -> float | No
     pathway (graphane pair) since the atomic source saturates the sites, else the lowest
     H2-releasing step of the network, else the midpoint of the prior."""
     base = cl.name.split("_d")[0] if cl.name.startswith("cnt_") else cl.name
+    if cl.saturation is not None and cl.saturation.is_own:
+        return float(cl.saturation.estimates[PAIR].value_eV)
     if base in ("basal", "cnt_armchair", "cnt_zigzag") and "basal/graphane_pair_recomb" in barriers:
         return float(barriers["basal/graphane_pair_recomb"]["value_eV"])
     if cl.network is not None:
@@ -97,7 +126,20 @@ def molecular_counterfactuals() -> list[dict[str, Any]]:
                 for pset, s in best.get(cls, {}).items():
                     eps = 0.5 * (s.eps_at(w.T_c) + s.eps_at(w.T_r))
                     D = capacity_two_site(eps, eps, 0.0, w, model, n_total)
-                    out.append({"window": w.name, "entropy_model": model.name, "class": cls, "site_id": s.site_id, "parameter_set": pset, "eps_kJ_mol": eps * EV_TO_KJ_PER_MOL, "D_wt_percent": D, "D_max_wt_percent": bound_wt_percent(w, "molecular", model)["D_max_wt_percent"]})
+                    out.append(
+                        {
+                            "window": w.name,
+                            "entropy_model": model.name,
+                            "class": cls,
+                            "site_id": s.site_id,
+                            "parameter_set": pset,
+                            "eps_kJ_mol": eps * EV_TO_KJ_PER_MOL,
+                            "D_wt_percent": D,
+                            "D_max_wt_percent": bound_wt_percent(w, "molecular", model)[
+                                "D_max_wt_percent"
+                            ],
+                        }
+                    )
     return out
 
 
@@ -106,11 +148,30 @@ def negative_controls() -> dict[str, Any]:
     n_total = basal_sites_per_C()
     best = strongest_physisorption_by_class(sites, W1.T_r)
     model = selected_entropy()
-    pristine = {pset: capacity_two_site(0.5 * (s.eps_at(W1.T_c) + s.eps_at(W1.T_r)), 0.0, 0.0, W1, model, n_total) for pset, s in best["basal"].items()}
-    pristine_minus_8R = {pset: capacity_two_site(0.5 * (s.eps_at(W1.T_c) + s.eps_at(W1.T_r)), 0.0, 0.0, W1, ConstantEntropy(), n_total) for pset, s in best["basal"].items()}
+    pristine = {
+        pset: capacity_two_site(
+            0.5 * (s.eps_at(W1.T_c) + s.eps_at(W1.T_r)), 0.0, 0.0, W1, model, n_total
+        )
+        for pset, s in best["basal"].items()
+    }
+    pristine_minus_8R = {
+        pset: capacity_two_site(
+            0.5 * (s.eps_at(W1.T_c) + s.eps_at(W1.T_r)), 0.0, 0.0, W1, ConstantEntropy(), n_total
+        )
+        for pset, s in best["basal"].items()
+    }
     b = bound_wt_percent(W1, "molecular", model)
     n_sites = monolayer_capacity_mol_per_kg() / 1000.0 * M_C_AMU
-    t = SiteTable(np.array([b["eps_D_eV"]]), np.array([np.nan]), np.array([1e13]), np.array([1]), np.array([n_sites]), np.array([1.0]), np.array([0.0]), np.array([0]))
+    t = SiteTable(
+        np.array([b["eps_D_eV"]]),
+        np.array([np.nan]),
+        np.array([1e13]),
+        np.array([1]),
+        np.array([n_sites]),
+        np.array([1.0]),
+        np.array([0.0]),
+        np.array([0]),
+    )
     d_star = float(deliverable(t, W1, model).D_wt_percent)
     return {
         "pristine_graphene_W1_wt_percent": pristine,
@@ -119,12 +180,16 @@ def negative_controls() -> dict[str, Any]:
         "pristine_graphene_near_zero": bool(max(pristine.values()) < NEAR_ZERO_WT),
         "homogeneous_optimum_W1_wt_percent": d_star,
         "D_max_W1_wt_percent": b["D_max_wt_percent"],
-        "homogeneous_optimum_recovers_bound": bool(abs(d_star - b["D_max_wt_percent"]) < 1e-3 * b["D_max_wt_percent"]),
+        "homogeneous_optimum_recovers_bound": bool(
+            abs(d_star - b["D_max_wt_percent"]) < 1e-3 * b["D_max_wt_percent"]
+        ),
         "near_zero_threshold_wt_percent": NEAR_ZERO_WT,
     }
 
 
-def regime_diagram(T_r: float = 473.15, tau: float = 1.0e3, eta: float = 0.9, n_eps: int = 41, n_E: int = 41) -> pd.DataFrame:
+def regime_diagram(
+    T_r: float = 473.15, tau: float = 1.0e3, eta: float = 0.9, n_eps: int = 41, n_E: int = 41
+) -> pd.DataFrame:
     """Limiting mechanism over (site energy per H relative to 1/2 H2, release barrier) for a
     homogeneous atomic-channel landscape of one site per carbon: under W4 at T_r (dischargeable)
     and under W1 (deliverable with H2-gas charging)."""
@@ -145,15 +210,39 @@ def regime_diagram(T_r: float = 473.15, tau: float = 1.0e3, eta: float = 0.9, n_
             f1 = -np.expm1(-k1 * W1.tau_r)
             D_w4 = cap * f * (f >= eta)
             D_w1 = 100.0 * sw * (f1 >= eta) * M_H_AMU / (M_C_AMU + th_c * M_H_AMU)
-            mech_w4 = "kinetic_release" if f < eta else ("mass_limited" if D_w4 > 0.9 * cap else "thermodynamic")
+            mech_w4 = (
+                "kinetic_release"
+                if f < eta
+                else ("mass_limited" if D_w4 > 0.9 * cap else "thermodynamic")
+            )
             if sw < 0.01:
                 mech_w1 = "thermodynamic"
             elif f1 < eta:
                 mech_w1 = "kinetic_release"
             else:
-                mech_w1 = "kinetic_charge"  # the H2 dissociation step the landscape does not contain
-            rows.append({"eps_half_H2_eV": float(eps), "E_release_eV": float(E), "release_W4_473K": float(f), "D_dischargeable_W4_wt": float(D_w4), "mechanism_W4": mech_w4, "swing_W1": float(sw), "D_deliverable_W1_upper_wt": float(D_w1), "mechanism_W1": mech_w1})
+                mech_w1 = (
+                    "kinetic_charge"  # the H2 dissociation step the landscape does not contain
+                )
+            rows.append(
+                {
+                    "eps_half_H2_eV": float(eps),
+                    "E_release_eV": float(E),
+                    "release_W4_473K": float(f),
+                    "D_dischargeable_W4_wt": float(D_w4),
+                    "mechanism_W4": mech_w4,
+                    "swing_W1": float(sw),
+                    "D_deliverable_W1_upper_wt": float(D_w1),
+                    "mechanism_W1": mech_w1,
+                }
+            )
     return pd.DataFrame(rows)
 
 
-__all__ = ["BARRIER_REDUCTIONS_EV", "NEAR_ZERO_WT", "barrier_counterfactual", "molecular_counterfactuals", "negative_controls", "regime_diagram"]
+__all__ = [
+    "BARRIER_REDUCTIONS_EV",
+    "NEAR_ZERO_WT",
+    "barrier_counterfactual",
+    "molecular_counterfactuals",
+    "negative_controls",
+    "regime_diagram",
+]

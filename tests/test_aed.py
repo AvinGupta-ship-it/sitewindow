@@ -47,7 +47,9 @@ def test_synthetic_material_follows_the_planted_distribution_and_error_model():
     g = aed.energy_grid()
     w = aed.planted_weights(g, [(5.0, 0.7), (12.0, 0.3)])
     assert abs(w.sum() - 1.0) < 1e-12 and w[g == 5.0] == 0.7 and w[g == 12.0] == 0.3
-    ms = aed.synthetic_material(w, g, n_m=10.0, pore_volume_cm3_g=0.0, temperatures=(77.0, 298.0), seed=0)
+    ms = aed.synthetic_material(
+        w, g, n_m=10.0, pore_volume_cm3_g=0.0, temperatures=(77.0, 298.0), seed=0
+    )
     assert ms.n_temperatures == 2 and all(i.n_points == 20 for i in ms.isotherms)
     iso77 = ms.isotherms[0]
     # Without noise the 77 K loading at 50 bar approaches n_m (both modes nearly saturated).
@@ -97,21 +99,33 @@ def test_outlier_classification_uses_metadata_features():
         "label": "single_T_entropy_fixed",
         "temperatures_K": [298.0],
         "ppc": {"chi2_p_value": 0.5},
-        "metadata": {"digitized_only": True, "generic_name": True, "max_pressure_bar": 1.0,
-                     "quality_flags": ["nonmonotonic"], "material_class": "activated_carbon"},
+        "metadata": {
+            "digitized_only": True,
+            "generic_name": True,
+            "max_pressure_bar": 1.0,
+            "quality_flags": ["nonmonotonic"],
+            "material_class": "activated_carbon",
+        },
     }
     base["V_pore"] = {"q50": 0.5}
     base["mean_energy"] = {"mean": 6.0}
     base["grid_kJ"] = aed.energy_grid().tolist()
     flags = aed.classify_outlier(base)
-    assert {"single_T_entropy_fixed", "digitized_only", "generic_adsorbent_name", "low_coverage_only"} <= set(flags)
+    assert {
+        "single_T_entropy_fixed",
+        "digitized_only",
+        "generic_adsorbent_name",
+        "low_coverage_only",
+    } <= set(flags)
     assert any(f.startswith("quality_flags") for f in flags)
     assert aed.classify_outlier({**base, "strong_fraction": {"q50": 0.05}}) == []
     # Unphysical pore volumes or energies at the grid edge mark a degenerate fit.
     assert aed.degenerate_fit({**base, "V_pore": {"q50": 12.0}})
     assert aed.degenerate_fit({**base, "mean_energy": {"mean": 2.3}})
     assert not aed.degenerate_fit(base)
-    assert "excess_branch_misfit" in aed.classify_outlier({**base, "V_pore": {"q50": 12.0}, "strong_fraction": {"q50": 0.05}})
+    assert "excess_branch_misfit" in aed.classify_outlier(
+        {**base, "V_pore": {"q50": 12.0}, "strong_fraction": {"q50": 0.05}}
+    )
 
 
 @pytest.mark.slow
@@ -120,9 +134,7 @@ def test_single_site_recovery_with_pymc():
     g = aed.energy_grid()
     w0 = aed.planted_weights(g, [(6.0, 1.0)])
     ms = aed.synthetic_material(w0, g, temperatures=(77.0, 87.0), seed=1)
-    res = aed.fit_material(
-        ms, draws=300, tune=400, chains=2, cores=2, seed=1, entropy_free=False
-    )
+    res = aed.fit_material(ms, draws=300, tune=400, chains=2, cores=2, seed=1, entropy_free=False)
     e = aed.mode_energies(res.draws, g, [])[:, 0]
     assert np.mean(np.abs(e - 6.0) <= 1.0) >= 0.9
     assert res.strong_fraction["q50"] < 0.05 and abs(res.n_m["q50"] - 10.0) < 1.5
@@ -148,8 +160,12 @@ def test_log_capacity_parameterization_has_the_softmax_prior():
     w = aed.planted_weights(g, [(6.0, 1.0)])
     ms = aed.synthetic_material(w, g, temperatures=(77.0,), seed=3)
     data = aed.material_data(ms, aed.ErrorScales())
-    soft = aed.build_model(data, g, aed.ErrorScales(), free_scales=False, parameterization="softmax")
-    cap = aed.build_model(data, g, aed.ErrorScales(), free_scales=False, parameterization="log_capacity")
+    soft = aed.build_model(
+        data, g, aed.ErrorScales(), free_scales=False, parameterization="softmax"
+    )
+    cap = aed.build_model(
+        data, g, aed.ErrorScales(), free_scales=False, parameterization="log_capacity"
+    )
     lp_soft, lp_cap = soft.compile_logp(), cap.compile_logp()
     rng = np.random.default_rng(0)
     diffs = []
@@ -190,9 +206,24 @@ def test_convergence_diagnosis_names_the_failure():
     conv = {**base, "diagnostics": {**base["diagnostics"], "rhat_max": 1.005}}
     assert aed.convergence_diagnosis(conv) == []
     ridge = {**base, "V_pore": {"q05": 0.2, "q95": 4.0}, "delta_s": {"sd": 12.0}}
-    ridge["diagnostics"] = {**base["diagnostics"], "chain_means": {}, "chain_sds": {}, "divergences": 2}
+    ridge["diagnostics"] = {
+        **base["diagnostics"],
+        "chain_means": {},
+        "chain_sds": {},
+        "divergences": 2,
+    }
     assert aed.convergence_diagnosis(ridge) == [
-        "divergent_transitions", "pore_volume_capacity_ridge", "entropy_energy_ridge",
+        "divergent_transitions",
+        "pore_volume_capacity_ridge",
+        "entropy_energy_ridge",
     ]
-    quiet = {**base, "diagnostics": {**base["diagnostics"], "chain_means": {}, "chain_sds": {}, "rhat_derived_max": 1.002}}
+    quiet = {
+        **base,
+        "diagnostics": {
+            **base["diagnostics"],
+            "chain_means": {},
+            "chain_sds": {},
+            "rhat_derived_max": 1.002,
+        },
+    }
     assert aed.convergence_diagnosis(quiet) == ["unidentified_log_capacities"]

@@ -190,7 +190,7 @@ class Transfer:
     def var(self, e_t: np.ndarray) -> np.ndarray:
         e = np.asarray(e_t, dtype=float)
         x = np.stack([np.ones_like(e), e], axis=-1)
-        return np.einsum("ij,jk,ik->i", x, self.cov, x)
+        return np.asarray(np.einsum("ij,jk,ik->i", x, self.cov, x))
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -324,7 +324,7 @@ class GPHyper:
 
 def _distance(za: np.ndarray, zb: np.ndarray, lengthscales: np.ndarray) -> np.ndarray:
     d = (za[:, None, :] - zb[None, :, :]) / lengthscales
-    return np.sqrt(np.sum(d**2, axis=-1))
+    return np.asarray(np.sqrt(np.sum(d**2, axis=-1)))
 
 
 def kernel_matrix(za: np.ndarray, zb: np.ndarray, hyper: GPHyper) -> np.ndarray:
@@ -372,7 +372,7 @@ def fit_gp_hyper(
             + 0.5 * float(np.sum((theta[1 : 1 + n_dim] / 1.5) ** 2))
             + 0.5 * ((theta[1 + n_dim] - math.log(noise0)) / 1.0) ** 2
         )
-        return -lml + penalty
+        return float(-lml + penalty)
 
     theta0 = np.concatenate([[math.log(amplitude0)], np.zeros(n_dim), [math.log(noise0)]])
     bounds = [(math.log(1e-3), math.log(5.0))] + [(math.log(0.1), math.log(50.0))] * n_dim

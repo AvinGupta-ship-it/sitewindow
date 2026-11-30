@@ -33,18 +33,57 @@ def pareto_frontiers(table: pd.DataFrame, L_D_min_nm: float = 1.0) -> pd.DataFra
     rows = []
     # Capacity against the stability margin, per window, over classes and defect densities.
     for w, g in table.groupby("window"):
-        col = "D_dischargeable_q50" if str(g["charging_mode"].iloc[0]) == "atomic_H_source" else "D_q50"
-        g = g[(g["x_label"] != "L_D_min_2nm") & (g["whole_material"] | (g["x_c"] <= x_am * (1 + 1e-9)))].copy()
+        col = (
+            "D_dischargeable_q50"
+            if str(g["charging_mode"].iloc[0]) == "atomic_H_source"
+            else "D_q50"
+        )
+        g = g[
+            (g["x_label"] != "L_D_min_2nm")
+            & (g["whole_material"] | (g["x_c"] <= x_am * (1 + 1e-9)))
+        ].copy()
         g["margin"] = np.where(g["whole_material"], x_am, x_am - g["x_c"])
         front = _frontier(g[col].to_numpy(dtype=float), -g["margin"].to_numpy(dtype=float))
         for (_, r), f in zip(g.iterrows(), front):
-            rows.append({"kind": "stability_margin", "window": w, "class": r["class"], "x_c": float(r["x_c"]), "stability_margin": float(r["margin"]), "T_r_K": float(r["T_r_K"]), "D_wt": float(r[col]), "D_q95_wt": float(r[col.replace("q50", "q95")]), "frontier": bool(f), "pending_tier1": bool(r["pending_tier1"]), "barrier_flags": r["barrier_flags"]})
+            rows.append(
+                {
+                    "kind": "stability_margin",
+                    "window": w,
+                    "class": r["class"],
+                    "x_c": float(r["x_c"]),
+                    "stability_margin": float(r["margin"]),
+                    "T_r_K": float(r["T_r_K"]),
+                    "D_wt": float(r[col]),
+                    "D_q95_wt": float(r[col.replace("q50", "q95")]),
+                    "frontier": bool(f),
+                    "pending_tier1": bool(r["pending_tier1"]),
+                    "barrier_flags": r["barrier_flags"],
+                }
+            )
     # Dischargeable capacity against the release temperature over the W4 windows, per class at its bound.
-    w4 = table[(table["charging_mode"] == "atomic_H_source") & table["x_label"].isin(["L_D_min_1nm", "x1"])]
+    w4 = table[
+        (table["charging_mode"] == "atomic_H_source") & table["x_label"].isin(["L_D_min_1nm", "x1"])
+    ]
     if len(w4):
-        front = _frontier(w4["D_dischargeable_q50"].to_numpy(dtype=float), w4["T_r_K"].to_numpy(dtype=float))
+        front = _frontier(
+            w4["D_dischargeable_q50"].to_numpy(dtype=float), w4["T_r_K"].to_numpy(dtype=float)
+        )
         for (_, r), f in zip(w4.iterrows(), front):
-            rows.append({"kind": "release_temperature", "window": r["window"], "class": r["class"], "x_c": float(r["x_c"]), "stability_margin": float(x_am - r["x_c"]) if not r["whole_material"] else x_am, "T_r_K": float(r["T_r_K"]), "D_wt": float(r["D_dischargeable_q50"]), "D_q95_wt": float(r["D_dischargeable_q95"]), "frontier": bool(f), "pending_tier1": bool(r["pending_tier1"]), "barrier_flags": r["barrier_flags"]})
+            rows.append(
+                {
+                    "kind": "release_temperature",
+                    "window": r["window"],
+                    "class": r["class"],
+                    "x_c": float(r["x_c"]),
+                    "stability_margin": float(x_am - r["x_c"]) if not r["whole_material"] else x_am,
+                    "T_r_K": float(r["T_r_K"]),
+                    "D_wt": float(r["D_dischargeable_q50"]),
+                    "D_q95_wt": float(r["D_dischargeable_q95"]),
+                    "frontier": bool(f),
+                    "pending_tier1": bool(r["pending_tier1"]),
+                    "barrier_flags": r["barrier_flags"],
+                }
+            )
     return pd.DataFrame(rows)
 
 

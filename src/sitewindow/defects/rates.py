@@ -24,7 +24,9 @@ BARN_TO_NM2 = 1.0e-10  # 1 barn = 1e-28 m^2 = 1e-10 nm^2
 GRAPHENE_AREAL_DENSITY_NM2 = 38.2
 
 
-def amorphization_x_max(L_D_min_nm: float, areal_density_nm2: float = GRAPHENE_AREAL_DENSITY_NM2) -> float:
+def amorphization_x_max(
+    L_D_min_nm: float, areal_density_nm2: float = GRAPHENE_AREAL_DENSITY_NM2
+) -> float:
     """Per-carbon defect density at the minimum inter-defect distance (DERIVATIONS 7.2)."""
     return float(1.0 / (np.pi * L_D_min_nm**2 * areal_density_nm2))
 

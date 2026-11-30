@@ -57,7 +57,10 @@ def figT1_swing(R: Results, out: Path) -> dict[str, Any]:
     ax = axes[1]
     T = np.linspace(200, 400, 60)
     for m, c in zip(DEFAULT_MODEL_SET, OKABE_ITO):
-        es = [optimum_energy(OperatingWindow("w", t, 100.0, t, 5.0), m)[0] * EV_TO_KJ_PER_MOL for t in T]
+        es = [
+            optimum_energy(OperatingWindow("w", t, 100.0, t, 5.0), m)[0] * EV_TO_KJ_PER_MOL
+            for t in T
+        ]
         ax.plot(T, es, color=c, label=m.name.replace("_", " "))
     ax.set_xlabel("temperature (K)")
     ax.set_ylabel(r"$\varepsilon^*$ (kJ mol$^{-1}$), 100 to 5 bar")
@@ -75,7 +78,11 @@ def figT2_heterogeneity(R: Results, out: Path) -> dict[str, Any]:
     eps1 = -5.8 / EV_TO_KJ_PER_MOL
     eps2 = np.linspace(-30, -3, 120) / EV_TO_KJ_PER_MOL
     for phi, c in zip((0.05, 0.1, 0.2), OKABE_ITO):
-        gain = [capacity_two_site(eps1, e2, phi, W1, ConstantEntropy(), n_total) - capacity_two_site(eps1, eps1, 0.0, W1, ConstantEntropy(), n_total) for e2 in eps2]
+        gain = [
+            capacity_two_site(eps1, e2, phi, W1, ConstantEntropy(), n_total)
+            - capacity_two_site(eps1, eps1, 0.0, W1, ConstantEntropy(), n_total)
+            for e2 in eps2
+        ]
         ax.plot(eps2 * EV_TO_KJ_PER_MOL, gain, color=c, label=f"strong-site fraction {phi}")
     ec = heterogeneity_threshold(eps1, W1, ConstantEntropy())
     if ec is not None:
@@ -100,7 +107,10 @@ def figT3_admissibility(R: Results, out: Path) -> dict[str, Any]:
     f1 = -np.expm1(-k * 1e3)
     f2 = k * 1e3 / (1.0 + k * 1e3)
     fig, axes = plt.subplots(1, 2, figsize=(DOUBLE_IN, 2.5), sharey=True)
-    for ax, f, lab, ttl in ((axes[0], f1, "a", "first order"), (axes[1], f2, "b", "second order, θ₀ = 1")):
+    for ax, f, lab, ttl in (
+        (axes[0], f1, "a", "first order"),
+        (axes[1], f2, "b", "second order, θ₀ = 1"),
+    ):
         im = ax.pcolormesh(E, T, f, cmap="viridis", vmin=0, vmax=1, shading="auto")
         ax.contour(E, T, f, levels=[0.9], colors="white", linewidths=1.0)
         ax.set_xlabel(r"$E_d^\dagger$ (eV)")
@@ -124,11 +134,24 @@ def figT4_bound(R: Results, out: Path) -> dict[str, Any]:
         n = rng.integers(1, 6)
         eps = rng.normal(b["eps_star_eV"], rng.uniform(0.0, 0.08), n)
         w = rng.dirichlet(np.ones(n)) * n_tot
-        t = SiteTable(eps, np.full(n, np.nan), np.full(n, 1e13), np.ones(n, dtype=int), w, np.ones(n), np.zeros(n), np.zeros(n, dtype=int))
+        t = SiteTable(
+            eps,
+            np.full(n, np.nan),
+            np.full(n, 1e13),
+            np.ones(n, dtype=int),
+            w,
+            np.ones(n),
+            np.zeros(n),
+            np.zeros(n, dtype=int),
+        )
         D.append(float(deliverable(t, W1, model).D_wt_percent))
-        spread.append(float(np.sqrt(np.average((eps - b["eps_star_eV"]) ** 2, weights=w))) * EV_TO_KJ_PER_MOL)
+        spread.append(
+            float(np.sqrt(np.average((eps - b["eps_star_eV"]) ** 2, weights=w))) * EV_TO_KJ_PER_MOL
+        )
     fig, ax = plt.subplots(figsize=(COLUMN_IN, 2.5))
-    ax.scatter(spread, D, s=7, color=OKABE_ITO[4], label="random landscapes at the monolayer density")
+    ax.scatter(
+        spread, D, s=7, color=OKABE_ITO[4], label="random landscapes at the monolayer density"
+    )
     ax.axhline(b["D_max_wt_percent"], color="k", lw=0.8, ls="--", label=r"$D_{max}$(W1)")
     ax.set_xlabel(r"energy spread about $\varepsilon^*$ (kJ mol$^{-1}$)")
     ax.set_ylabel("deliverable capacity (wt%)")
@@ -144,14 +167,23 @@ def figT5_isotope_prefactor(R: Results, out: Path) -> dict[str, Any]:
     fig, axes = plt.subplots(1, 2, figsize=(DOUBLE_IN, 2.5))
     ax = axes[0]
     for nu, c in zip((1e12, 1e13, 1e14), OKABE_ITO):
-        ax.plot(E, E / (K_B_EV * np.log(nu * 1e3 / np.log(10.0))), color=c, label=f"ν = 10^{int(np.log10(nu))} s⁻¹")
+        ax.plot(
+            E,
+            E / (K_B_EV * np.log(nu * 1e3 / np.log(10.0))),
+            color=c,
+            label=f"ν = 10^{int(np.log10(nu))} s⁻¹",
+        )
     ax.set_xlabel(r"$E_d^\dagger$ (eV)")
     ax.set_ylabel(r"$T_{90}$ for 10³ s (K)")
     ax.legend(fontsize=6.5)
     panel_label(ax, "a")
     ax = axes[1]
     T90_H = E / (K_B_EV * np.log(1e13 * 1e3 / np.log(10.0)))
-    for dz, c, lab in ((0.025, OKABE_ITO[1], "ZPE shift 0.025 eV"), (0.040, OKABE_ITO[4], "0.040 eV"), (0.055, OKABE_ITO[5], "0.055 eV")):
+    for dz, c, lab in (
+        (0.025, OKABE_ITO[1], "ZPE shift 0.025 eV"),
+        (0.040, OKABE_ITO[4], "0.040 eV"),
+        (0.055, OKABE_ITO[5], "0.055 eV"),
+    ):
         T90_D = (E + dz) / (K_B_EV * np.log(1e13 / np.sqrt(2.0) * 1e3 / np.log(10.0)))
         ax.plot(E, T90_D - T90_H, color=c, label=lab)
     ax.set_xlabel(r"$E_d^\dagger$ (eV)")
@@ -167,7 +199,14 @@ def figT6_bhatia_myers(R: Results, out: Path) -> dict[str, Any]:
     apply_style()
     T = np.linspace(100, 400, 80)
     fig, ax = plt.subplots(figsize=(COLUMN_IN, 2.5))
-    es = [optimum_energy(OperatingWindow("bm", t, BHATIA_MYERS.P_c, t, BHATIA_MYERS.P_r, fugacity=False), ConstantEntropy())[0] * EV_TO_KJ_PER_MOL for t in T]
+    es = [
+        optimum_energy(
+            OperatingWindow("bm", t, BHATIA_MYERS.P_c, t, BHATIA_MYERS.P_r, fugacity=False),
+            ConstantEntropy(),
+        )[0]
+        * EV_TO_KJ_PER_MOL
+        for t in T
+    ]
     ax.plot(T, es, color=OKABE_ITO[4], label="this theory, ΔS = −8R")
     ax.plot([298.15], [-15.1], "k*", ms=9, label="Bhatia and Myers 2006 (−15.1 kJ mol⁻¹ at 298 K)")
     ax.set_xlabel("temperature (K)")
@@ -178,7 +217,14 @@ def figT6_bhatia_myers(R: Results, out: Path) -> dict[str, Any]:
     return save(fig, "figT6_bhatia_myers", out, caption(text, R.inputs, []))
 
 
-THEORY = (figT1_swing, figT2_heterogeneity, figT3_admissibility, figT4_bound, figT5_isotope_prefactor, figT6_bhatia_myers)
+THEORY = (
+    figT1_swing,
+    figT2_heterogeneity,
+    figT3_admissibility,
+    figT4_bound,
+    figT5_isotope_prefactor,
+    figT6_bhatia_myers,
+)
 
 
 def make_all(out: Path) -> list[dict[str, Any]]:

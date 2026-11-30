@@ -101,7 +101,7 @@ def published_value(entry: dict[str, Any]) -> PublishedValue:
         doi=entry.get("doi"),
         arxiv=None if arxiv is None else str(arxiv),
         system=str(entry.get("system", "")),
-        site_class=SiteClassName(cls) if cls in SiteClassName.__members__ else None,
+        site_class=SiteClassName(str(cls)) if cls in SiteClassName.__members__ else None,
         site_id=entry.get("site_id"),
         quantity=Quantity(str(entry["quantity"])),
         value=UncertainScalar(value=value_eV, sigma=sigma_eV, distribution=us.distribution),

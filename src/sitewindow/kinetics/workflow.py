@@ -27,6 +27,7 @@ import json
 import logging
 import math
 import time
+import zlib
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -35,8 +36,9 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from sitewindow import __version__
+from sitewindow import __version__, paths
 from sitewindow.kinetics import coverage as cov
+from sitewindow.kinetics import saturation as sat
 from sitewindow.kinetics.admissibility import classify_release
 from sitewindow.kinetics.barrier_sources import (
     BARRIER_ROOTS,
@@ -69,8 +71,8 @@ from sitewindow.kinetics.tpd_forward import (
 
 log = logging.getLogger(__name__)
 
-LANDSCAPE_CALIBRATED = Path("data/processed/full/landscape_calibrated.parquet")
-PHYSISORPTION_TABLE = Path("data/processed/full/physisorption_full.parquet")
+LANDSCAPE_CALIBRATED = paths.results() / "landscape_calibrated.parquet"
+PHYSISORPTION_TABLE = paths.results() / f"physisorption_{paths.result_tier()}.parquet"
 PHYSISORPTION_PREFACTOR = 1.0e12
 ZPE_SHIFT_D_MEAN_EV = 0.040
 ZPE_SHIFT_D_SD_EV = 0.015
@@ -229,12 +231,18 @@ def standard_networks(
 
 def _network_key(net: Network, key: str) -> str:
     """The estimate key a network step addresses (tube pathways carry the diameter)."""
-    if net.diameter_nm is not None and not key.startswith("physisorption/") and key != MONOMER_DESORPTION_KEY:
+    if (
+        net.diameter_nm is not None
+        and not key.startswith("physisorption/")
+        and key != MONOMER_DESORPTION_KEY
+    ):
         return f"{key}@d={net.diameter_nm:.2f}nm"
     return key
 
 
-def usable_network(net: Network, estimates: Mapping[str, BarrierEstimate]) -> tuple[Network, list[str]]:
+def usable_network(
+    net: Network, estimates: Mapping[str, BarrierEstimate]
+) -> tuple[Network, list[str]]:
     """The network without the steps whose barrier has no estimate (or whose reverse needs a
     missing reaction energy), and the names of the omitted steps."""
     omitted = []
@@ -285,9 +293,15 @@ def propagate_network(
     for key, ekey in keys.items():
         e = estimates[ekey]
         off = tier_offsets.get(e.tier)
-        values[key] = e.value_eV + (off if off is not None else 0.0) + rng.normal(0.0, e.sigma_independent_eV, n)
+        values[key] = (
+            e.value_eV
+            + (off if off is not None else 0.0)
+            + rng.normal(0.0, e.sigma_independent_eV, n)
+        )
         reaction[key] = e.reaction_energy_eV
-    nu_median = PHYSISORPTION_PREFACTOR if net.name.startswith("physisorption") else prior.nu_median_s
+    nu_median = (
+        PHYSISORPTION_PREFACTOR if net.name.startswith("physisorption") else prior.nu_median_s
+    )
     nus = {
         s.name: (
             np.asarray(prefactor_draws[s.name], dtype=float)
@@ -318,7 +332,13 @@ def propagate_network(
         frac[k] = integrate_isothermal(net, steps, pre, hold_T, hold_tau)
         if want_ramp:
             ramp = integrate_ramp(
-                net, steps, pre, settings.beta_K_s, settings.ramp_T0_K, settings.ramp_T1_K, settings.ramp_points
+                net,
+                steps,
+                pre,
+                settings.beta_K_s,
+                settings.ramp_T0_K,
+                settings.ramp_T1_K,
+                settings.ramp_points,
             )
             T99[k] = complete_release_temperature(ramp, settings.complete_release_fraction)
             peaks = find_peaks(ramp.T, ramp.rate_h2_per_K)
@@ -347,21 +367,34 @@ def _q(x: np.ndarray) -> dict[str, float]:
 
 
 def median_ramp(
-    net: Network, estimates: Mapping[str, BarrierEstimate], settings: RunSettings, prior: PriorSettings,
-    beta: float | None = None, isotope: str = "H",
+    net: Network,
+    estimates: Mapping[str, BarrierEstimate],
+    settings: RunSettings,
+    prior: PriorSettings,
+    beta: float | None = None,
+    isotope: str = "H",
 ) -> RampResult:
     """The ramp at the central barriers and prefactors (sensitivity and model-form variants)."""
     bar = {s.barrier_key: estimates[_network_key(net, s.barrier_key)].value_eV for s in net.steps}
     if isotope == "D":
         bar = {k: v + prior.zpe_shift_D_mean_eV for k, v in bar.items()}
-    reaction = {s.barrier_key: estimates[_network_key(net, s.barrier_key)].reaction_energy_eV for s in net.steps}
+    reaction = {
+        s.barrier_key: estimates[_network_key(net, s.barrier_key)].reaction_energy_eV
+        for s in net.steps
+    }
     steps = resolve_step_barriers(net, bar, reaction)
     nu = PHYSISORPTION_PREFACTOR if net.name.startswith("physisorption") else prior.nu_median_s
     if isotope == "D":
         nu /= math.sqrt(prior.mass_ratio_D_H)
     pre = {s.name: nu for s in net.steps}
     return integrate_ramp(
-        net, steps, pre, beta or settings.beta_K_s, settings.ramp_T0_K, settings.ramp_T1_K, settings.ramp_points
+        net,
+        steps,
+        pre,
+        beta or settings.beta_K_s,
+        settings.ramp_T0_K,
+        settings.ramp_T1_K,
+        settings.ramp_points,
     )
 
 
@@ -394,25 +427,47 @@ def saturated_regime(
     key_g = _network_key(gra, "basal/graphane_pair_recomb")
     e_g = estimates[key_g]
     off_g = tier_offsets.get(e_g.tier, np.zeros(n))
-    E_g = e_g.value_eV + e_g.offset_applied_eV * 0.0 + off_g + rng.normal(0.0, e_g.sigma_independent_eV, n)
+    E_g = (
+        e_g.value_eV
+        + e_g.offset_applied_eV * 0.0
+        + off_g
+        + rng.normal(0.0, e_g.sigma_independent_eV, n)
+    )
     lognu_g = rng.normal(np.log10(prior.nu_median_s), prior.nu_log10_sd, n)
     f_g = cov.first_order_release(E_g, lognu_g, settings.T_r_K, settings.tau_r_s)
     edge = by_name.get("cluster_edge")
     usable_e, _ = usable_network(edge, estimates) if edge is not None else (None, [])
-    dimer_keys = [k for k in ("basal/para_recomb", "basal/ortho_recomb", "basal/meta_recomb") if k in estimates]
+    dimer_keys = [
+        k
+        for k in ("basal/para_recomb", "basal/ortho_recomb", "basal/meta_recomb")
+        if k in estimates
+    ]
     E_dimer_min = min(estimates[k].value_eV for k in dimer_keys) if dimer_keys else float("nan")
-    if usable_e is not None and usable_e.steps:
+    if edge is not None and usable_e is not None and usable_e.steps:
         keys_e = [_network_key(edge, st.barrier_key) for st in usable_e.steps]
         draws_e = []
         for k in keys_e:
             e = estimates[k]
-            draws_e.append(e.value_eV + tier_offsets.get(e.tier, np.zeros(n)) + rng.normal(0.0, e.sigma_independent_eV, n))
+            draws_e.append(
+                e.value_eV
+                + tier_offsets.get(e.tier, np.zeros(n))
+                + rng.normal(0.0, e.sigma_independent_eV, n)
+            )
         E_e = np.min(np.column_stack(draws_e), axis=1)
-        edge_source = {"kind": "computed", "pathways": keys_e, "tiers": sorted({estimates[k].tier for k in keys_e})}
+        edge_source: dict[str, Any] = {
+            "kind": "computed",
+            "pathways": keys_e,
+            "tiers": sorted({estimates[k].tier for k in keys_e}),
+        }
         flags_e = sorted({f for k in keys_e for f in estimates[k].flags})
     else:
         E_e = cov.bracket_barrier_draws(E_dimer_min, e_g.value_eV, rng, n) + off_g
-        edge_source = {"kind": "bracket", "lower_eV": E_dimer_min, "upper_eV": e_g.value_eV, "pathways_queued": ["basal/cluster_para_recomb", "basal/cluster_ortho_recomb"]}
+        edge_source = {
+            "kind": "bracket",
+            "lower_eV": E_dimer_min,
+            "upper_eV": e_g.value_eV,
+            "pathways_queued": ["basal/cluster_para_recomb", "basal/cluster_ortho_recomb"],
+        }
         flags_e = ["cluster_edge_barrier_bracket"]
     lognu_e = rng.normal(np.log10(prior.nu_median_s), prior.nu_log10_sd, n)
     f_e = cov.first_order_release(E_e, lognu_e, settings.T_r_K, settings.tau_r_s)
@@ -422,15 +477,29 @@ def saturated_regime(
     T90 = cov.saturated_release_temperature(f_edge, E_e, lognu_e, E_g, lognu_g, settings.tau_r_s)
     status, p_ok = classify_release(f_sat, settings.eta_r)
     dilute = results["basal"]["isotopes"].get("H", {})
-    draws = pd.DataFrame({
-        "sample": np.arange(n), "network": "basal_saturated", "isotope": "H", "T90_K": T90, "release_fraction": f_sat,
-        "T99_ramp_K": np.nan, "n_peaks": 0, "peak1_K": np.nan, "peak2_K": np.nan,
-    })
+    draws = pd.DataFrame(
+        {
+            "sample": np.arange(n),
+            "network": "basal_saturated",
+            "isotope": "H",
+            "T90_K": T90,
+            "release_fraction": f_sat,
+            "T99_ramp_K": np.nan,
+            "n_peaks": 0,
+            "peak1_K": np.nan,
+            "peak2_K": np.nan,
+        }
+    )
     return {
         "basal": {
             "coverage_model": "kinetics.coverage: w_iso = (1 - theta)^4; domains of theta / x_nuc atoms with edge fraction 3.1 / sqrt(N); x_nuc log-uniform over the registered prior for the pristine sheet",
             "nucleation_density_prior_per_C": list(cov.NUCLEATION_DENSITY_PRIOR),
-            "dilute": {"network": "basal", "release_fraction_at_window": dilute.get("release_fraction_at_window"), "T90_K": dilute.get("T90_K"), "admissibility": dilute.get("admissibility")},
+            "dilute": {
+                "network": "basal",
+                "release_fraction_at_window": dilute.get("release_fraction_at_window"),
+                "T90_K": dilute.get("T90_K"),
+                "admissibility": dilute.get("admissibility"),
+            },
             "saturated": {
                 "theta": 1.0,
                 "edge_fraction": _q(f_edge),
@@ -445,14 +514,81 @@ def saturated_regime(
                 "admissibility": status,
                 "flags": sorted(set(flags_e) | set(e_g.flags)),
             },
-            "window": {"T_r_K": settings.T_r_K, "tau_r_s": settings.tau_r_s, "eta_r": settings.eta_r},
+            "window": {
+                "T_r_K": settings.T_r_K,
+                "tau_r_s": settings.tau_r_s,
+                "eta_r": settings.eta_r,
+            },
         },
         "draws": draws,
     }
 
 
+def tube_saturated_regimes(
+    tubes: Mapping[str, sat.TubeSaturation],
+    tier_offsets: Mapping[str, np.ndarray],
+    prior: PriorSettings,
+    settings: RunSettings,
+) -> dict[str, Any]:
+    """Release of each saturated tube through its own pathways at the window condition: the
+    chair-hydrogenated pair for the interior of the domains and the cluster-edge pairs in parallel
+    for their edges. A tube on the sheet proxy is listed with its status and no number, because
+    the proxy carries no information about curvature."""
+    out: dict[str, Any] = {}
+    n = settings.n_samples
+    for name, ts in tubes.items():
+        entry: dict[str, Any] = {"saturation": ts.as_dict()}
+        if ts.is_own:
+            rng = np.random.default_rng([settings.seed, zlib.crc32(name.encode())])
+            x_nuc = cov.nucleation_density_draws(rng, n)
+            f_edge = cov.edge_fraction(cov.domain_size(1.0, x_nuc))
+            energies: dict[str, np.ndarray] = {}
+            lognu: dict[str, np.ndarray] = {}
+            for key, e in sorted(ts.estimates.items()):
+                energies[key] = (
+                    e.value_eV
+                    + tier_offsets.get(e.tier, np.zeros(n))
+                    + rng.normal(0.0, e.sigma_independent_eV, n)
+                )
+                lognu[key] = rng.normal(np.log10(prior.nu_median_s), prior.nu_log10_sd, n)
+            f_g = cov.first_order_release(
+                energies[sat.PAIR], lognu[sat.PAIR], settings.T_r_K, settings.tau_r_s
+            )
+            edges = [k for k in sat.CLUSTER if k in energies]
+            kept = np.ones(n)
+            for k in edges:
+                kept *= 1.0 - cov.first_order_release(
+                    energies[k], lognu[k], settings.T_r_K, settings.tau_r_s
+                )
+            f_e = 1.0 - kept
+            f_sat = cov.combine_release(1.0, np.zeros(n), f_e, f_g, x_nuc)
+            E_edge = np.min(np.column_stack([energies[k] for k in edges]), axis=1)
+            T90 = cov.saturated_release_temperature(
+                f_edge,
+                E_edge,
+                lognu[edges[0]],
+                energies[sat.PAIR],
+                lognu[sat.PAIR],
+                settings.tau_r_s,
+            )
+            status, p_ok = classify_release(f_sat, settings.eta_r)
+            entry["saturated"] = {
+                "theta": 1.0,
+                "edge_fraction": _q(f_edge),
+                "graphane_release_at_window": _q(f_g),
+                "cluster_edge_release_at_window": _q(f_e),
+                "release_fraction_at_window": _q(f_sat),
+                "p_release_ge_eta": p_ok,
+                "p_release_above_half": float(np.mean(f_sat > 0.5)),
+                "T90_K": _q(T90),
+                "admissibility": status,
+            }
+        out[name] = entry
+    return out
+
+
 def run_kinetics(
-    out_dir: Path | str = Path("data/processed/full"),
+    out_dir: Path | str = paths.results(),
     settings: RunSettings | None = None,
     prior: PriorSettings | None = None,
     roots: Sequence[str | Path] = BARRIER_ROOTS,
@@ -469,9 +605,7 @@ def run_kinetics(
     estimates, records = build_estimates(networks, roots, physisorption=physi, tier1_queue=queue)
     rng = np.random.default_rng(settings.seed)
     n = settings.n_samples
-    tier_offsets = {
-        tier: rng.normal(0.0, sd, n) for tier, sd in prior.tier_systematics.items()
-    }
+    tier_offsets = {tier: rng.normal(0.0, sd, n) for tier, sd in prior.tier_systematics.items()}
     tier1_present = any(r.tier == "T1" for r in records)
     results: dict[str, Any] = {}
     omitted: dict[str, list[str]] = {}
@@ -484,9 +618,13 @@ def run_kinetics(
             omitted[net.name] = missing
         if not usable.steps:
             results[net.name] = {
-                "label": net.label, "site_class": net.site_class, "diameter_nm": net.diameter_nm,
-                "status": "not_computable", "reason": "no barrier record for any step",
-                "omitted_steps": missing, "steps": [],
+                "label": net.label,
+                "site_class": net.site_class,
+                "diameter_nm": net.diameter_nm,
+                "status": "not_computable",
+                "reason": "no barrier record for any step",
+                "omitted_steps": missing,
+                "steps": [],
             }
             continue
         is_basal = net.name == "basal"
@@ -494,17 +632,34 @@ def run_kinetics(
         ramp = not net.name.startswith("physisorption")  # desorbed below the ramp start
         hold = (settings.graphane_T_K, settings.graphane_tau_s) if net.name == "graphane" else None
         entry: dict[str, Any] = {
-            "label": net.label, "site_class": net.site_class, "diameter_nm": net.diameter_nm,
-            "steps": [s.name for s in usable.steps], "omitted_steps": missing,
+            "label": net.label,
+            "site_class": net.site_class,
+            "diameter_nm": net.diameter_nm,
+            "steps": [s.name for s in usable.steps],
+            "omitted_steps": missing,
             "barrier_keys": {s.name: _network_key(net, s.barrier_key) for s in usable.steps},
-            "pending_tier1": any(estimates[_network_key(net, s.barrier_key)].tier1_pending for s in usable.steps),
-            "flags": sorted({f for s in usable.steps for f in estimates[_network_key(net, s.barrier_key)].flags}),
-            "initial": usable.initial, "notes": usable.notes, "isotopes": {},
+            "pending_tier1": any(
+                estimates[_network_key(net, s.barrier_key)].tier1_pending for s in usable.steps
+            ),
+            "flags": sorted(
+                {f for s in usable.steps for f in estimates[_network_key(net, s.barrier_key)].flags}
+            ),
+            "initial": usable.initial,
+            "notes": usable.notes,
+            "isotopes": {},
         }
         for iso in isotopes:
             d = propagate_network(
-                usable, estimates, tier_offsets, rng, prior, settings, isotope=iso,
-                want_ramp=ramp, keep_spectra=is_basal, hold=hold,
+                usable,
+                estimates,
+                tier_offsets,
+                rng,
+                prior,
+                settings,
+                isotope=iso,
+                want_ramp=ramp,
+                keep_spectra=is_basal,
+                hold=hold,
             )
             status, p_ok = classify_release(d.release_fraction, settings.eta_r)
             iso_entry: dict[str, Any] = {
@@ -513,8 +668,12 @@ def run_kinetics(
                 "p_release_ge_eta": p_ok,
                 "admissibility": status,
                 "T99_ramp_K": _q(d.T99_ramp_K),
-                "p_T99_below_900K": float(np.mean(np.where(np.isfinite(d.T99_ramp_K), d.T99_ramp_K, np.inf) < 900.0)),
-                "n_peaks": {str(k): float(np.mean(d.n_peaks == k)) for k in sorted(set(d.n_peaks.tolist()))},
+                "p_T99_below_900K": float(
+                    np.mean(np.where(np.isfinite(d.T99_ramp_K), d.T99_ramp_K, np.inf) < 900.0)
+                ),
+                "n_peaks": {
+                    str(k): float(np.mean(d.n_peaks == k)) for k in sorted(set(d.n_peaks.tolist()))
+                },
                 "p_two_or_more_peaks": float(np.mean(d.n_peaks >= 2)),
                 "peak1_K": _q(d.peak1_K),
                 "peak2_K": _q(d.peak2_K),
@@ -525,35 +684,84 @@ def run_kinetics(
             draw_rows.append(
                 pd.DataFrame(
                     {
-                        "sample": np.arange(n), "network": net.name, "isotope": iso,
-                        "T90_K": d.T90_K, "release_fraction": d.release_fraction, "T99_ramp_K": d.T99_ramp_K,
-                        "n_peaks": d.n_peaks, "peak1_K": d.peak1_K, "peak2_K": d.peak2_K,
+                        "sample": np.arange(n),
+                        "network": net.name,
+                        "isotope": iso,
+                        "T90_K": d.T90_K,
+                        "release_fraction": d.release_fraction,
+                        "T99_ramp_K": d.T99_ramp_K,
+                        "n_peaks": d.n_peaks,
+                        "peak1_K": d.peak1_K,
+                        "peak2_K": d.peak2_K,
                     }
                 )
             )
             if d.spectra is not None and d.T_grid is not None:
                 qs = np.quantile(d.spectra, [0.05, 0.5, 0.95], axis=0)
-                tpd[iso] = {"T_K": d.T_grid.tolist(), "rate_q05": qs[0].tolist(), "rate_q50": qs[1].tolist(), "rate_q95": qs[2].tolist()}
-                tpd_rows.append(pd.DataFrame({"isotope": iso, "T_K": d.T_grid, "rate_q05": qs[0], "rate_q50": qs[1], "rate_q95": qs[2]}))
+                tpd[iso] = {
+                    "T_K": d.T_grid.tolist(),
+                    "rate_q05": qs[0].tolist(),
+                    "rate_q50": qs[1].tolist(),
+                    "rate_q95": qs[2].tolist(),
+                }
+                tpd_rows.append(
+                    pd.DataFrame(
+                        {
+                            "isotope": iso,
+                            "T_K": d.T_grid,
+                            "rate_q05": qs[0],
+                            "rate_q50": qs[1],
+                            "rate_q95": qs[2],
+                        }
+                    )
+                )
         if is_basal:
             # Model-form variant: no transformation between dimers (direct recombination only).
-            direct = usable.without_steps({"meta_to_ortho", "ortho_to_meta", "para_to_meta", "meta_to_para", "monomer_pairing"})
+            direct = usable.without_steps(
+                {
+                    "meta_to_ortho",
+                    "ortho_to_meta",
+                    "para_to_meta",
+                    "meta_to_para",
+                    "monomer_pairing",
+                }
+            )
             variant = {}
             for iso in isotopes:
                 r = median_ramp(direct, estimates, settings, prior, isotope=iso)
                 variant[iso] = [p.T_K for p in find_peaks(r.T, r.rate_h2_per_K)]
-            full_peaks = {iso: [p.T_K for p in find_peaks(*(lambda r: (r.T, r.rate_h2_per_K))(median_ramp(usable, estimates, settings, prior, isotope=iso)))] for iso in isotopes}
+            full_peaks = {
+                iso: [
+                    p.T_K
+                    for p in find_peaks(
+                        *(lambda r: (r.T, r.rate_h2_per_K))(
+                            median_ramp(usable, estimates, settings, prior, isotope=iso)
+                        )
+                    )
+                ]
+                for iso in isotopes
+            }
             entry["model_form"] = {
                 "central_peaks_with_transformation_K": full_peaks,
                 "central_peaks_direct_recombination_only_K": variant,
             }
             entry["ramp_rate_sensitivity"] = {
-                str(b): [p.T_K for p in find_peaks(*(lambda r: (r.T, r.rate_h2_per_K))(median_ramp(usable, estimates, settings, prior, beta=b)))]
+                str(b): [
+                    p.T_K
+                    for p in find_peaks(
+                        *(lambda r: (r.T, r.rate_h2_per_K))(
+                            median_ramp(usable, estimates, settings, prior, beta=b)
+                        )
+                    )
+                ]
                 for b in (*settings.beta_sensitivity_K_s, settings.beta_K_s)
             }
         if net.diameter_nm is not None:
             entry["T99_ramp_rate_sensitivity_K"] = {
-                str(b): complete_release_temperature(median_ramp(usable, estimates, settings, prior, beta=b), settings.complete_release_fraction)
+                str(b): complete_release_temperature(
+                    median_ramp(usable, estimates, settings, prior, beta=b),
+                    settings.complete_release_fraction,
+                )
                 for b in (*settings.beta_sensitivity_K_s, settings.beta_K_s)
             }
         results[net.name] = entry
@@ -561,17 +769,29 @@ def run_kinetics(
     # recombination shares one prefactor draw across diameters (the registered propagation
     # draws prefactors independently per network and step).
     sensitivity: dict[str, Any] = {}
-    tubes = [net for net in networks if net.diameter_nm is not None and net.name in results and results[net.name].get("isotopes")]
+    tubes = [
+        net
+        for net in networks
+        if net.diameter_nm is not None and net.name in results and results[net.name].get("isotopes")
+    ]
     if len(tubes) >= 2:
         shared = {
-            s.name: 10 ** (math.log10(prior.nu_median_s) + prior.nu_log10_sd * rng.normal(0.0, 1.0, n))
+            s.name: 10
+            ** (math.log10(prior.nu_median_s) + prior.nu_log10_sd * rng.normal(0.0, 1.0, n))
             for s in tubes[0].steps
         }
         t90s = {}
-        for net in sorted(tubes, key=lambda t: t.diameter_nm):
+        for net in sorted(tubes, key=lambda t: t.diameter_nm or 0.0):
             usable, _ = usable_network(net, estimates)
             d = propagate_network(
-                usable, estimates, tier_offsets, rng, prior, settings, isotope="H", want_ramp=False,
+                usable,
+                estimates,
+                tier_offsets,
+                rng,
+                prior,
+                settings,
+                isotope="H",
+                want_ramp=False,
                 prefactor_draws=shared,
             )
             t90s[net.name] = d.T90_K
@@ -579,25 +799,42 @@ def run_kinetics(
         both = np.isfinite(t90s[names[0]]) & np.isfinite(t90s[names[-1]])
         sensitivity["tube_ordering_shared_prefactor"] = {
             "networks": [names[0], names[-1]],
-            "p_ordering": float(np.mean(t90s[names[0]][both] < t90s[names[-1]][both])) if both.any() else None,
+            "p_ordering": float(np.mean(t90s[names[0]][both] < t90s[names[-1]][both]))
+            if both.any()
+            else None,
             "T90_q50_K": {k: float(np.nanmedian(v)) for k, v in t90s.items()},
             "note": "one prefactor draw per elementary step shared across diameters; the registered propagation draws prefactors per network",
         }
-    coverage_regimes = saturated_regime(networks, estimates, tier_offsets, rng, prior, settings, results)
+    coverage_regimes = saturated_regime(
+        networks, estimates, tier_offsets, rng, prior, settings, results
+    )
     if coverage_regimes is not None:
         draw_rows.append(coverage_regimes.pop("draws"))
+    tubes_sat = sat.tube_saturation(roots, queue)
+    tube_regimes = tube_saturated_regimes(tubes_sat, tier_offsets, prior, settings)
     draws = pd.concat(draw_rows, ignore_index=True) if draw_rows else pd.DataFrame()
     release_rows = []
     for name, r in results.items():
         for iso, e in (r.get("isotopes") or {}).items():
             release_rows.append(
                 {
-                    "network": name, "label": r["label"], "site_class": r["site_class"], "diameter_nm": r["diameter_nm"],
-                    "isotope": iso, "T90_q05_K": e["T90_K"]["q05"], "T90_q50_K": e["T90_K"]["q50"], "T90_q95_K": e["T90_K"]["q95"],
-                    "release_q05": e["release_fraction_at_window"]["q05"], "release_q50": e["release_fraction_at_window"]["q50"],
-                    "release_q95": e["release_fraction_at_window"]["q95"], "p_release_ge_eta": e["p_release_ge_eta"],
-                    "admissibility": e["admissibility"], "T99_q50_K": e["T99_ramp_K"]["q50"], "p_T99_below_900K": e["p_T99_below_900K"],
-                    "pending_tier1": r["pending_tier1"], "flags": ";".join(r["flags"]),
+                    "network": name,
+                    "label": r["label"],
+                    "site_class": r["site_class"],
+                    "diameter_nm": r["diameter_nm"],
+                    "isotope": iso,
+                    "T90_q05_K": e["T90_K"]["q05"],
+                    "T90_q50_K": e["T90_K"]["q50"],
+                    "T90_q95_K": e["T90_K"]["q95"],
+                    "release_q05": e["release_fraction_at_window"]["q05"],
+                    "release_q50": e["release_fraction_at_window"]["q50"],
+                    "release_q95": e["release_fraction_at_window"]["q95"],
+                    "p_release_ge_eta": e["p_release_ge_eta"],
+                    "admissibility": e["admissibility"],
+                    "T99_q50_K": e["T99_ramp_K"]["q50"],
+                    "p_T99_below_900K": e["p_T99_below_900K"],
+                    "pending_tier1": r["pending_tier1"],
+                    "flags": ";".join(r["flags"]),
                 }
             )
     release = pd.DataFrame(release_rows)
@@ -614,17 +851,23 @@ def run_kinetics(
         "omitted_steps": omitted,
         "networks": results,
         "coverage_regimes": coverage_regimes,
+        "tube_saturation": tube_regimes,
+        "paired_tier_spread_T2_T3": sat.paired_tier_spread(records),
         "sensitivity": sensitivity,
         "tpd_basal": tpd,
         "wall_s": time.perf_counter() - t_start,
     }
-    (out_dir / "kinetics_report.json").write_text(json.dumps(report, indent=1, default=_json_default))
+    (out_dir / "kinetics_report.json").write_text(
+        json.dumps(report, indent=1, default=_json_default)
+    )
     if not draws.empty:
         draws.to_parquet(out_dir / "kinetics_draws.parquet", index=False)
     if not release.empty:
         release.to_parquet(out_dir / "kinetics_release.parquet", index=False)
     if tpd_rows:
-        pd.concat(tpd_rows, ignore_index=True).to_parquet(out_dir / "kinetics_tpd.parquet", index=False)
+        pd.concat(tpd_rows, ignore_index=True).to_parquet(
+            out_dir / "kinetics_tpd.parquet", index=False
+        )
     return report
 
 

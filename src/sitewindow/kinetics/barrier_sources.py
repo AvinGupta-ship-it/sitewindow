@@ -41,12 +41,12 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from sitewindow import paths
+
 log = logging.getLogger(__name__)
 
-BARRIER_ROOTS: tuple[str, ...] = (
-    "data/processed/tier1",
-    "data/processed/verify",
-    "data/processed/full",
+BARRIER_ROOTS: tuple[str, ...] = tuple(
+    str(paths.processed() / d) for d in ("tier1", "verify", "full")
 )
 TIER_PREFERENCE: tuple[str, ...] = ("T1", "T2", "T3")
 TIER_SYSTEMATIC_EV: dict[str, float] = {"T1": 0.10, "T2": 0.20, "T3": 0.20}
@@ -283,7 +283,7 @@ def estimate_barriers(
             flags.append(f"{best.tier.lower()}_uncalibrated")
         if req.name in tier1_queue and best.tier != "T1":
             flags.append("tier1_pending")
-        alternatives = {}
+        alternatives: dict[str, float] = {}
         for r in sorted(cands, key=_rank):
             label = f"{r.tier}:{r.method}:{r.engine}"
             alternatives.setdefault(label, r.value_eV)

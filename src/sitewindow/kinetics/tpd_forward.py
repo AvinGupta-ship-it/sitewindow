@@ -17,11 +17,11 @@ first temperature at which the cumulative release passes 0.99 (benchmark B6).
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 import numpy as np
-from numpy.typing import NDArray
+from numpy.typing import ArrayLike, NDArray
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 
@@ -68,7 +68,15 @@ def rate_constants(
     )
 
 
-def _stoichiometry(network: Network) -> tuple[NDArray[np.float64], NDArray[np.int_], NDArray[np.int_], NDArray[np.float64], NDArray[np.float64]]:
+def _stoichiometry(
+    network: Network,
+) -> tuple[
+    NDArray[np.float64],
+    NDArray[np.int_],
+    NDArray[np.int_],
+    NDArray[np.float64],
+    NDArray[np.float64],
+]:
     idx = {s: k for k, s in enumerate(network.species)}
     n_sp, n_st = len(network.species), len(network.steps)
     nu = np.zeros((n_st, n_sp))
@@ -87,7 +95,9 @@ def _stoichiometry(network: Network) -> tuple[NDArray[np.float64], NDArray[np.in
     return nu, react, order, h2, h
 
 
-def _rates(k: NDArray[np.float64], y: NDArray[np.float64], react: NDArray[np.int_], order: NDArray[np.int_]) -> NDArray[np.float64]:
+def _rates(
+    k: NDArray[np.float64], y: NDArray[np.float64], react: NDArray[np.int_], order: NDArray[np.int_]
+) -> NDArray[np.float64]:
     pop = np.maximum(y[react], 0.0)
     return k * pop**order
 
@@ -133,14 +143,22 @@ def integrate_ramp(
 
     T_grid = np.linspace(T0, T1, n_points)
     sol = solve_ivp(
-        rhs, (T0, T1), np.concatenate([y0, [0.0]]), t_eval=T_grid, method="BDF", rtol=rtol, atol=atol
+        rhs,
+        (T0, T1),
+        np.concatenate([y0, [0.0]]),
+        t_eval=T_grid,
+        method="BDF",
+        rtol=rtol,
+        atol=atol,
     )
     y_sol = np.asarray(sol.y, dtype=float) if sol.success else np.empty((n_sp + 1, 0))
     if y_sol.ndim != 2 or y_sol.shape[1] != n_points:
         # A ramp the stiff solver could not follow (rates far above the ramp rate at its start):
         # the result is undefined rather than partial.
         nan = np.full(n_points, np.nan)
-        return RampResult(T_grid, np.full((n_points, n_sp), np.nan), nan, nan, nan, beta_K_s, h_init)
+        return RampResult(
+            T_grid, np.full((n_points, n_sp), np.nan), nan, nan, nan, beta_K_s, h_init
+        )
     pops = np.clip(y_sol[:n_sp].T, 0.0, None)
     rate_h2 = np.zeros(n_points)
     rate_h = np.zeros(n_points)
@@ -169,14 +187,16 @@ def integrate_isothermal(
     nu, react, order, h2, h = _stoichiometry(network)
     y0 = np.array([network.initial.get(sp, 0.0) for sp in network.species], dtype=float)
     h_init = network.initial_hydrogen
-    k = rate_constants(network, step_barriers, prefactors, T)
+    rates = rate_constants(network, step_barriers, prefactors, T)
     n_sp = len(network.species)
 
     def rhs(t: float, state: NDArray[np.float64]) -> NDArray[np.float64]:
-        r = _rates(k, state[:n_sp], react, order)
+        r = _rates(rates, state[:n_sp], react, order)
         return np.concatenate([r @ nu, [2.0 * (h2 @ r) + (h @ r)]])
 
-    sol = solve_ivp(rhs, (0.0, tau_s), np.concatenate([y0, [0.0]]), method="BDF", rtol=rtol, atol=atol)
+    sol = solve_ivp(
+        rhs, (0.0, tau_s), np.concatenate([y0, [0.0]]), method="BDF", rtol=rtol, atol=atol
+    )
     return float(min(max(sol.y[n_sp, -1], 0.0) / h_init, 1.0)) if h_init > 0 else 0.0
 
 
@@ -229,7 +249,10 @@ class Peak:
 
 
 def find_peaks(
-    T: Sequence[float], rate: Sequence[float], min_fraction: float = 0.02, min_separation_K: float = 5.0
+    T: ArrayLike,
+    rate: ArrayLike,
+    min_fraction: float = 0.02,
+    min_separation_K: float = 5.0,
 ) -> list[Peak]:
     """Local maxima of a spectrum higher than ``min_fraction`` of its maximum, with the full
     width at half maximum measured on each side down to the nearer of half height and the
@@ -238,7 +261,11 @@ def find_peaks(
     r = np.asarray(rate, dtype=float)
     if len(r) < 3 or not np.isfinite(r).any() or r.max() <= 0:
         return []
-    cand = [k for k in range(1, len(r) - 1) if r[k] >= r[k - 1] and r[k] > r[k + 1] and r[k] >= min_fraction * r.max()]
+    cand = [
+        k
+        for k in range(1, len(r) - 1)
+        if r[k] >= r[k - 1] and r[k] > r[k + 1] and r[k] >= min_fraction * r.max()
+    ]
     peaks: list[Peak] = []
     for k in cand:
         half = 0.5 * r[k]

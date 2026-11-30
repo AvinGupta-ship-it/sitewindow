@@ -59,9 +59,11 @@ def test_h2_density_ideal_gas_limit_and_fallback():
     # Saturation pressure brackets the normal boiling point and vanishes above T_c.
     assert 0.9 < eos.h2_saturation_pressure_bar(20.4) < 1.15
     assert eos.h2_saturation_pressure_bar(40.0) == float("inf")
-    # Fugacity is used only above 50 bar.
+    # Fugacity is used only above 50 bar. The second-virial fallback truncates the density series
+    # and lies below the reference equation of state at 77 K and 100 bar.
     f = eos.effective_pressures_bar(77.0, [10.0, 100.0])
-    assert f[0] == 10.0 and 80.0 < f[1] < 110.0 and f[1] != 100.0
+    lowest = 80.0 if eos.eos_provenance().startswith("CoolProp") else 65.0
+    assert f[0] == 10.0 and lowest < f[1] < 110.0 and f[1] != 100.0
 
 
 def test_material_sets_group_by_hashkey_and_doi_and_log_exclusions():
@@ -171,7 +173,9 @@ def test_b7_evaluator_recovers_a_planted_proportionality():
     rng = np.random.default_rng(0)
     areas = np.array([800.0, 1500.0, 2200.0, 2800.0, 3300.0])
     uptake = 2.0 * areas / 1000.0 * (1.0 + 0.05 * rng.standard_normal(len(areas)))
-    pts = pd.DataFrame({"material_id": list("abcde"), "bet_area_m2_g": areas, "uptake_wt_percent": uptake})
+    pts = pd.DataFrame(
+        {"material_id": list("abcde"), "bet_area_m2_g": areas, "uptake_wt_percent": uptake}
+    )
     r = evaluate_B7(pts, reg, n_boot=500)
     assert r["id"] == "B7" and r["passed"] is True
     s = r["predicted"]["slope_through_origin_wt_percent_per_1000m2_g"]
@@ -190,7 +194,13 @@ def test_b4_corpus_evaluator_uses_the_activated_carbon_median():
             "material_class": ["activated_carbon"] * 3 + ["SWCNT", "graphene"],
             "graphitic": [False] * 3 + [True, True],
             "q_st_low_kJ_mol": [5.0, 6.0, 12.0, 4.0, 4.5],
-            "temperatures_K": [[77.0, 87.0], [77.0, 298.0], [298.0, 318.0], [77.0, 87.0], [77.0, 100.0]],
+            "temperatures_K": [
+                [77.0, 87.0],
+                [77.0, 298.0],
+                [298.0, 318.0],
+                [77.0, 87.0],
+                [77.0, 100.0],
+            ],
         }
     )
     r = evaluate_B4_corpus(summary, reg)

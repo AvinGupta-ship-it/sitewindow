@@ -9,7 +9,8 @@ through their coverage-independent pathway. Two quantities per draw: the release
 (theta times the release fraction) and the registered dischargeable capacity, which counts the
 released hydrogen only when the release fraction reaches eta_r. The optimum coverage of a class at
 a temperature is the coverage at which the posterior median of the registered quantity is largest
-(the smallest such coverage when tied), reported with the 90 % interval of the capacity there;
+(the smallest such coverage when tied, and no optimum where the median is zero at every
+coverage), reported with the 90 % interval of the capacity there;
 the optimum of the released hydrogen is reported beside it. The H4 decision is unchanged and
 rests on the saturation evaluation.
 """
@@ -28,11 +29,18 @@ from sitewindow.evaluate.capacity import EvalSettings, ReleaseSampler
 from sitewindow.evaluate.sites import ClassLandscape
 from sitewindow.theory.window import OperatingWindow
 
-THETA_GRID = (0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)
+THETA_GRID = (
+    0.002, 0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.04, 0.05, 0.075, 0.1, 0.15, 0.2, 0.25, 0.3,
+    0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0,
+)  # fmt: skip
 
 
 def _q(a: np.ndarray) -> dict[str, float]:
-    return {"q05": float(np.quantile(a, 0.05)), "q50": float(np.median(a)), "q95": float(np.quantile(a, 0.95))}
+    return {
+        "q05": float(np.quantile(a, 0.05)),
+        "q50": float(np.median(a)),
+        "q95": float(np.quantile(a, 0.95)),
+    }
 
 
 def coverage_map(
@@ -64,17 +72,38 @@ def coverage_map(
                 per_theta[th] = (D_rel, D_dis, f)
                 medians.append(float(np.median(D_dis)))
                 med_rel.append(float(np.median(D_rel)))
-                rows.append({"class": name, "window": w.name, "T_r_K": w.T_r, "theta": th, "x_c": x_c, **{f"D_released_{k}": v for k, v in _q(D_rel).items()}, **{f"D_dischargeable_{k}": v for k, v in _q(D_dis).items()}, "release_q50": float(np.median(f)), "p_release_ge_eta": float(np.mean(f >= w.eta_r)), "pending_tier1": cl.pending_tier1, "barrier_flags": ";".join(cl.barrier_flags)})
+                rows.append(
+                    {
+                        "class": name,
+                        "window": w.name,
+                        "T_r_K": w.T_r,
+                        "theta": th,
+                        "x_c": x_c,
+                        **{f"D_released_{k}": v for k, v in _q(D_rel).items()},
+                        **{f"D_dischargeable_{k}": v for k, v in _q(D_dis).items()},
+                        "release_q50": float(np.median(f)),
+                        "p_release_ge_eta": float(np.mean(f >= w.eta_r)),
+                        "pending_tier1": cl.pending_tier1,
+                        "barrier_flags": ";".join(cl.barrier_flags),
+                        "saturation_source": cl.saturation_source,
+                    }
+                )
             i = int(np.argmax(medians))
             j = int(np.argmax(med_rel))
             th_i, th_j = theta_grid[i], theta_grid[j]
             optimum.setdefault(name, {})[w.name] = {
                 "T_r_K": w.T_r,
-                "theta_optimum": th_i, "D_dischargeable_at_optimum": _q(per_theta[th_i][1]),
-                "theta_optimum_released": th_j, "D_released_at_optimum": _q(per_theta[th_j][0]),
-                "D_dischargeable_at_saturation": _q(per_theta[1.0][1]), "D_released_at_saturation": _q(per_theta[1.0][0]),
+                "theta_optimum": th_i if medians[i] > 0.0 else None,
+                "D_dischargeable_at_optimum": _q(per_theta[th_i][1]),
+                "theta_optimum_released": th_j if med_rel[j] > 0.0 else None,
+                "D_released_at_optimum": _q(per_theta[th_j][0]),
+                "D_dischargeable_at_saturation": _q(per_theta[1.0][1]),
+                "D_released_at_saturation": _q(per_theta[1.0][0]),
                 "gain_over_saturation_q50": float(medians[i] - medians[-1]),
-                "pending_tier1": cl.pending_tier1, "barrier_flags": list(cl.barrier_flags),
+                "optimum_at_grid_edge": bool(medians[i] > 0.0 and i == 0),
+                "saturation_source": cl.saturation_source,
+                "pending_tier1": cl.pending_tier1,
+                "barrier_flags": list(cl.barrier_flags),
             }
     return pd.DataFrame(rows), optimum
 
@@ -82,7 +111,17 @@ def coverage_map(
 def write_coverage_map(table: pd.DataFrame, optimum: dict[str, Any], out_dir: Path | str) -> None:
     out = Path(out_dir)
     table.to_parquet(out / "coverage_map.parquet", index=False)
-    (out / "coverage_optimum.json").write_text(json.dumps({"theta_grid": list(THETA_GRID), "definition": coverage_map.__doc__ or "", "classes": optimum}, indent=1, default=float))
+    (out / "coverage_optimum.json").write_text(
+        json.dumps(
+            {
+                "theta_grid": list(THETA_GRID),
+                "definition": coverage_map.__doc__ or "",
+                "classes": optimum,
+            },
+            indent=1,
+            default=float,
+        )
+    )
 
 
 __all__ = ["THETA_GRID", "coverage_map", "write_coverage_map"]

@@ -25,7 +25,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from sitewindow import __version__
+from sitewindow import __version__, paths
 from sitewindow.io import sha256_file, write_table
 from sitewindow.landscape.calibration import (
     DESCRIPTORS,
@@ -354,7 +354,7 @@ def class_status_table(out: pd.DataFrame, cal: Calibration, registry: pd.DataFra
 def assemble_calibrated(
     processed_dir: Path,
     tier: str = "full",
-    anchors_path: Path = Path("data/processed/tier1/anchors_tier1.parquet"),
+    anchors_path: Path = paths.processed() / "tier1" / "anchors_tier1.parquet",
     registry_path: Path = REGISTRY,
     out_dir: Path | None = None,
     tier3_dir: Path | None = None,
@@ -472,7 +472,9 @@ def assemble_calibrated(
                         }
                     )
                     continue
-                res = fit_meta_analysis(group, draws=meta_draws, chains=meta_chains, seed=seed, cores=meta_cores)
+                res = fit_meta_analysis(
+                    group, draws=meta_draws, chains=meta_chains, seed=seed, cores=meta_cores
+                )
                 meta_results.append(res)
                 meta_report.append(res.as_dict())
         except MetaAnalysisUnavailable as exc:

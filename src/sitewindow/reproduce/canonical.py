@@ -1,0 +1,146 @@
+"""Canonical content hashes of result files.
+
+Two regenerations of a result agree when their numbers agree; wall times, dates, machine paths and
+the container details of a file (key order, compression, writer version) are not results. A file
+is therefore hashed in a canonical form: JSON with the volatile keys removed and every float
+rounded to a fixed number of significant digits, tables column by column under the same rounding,
+and text with the result-file hashes and the configured roots replaced. Figures are hashed as
+written (the workflow pins the timestamp their writers embed)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+SIGNIFICANT_DIGITS = 6
+VOLATILE_KEYS = frozenset(
+    {
+        "wall_s",
+        "wall_s_total",
+        "wall_time_s",
+        "seconds",
+        "elapsed_s",
+        "duration_s",
+        "timestamp",
+        "created",
+        "created_utc",
+        "generated",
+        "date",
+        "hostname",
+        "hardware",
+        "cached",
+        "n_cached",
+        "sampling_time",
+    }
+)
+_HASH_TOKEN = re.compile(r"\b[0-9a-f]{8}\b|\b[0-9a-f]{64}\b")
+_TEXT = {".tex", ".txt", ".md", ".csv", ".bib", ".yaml", ".svg"}
+_FIGURES = {".pdf", ".png"}
+
+
+def _volatile(key: str) -> bool:
+    return key in VOLATILE_KEYS or key.endswith(("_wall_s", "_wall_time_s"))
+
+
+def round_significant(x: float, digits: int = SIGNIFICANT_DIGITS) -> float | str:
+    if math.isnan(x):
+        return "nan"
+    if math.isinf(x):
+        return "inf" if x > 0 else "-inf"
+    if x == 0.0 or abs(x) < 1e-300:
+        return 0.0
+    return float(f"{x:.{digits - 1}e}")
+
+
+def canonical_value(v: Any, roots: tuple[str, ...] = (), digits: int = SIGNIFICANT_DIGITS) -> Any:
+    """The canonical form of a JSON-like value."""
+    if isinstance(v, dict):
+        return {
+            str(k): canonical_value(x, roots, digits)
+            for k, x in sorted(v.items(), key=lambda kv: str(kv[0]))
+            if not _volatile(str(k))
+        }
+    if isinstance(v, (list, tuple)):
+        return [canonical_value(x, roots, digits) for x in v]
+    if isinstance(v, np.ndarray):
+        return [canonical_value(x, roots, digits) for x in v.tolist()]
+    if isinstance(v, (bool, np.bool_)):
+        return bool(v)
+    if isinstance(v, (int, np.integer)):
+        return int(v)
+    if isinstance(v, (float, np.floating)):
+        return round_significant(float(v), digits)
+    if v is None:
+        return None
+    return canonical_text(str(v), roots)
+
+
+def canonical_text(text: str, roots: tuple[str, ...] = ()) -> str:
+    for r in roots:
+        text = text.replace(r, "$SITEWINDOW_DATA")
+    return text
+
+
+def _table_digest(df: pd.DataFrame, roots: tuple[str, ...], digits: int) -> str:
+    h = hashlib.sha256()
+    cols = [c for c in sorted(map(str, df.columns)) if not _volatile(c)]
+    h.update(json.dumps([cols, len(df)]).encode())
+    for c in cols:
+        values = df[c].tolist()
+        h.update(c.encode())
+        h.update(
+            json.dumps([canonical_value(x, roots, digits) for x in values], default=str).encode()
+        )
+    return h.hexdigest()
+
+
+def raw_hash(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def file_kind(path: Path) -> str:
+    s = Path(path).suffix.lower()
+    if s == ".json":
+        return "json"
+    if s == ".parquet":
+        return "table"
+    if s in _FIGURES:
+        return "figure"
+    return "text" if s in _TEXT else "binary"
+
+
+def canonical_hash(
+    path: Path, roots: tuple[str, ...] = (), digits: int = SIGNIFICANT_DIGITS
+) -> str:
+    """Canonical content hash of one result file; ``roots`` are the directory spellings that
+    stand for the data root inside strings."""
+    path = Path(path)
+    kind = file_kind(path)
+    if kind == "json":
+        canon = canonical_value(json.loads(path.read_text()), roots, digits)
+        return hashlib.sha256(json.dumps(canon, sort_keys=True).encode()).hexdigest()
+    if kind == "table":
+        return _table_digest(pd.read_parquet(path), roots, digits)
+    if kind == "text":
+        text = _HASH_TOKEN.sub("<hash>", canonical_text(path.read_text(), roots))
+        return hashlib.sha256(text.encode()).hexdigest()
+    return raw_hash(path)
+
+
+__all__ = [
+    "SIGNIFICANT_DIGITS",
+    "VOLATILE_KEYS",
+    "canonical_hash",
+    "canonical_text",
+    "canonical_value",
+    "file_kind",
+    "raw_hash",
+    "round_significant",
+]

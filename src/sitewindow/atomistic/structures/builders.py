@@ -126,7 +126,7 @@ def graphene_supercell(
 ) -> Atoms:
     """n x m graphene supercell, periodic in-plane with ``vacuum`` along z."""
     m = n if m is None else m
-    g = graphene(a=a, size=(n, m, 1), vacuum=vacuum / 2.0)
+    g: Atoms = graphene(a=a, size=(n, m, 1), vacuum=vacuum / 2.0)
     g.pbc = (True, True, False)
     g.center(axis=2)
     g.info.update(geometry="sheet", supercell=(n, m))
@@ -323,12 +323,12 @@ def remove_edge_hydrogen(
 
 
 def tube_diameter_nm(n: int, m: int, a: float = GRAPHENE_LATTICE_A) -> float:
-    return a * np.sqrt(n * n + n * m + m * m) / np.pi / 10.0
+    return float(a * np.sqrt(n * n + n * m + m * m) / np.pi / 10.0)
 
 
 def swcnt(n: int, m: int, length: int = 3, vacuum: float = VACUUM_A) -> Atoms:
     """Single-walled nanotube (n, m) with ``length`` unit cells, periodic along z."""
-    t = nanotube(n, m, length=length, bond=GRAPHENE_CC_BOND_A, vacuum=vacuum / 2.0)
+    t: Atoms = nanotube(n, m, length=length, bond=GRAPHENE_CC_BOND_A, vacuum=vacuum / 2.0)
     t.pbc = (False, False, True)
     t.center()
     t.info.update(
@@ -340,7 +340,7 @@ def swcnt(n: int, m: int, length: int = 3, vacuum: float = VACUUM_A) -> Atoms:
 def scale_tube_radius(atoms: Atoms, scale: float) -> Atoms:
     """Scale the distance of every atom from the tube axis (the z axis through the cell centre)
     by ``scale``; the uniform radial breathing coordinate of a tube."""
-    out = atoms.copy()
+    out: Atoms = atoms.copy()
     centre = np.array([out.cell[0, 0], out.cell[1, 1]]) / 2.0
     out.positions[:, :2] = centre + scale * (out.positions[:, :2] - centre)
     return out
@@ -385,7 +385,7 @@ def tube_middle_atom(atoms: Atoms) -> int:
 def _radial_unit(atoms: Atoms, point: np.ndarray) -> np.ndarray:
     axis_xy = atoms.positions[:, :2].mean(axis=0)
     r = np.array([point[0] - axis_xy[0], point[1] - axis_xy[1], 0.0])
-    return r / np.linalg.norm(r)
+    return np.asarray(r / np.linalg.norm(r))
 
 
 def swcnt_monovacancy(n: int, m: int, length: int = 3) -> Atoms:
@@ -523,7 +523,7 @@ def slit_pore(width_nm: float, n: int = 5, vacuum: float = VACUUM_A) -> Atoms:
     w = width_nm * 10.0
     top = g.copy()
     top.positions[:, 2] += w
-    pore = g + top
+    pore: Atoms = g + top
     pore.cell[2, 2] = w + vacuum
     pore.pbc = (True, True, False)
     pore.center(axis=2)
@@ -569,7 +569,7 @@ def surface_normal(atoms: Atoms, index: int, side: Side = "up") -> np.ndarray:
         centre = np.asarray(atoms.info["defect_center"], dtype=float)
         d, _ = find_mic((centre - p)[None, :], atoms.cell, atoms.pbc)
         v = d[0] - np.dot(d[0], nrm) * nrm
-        return v / np.linalg.norm(v)
+        return np.asarray(v / np.linalg.norm(v))
     if side == "edge":
         carbons = carbon_indices(atoms)
         v = p - atoms.positions[carbons].mean(axis=0)
@@ -577,7 +577,7 @@ def surface_normal(atoms: Atoms, index: int, side: Side = "up") -> np.ndarray:
             if atoms.pbc[axis]:
                 v[axis] = 0.0
         v -= np.dot(v, nrm) * nrm
-        return v / np.linalg.norm(v)
+        return np.asarray(v / np.linalg.norm(v))
     raise ValueError(f"unknown side {side!r}")
 
 
@@ -594,7 +594,7 @@ def add_hydrogen_top(
     is the opposite face. ``outward=False`` is an alias of ``side='down'``.
     """
     s: Side = side if side is not None else ("up" if outward else "down")
-    a = atoms.copy()
+    a: Atoms = atoms.copy()
     a.append("H")
     a.positions[-1] = atoms.positions[carbon_index] + height * surface_normal(
         atoms, carbon_index, s
@@ -606,7 +606,7 @@ def add_hydrogens(
     atoms: Atoms, placements: Sequence[tuple[int, Side]], height: float = H_HEIGHT_A
 ) -> Atoms:
     """Add several H atoms; ``placements`` are (carbon index, side) pairs."""
-    a = atoms.copy()
+    a: Atoms = atoms.copy()
     for idx, side in placements:
         a.append("H")
         a.positions[-1] = atoms.positions[idx] + height * surface_normal(atoms, idx, side)

@@ -45,6 +45,7 @@ import pandas as pd
 import yaml
 from scipy.optimize import minimize_scalar
 
+from sitewindow import paths
 from sitewindow.constants import EV_TO_KJ_PER_MOL, N_A
 from sitewindow.experimental.eos import h2_density_mol_m3
 from sitewindow.theory.entropy import DEFAULT_MODEL_SET, EntropyModel
@@ -61,8 +62,8 @@ COMMENSURATE_MONOLAYER_NM2 = 1.0 / (3.0 * 0.05240)
 """The sqrt(3) x sqrt(3) R30 monolayer: one H2 per three graphite hexagons, 6.36 nm^-2."""
 DENSE_MONOLAYER_NM2 = 9.5
 """The dense incommensurate H2 layer on graphite, about 9 to 10 nm^-2 (upper bound of a monolayer)."""
-CORPUS = Path("data/processed/isodb_carbon_h2.parquet")
-PHYSISORPTION = Path("data/processed/full/physisorption_full.parquet")
+CORPUS = paths.processed() / "isodb_carbon_h2.parquet"
+PHYSISORPTION = paths.results() / f"physisorption_{paths.result_tier()}.parquet"
 METADATA = Path("data/registry/material_metadata.yaml")
 SELECTION = Path("data/registry/molecular_channel.yaml")
 
@@ -112,13 +113,20 @@ def excess_per_nm2(loading_mol_kg: np.ndarray, bet_area_m2_g: float) -> np.ndarr
     return np.asarray(loading_mol_kg, dtype=float) / (bet_area_m2_g * 1000.0) * N_A * 1.0e-18
 
 
-def gas_in_layer_nm2(T: float, P_bar: np.ndarray, layer_nm: float = LAYER_THICKNESS_NM) -> np.ndarray:
+def gas_in_layer_nm2(
+    T: float, P_bar: np.ndarray, layer_nm: float = LAYER_THICKNESS_NM
+) -> np.ndarray:
     rho = h2_density_mol_m3(T, np.asarray(P_bar, dtype=float))
     return rho * layer_nm * 1.0e-9 * N_A * 1.0e-18
 
 
 def per_area_isotherm(
-    eps_eV: float, T: float, P_bar: np.ndarray, entropy: EntropyModel, areal_density_nm2: float, layer_nm: float = LAYER_THICKNESS_NM
+    eps_eV: float,
+    T: float,
+    P_bar: np.ndarray,
+    entropy: EntropyModel,
+    areal_density_nm2: float,
+    layer_nm: float = LAYER_THICKNESS_NM,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Absolute and excess loading per nm^2 of a homogeneous basal surface."""
     P = np.asarray(P_bar, dtype=float)
@@ -127,7 +135,9 @@ def per_area_isotherm(
     return absolute, absolute - gas_in_layer_nm2(T, P, layer_nm)
 
 
-def reference_materials(corpus: Path | str = CORPUS, metadata: Path | str = METADATA) -> tuple[list[Material], list[dict[str, Any]]]:
+def reference_materials(
+    corpus: Path | str = CORPUS, metadata: Path | str = METADATA
+) -> tuple[list[Material], list[dict[str, Any]]]:
     """Materials with a registered BET area and corpus isotherms, with the series exclusions."""
     meta = yaml.safe_load(Path(metadata).read_text())["materials"]
     corpus_t = pd.read_parquet(corpus)
@@ -136,10 +146,18 @@ def reference_materials(corpus: Path | str = CORPUS, metadata: Path | str = META
     for m in meta:
         if not m.get("bet_area_m2_g"):
             continue
-        rows = corpus_t[(corpus_t["adsorbent_hashkey"] == m["adsorbent_hashkey"]) & (corpus_t["doi"].str.lower() == str(m["doi"]).lower())]
+        rows = corpus_t[
+            (corpus_t["adsorbent_hashkey"] == m["adsorbent_hashkey"])
+            & (corpus_t["doi"].str.lower() == str(m["doi"]).lower())
+        ]
         if rows.empty:
             continue
-        mat = Material(str(m["adsorbent_name"]), str(m["doi"]), float(m["bet_area_m2_g"]), str(m.get("value_source", "primary")))
+        mat = Material(
+            str(m["adsorbent_name"]),
+            str(m["doi"]),
+            float(m["bet_area_m2_g"]),
+            str(m.get("value_source", "primary")),
+        )
         series = []
         for _, r in rows.iterrows():
             P = np.asarray(r["pressure_bar"], dtype=float)
@@ -147,23 +165,53 @@ def reference_materials(corpus: Path | str = CORPUS, metadata: Path | str = META
             ok = (P > 0) & np.isfinite(L) & (L > 0)
             if ok.sum() < 3:
                 continue
-            series.append(Series(mat.name, mat.doi, float(r["temperature_K"]), P[ok], L[ok], excess_per_nm2(L[ok], mat.bet_area_m2_g), str(r["adsorption_units"]), str(r["isodb_filename"])))
+            series.append(
+                Series(
+                    mat.name,
+                    mat.doi,
+                    float(r["temperature_K"]),
+                    P[ok],
+                    L[ok],
+                    excess_per_nm2(L[ok], mat.bet_area_m2_g),
+                    str(r["adsorption_units"]),
+                    str(r["isodb_filename"]),
+                )
+            )
         # Unit consistency within (material, temperature): where series of one sample and one
         # temperature disagree by more than UNIT_INCONSISTENCY_FACTOR at overlapping pressures, the
         # series recorded in volumetric units (cm3(STP)/g) are dropped and the mass-based series
         # (wt%, mmol/g, mg/g) kept, the database record's unit being the likely error.
         kept: list[Series] = []
         for s in series:
-            others = [o for o in series if o is not s and abs(o.T_K - s.T_K) < 0.5 and "cm3" not in o.units]
+            others = [
+                o
+                for o in series
+                if o is not s and abs(o.T_K - s.T_K) < 0.5 and "cm3" not in o.units
+            ]
             if others and "cm3" in s.units:
-                lo, hi = max(s.P_bar.min(), *(o.P_bar.min() for o in others)), min(s.P_bar.max(), *(o.P_bar.max() for o in others))
+                lo, hi = (
+                    max(s.P_bar.min(), *(o.P_bar.min() for o in others)),
+                    min(s.P_bar.max(), *(o.P_bar.max() for o in others)),
+                )
                 if hi > lo:
                     pg = np.linspace(lo, hi, 5)
                     mine = np.interp(pg, s.P_bar, s.loading_mol_kg)
-                    ref = np.median([np.interp(pg, o.P_bar, o.loading_mol_kg) for o in others], axis=0)
+                    ref = np.median(
+                        [np.interp(pg, o.P_bar, o.loading_mol_kg) for o in others], axis=0
+                    )
                     ratio = float(np.exp(np.mean(np.log(mine / ref))))
                     if ratio > UNIT_INCONSISTENCY_FACTOR or ratio < 1.0 / UNIT_INCONSISTENCY_FACTOR:
-                        exclusions.append({"material": s.material, "doi": s.doi, "T_K": s.T_K, "record": s.record, "units": s.units, "ratio_to_mass_based_series": ratio, "reason": "loading inconsistent with the mass-based series of the same sample and temperature by more than a factor of ten; the volumetric unit of the database record is taken to be the error"})
+                        exclusions.append(
+                            {
+                                "material": s.material,
+                                "doi": s.doi,
+                                "T_K": s.T_K,
+                                "record": s.record,
+                                "units": s.units,
+                                "ratio_to_mass_based_series": ratio,
+                                "reason": "loading inconsistent with the mass-based series of the same sample and temperature by more than a factor of ten; the volumetric unit of the database record is taken to be the error",
+                            }
+                        )
                         continue
             if s.T_K < 50.0:
                 continue
@@ -174,7 +222,17 @@ def reference_materials(corpus: Path | str = CORPUS, metadata: Path | str = META
         if bad_units:
             dropped = [s for s in kept if s.units in bad_units]
             for s in dropped:
-                exclusions.append({"material": s.material, "doi": s.doi, "T_K": s.T_K, "record": s.record, "units": s.units, "ratio_to_mass_based_series": None, "reason": "same database unit as a series shown inconsistent at another temperature of this sample"})
+                exclusions.append(
+                    {
+                        "material": s.material,
+                        "doi": s.doi,
+                        "T_K": s.T_K,
+                        "record": s.record,
+                        "units": s.units,
+                        "ratio_to_mass_based_series": None,
+                        "reason": "same database unit as a series shown inconsistent at another temperature of this sample",
+                    }
+                )
             kept = [s for s in kept if s.units not in bad_units]
         mat.series = kept
         if mat.series:
@@ -182,26 +240,56 @@ def reference_materials(corpus: Path | str = CORPUS, metadata: Path | str = META
     return materials, exclusions
 
 
-def shape_reference_series(corpus: Path | str = CORPUS, name: str = SHAPE_REFERENCE) -> list[Series]:
+def shape_reference_series(
+    corpus: Path | str = CORPUS, name: str = SHAPE_REFERENCE
+) -> list[Series]:
     t = pd.read_parquet(corpus)
     out = []
     for _, r in t[t["adsorbent_name"] == name].iterrows():
         P = np.asarray(r["pressure_bar"], dtype=float)
         L = np.asarray(r["loading_mol_kg"], dtype=float)
         ok = (P > 0) & np.isfinite(L) & (L > 0)
-        out.append(Series(name, str(r["doi"]), float(r["temperature_K"]), P[ok], L[ok], np.full(ok.sum(), np.nan), str(r["adsorption_units"]), str(r["isodb_filename"])))
+        out.append(
+            Series(
+                name,
+                str(r["doi"]),
+                float(r["temperature_K"]),
+                P[ok],
+                L[ok],
+                np.full(ok.sum(), np.nan),
+                str(r["adsorption_units"]),
+                str(r["isodb_filename"]),
+            )
+        )
     return out
 
 
-def _fit_areal_density(eps_table: dict[float | None, float], model: EntropyModel, materials: list[Material]) -> tuple[float, int]:
-    pts = [(s.T_K, p, e) for m in materials for s in m.series if s.T_K <= CRYO_T_MAX_K for p, e in zip(s.P_bar, s.excess_nm2) if p >= MIN_FIT_PRESSURE_BAR and e > 0]
+def _fit_areal_density(
+    eps_table: dict[float | None, float], model: EntropyModel, materials: list[Material]
+) -> tuple[float, int]:
+    pts = [
+        (s.T_K, p, e)
+        for m in materials
+        for s in m.series
+        if s.T_K <= CRYO_T_MAX_K
+        for p, e in zip(s.P_bar, s.excess_nm2)
+        if p >= MIN_FIT_PRESSURE_BAR and e > 0
+    ]
     if not pts:
         return float("nan"), 0
     by_T: dict[float, list[tuple[float, float]]] = {}
     for T, p, e in pts:
         by_T.setdefault(T, []).append((p, e))
     cache = {T: (np.array([p for p, _ in v]), np.array([e for _, e in v])) for T, v in by_T.items()}
-    theta = {T: np.array([float(occupancy(eps_at(eps_table, T), T, float(p), model, use_fugacity=True)) for p in P]) for T, (P, _) in cache.items()}
+    theta = {
+        T: np.array(
+            [
+                float(occupancy(eps_at(eps_table, T), T, float(p), model, use_fugacity=True))
+                for p in P
+            ]
+        )
+        for T, (P, _) in cache.items()
+    }
     gas = {T: gas_in_layer_nm2(T, P) for T, (P, _) in cache.items()}
 
     def loss(log_ns: float) -> float:
@@ -212,7 +300,9 @@ def _fit_areal_density(eps_table: dict[float | None, float], model: EntropyModel
             good = pred > 0
             if good.sum() == 0:
                 return 1.0e6
-            tot += float(np.sum((np.log10(pred[good]) - np.log10(e[good])) ** 2)) + 10.0 * float((~good).sum())
+            tot += float(np.sum((np.log10(pred[good]) - np.log10(e[good])) ** 2)) + 10.0 * float(
+                (~good).sum()
+            )
         return tot
 
     res = minimize_scalar(loss, bounds=(np.log10(0.3), np.log10(30.0)), method="bounded")
@@ -234,39 +324,101 @@ def compare_models(
     for model in models:
         for pset, table in site_energies.items():
             ns, n_fit = _fit_areal_density(table, model, materials)
-            res = {"cryogenic": [], "intermediate": [], "room": []}
+            res: dict[str, list[float]] = {"cryogenic": [], "intermediate": [], "room": []}
             for m in materials:
                 for s in m.series:
                     eps = eps_at(table, s.T_K)
                     absolute, excess = per_area_isotherm(eps, s.T_K, s.P_bar, model, ns)
-                    regime = "cryogenic" if s.T_K <= CRYO_T_MAX_K else ("room" if s.T_K >= ROOM_T_MIN_K else "intermediate")
+                    regime = (
+                        "cryogenic"
+                        if s.T_K <= CRYO_T_MAX_K
+                        else ("room" if s.T_K >= ROOM_T_MIN_K else "intermediate")
+                    )
                     for p, e_meas, a_pred, e_pred in zip(s.P_bar, s.excess_nm2, absolute, excess):
-                        r = float(np.log10(e_pred / e_meas)) if (e_pred > 0 and e_meas > 0) else float("nan")
-                        rows.append({"entropy_model": model.name, "parameter_set": pset, "material": m.name, "area_source": m.area_source, "T_K": s.T_K, "P_bar": p, "regime": regime, "measured_excess_nm2": e_meas, "predicted_absolute_nm2": a_pred, "predicted_excess_nm2": e_pred, "log10_ratio": r, "fitted": regime == "cryogenic" and p >= MIN_FIT_PRESSURE_BAR})
+                        r = (
+                            float(np.log10(e_pred / e_meas))
+                            if (e_pred > 0 and e_meas > 0)
+                            else float("nan")
+                        )
+                        rows.append(
+                            {
+                                "entropy_model": model.name,
+                                "parameter_set": pset,
+                                "material": m.name,
+                                "area_source": m.area_source,
+                                "T_K": s.T_K,
+                                "P_bar": p,
+                                "regime": regime,
+                                "measured_excess_nm2": e_meas,
+                                "predicted_absolute_nm2": a_pred,
+                                "predicted_excess_nm2": e_pred,
+                                "log10_ratio": r,
+                                "fitted": regime == "cryogenic" and p >= MIN_FIT_PRESSURE_BAR,
+                            }
+                        )
                         if np.isfinite(r) and p >= MIN_FIT_PRESSURE_BAR:
                             res[regime].append(r)
             # shape reference: ratio of absolute uptakes at SHAPE_PRESSURE_BAR between room and 77 K
             shape_meas, shape_pred = [], None
-            cold = [s for s in shape if abs(s.T_K - 77.0) < 0.5 and s.P_bar.max() >= SHAPE_PRESSURE_BAR]
-            warm = [s for s in shape if s.T_K >= ROOM_T_MIN_K and s.P_bar.max() >= SHAPE_PRESSURE_BAR * 0.95]
+            cold = [
+                s for s in shape if abs(s.T_K - 77.0) < 0.5 and s.P_bar.max() >= SHAPE_PRESSURE_BAR
+            ]
+            warm = [
+                s
+                for s in shape
+                if s.T_K >= ROOM_T_MIN_K and s.P_bar.max() >= SHAPE_PRESSURE_BAR * 0.95
+            ]
             for w in warm:
                 for c in cold:
-                    shape_meas.append(float(np.interp(SHAPE_PRESSURE_BAR, w.P_bar, w.loading_mol_kg) / np.interp(SHAPE_PRESSURE_BAR, c.P_bar, c.loading_mol_kg)))
+                    shape_meas.append(
+                        float(
+                            np.interp(SHAPE_PRESSURE_BAR, w.P_bar, w.loading_mol_kg)
+                            / np.interp(SHAPE_PRESSURE_BAR, c.P_bar, c.loading_mol_kg)
+                        )
+                    )
             if cold and warm:
-                th_w = float(occupancy(eps_at(table, warm[0].T_K), warm[0].T_K, SHAPE_PRESSURE_BAR, model, use_fugacity=True))
-                th_c = float(occupancy(eps_at(table, 77.0), 77.0, SHAPE_PRESSURE_BAR, model, use_fugacity=True))
+                th_w = float(
+                    occupancy(
+                        eps_at(table, warm[0].T_K),
+                        warm[0].T_K,
+                        SHAPE_PRESSURE_BAR,
+                        model,
+                        use_fugacity=True,
+                    )
+                )
+                th_c = float(
+                    occupancy(
+                        eps_at(table, 77.0), 77.0, SHAPE_PRESSURE_BAR, model, use_fugacity=True
+                    )
+                )
                 shape_pred = th_w / th_c if th_c > 0 else float("nan")
-            rms = {k: (float(np.sqrt(np.mean(np.square(v)))) if v else float("nan")) for k, v in res.items()}
+            rms = {
+                k: (float(np.sqrt(np.mean(np.square(v)))) if v else float("nan"))
+                for k, v in res.items()
+            }
             bias = {k: (float(np.mean(v)) if v else float("nan")) for k, v in res.items()}
-            summary.append({
-                "entropy_model": model.name, "parameter_set": pset, "eps_77K_kJ_mol": eps_at(table, 77.0) * EV_TO_KJ_PER_MOL, "eps_298K_kJ_mol": eps_at(table, 298.15) * EV_TO_KJ_PER_MOL,
-                "areal_density_nm2": ns, "n_fit_points": n_fit,
-                "rms_log10_cryogenic": rms["cryogenic"], "rms_log10_room": rms["room"], "rms_log10_intermediate": rms["intermediate"],
-                "bias_log10_room": bias["room"], "bias_log10_intermediate": bias["intermediate"],
-                "n_room": len(res["room"]), "n_intermediate": len(res["intermediate"]),
-                "shape_ratio_room_over_77K_measured": shape_meas, "shape_ratio_room_over_77K_predicted": shape_pred,
-                "shape_log10_misfit": float(np.log10(shape_pred / np.median(shape_meas))) if (shape_pred and shape_meas and np.isfinite(shape_pred)) else float("nan"),
-            })
+            summary.append(
+                {
+                    "entropy_model": model.name,
+                    "parameter_set": pset,
+                    "eps_77K_kJ_mol": eps_at(table, 77.0) * EV_TO_KJ_PER_MOL,
+                    "eps_298K_kJ_mol": eps_at(table, 298.15) * EV_TO_KJ_PER_MOL,
+                    "areal_density_nm2": ns,
+                    "n_fit_points": n_fit,
+                    "rms_log10_cryogenic": rms["cryogenic"],
+                    "rms_log10_room": rms["room"],
+                    "rms_log10_intermediate": rms["intermediate"],
+                    "bias_log10_room": bias["room"],
+                    "bias_log10_intermediate": bias["intermediate"],
+                    "n_room": len(res["room"]),
+                    "n_intermediate": len(res["intermediate"]),
+                    "shape_ratio_room_over_77K_measured": shape_meas,
+                    "shape_ratio_room_over_77K_predicted": shape_pred,
+                    "shape_log10_misfit": float(np.log10(shape_pred / np.median(shape_meas)))
+                    if (shape_pred and shape_meas and np.isfinite(shape_pred))
+                    else float("nan"),
+                }
+            )
     points = pd.DataFrame(rows)
     summ = pd.DataFrame(summary)
     selection = select_model(summ)
@@ -293,24 +445,61 @@ def select_model(summary: pd.DataFrame) -> dict[str, Any]:
         "areal_density_nm2": ns,
         "areal_density_set": str(best_set["parameter_set"]),
         "areal_density_set_cryogenic_rms_log10": float(best_set["rms_log10_cryogenic"]),
-        "areal_density_by_set_nm2": {str(r["parameter_set"]): float(r["areal_density_nm2"]) for _, r in g.iterrows()},
-        "areal_density_range_nm2": [float(g["areal_density_nm2"].min()), float(g["areal_density_nm2"].max())],
+        "areal_density_by_set_nm2": {
+            str(r["parameter_set"]): float(r["areal_density_nm2"]) for _, r in g.iterrows()
+        },
+        "areal_density_range_nm2": [
+            float(g["areal_density_nm2"].min()),
+            float(g["areal_density_nm2"].max()),
+        ],
         "commensurate_monolayer_nm2": COMMENSURATE_MONOLAYER_NM2,
         "dense_monolayer_nm2": DENSE_MONOLAYER_NM2,
-        "sets_exceeding_dense_monolayer": [str(r["parameter_set"]) for _, r in g.iterrows() if r["areal_density_nm2"] > DENSE_MONOLAYER_NM2],
-        "room_bias_log10_by_set": {str(r["parameter_set"]): float(r["bias_log10_room"]) for _, r in g.iterrows()},
-        "shape_log10_misfit_by_model": {m: float(gg["shape_log10_misfit"].mean()) for m, gg in summary.groupby("entropy_model")},
+        "sets_exceeding_dense_monolayer": [
+            str(r["parameter_set"])
+            for _, r in g.iterrows()
+            if r["areal_density_nm2"] > DENSE_MONOLAYER_NM2
+        ],
+        "room_bias_log10_by_set": {
+            str(r["parameter_set"]): float(r["bias_log10_room"]) for _, r in g.iterrows()
+        },
+        "shape_log10_misfit_by_model": {
+            m: float(gg["shape_log10_misfit"].mean()) for m, gg in summary.groupby("entropy_model")
+        },
     }
 
 
-def run_molecular_scale(out_dir: Path | str = Path("data/processed/full"), selection_path: Path | str = SELECTION) -> dict[str, Any]:
+def run_molecular_scale(
+    out_dir: Path | str = paths.results(), selection_path: Path | str = SELECTION
+) -> dict[str, Any]:
     out_dir = Path(out_dir)
     materials, exclusions = reference_materials()
     points, summary, selection = compare_models(materials=materials)
     report = {
         "layer_thickness_nm": LAYER_THICKNESS_NM,
-        "fit": {"cryogenic_T_max_K": CRYO_T_MAX_K, "min_pressure_bar": MIN_FIT_PRESSURE_BAR, "room_T_min_K": ROOM_T_MIN_K},
-        "materials": [{"name": m.name, "doi": m.doi, "bet_area_m2_g": m.bet_area_m2_g, "area_source": m.area_source, "series": [{"T_K": s.T_K, "n": int(len(s.P_bar)), "units": s.units, "P_max_bar": float(s.P_bar.max()), "excess_max_nm2": float(s.excess_nm2.max())} for s in m.series]} for m in materials],
+        "fit": {
+            "cryogenic_T_max_K": CRYO_T_MAX_K,
+            "min_pressure_bar": MIN_FIT_PRESSURE_BAR,
+            "room_T_min_K": ROOM_T_MIN_K,
+        },
+        "materials": [
+            {
+                "name": m.name,
+                "doi": m.doi,
+                "bet_area_m2_g": m.bet_area_m2_g,
+                "area_source": m.area_source,
+                "series": [
+                    {
+                        "T_K": s.T_K,
+                        "n": int(len(s.P_bar)),
+                        "units": s.units,
+                        "P_max_bar": float(s.P_bar.max()),
+                        "excess_max_nm2": float(s.excess_nm2.max()),
+                    }
+                    for s in m.series
+                ],
+            }
+            for m in materials
+        ],
         "excluded_series": exclusions,
         "shape_reference": SHAPE_REFERENCE,
         "summary": summary.to_dict(orient="records"),
@@ -328,8 +517,22 @@ def run_molecular_scale(out_dir: Path | str = Path("data/processed/full"), selec
         "evidence": "data/processed/full/molecular_scale.json (manual C1, Execution and decisions)",
         "materials": [m.name for m in materials],
     }
-    Path(selection_path).write_text("# Selection of the molecular-channel entropy model and monolayer areal density from the per-area\n# isotherm comparison (sitewindow theory molecular-scale; manual C1). Read by the window theory and C7.\n" + yaml.safe_dump(sel, sort_keys=False))
+    Path(selection_path).write_text(
+        "# Selection of the molecular-channel entropy model and monolayer areal density from the per-area\n# isotherm comparison (sitewindow theory molecular-scale; manual C1). Read by the window theory and C7.\n"
+        + yaml.safe_dump(sel, sort_keys=False)
+    )
     return report
 
 
-__all__ = ["LAYER_THICKNESS_NM", "Material", "Series", "basal_site_energies", "compare_models", "per_area_isotherm", "reference_materials", "run_molecular_scale", "select_model", "shape_reference_series"]
+__all__ = [
+    "LAYER_THICKNESS_NM",
+    "Material",
+    "Series",
+    "basal_site_energies",
+    "compare_models",
+    "per_area_isotherm",
+    "reference_materials",
+    "run_molecular_scale",
+    "select_model",
+    "shape_reference_series",
+]

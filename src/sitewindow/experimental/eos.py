@@ -12,6 +12,8 @@ provenance string so that tables record which route produced them.
 
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
@@ -25,7 +27,7 @@ T_NBP_H2_K = 20.369
 P_NBP_H2_BAR = 1.01325
 
 
-def _coolprop():
+def _coolprop() -> Any:
     try:  # pragma: no cover - optional dependency
         import CoolProp.CoolProp as cp
 
@@ -64,7 +66,9 @@ def h2_density_mol_m3(T: float, P_bar: ArrayLike) -> NDArray[np.float64]:
     return out
 
 
-def gas_in_pores_mol_kg(T: float, P_bar: ArrayLike, pore_volume_cm3_g: float) -> NDArray[np.float64]:
+def gas_in_pores_mol_kg(
+    T: float, P_bar: ArrayLike, pore_volume_cm3_g: float
+) -> NDArray[np.float64]:
     """Bulk gas held in a pore volume ``pore_volume_cm3_g`` (cm^3 g^-1), in mol kg^-1 (9.2)."""
     rho = h2_density_mol_m3(T, P_bar)  # mol m^-3
     return rho * pore_volume_cm3_g * 1.0e-3

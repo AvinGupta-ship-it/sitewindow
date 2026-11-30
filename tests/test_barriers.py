@@ -459,7 +459,8 @@ def test_migration_pathways_hop_to_the_ring_partners():
     from sitewindow.atomistic.structures.builders import hexagon
 
     spec = BarrierSpec(
-        tier="verify", recipes={"basal": {"supercell": 3}, "monovacancy": {"supercell": 3}},
+        tier="verify",
+        recipes={"basal": {"supercell": 3}, "monovacancy": {"supercell": 3}},
         graphane_supercell=3,
     )
     by_name = {p.name: p for p in pathways(spec)}
@@ -509,7 +510,9 @@ def test_hop_coordinate_placement_and_product_check():
     assert ok and d == pytest.approx(end.get_distance(t, j, mic=True))
     assert not product_distance("migration", init, (i, j), [j], 3.6, 0.75, target=t)[1]
     # A longer engine bond length widens the product criterion.
-    assert not product_distance("migration", end, (i, j), [j], 3.6, 0.75, target=t, ch_bond_A=0.8)[1]
+    assert not product_distance("migration", end, (i, j), [j], 3.6, 0.75, target=t, ch_bond_A=0.8)[
+        1
+    ]
     with pytest.raises(ValueError):
         product_distance("migration", init, (i, j), [j], 3.6, 0.75)
     c = hop_constraint(i, t, j, 0.2)
@@ -591,17 +594,29 @@ def test_zero_point_corrections_of_a_pathway_with_the_test_calculator(tmp_path):
     f = zpe.frequencies_cm1(H, np.array([1.0]))
     omega = np.sqrt(1.0 * 1.602176634e-19 / 1e-20 / (1.0 * 1.66053906660e-27))
     assert np.allclose(f, omega / (2 * np.pi * 2.99792458e10))
-    assert zpe.zero_point_energy_eV(np.array([-500.0, 1000.0, 3000.0]), drop_lowest=True) == pytest.approx(
-        0.5 * (1000.0 + 3000.0) * 1.2398e-4, rel=1e-3
-    )
+    assert zpe.zero_point_energy_eV(
+        np.array([-500.0, 1000.0, 3000.0]), drop_lowest=True
+    ) == pytest.approx(0.5 * (1000.0 + 3000.0) * 1.2398e-4, rel=1e-3)
 
 
 def test_pathway_order_follows_the_registry_listing():
     spec = BarrierSpec(
-        tier="verify", recipes={"basal": {"supercell": 3}}, graphane_supercell=3,
+        tier="verify",
+        recipes={"basal": {"supercell": 3}},
+        graphane_supercell=3,
         pathways=["monomer_stick", "ortho_recomb", "para_recomb", "graphane_pair_recomb"],
         order=("monomer_stick", "ortho_recomb", "para_recomb", "graphane_pair_recomb"),
     )
-    assert [p.name for p in pathways(spec)] == ["monomer_stick", "ortho_recomb", "para_recomb", "graphane_pair_recomb"]
-    spec2 = BarrierSpec(tier="verify", recipes={"basal": {"supercell": 3}}, graphane_supercell=3, pathways=["graphane_pair_recomb", "para_recomb"])
+    assert [p.name for p in pathways(spec)] == [
+        "monomer_stick",
+        "ortho_recomb",
+        "para_recomb",
+        "graphane_pair_recomb",
+    ]
+    spec2 = BarrierSpec(
+        tier="verify",
+        recipes={"basal": {"supercell": 3}},
+        graphane_supercell=3,
+        pathways=["graphane_pair_recomb", "para_recomb"],
+    )
     assert [p.name for p in pathways(spec2)] == ["para_recomb", "graphane_pair_recomb"]

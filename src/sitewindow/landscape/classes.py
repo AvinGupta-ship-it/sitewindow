@@ -105,7 +105,7 @@ def _spec(
         carbon_indices=[int(k) for k in indices],
         multiplicity=multiplicity,
         max_occupancy=max_occupancy,
-        descriptors=SiteDescriptors(**d),
+        descriptors=SiteDescriptors.model_validate(d),
     )
 
 
@@ -408,6 +408,58 @@ def _cnt(kind: SiteClassName) -> Callable[[dict[str, Any], str], list[Configurat
         return out
 
     return enumerate_
+
+
+def tube_saturation_configurations(
+    kind: SiteClassName, diameter_nm: float, chair_length: int, cluster_length: int
+) -> dict[str, tuple[Configuration, list[int]]]:
+    """Saturated-regime configurations of one tube (manual C4, coverage-dependent pathways):
+    ``graphane`` is the chair-hydrogenated tube, every carbon carrying one hydrogen with the
+    exterior and interior faces alternating by sublattice, and ``tetramer`` the same-side exterior
+    tetramer (two ortho pairs in the para relation) on the otherwise clean tube. Each comes with
+    the hexagon ring of its pathways, whose origin carries an exterior hydrogen. They are kept out
+    of the landscape enumeration, whose configuration set is fixed (manual C2)."""
+    chirality = "armchair" if kind is SiteClassName.cnt_armchair else "zigzag"
+    n, m = b.chirality_for_diameter(float(diameter_nm), chirality)
+    out: dict[str, tuple[Configuration, list[int]]] = {}
+    chair = b.swcnt(n, m, length=chair_length)
+    placements = b.graphane_placements(chair)
+    side = {int(c): s for c, s in placements}
+    c0 = b.tube_middle_atom(chair)
+    ring = b.hexagon(chair, c0)
+    if side[ring[0]] != "up":
+        ring = ring[1:] + ring[:1]
+    site = _spec("exterior_top", [ring[0]], chair, 1)
+    out["graphane"] = (
+        _cfg(
+            kind,
+            f"swcnt_{n}_{m}_x{chair_length}",
+            chair,
+            site,
+            "graphane_chair",
+            placements,
+            None,
+            FULL_ONLY,
+        ),
+        ring,
+    )
+    clean = b.swcnt(n, m, length=cluster_length)
+    c1 = b.tube_middle_atom(clean)
+    h = b.hexagon(clean, c1)
+    out["tetramer"] = (
+        _cfg(
+            kind,
+            f"swcnt_{n}_{m}_x{cluster_length}",
+            clean,
+            _spec("exterior_top", [c1], clean, 1),
+            "tetramer_exterior",
+            [(h[0], "up"), (h[1], "up"), (h[3], "up"), (h[4], "up")],
+            None,
+            FULL_ONLY,
+        ),
+        h,
+    )
+    return out
 
 
 def _mixed_vacancy_cnt(recipe: dict[str, Any], tier: str) -> list[Configuration]:

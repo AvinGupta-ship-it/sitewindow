@@ -33,14 +33,23 @@ PROBLEM_A = {
 }
 PROBLEM_B = {
     "num_vars": 6,
-    "names": ["E_para_eV", "E_ortho_eV", "E_para_to_meta_eV", "log10_nu", "T_r_K", "ortho_fraction"],
+    "names": [
+        "E_para_eV",
+        "E_ortho_eV",
+        "E_para_to_meta_eV",
+        "log10_nu",
+        "T_r_K",
+        "ortho_fraction",
+    ],
     "bounds": [[1.0, 1.8], [1.3, 2.3], [1.1, 1.8], [12.0, 14.0], [358.15, 573.15], [0.0, 1.0]],
 }
 
 
 def model_a(X: np.ndarray, P_c: float = 100.0) -> np.ndarray:
     eps, dS, T, P_r, dens = X.T
-    n_sites = monolayer_capacity_mol_per_kg(1.0) / 1000.0 * M_C_AMU  # sites per C per nm^-2 of areal density
+    n_sites = (
+        monolayer_capacity_mol_per_kg(1.0) / 1000.0 * M_C_AMU
+    )  # sites per C per nm^-2 of areal density
     out = np.empty(len(X))
     for i in range(len(X)):
         K = math.exp(-(eps[i] * 1000.0 - T[i] * dS[i] * R_GAS) / (R_GAS * T[i]))
@@ -56,7 +65,15 @@ def model_b(X: np.ndarray, tau: float = 1.0e3) -> np.ndarray:
     out = np.empty(len(X))
     for i, (Ep, Eo, Epm, lognu, T, fo) in enumerate(X):
         net = basal_network(float(fo))
-        bar = {"basal/para_recomb": Ep, "basal/ortho_recomb": Eo, "basal/meta_recomb": 2.4, "basal/para_to_meta_hop": Epm, "basal/meta_to_ortho_hop": 0.8, "basal/monomer_hop": 0.95, "basal/monomer_atom_desorption": 1.08}
+        bar = {
+            "basal/para_recomb": Ep,
+            "basal/ortho_recomb": Eo,
+            "basal/meta_recomb": 2.4,
+            "basal/para_to_meta_hop": Epm,
+            "basal/meta_to_ortho_hop": 0.8,
+            "basal/monomer_hop": 0.95,
+            "basal/monomer_atom_desorption": 1.08,
+        }
         react = {"basal/para_to_meta_hop": 0.6, "basal/meta_to_ortho_hop": -0.64}
         steps = resolve_step_barriers(net, bar, react)
         pre = {s.name: 10**lognu for s in net.steps}
@@ -65,7 +82,13 @@ def model_b(X: np.ndarray, tau: float = 1.0e3) -> np.ndarray:
     return out
 
 
-def sobol_study(problem: dict[str, Any], model, powers: tuple[int, ...] = (10, 12, 14), seed: int = 0, n_boot: int = 100) -> dict[str, Any]:
+def sobol_study(
+    problem: dict[str, Any],
+    model,
+    powers: tuple[int, ...] = (10, 12, 14),
+    seed: int = 0,
+    n_boot: int = 100,
+) -> dict[str, Any]:
     from SALib.analyze import sobol as sobol_analyze
     from SALib.sample import sobol as sobol_sample
 
@@ -74,29 +97,47 @@ def sobol_study(problem: dict[str, Any], model, powers: tuple[int, ...] = (10, 1
         N = 2**p
         X = sobol_sample.sample(problem, N, calc_second_order=False, seed=seed)
         Y = model(X)
-        Si = sobol_analyze.analyze(problem, Y, calc_second_order=False, num_resamples=n_boot, conf_level=0.95, seed=seed, print_to_console=False)
+        Si = sobol_analyze.analyze(
+            problem,
+            Y,
+            calc_second_order=False,
+            num_resamples=n_boot,
+            conf_level=0.95,
+            seed=seed,
+            print_to_console=False,
+        )
         results[str(N)] = {
             "n_evaluations": int(len(Y)),
             "S1": dict(zip(problem["names"], [float(v) for v in Si["S1"]])),
             "S1_conf": dict(zip(problem["names"], [float(v) for v in Si["S1_conf"]])),
             "ST": dict(zip(problem["names"], [float(v) for v in Si["ST"]])),
             "ST_conf": dict(zip(problem["names"], [float(v) for v in Si["ST_conf"]])),
-            "output_mean_wt": float(np.mean(Y)), "output_sd_wt": float(np.std(Y)),
+            "output_mean_wt": float(np.mean(Y)),
+            "output_sd_wt": float(np.std(Y)),
         }
     largest = results[str(2 ** powers[-1])]
     top = sorted(largest["ST"].items(), key=lambda kv: -kv[1])[:3]
     return {
-        "problem": problem, "results_by_N": results,
-        "top_three_total_order": [{"name": k, "ST": v, "ci_width": 2.0 * largest["ST_conf"][k]} for k, v in top],
-        "G2_top_three_ci_width_below_0.1": bool(all(2.0 * largest["ST_conf"][k] < 0.1 for k, _ in top)),
-        "stability": {k: {str(2**p): results[str(2**p)]["ST"][k] for p in powers} for k in problem["names"]},
+        "problem": problem,
+        "results_by_N": results,
+        "top_three_total_order": [
+            {"name": k, "ST": v, "ci_width": 2.0 * largest["ST_conf"][k]} for k, v in top
+        ],
+        "G2_top_three_ci_width_below_0.1": bool(
+            all(2.0 * largest["ST_conf"][k] < 0.1 for k, _ in top)
+        ),
+        "stability": {
+            k: {str(2**p): results[str(2**p)]["ST"][k] for p in powers} for k in problem["names"]
+        },
     }
 
 
 def run_sobol(seed: int = 0, powers: tuple[int, ...] = (10, 12, 14)) -> dict[str, Any]:
     return {
         "A_molecular_isothermal_swing": sobol_study(PROBLEM_A, model_a, powers, seed),
-        "B_atomic_basal_dimers_W4": sobol_study(PROBLEM_B, model_b, tuple(p for p in powers if p <= 12) or powers, seed),
+        "B_atomic_basal_dimers_W4": sobol_study(
+            PROBLEM_B, model_b, tuple(p for p in powers if p <= 12) or powers, seed
+        ),
     }
 
 

@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from sitewindow import paths
 from sitewindow.experimental.eos import T_CRIT_H2_K, h2_saturation_pressure_bar
 
 PRESSURE_MIN_BAR = 1.0e-12
@@ -75,7 +76,7 @@ class MaterialSet:
         return self.material_class in GRAPHITIC_CLASSES
 
 
-def load_corpus(path: Path | str = "data/processed/isodb_carbon_h2.parquet") -> pd.DataFrame:
+def load_corpus(path: Path | str = paths.processed() / "isodb_carbon_h2.parquet") -> pd.DataFrame:
     """The harmonized corpus with the pressure and loading columns as arrays."""
     t = pd.read_parquet(path)
     t["pressure_bar"] = t["pressure_bar"].apply(lambda a: np.asarray(a, dtype=float))

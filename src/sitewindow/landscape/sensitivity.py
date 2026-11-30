@@ -61,12 +61,24 @@ def prior_sensitivity(
                 group, draws=draws, tune=tune, chains=chains, seed=seed, prior_scale=s, cores=cores
             )
             fits[s] = res
-            log.info("prior scale %.1f %s/%s: %d values, rhat %.3f, %.0f s", s, q, r, len(group),
-                     res.diagnostics.get("rhat_max", float("nan")), time.perf_counter() - t0)
+            log.info(
+                "prior scale %.1f %s/%s: %d values, rhat %.3f, %.0f s",
+                s,
+                q,
+                r,
+                len(group),
+                res.diagnostics.get("rhat_max", float("nan")),
+                time.perf_counter() - t0,
+            )
         ref = fits[1.0]
         site_rows = []
         for _, row in ref.site_means.iterrows():
-            entry = {"site": row["site"], "site_class": row["site_class"], "mean_scale_1": row["mean_eV"], "sd_scale_1": row["sd_eV"]}
+            entry = {
+                "site": row["site"],
+                "site_class": row["site_class"],
+                "mean_scale_1": row["mean_eV"],
+                "sd_scale_1": row["sd_eV"],
+            }
             shifts = []
             for s in scales:
                 sm = fits[s].site_means
@@ -75,17 +87,25 @@ def prior_sensitivity(
                     entry[f"mean_scale_{s:g}"] = float(m.iloc[0])
                     shifts.append(abs(float(m.iloc[0]) - row["mean_eV"]))
             entry["max_shift_eV"] = max(shifts) if shifts else 0.0
-            entry["max_shift_over_sd"] = entry["max_shift_eV"] / row["sd_eV"] if row["sd_eV"] > 0 else None
+            entry["max_shift_over_sd"] = (
+                entry["max_shift_eV"] / row["sd_eV"] if row["sd_eV"] > 0 else None
+            )
             site_rows.append(entry)
         method_rows = []
 
         def _keys(frame: pd.DataFrame) -> pd.Series:
-            level = frame["level"].astype(str) if "level" in frame else pd.Series("", index=frame.index)
+            level = (
+                frame["level"].astype(str) if "level" in frame else pd.Series("", index=frame.index)
+            )
             return frame["effect"].astype(str) + ":" + level.fillna("")
 
         ref_keys = _keys(ref.method_effects)
         for i, row in ref.method_effects.iterrows():
-            entry = {"effect": ref_keys.loc[i], "mean_scale_1": row["mean_eV"], "sd_scale_1": row["sd_eV"]}
+            entry = {
+                "effect": ref_keys.loc[i],
+                "mean_scale_1": row["mean_eV"],
+                "sd_scale_1": row["sd_eV"],
+            }
             for s in scales:
                 me = fits[s].method_effects
                 m = me.loc[_keys(me) == ref_keys.loc[i], "mean_eV"]
@@ -103,7 +123,11 @@ def prior_sensitivity(
                 "site_means": site_rows,
                 "method_effects": method_rows,
                 "max_site_shift_eV": float(max(shifts)) if shifts else 0.0,
-                "max_site_shift_over_sd": float(max(r_["max_shift_over_sd"] or 0.0 for r_ in site_rows)) if site_rows else 0.0,
+                "max_site_shift_over_sd": float(
+                    max(r_["max_shift_over_sd"] or 0.0 for r_ in site_rows)
+                )
+                if site_rows
+                else 0.0,
             }
         )
     return {
@@ -111,11 +135,15 @@ def prior_sensitivity(
         "sampler": {"draws": draws, "tune": tune, "chains": chains},
         "groups": groups,
         "max_site_shift_eV": float(max((g["max_site_shift_eV"] for g in groups), default=0.0)),
-        "max_site_shift_over_sd": float(max((g["max_site_shift_over_sd"] for g in groups), default=0.0)),
+        "max_site_shift_over_sd": float(
+            max((g["max_site_shift_over_sd"] for g in groups), default=0.0)
+        ),
     }
 
 
-def _tier_pairs(processed_dir: Path, tier: str, anchors: pd.DataFrame, sub: str | None) -> pd.DataFrame | None:
+def _tier_pairs(
+    processed_dir: Path, tier: str, anchors: pd.DataFrame, sub: str | None
+) -> pd.DataFrame | None:
     name = f"landscape_raw_{tier}.parquet"
     path = processed_dir / sub / name if sub else processed_dir / name
     if not path.exists():
@@ -154,8 +182,12 @@ def kernel_sensitivity(
                 "held_out": held_out_class_errors(pairs, label, kernel=k),
             }
         ref, alt = per_kernel[kernels[0]], per_kernel[kernels[-1]]
-        offs_ref = {c: v.get("class_offset_eV") for c, v in ref["report"].get("classes", {}).items()}
-        offs_alt = {c: v.get("class_offset_eV") for c, v in alt["report"].get("classes", {}).items()}
+        offs_ref = {
+            c: v.get("class_offset_eV") for c, v in ref["report"].get("classes", {}).items()
+        }
+        offs_alt = {
+            c: v.get("class_offset_eV") for c, v in alt["report"].get("classes", {}).items()
+        }
         offset_shift = {c: (offs_alt.get(c) or 0.0) - (offs_ref.get(c) or 0.0) for c in offs_ref}
         sd_ref = np.asarray(ref["anchor_predictive_sd_eV"])
         sd_alt = np.asarray(alt["anchor_predictive_sd_eV"])
@@ -163,7 +195,9 @@ def kernel_sensitivity(
             "n_anchor_pairs": int(len(pairs)),
             "per_kernel": per_kernel,
             "class_offset_shift_eV": offset_shift,
-            "max_class_offset_shift_eV": float(max((abs(v) for v in offset_shift.values()), default=0.0)),
+            "max_class_offset_shift_eV": float(
+                max((abs(v) for v in offset_shift.values()), default=0.0)
+            ),
             "predictive_sd_ratio_mean": float(np.mean(sd_alt / sd_ref)) if len(sd_ref) else None,
             "loo_coverage": {k: per_kernel[k]["loo"].get("coverage") for k in kernels},
             "loo_rmse_eV": {k: per_kernel[k]["loo"].get("rmse_eV") for k in kernels},

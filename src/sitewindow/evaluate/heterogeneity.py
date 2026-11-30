@@ -46,10 +46,26 @@ def basal_sites_per_C() -> float:
 
 def _table(eps: np.ndarray, weights: np.ndarray) -> SiteTable:
     k = len(eps)
-    return SiteTable(np.asarray(eps, float), np.full(k, np.nan), np.full(k, 1e13), np.ones(k, dtype=int), np.asarray(weights, float), np.ones(k), np.zeros(k), np.zeros(k, dtype=int))
+    return SiteTable(
+        np.asarray(eps, float),
+        np.full(k, np.nan),
+        np.full(k, 1e13),
+        np.ones(k, dtype=int),
+        np.asarray(weights, float),
+        np.ones(k),
+        np.zeros(k),
+        np.zeros(k, dtype=int),
+    )
 
 
-def capacity_two_site(eps1: float, eps2: float, phi: float, window: OperatingWindow, model: EntropyModel, n_total: float) -> float:
+def capacity_two_site(
+    eps1: float,
+    eps2: float,
+    phi: float,
+    window: OperatingWindow,
+    model: EntropyModel,
+    n_total: float,
+) -> float:
     t = _table(np.array([eps1, eps2]), np.array([(1.0 - phi) * n_total, phi * n_total]))
     return float(deliverable(t, window, model).D_wt_percent)
 
@@ -78,28 +94,94 @@ def heterogeneity_analysis(
                 basal = best["basal"][pset]
                 eps1 = 0.5 * (basal.eps_at(w.T_c) + basal.eps_at(w.T_r))
                 eps_c = heterogeneity_threshold(eps1, w, model)
-                thresholds.append({"window": w.name, "entropy_model": model.name, "parameter_set": pset, "eps_basal_kJ_mol": eps1 * EV_TO_KJ_PER_MOL, "eps_star_kJ_mol": eps_star * EV_TO_KJ_PER_MOL, "eps_c_kJ_mol": None if eps_c is None else eps_c * EV_TO_KJ_PER_MOL, "eta": eta, "swing_basal": float(swing(eps1, w, model))})
+                thresholds.append(
+                    {
+                        "window": w.name,
+                        "entropy_model": model.name,
+                        "parameter_set": pset,
+                        "eps_basal_kJ_mol": eps1 * EV_TO_KJ_PER_MOL,
+                        "eps_star_kJ_mol": eps_star * EV_TO_KJ_PER_MOL,
+                        "eps_c_kJ_mol": None if eps_c is None else eps_c * EV_TO_KJ_PER_MOL,
+                        "eta": eta,
+                        "swing_basal": float(swing(eps1, w, model)),
+                    }
+                )
                 for cls in (*ADJACENT_CLASSES, *SURFACE_CLASSES):
                     if cls not in best or pset not in best[cls]:
                         continue
                     s2: PhysisorptionSite = best[cls][pset]
                     eps2 = 0.5 * (s2.eps_at(w.T_c) + s2.eps_at(w.T_r))
-                    helps = bool(eps_c is not None and eps2 < eps1 and eps2 > eps_c) or bool(eps_c is None and eps2 < eps1)
+                    helps = bool(eps_c is not None and eps2 < eps1 and eps2 > eps_c) or bool(
+                        eps_c is None and eps2 < eps1
+                    )
                     d1 = rng.normal(0.0, SITE_SD_KJ / EV_TO_KJ_PER_MOL, n_samples)
                     d2 = rng.normal(0.0, SITE_SD_KJ / EV_TO_KJ_PER_MOL, n_samples)
                     if cls in ADJACENT_CLASSES:
                         gains = {}
                         for g in (1, 6):
                             phi = min(x_am * g / n_total, 1.0)
-                            vals = np.array([capacity_two_site(eps1 + a, eps2 + b, phi, w, model, n_total) - capacity_two_site(eps1 + a, eps2 + b, 0.0, w, model, n_total) for a, b in zip(d1[:200], d2[:200])])
+                            vals = np.array(
+                                [
+                                    capacity_two_site(eps1 + a, eps2 + b, phi, w, model, n_total)
+                                    - capacity_two_site(eps1 + a, eps2 + b, 0.0, w, model, n_total)
+                                    for a, b in zip(d1[:200], d2[:200])
+                                ]
+                            )
                             gains[g] = vals
                         gain = gains[6]
-                        rows.append({"window": w.name, "entropy_model": model.name, "parameter_set": pset, "class": cls, "site_id": s2.site_id, "kind": "adjacent", "eps_site_kJ_mol": eps2 * EV_TO_KJ_PER_MOL, "eps_c_kJ_mol": None if eps_c is None else eps_c * EV_TO_KJ_PER_MOL, "helps": helps, "site_fraction_g6": min(x_am * 6 / n_total, 1.0), "delta_D_g1_q50": float(np.median(gains[1])), "delta_D_g6_q50": float(np.median(gain)), "delta_D_g6_q95": float(np.quantile(gain, 0.95)), "p_delta_D_below_half_wt": float(np.mean(gain < GAIN_THRESHOLD_WT))})
+                        rows.append(
+                            {
+                                "window": w.name,
+                                "entropy_model": model.name,
+                                "parameter_set": pset,
+                                "class": cls,
+                                "site_id": s2.site_id,
+                                "kind": "adjacent",
+                                "eps_site_kJ_mol": eps2 * EV_TO_KJ_PER_MOL,
+                                "eps_c_kJ_mol": None if eps_c is None else eps_c * EV_TO_KJ_PER_MOL,
+                                "helps": helps,
+                                "site_fraction_g6": min(x_am * 6 / n_total, 1.0),
+                                "delta_D_g1_q50": float(np.median(gains[1])),
+                                "delta_D_g6_q50": float(np.median(gain)),
+                                "delta_D_g6_q95": float(np.quantile(gain, 0.95)),
+                                "p_delta_D_below_half_wt": float(np.mean(gain < GAIN_THRESHOLD_WT)),
+                            }
+                        )
                         gains_by_window.setdefault(w.name, []).append(gain)
                     else:
-                        vals = np.array([capacity_two_site(eps1 + a, eps2 + b, 1.0, w, model, n_total) for a, b in zip(d1[:200], d2[:200])])
-                        base = np.array([capacity_two_site(eps1 + a, eps2 + b, 0.0, w, model, n_total) for a, b in zip(d1[:200], d2[:200])])
-                        rows.append({"window": w.name, "entropy_model": model.name, "parameter_set": pset, "class": cls, "site_id": s2.site_id, "kind": "surface", "eps_site_kJ_mol": eps2 * EV_TO_KJ_PER_MOL, "eps_c_kJ_mol": None if eps_c is None else eps_c * EV_TO_KJ_PER_MOL, "helps": helps, "site_fraction_g6": 1.0, "D_surface_q50": float(np.median(vals)), "D_basal_q50": float(np.median(base)), "delta_D_g6_q50": float(np.median(vals - base)), "delta_D_g6_q95": float(np.quantile(vals - base, 0.95)), "p_delta_D_below_half_wt": float(np.mean(vals - base < GAIN_THRESHOLD_WT))})
+                        vals = np.array(
+                            [
+                                capacity_two_site(eps1 + a, eps2 + b, 1.0, w, model, n_total)
+                                for a, b in zip(d1[:200], d2[:200])
+                            ]
+                        )
+                        base = np.array(
+                            [
+                                capacity_two_site(eps1 + a, eps2 + b, 0.0, w, model, n_total)
+                                for a, b in zip(d1[:200], d2[:200])
+                            ]
+                        )
+                        rows.append(
+                            {
+                                "window": w.name,
+                                "entropy_model": model.name,
+                                "parameter_set": pset,
+                                "class": cls,
+                                "site_id": s2.site_id,
+                                "kind": "surface",
+                                "eps_site_kJ_mol": eps2 * EV_TO_KJ_PER_MOL,
+                                "eps_c_kJ_mol": None if eps_c is None else eps_c * EV_TO_KJ_PER_MOL,
+                                "helps": helps,
+                                "site_fraction_g6": 1.0,
+                                "D_surface_q50": float(np.median(vals)),
+                                "D_basal_q50": float(np.median(base)),
+                                "delta_D_g6_q50": float(np.median(vals - base)),
+                                "delta_D_g6_q95": float(np.quantile(vals - base, 0.95)),
+                                "p_delta_D_below_half_wt": float(
+                                    np.mean(vals - base < GAIN_THRESHOLD_WT)
+                                ),
+                            }
+                        )
     table = pd.DataFrame(rows)
     thr = pd.DataFrame(thresholds)
     h3 = {}
@@ -107,12 +189,33 @@ def heterogeneity_analysis(
         stacked = np.concatenate(gains)
         adj = table[(table.window == wname) & (table.kind == "adjacent")]
         h3[wname] = {
-            "p_delta_D_below_half_wt_all_adjacent_classes": float(np.mean(stacked < GAIN_THRESHOLD_WT)),
+            "p_delta_D_below_half_wt_all_adjacent_classes": float(
+                np.mean(stacked < GAIN_THRESHOLD_WT)
+            ),
             "max_delta_D_g6_q95": float(adj.delta_D_g6_q95.max()) if len(adj) else None,
-            "all_adjacent_sites_between_basal_and_eps_c": bool(adj.helps.all()) if len(adj) else None,
-            "surface_classes_D_q50": {c: float(table[(table.window == wname) & (table["class"] == c)].D_surface_q50.max()) for c in SURFACE_CLASSES if c in set(table["class"])},
+            "all_adjacent_sites_between_basal_and_eps_c": bool(adj.helps.all())
+            if len(adj)
+            else None,
+            "surface_classes_D_q50": {
+                c: float(table[(table.window == wname) & (table["class"] == c)].D_surface_q50.max())
+                for c in SURFACE_CLASSES
+                if c in set(table["class"])
+            },
         }
-    return {"table": table, "thresholds": thr, "H3": h3, "x_amorph": x_am, "basal_sites_per_C": n_total}
+    return {
+        "table": table,
+        "thresholds": thr,
+        "H3": h3,
+        "x_amorph": x_am,
+        "basal_sites_per_C": n_total,
+    }
 
 
-__all__ = ["ADJACENT_CLASSES", "GAIN_THRESHOLD_WT", "SURFACE_CLASSES", "basal_sites_per_C", "capacity_two_site", "heterogeneity_analysis"]
+__all__ = [
+    "ADJACENT_CLASSES",
+    "GAIN_THRESHOLD_WT",
+    "SURFACE_CLASSES",
+    "basal_sites_per_C",
+    "capacity_two_site",
+    "heterogeneity_analysis",
+]

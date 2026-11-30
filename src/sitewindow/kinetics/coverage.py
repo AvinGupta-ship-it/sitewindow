@@ -48,8 +48,11 @@ _REG = _registry()
 Z_DIMER_NEIGHBOURS = int(_REG.get("isolated_dimer_neighbours", {}).get("z", 4))
 """Carbons neighbouring a dimer on the honeycomb lattice (the first shell of the pair)."""
 BOND_LENGTH_NM = float(_REG.get("edge_fraction", {}).get("bond_length_nm", 0.142))
-AREAL_CARBON_DENSITY_NM2 = float(_REG.get("edge_fraction", {}).get("areal_carbon_density_nm2", 38.2))
-NUCLEATION_DENSITY_PRIOR = tuple(float(x) for x in _REG.get("domain_nucleation_density_per_C", {}).get("prior", (1.0e-4, 1.0e-2)))
+AREAL_CARBON_DENSITY_NM2 = float(
+    _REG.get("edge_fraction", {}).get("areal_carbon_density_nm2", 38.2)
+)
+_PRIOR = _REG.get("domain_nucleation_density_per_C", {}).get("prior", (1.0e-4, 1.0e-2))
+NUCLEATION_DENSITY_PRIOR: tuple[float, float] = (float(_PRIOR[0]), float(_PRIOR[1]))
 """Log-uniform prior on the domain nucleation density of a pristine sheet (domains per carbon):
 saturated domains of 100 to 10^4 hydrogen atoms (registry ``data/registry/coverage_model.yaml``)."""
 ASSUMPTION_STATUS = {k: v.get("status") for k, v in _REG.items() if isinstance(v, dict)}
@@ -61,21 +64,24 @@ EDGE_FRACTION_COEFFICIENT = 2.0 * BOND_LENGTH_NM * float(np.sqrt(np.pi * AREAL_C
 def isolated_fraction(theta: np.ndarray | float, z: int = Z_DIMER_NEIGHBOURS) -> np.ndarray:
     """Fraction of the hydrogen in isolated dimers at coverage theta (atoms per carbon)."""
     th = np.clip(np.asarray(theta, dtype=float), 0.0, 1.0)
-    return (1.0 - th) ** z
+    return np.asarray((1.0 - th) ** z, dtype=float)
 
 
 def edge_fraction(n_atoms: np.ndarray | float) -> np.ndarray:
     """Fraction of a compact domain of ``n_atoms`` hydrogen atoms within one bond of its edge."""
     n = np.maximum(np.asarray(n_atoms, dtype=float), 1.0)
-    return np.minimum(1.0, EDGE_FRACTION_COEFFICIENT / np.sqrt(n))
+    return np.asarray(np.minimum(1.0, EDGE_FRACTION_COEFFICIENT / np.sqrt(n)), dtype=float)
 
 
 def domain_size(theta: np.ndarray | float, x_nuc: np.ndarray | float) -> np.ndarray:
     """Atoms per domain when the clustered hydrogen gathers around x_nuc nuclei per carbon."""
-    return np.asarray(theta, dtype=float) / np.maximum(np.asarray(x_nuc, dtype=float), 1e-12)
+    size = np.asarray(theta, dtype=float) / np.maximum(np.asarray(x_nuc, dtype=float), 1e-12)
+    return np.asarray(size, dtype=float)
 
 
-def nucleation_density_draws(rng: np.random.Generator, n: int, prior: tuple[float, float] = NUCLEATION_DENSITY_PRIOR) -> np.ndarray:
+def nucleation_density_draws(
+    rng: np.random.Generator, n: int, prior: tuple[float, float] = NUCLEATION_DENSITY_PRIOR
+) -> np.ndarray:
     lo, hi = np.log10(prior[0]), np.log10(prior[1])
     return 10.0 ** rng.uniform(lo, hi, n)
 
@@ -89,30 +95,49 @@ def combine_release(
 ) -> np.ndarray:
     """Release fraction at coverage theta from the three pathway regimes (module docstring)."""
     w = isolated_fraction(theta)
-    fe = edge_fraction(domain_size(theta, x_nuc)) if theta > 0 else np.ones_like(np.asarray(x_nuc, dtype=float))
-    return w * f_dimer + (1.0 - w) * (fe * f_cluster_edge + (1.0 - fe) * f_graphane)
+    fe = (
+        edge_fraction(domain_size(theta, x_nuc))
+        if theta > 0
+        else np.ones_like(np.asarray(x_nuc, dtype=float))
+    )
+    f = w * f_dimer + (1.0 - w) * (fe * f_cluster_edge + (1.0 - fe) * f_graphane)
+    return np.asarray(f, dtype=float)
 
 
-def first_order_release(E_eV: np.ndarray, log10_nu: np.ndarray, T_K: float, tau_s: float) -> np.ndarray:
+def first_order_release(
+    E_eV: np.ndarray, log10_nu: np.ndarray, T_K: float, tau_s: float
+) -> np.ndarray:
     k = 10.0**log10_nu * np.exp(-np.asarray(E_eV, dtype=float) / (K_B_EV * T_K))
     return -np.expm1(-k * tau_s)
 
 
-def bracket_barrier_draws(lo_eV: float, hi_eV: float, rng: np.random.Generator, n: int) -> np.ndarray:
+def bracket_barrier_draws(
+    lo_eV: float, hi_eV: float, rng: np.random.Generator, n: int
+) -> np.ndarray:
     """Uniform draws between the lowest dimer recombination barrier and the graphane pair barrier."""
     lo, hi = (lo_eV, hi_eV) if lo_eV <= hi_eV else (hi_eV, lo_eV)
     return rng.uniform(lo, hi, n)
 
 
 def saturated_release_temperature(
-    f_edge: np.ndarray, E_edge: np.ndarray, lognu_edge: np.ndarray, E_gra: np.ndarray, lognu_gra: np.ndarray,
-    tau_s: float, target: float = 0.9, T_lo: float = 150.0, T_hi: float = 4000.0, n_iter: int = 60,
+    f_edge: np.ndarray,
+    E_edge: np.ndarray,
+    lognu_edge: np.ndarray,
+    E_gra: np.ndarray,
+    lognu_gra: np.ndarray,
+    tau_s: float,
+    target: float = 0.9,
+    T_lo: float = 150.0,
+    T_hi: float = 4000.0,
+    n_iter: int = 60,
 ) -> np.ndarray:
     """T90 of the saturated sheet: the temperature at which the edge and interior first-order
     channels together release ``target`` of the hydrogen within tau (bisection per sample)."""
     lo = np.full_like(np.asarray(E_gra, dtype=float), T_lo)
     hi = np.full_like(lo, T_hi)
-    E_edge, lognu_edge, E_gra, lognu_gra, f_edge = (np.asarray(a, dtype=float) for a in (E_edge, lognu_edge, E_gra, lognu_gra, f_edge))
+    E_edge, lognu_edge, E_gra, lognu_gra, f_edge = (
+        np.asarray(a, dtype=float) for a in (E_edge, lognu_edge, E_gra, lognu_gra, f_edge)
+    )
     for _ in range(n_iter):
         mid = 0.5 * (lo + hi)
         k_e = 10.0**lognu_edge * np.exp(-E_edge / (K_B_EV * mid))
@@ -121,7 +146,7 @@ def saturated_release_temperature(
         below = f < target
         lo = np.where(below, mid, lo)
         hi = np.where(below, hi, mid)
-    return 0.5 * (lo + hi)
+    return np.asarray(0.5 * (lo + hi), dtype=float)
 
 
 __all__ = [

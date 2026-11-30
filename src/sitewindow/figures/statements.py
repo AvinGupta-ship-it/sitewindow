@@ -1,0 +1,299 @@
+"""Sentences of the manuscripts that depend on registry flags, generated from the result files.
+
+Every statement about a tube at or near saturation says whether it rests on the tube's own
+saturated-regime pathways or on the sheet's as a proxy, and quotes a number only for tubes on
+their own pathways; the H4 statements cite release fractions only from classes evaluated through
+their own pathways or, marked as such, a barrier prior."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+
+from sitewindow.figures.data import Results
+
+OWN = "own"
+PROXY_SENTENCE = (
+    "rest on the saturation pathways of the sheet as a proxy, which carries no information "
+    "about curvature"
+)
+
+
+def tube_status(R: Results) -> dict[str, dict[str, Any]]:
+    """Saturation record per tube class of the evaluation; a tube without one is on the proxy."""
+    ev = R.evaluation_report
+    recorded = ev.get("tube_saturation") or {}
+    out = {}
+    for name, cl in (ev.get("classes") or {}).items():
+        if not name.startswith("cnt_"):
+            continue
+        rec = recorded.get(name) or {}
+        out[name] = {
+            "source": rec.get("source", "sheet_proxy"),
+            "tier": rec.get("tier"),
+            "diameter_nm": cl.get("diameter_nm"),
+            "detail": rec.get("detail", ""),
+        }
+    return out
+
+
+def on_proxy(R: Results, name: str) -> bool:
+    st = tube_status(R).get(name)
+    return st is not None and st["source"] != OWN
+
+
+def _label(name: str) -> str:
+    cls, d = name.rsplit("_d", 1)
+    return f"{cls.replace('cnt_', '')} {d} nm"
+
+
+def _join(names: list[str]) -> str:
+    labels = [_label(n) for n in sorted(names)]
+    return labels[0] if len(labels) == 1 else ", ".join(labels[:-1]) + " and " + labels[-1]
+
+
+def _split(R: Results) -> tuple[list[str], list[str], list[str]]:
+    st = tube_status(R)
+    own = [n for n, v in st.items() if v["source"] == OWN]
+    proxy = [n for n, v in st.items() if v["source"] != OWN]
+    tiers = sorted({str(st[n]["tier"]) for n in own})
+    return own, proxy, tiers
+
+
+def proxy_flag(R: Results) -> str | None:
+    """The flag of captions and tables that show tubes at or near saturation, or None once every
+    tube is on its own pathways."""
+    own, proxy, _ = _split(R)
+    if not proxy:
+        return None
+    if not own:
+        return f"all {len(proxy)} tube classes at or near saturation {PROXY_SENTENCE}"
+    return f"{len(proxy)} of {len(own) + len(proxy)} tube classes at or near saturation ({_join(proxy)}) {PROXY_SENTENCE}"
+
+
+def own_flag(R: Results) -> str | None:
+    """Tubes on their own pathways at a tier below Tier 1."""
+    own, _, tiers = _split(R)
+    if not own or tiers == ["T1"]:
+        return None
+    return f"tube saturation pathways at {', '.join(tiers)} for {_join(own)}"
+
+
+def saturation_status(R: Results) -> str:
+    own, proxy, tiers = _split(R)
+    n = len(own) + len(proxy)
+    if not own:
+        return f"All {n} tube classes {PROXY_SENTENCE}: no tube result at or near saturation is evidence about curvature."
+    s = f"{len(own)} of {n} tube classes use their own saturated-regime pathways, the pair of the chair-hydrogenated tube and the two cluster-edge pairs, at {', '.join(tiers)} ({_join(own)})"
+    if not proxy:
+        return s + "."
+    return s + f"; the other {len(proxy)} ({_join(proxy)}) {PROXY_SENTENCE}."
+
+
+def _range(values: list[float], nd: int = 2) -> str:
+    lo, hi = min(values), max(values)
+    return f"{lo:.{nd}f}" if f"{lo:.{nd}f}" == f"{hi:.{nd}f}" else f"{lo:.{nd}f} to {hi:.{nd}f}"
+
+
+def w4_statement(R: Results) -> str:
+    own, proxy, tiers = _split(R)
+    t = R.class_capacity
+    parts = []
+    if own:
+        r = t[(t.window == "W4_473") & t["class"].isin(own)]
+        hot = t[(t.window == "W4_573") & t["class"].isin(own)]
+        parts.append(
+            f"The saturated tubes on their own pathways ({_join(own)}; {', '.join(tiers)}) release a median fraction of {_range(list(r.release_q50))} of their hydrogen at 473 K and {_range(list(hot.release_q50))} at 573 K, with median registered dischargeable capacities of {_range(list(r.D_dischargeable_q50))} and {_range(list(hot.D_dischargeable_q50))} wt%."
+        )
+    if proxy:
+        who = "Every tube class" if not own else f"The other {len(proxy)} tube classes"
+        verb = "rests" if not own else "rest"
+        parts.append(
+            f"{who} at saturation {verb} on the saturation pathways of the sheet as a proxy and repeat{'s' if not own else ''} the sheet's release; no number is quoted, because the proxy carries no information about curvature."
+        )
+    return " ".join(parts)
+
+
+def coverage_statement(R: Results) -> str:
+    own, proxy, tiers = _split(R)
+    parts = []
+    if own:
+        try:
+            co = R.coverage_optimum["classes"]
+            rel = [co[n]["W4_473"]["D_released_at_optimum"]["q50"] for n in own if n in co]
+            th = [
+                co[n]["W4_473"]["theta_optimum_released"]
+                for n in own
+                if n in co and co[n]["W4_473"]["theta_optimum_released"] is not None
+            ]
+            if rel and th:
+                parts.append(
+                    f"The tubes on their own pathways ({_join(own)}; {', '.join(tiers)}) release at most {_range(rel)} wt% at 473 K, at coverages of {_range(th)}."
+                )
+        except (FileNotFoundError, KeyError):
+            pass
+    if proxy:
+        parts.append(
+            f"The coverage dependence of {'every tube class' if not own else 'the other ' + str(len(proxy)) + ' tube classes'} rests on the sheet proxy and is not reported as a tube result."
+        )
+    return " ".join(parts)
+
+
+def counterfactual_statement(R: Results) -> str:
+    cf = R.counterfactual_barriers
+    sheet = cf[cf["class"] == "basal"]
+    s_rel = float(sheet[sheet.delta_eV == sheet.delta_eV.max()].release_q50.iloc[0])
+    dmax = float(sheet.delta_eV.max())
+    head = f"lowering the saturation release barrier of the sheet by {dmax:.1f} eV leaves its median release at 473 K at {s_rel:.2f}"
+    own, proxy, _ = _split(R)
+    if own:
+        g = cf[cf["class"].isin(own) & (cf.delta_eV == dmax)]
+        head += f", and that of the tubes on their own pathways at {_range(list(g.release_q50))}"
+    if proxy:
+        head += "; the curve of the tubes on the sheet proxy repeats the sheet's and is not a tube result"
+    return head
+
+
+def _class_phrase(best: dict[str, Any]) -> str:
+    name = str(best.get("class", ""))
+    label = _label(name) + " tube" if name.startswith("cnt_") else name.replace("_", " ")
+    if best.get("barrier_prior_only"):
+        return f"{label} class on its barrier prior"
+    tier = best.get("saturation_tier")
+    return f"{label} class" + (f" on its own pathways at {tier}" if tier else "")
+
+
+def h4_results(R: Results) -> str:
+    h = R.hypotheses["H4"]
+    fl = h.get("flat_sheet_release_473K") or {}
+    best = h.get("best_curved_or_vacancy_class") or {}
+    n_proxy = len(h.get("tube_classes_on_sheet_proxy") or [])
+    n_tubes = h.get("n_tube_classes") or 0
+    n_eval = len(h.get("curved_and_vacancy_classes") or {})
+    s = f"The flat-sheet clause of H4 is {'met' if h.get('flat_sheet_clause_met', fl.get('p_f_below_half', 0) > 0.9) else 'not met'}, with a posterior probability of {fl.get('p_f_below_half', float('nan')):.2f} that the saturated sheet releases less than half of its hydrogen at 473 K. "
+    if best:
+        s += f"Of the {n_eval} curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is {best.get('p_f_above_half', float('nan')):.2f}, for the {_class_phrase(best)}. "
+    sens = h.get("sensitivity_tier3_systematic") or {}
+    if sens:
+        sd = next(iter(sens.values()))["tier3_systematic_eV"]
+        top = max(sens.items(), key=lambda kv: kv[1]["p_f_above_half"])
+        s += f"With the Tier-3 systematic widened to the {sd:.2f} eV by which the two tiers differ on paired pathways, the largest probability among the Tier-3 tubes is {top[1]['p_f_above_half']:.2f}, for the {_label(top[0])} tube. "
+    if n_proxy:
+        s += f"{n_proxy} of {n_tubes} tube classes rest on the sheet proxy and are not evaluated. "
+    return s + f"H4 is {h['status']}."
+
+
+def h4_abstract(R: Results) -> str:
+    h = R.hypotheses["H4"]
+    fl = h.get("flat_sheet_release_473K") or {}
+    best = h.get("best_curved_or_vacancy_class") or {}
+    n_proxy = len(h.get("tube_classes_on_sheet_proxy") or [])
+    s = f"the posterior probability that the saturated flat sheet releases less than half of its hydrogen is {fl.get('p_f_below_half', float('nan')):.2f}"
+    if best:
+        s += f", the largest probability that an evaluated curved or vacancy-derived class releases a majority is {best.get('p_f_above_half', float('nan')):.2f}"
+    if n_proxy:
+        s += f", {n_proxy} of {h.get('n_tube_classes')} tube classes rest on the sheet proxy and are not evaluated"
+    return s + f", and H4 is {h['status']}"
+
+
+def h4_discussion(R: Results) -> str:
+    h = R.hypotheses["H4"]
+    status = str(h["status"])
+    proxy = h.get("tube_classes_on_sheet_proxy") or []
+    if status == "undetermined" and proxy:
+        return f"H4 is undetermined: its flat-sheet clause holds, no evaluated class releases a majority with the registered probability, and the {len(proxy)} tube classes that could decide the curved clause rest on the sheet proxy."
+    if status == "supported":
+        best = h.get("best_curved_or_vacancy_class") or {}
+        return f"H4 is supported at its registered criterion through the {_class_phrase(best)}, and the outcome is preliminary at the tiers stated."
+    return "H4 is falsified at its registered criterion by the classes evaluated through their own pathways."
+
+
+def h6_tube(R: Results) -> str:
+    tests = R.hypotheses["H6"].get("mixed_class_tests") or []
+    n, zero = len(tests), sum(bool(t.get("both_zero")) for t in tests)
+    s = f"in {zero} of the {n} class and window comparisons both medians are zero, so that those comparisons carry no information"
+    if any(t.get("pure_tube_reference_on_sheet_proxy", True) for t in tests):
+        s += ", and the pure tube of the comparison rests on the sheet proxy under atomic-hydrogen charging"
+    return s
+
+
+def raman_slope(R: Results) -> str:
+    v = R.hypotheses["H6"].get("dD_dIDIG_graphene_100keV_W4_473_wt_per_unit")
+    if v is None or not np.isfinite(v):
+        return "the dependence on the Raman coordinate is not resolved"
+    if abs(v) < 5.0e-4:
+        return "the registered dischargeable capacity does not change with the Raman coordinate, because the saturated host releases no registered capacity"
+    return f"the registered dischargeable capacity {'falls' if v < 0 else 'rises'} by {abs(v):.3f} wt% per unit of I_D/I_G"
+
+
+def vacancy_role(R: Results) -> str:
+    """Discussion sentence on what a vacancy does to the dischargeable capacity."""
+    v = R.hypotheses["H6"].get("dD_dIDIG_graphene_100keV_W4_473_wt_per_unit")
+    if v is not None and np.isfinite(v) and abs(v) >= 5.0e-4:
+        return "in the atomic channel each vacancy replaces releasing host sites by non-releasing dangling bonds, and the capacity follows the Raman coordinate accordingly"
+    return "in the atomic channel neither the saturated host nor the vacancies have a registered dischargeable capacity, so the Raman coordinate carries no capacity signal at saturation"
+
+
+def landscape_position(R: Results) -> str:
+    """Where the calibrated class energies lie relative to one half H2."""
+    cal = R.calibrated
+    sub = cal[(cal.quantity == "E_bind_H_half_H2") & (cal.tier == "T2") & (cal.n_H == 1)]
+    med = sub.groupby("site_class").calibrated_mean_T1_eV.median()
+    bound = sorted(k.replace("_", " ") for k in med.index if med[k] < -0.3)
+    unbound = sorted(k.replace("_", " ") for k in med.index if med[k] > 0.3)
+    between = sorted(k.replace("_", " ") for k in med.index if -0.3 <= med[k] <= 0.3)
+    s = f"The calibrated monomer energies straddle the window on the per-hydrogen scale, from {med.min():.2f} to {med.max():.2f} eV relative to one half H₂ (class medians)"
+    if bound:
+        s += f"; bound by more than 0.3 eV: {', '.join(bound)}"
+    if unbound:
+        s += f"; unbound by more than 0.3 eV: {', '.join(unbound)}"
+    if between:
+        s += f"; within 0.3 eV of zero: {', '.join(between)}"
+    return s + "."
+
+
+def median_capacity(R: Results) -> str:
+    """Which evaluated classes have a positive median registered capacity under W4."""
+    own, proxy, _ = _split(R)
+    t = R.class_capacity
+    t = t[t.window.str.startswith("W4") & t.x_label.isin(["L_D_min_1nm", "x1"])]
+    t = t[~t["class"].isin(proxy)]
+    positive = t[t.D_dischargeable_q50 > 0.0]
+    scope = (
+        "no class"
+        if not proxy
+        else "no class evaluated through its own pathways or a barrier prior"
+    )
+    if positive.empty:
+        return f"{scope} has a positive median registered dischargeable capacity at any registered release temperature"
+    best = positive.sort_values("D_dischargeable_q50", ascending=False).iloc[0]
+    name = str(best["class"])
+    label = _label(name) + " tube" if name.startswith("cnt_") else name.replace("_", " ")
+    return f"{positive['class'].nunique()} evaluated classes have a positive median registered dischargeable capacity, the largest {float(best.D_dischargeable_q50):.2f} wt% for the {label} class at {float(best.T_r_K):.0f} K"
+
+
+def pareto_statement(R: Results) -> str:
+    points = (R.evaluation_report.get("pareto_frontier_points") or {}).get("stability_margin", 0)
+    if not points:
+        return "The Pareto frontier of capacity against stability margin is empty under W4 because no class has a positive median capacity"
+    return f"The Pareto frontier of capacity against stability margin holds {points} points over the windows"
+
+
+STATEMENTS = {
+    "MedianCapacityStatement": median_capacity,
+    "ParetoStatement": pareto_statement,
+    "TubeSaturationStatus": saturation_status,
+    "TubeWfourStatement": w4_statement,
+    "TubeCoverageStatement": coverage_statement,
+    "CounterfactualStatement": counterfactual_statement,
+    "HfourResults": h4_results,
+    "HfourAbstract": h4_abstract,
+    "HfourDiscussion": h4_discussion,
+    "HsixTubeStatement": h6_tube,
+    "RamanSlopeStatement": raman_slope,
+    "VacancyRoleStatement": vacancy_role,
+    "LandscapePositionStatement": landscape_position,
+}
+
+__all__ = ["OWN", "STATEMENTS", "on_proxy", "own_flag", "proxy_flag", "tube_status"]
