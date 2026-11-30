@@ -101,7 +101,8 @@
    "variance_convention": "three-dimensional speed with the recoil along the velocity"
   }
  },
- "registered_formulation": "component_momentum",
+ "registered_formulation": "source",
+ "first_formulation": "component_momentum",
  "adopted_formulation": "source",
  "formulations_reproducing_80keV_tail": [
   "source",

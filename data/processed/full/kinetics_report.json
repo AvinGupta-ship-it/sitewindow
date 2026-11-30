@@ -265,6 +265,7 @@
    "source": "monovacancy/monovacancy_9x9/dangling_pair_recomb@constrained_scan (data/processed/verify/barriers_verify.parquet)",
    "flags": [
     "path_maximum_not_a_saddle",
+    "product_not_reached",
     "t2_uncalibrated"
    ],
    "alternatives": {
@@ -313,27 +314,30 @@
     "t3_uncalibrated"
    ],
    "alternatives": {
-    "T3:ci_neb:mace": 2.792510505817063
+    "T3:ci_neb:mace": 2.792510505817063,
+    "T2:constrained_scan:tblite:GFN2-xTB": 1.0904321222133149
    },
    "tier1_pending": false
   },
   "basal/cluster_ortho_recomb": {
    "key": "basal/cluster_ortho_recomb",
-   "value_eV": 1.0458509521499764,
-   "sigma_independent_eV": 0.05,
-   "tier": "T3",
-   "engine": "mace",
-   "method": "ci_neb",
-   "saddle_located": true,
+   "value_eV": 1.0904321222133149,
+   "sigma_independent_eV": 0.3,
+   "tier": "T2",
+   "engine": "tblite:GFN2-xTB",
+   "method": "constrained_scan",
+   "saddle_located": false,
    "calibrated": false,
    "offset_applied_eV": 0.0,
-   "reaction_energy_eV": -0.3931669881867492,
-   "reverse_barrier_eV": 1.4390179403367256,
-   "source": "basal/graphene_9x9/cluster_ortho_recomb@ci_neb (data/processed/verify/tier3/c4_cluster/barriers_verify.parquet)",
+   "reaction_energy_eV": -1.6607007530747069,
+   "reverse_barrier_eV": null,
+   "source": "basal/graphene_9x9/cluster_ortho_recomb@constrained_scan (data/processed/verify/c4_cluster/barriers_verify.parquet)",
    "flags": [
-    "t3_uncalibrated"
+    "path_maximum_not_a_saddle",
+    "t2_uncalibrated"
    ],
    "alternatives": {
+    "T2:constrained_scan:tblite:GFN2-xTB": 1.0904321222133149,
     "T3:ci_neb:mace": 1.0458509521499764
    },
    "tier1_pending": false
@@ -363,8 +367,8 @@
   },
   "basal/monomer_atom_desorption": {
    "key": "basal/monomer_atom_desorption",
-   "value_eV": 1.0789274206464814,
-   "sigma_independent_eV": 0.2331484763991262,
+   "value_eV": 1.0790762200692936,
+   "sigma_independent_eV": 0.22587267951509798,
    "tier": "T2",
    "engine": "landscape(T1 scale)+tblite:GFN2-xTB",
    "method": "composite",
@@ -373,7 +377,7 @@
    "offset_applied_eV": 0.0,
    "reaction_energy_eV": null,
    "reverse_barrier_eV": null,
-   "source": "calibrated basal monomer binding -0.827 +/- 0.228 eV plus basal/graphene_10x10/monomer_stick@constrained_scan (data/processed/verify/barriers_verify.parquet)",
+   "source": "calibrated basal monomer binding -0.827 +/- 0.220 eV plus basal/graphene_10x10/monomer_stick@constrained_scan (data/processed/verify/barriers_verify.parquet)",
    "flags": [
     "composite_binding_plus_sticking",
     "t2_uncalibrated",
@@ -573,7 +577,7 @@
    "tier1_pending": false
   }
  },
- "n_barrier_records": 25,
+ "n_barrier_records": 27,
  "omitted_steps": {},
  "networks": {
   "basal": {
@@ -634,7 +638,7 @@
      "p_release_ge_eta": 0.518,
      "admissibility": "undecided",
      "T99_ramp_K": {
-      "q05": 412.71924421296194,
+      "q05": 412.7192442129618,
       "q50": 545.8926248274629,
       "q95": 677.4108947933798,
       "p_undefined": 0.0040000000000000036
@@ -661,9 +665,9 @@
     },
     "D": {
      "T90_K": {
-      "q05": 361.8918752142797,
+      "q05": 361.8918752142796,
       "q50": 486.710397882465,
-      "q95": 614.8486150022883,
+      "q95": 614.848614999842,
       "p_undefined": 0.0
      },
      "release_fraction_at_window": {
@@ -675,7 +679,7 @@
      "p_release_ge_eta": 0.43,
      "admissibility": "undecided",
      "T99_ramp_K": {
-      "q05": 423.88736085972755,
+      "q05": 423.8873608597355,
       "q50": 565.182076939054,
       "q95": 711.1514006927248,
       "p_undefined": 0.0030000000000000027
@@ -886,6 +890,7 @@
    "pending_tier1": false,
    "flags": [
     "path_maximum_not_a_saddle",
+    "product_not_reached",
     "t2_uncalibrated"
    ],
    "initial": {
@@ -1016,6 +1021,8 @@
    },
    "pending_tier1": false,
    "flags": [
+    "path_maximum_not_a_saddle",
+    "t2_uncalibrated",
     "t3_uncalibrated"
    ],
    "initial": {
@@ -1025,36 +1032,36 @@
    "isotopes": {
     "H": {
      "T90_K": {
-      "q05": 227.299931227589,
-      "q50": 329.90408540581006,
-      "q95": 445.7904819202197,
+      "q05": 153.2732125275025,
+      "q50": 343.1038499593696,
+      "q95": 545.1103153683757,
       "p_undefined": 0.0
      },
      "release_fraction_at_window": {
-      "q05": 0.9999999442201856,
+      "q05": 0.011724099175854404,
       "q50": 1.0,
       "q95": 1.0,
       "p_undefined": 0.0
      },
-     "p_release_ge_eta": 0.985,
-     "admissibility": "admissible",
+     "p_release_ge_eta": 0.854,
+     "admissibility": "undecided",
      "T99_ramp_K": {
-      "q05": 301.9800371280266,
-      "q50": 386.8267158214738,
-      "q95": 517.4815218941136,
-      "p_undefined": 0.015000000000000013
+      "q05": 301.98,
+      "q50": 413.53569846999625,
+      "q95": 632.2859211017661,
+      "p_undefined": 0.10599999999999998
      },
-     "p_T99_below_900K": 0.985,
+     "p_T99_below_900K": 0.893,
      "n_peaks": {
-      "0": 0.17,
-      "1": 0.83
+      "0": 0.277,
+      "1": 0.723
      },
      "p_two_or_more_peaks": 0.0,
      "peak1_K": {
-      "q05": 314.0,
-      "q50": 385.0,
-      "q95": 496.0,
-      "p_undefined": 0.17000000000000004
+      "q05": 318.0,
+      "q50": 428.0,
+      "q95": 610.0,
+      "p_undefined": 0.277
      },
      "peak2_K": {
       "q05": NaN,
@@ -1714,15 +1721,15 @@
      "p_undefined": 0.0
     },
     "cluster_edge_release_at_window": {
-     "q05": 0.9999999857973157,
+     "q05": 0.011715588696647844,
      "q50": 1.0,
      "q95": 1.0,
      "p_undefined": 0.0
     },
     "cluster_edge_barrier_eV": {
-     "q05": 0.7187205975183208,
-     "q50": 1.0233893436516492,
-     "q95": 1.3901528170119906,
+     "q05": 0.4818878530456472,
+     "q50": 1.0790204149628284,
+     "q95": 1.6872369012452615,
      "p_undefined": 0.0
     },
     "cluster_edge_barrier_source": {
@@ -1732,13 +1739,14 @@
       "basal/cluster_ortho_recomb"
      ],
      "tiers": [
+      "T2",
       "T3"
      ]
     },
     "release_fraction_at_window": {
-     "q05": 0.03469051268893198,
-     "q50": 0.09033287794797161,
-     "q95": 0.2741465071416282,
+     "q05": 0.0011268137742580986,
+     "q50": 0.07984484109458409,
+     "q95": 0.26548030571862297,
      "p_undefined": 0.0
     },
     "p_release_ge_eta": 0.0,
@@ -1751,6 +1759,7 @@
     },
     "admissibility": "inadmissible",
     "flags": [
+     "path_maximum_not_a_saddle",
      "t2_uncalibrated",
      "t3_uncalibrated",
      "tier1_pending"
@@ -1761,6 +1770,265 @@
     "tau_r_s": 1000.0,
     "eta_r": 0.9
    }
+  }
+ },
+ "tube_saturation": {
+  "cnt_armchair_d0.54": {
+   "saturation": {
+    "name": "cnt_armchair_d0.54",
+    "site_class": "cnt_armchair",
+    "diameter_nm": 0.5425076330950434,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_armchair_d0.81": {
+   "saturation": {
+    "name": "cnt_armchair_d0.81",
+    "site_class": "cnt_armchair",
+    "diameter_nm": 0.813761449642565,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_armchair_d0.95": {
+   "saturation": {
+    "name": "cnt_armchair_d0.95",
+    "site_class": "cnt_armchair",
+    "diameter_nm": 0.949388357916326,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_armchair_d1.22": {
+   "saturation": {
+    "name": "cnt_armchair_d1.22",
+    "site_class": "cnt_armchair",
+    "diameter_nm": 1.2206421744638478,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_armchair_d1.36": {
+   "saturation": {
+    "name": "cnt_armchair_d1.36",
+    "site_class": "cnt_armchair",
+    "diameter_nm": 1.3562690827376085,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_armchair_d1.76": {
+   "saturation": {
+    "name": "cnt_armchair_d1.76",
+    "site_class": "cnt_armchair",
+    "diameter_nm": 1.7631498075588912,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_armchair_d2.03": {
+   "saturation": {
+    "name": "cnt_armchair_d2.03",
+    "site_class": "cnt_armchair",
+    "diameter_nm": 2.034403624106413,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_armchair_d2.44": {
+   "saturation": {
+    "name": "cnt_armchair_d2.44",
+    "site_class": "cnt_armchair",
+    "diameter_nm": 2.4412843489276956,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_zigzag_d0.63": {
+   "saturation": {
+    "name": "cnt_zigzag_d0.63",
+    "site_class": "cnt_zigzag",
+    "diameter_nm": 0.6264338560097,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_zigzag_d0.78": {
+   "saturation": {
+    "name": "cnt_zigzag_d0.78",
+    "site_class": "cnt_zigzag",
+    "diameter_nm": 0.7830423200121251,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_zigzag_d1.02": {
+   "saturation": {
+    "name": "cnt_zigzag_d1.02",
+    "site_class": "cnt_zigzag",
+    "diameter_nm": 1.0179550160157627,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_zigzag_d1.17": {
+   "saturation": {
+    "name": "cnt_zigzag_d1.17",
+    "site_class": "cnt_zigzag",
+    "diameter_nm": 1.1745634800181874,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_zigzag_d1.41": {
+   "saturation": {
+    "name": "cnt_zigzag_d1.41",
+    "site_class": "cnt_zigzag",
+    "diameter_nm": 1.409476176021825,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_zigzag_d1.72": {
+   "saturation": {
+    "name": "cnt_zigzag_d1.72",
+    "site_class": "cnt_zigzag",
+    "diameter_nm": 1.7226931040266753,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_zigzag_d2.04": {
+   "saturation": {
+    "name": "cnt_zigzag_d2.04",
+    "site_class": "cnt_zigzag",
+    "diameter_nm": 2.0359100320315253,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  },
+  "cnt_zigzag_d2.51": {
+   "saturation": {
+    "name": "cnt_zigzag_d2.51",
+    "site_class": "cnt_zigzag",
+    "diameter_nm": 2.5057354240388,
+    "source": "sheet_proxy",
+    "tier": null,
+    "detail": "no pathway computed",
+    "barriers": {},
+    "excluded": {},
+    "flags": [
+     "sheet_saturation_pathways_applied_to_tube"
+    ]
+   }
+  }
+ },
+ "paired_tier_spread_T2_T3": {
+  "tiers": [
+   "T2",
+   "T3"
+  ],
+  "n_pairs": 7,
+  "rms_eV": 0.97424696347925,
+  "differences_eV": {
+   "basal/graphene_10x10/monomer_stick": 0.014468493686536021,
+   "basal/graphene_9x9/para_recomb": -0.8456576679809586,
+   "basal/graphene_9x9/monomer_hop": 0.5295444798455264,
+   "basal/graphene_9x9/para_to_meta_hop": 0.9029203546549525,
+   "basal/graphene_9x9/meta_to_ortho_hop": 0.5804156173110187,
+   "basal/graphene_9x9/meta_recomb": 0.5473322460854888,
+   "basal/graphene_6x6/graphane_pair_recomb": 2.0485644712350677
   }
  },
  "sensitivity": {
@@ -5407,5 +5675,5 @@
    ]
   }
  },
- "wall_s": 1526.2678120839992
+ "wall_s": 1929.1396037079976
 }

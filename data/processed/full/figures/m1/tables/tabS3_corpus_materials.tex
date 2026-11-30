@@ -1,91 +1,94 @@
-\begin{table}[t]
-\centering
-\tiny
-\caption{Corpus materials of the adsorption-energy-distribution inversion with their metadata and posterior summaries; 19 database series are excluded from the per-area comparison of C1 for the unit inconsistency logged in the molecular-scale report. Results: full tier; inputs (sha256, first eight digits): aed\_corpus.parquet cb3e37c3; material\_metadata.yaml 7939ca68; molecular\_scale.json 9f6257f4.}
-\label{tab:corpus}
-\begin{tabular}{llllllll}
+{\tiny
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1302\textwidth}>{\raggedright\arraybackslash}p{0.0934\textwidth}>{\raggedright\arraybackslash}p{0.1697\textwidth}>{\raggedright\arraybackslash}p{0.1080\textwidth}>{\raggedright\arraybackslash}p{0.0601\textwidth}>{\raggedright\arraybackslash}p{0.0861\textwidth}>{\raggedright\arraybackslash}p{0.0750\textwidth}>{\raggedright\arraybackslash}p{0.0765\textwidth}}
+\caption{Corpus materials of the adsorption-\allowbreak{}energy-\allowbreak{}distribution inversion with their metadata and posterior summaries; 19 database series are excluded from the per-area comparison of C1 for the unit inconsistency logged in the molecular-\allowbreak{}scale report. Results: full tier; inputs (sha256, first eight digits): aed\_\allowbreak{}corpus.\allowbreak{}parquet cb3e37c3; material\_\allowbreak{}metadata.\allowbreak{}yaml 7939ca68; molecular\_\allowbreak{}scale.\allowbreak{}json 9f6257f4.}\label{tab:corpus}\\
 \toprule
 Material & Class & DOI & Temperatures (K) & Points & Label & Mean energy (kJ/mol) & Strong fraction \\
 \midrule
-Carbon & carbon other & 10.1002/adfm.200500830 & 77 & 62 & single T entropy fixed & 5.1 & 0.03 \\
-Carbon & carbon other & 10.1002/Er.1933 & 77 & 7 & single T entropy fixed & 5.4 & 0.10 \\
-Int-SWCNT & SWCNT & 10.1007/s10450-011-9358-y & 77 & 27 & single T entropy fixed & 2.2 & 0.00 \\
-Oxidized-SWCNT & SWCNT & 10.1007/s10450-011-9358-y & 77 & 36 & single T entropy fixed & 4.0 & 0.00 \\
-Methanol-SWCNT & SWCNT & 10.1007/s10450-011-9358-y & 77 & 28 & single T entropy fixed & 2.7 & 0.00 \\
-Toluene-SWCNT & SWCNT & 10.1007/s10450-011-9358-y & 77 & 26 & single T entropy fixed & 3.4 & 0.01 \\
-SWCNT & SWCNT & 10.1007/s10450-011-9358-y & 77 & 29 & single T entropy fixed & 5.2 & 0.01 \\
-Activated carbon: AP 3-60 & activated carbon & 10.1007/s10450-011-9382-y & 298 & 24 & single T entropy fixed & 7.6 & 0.03 \\
-Carbon & carbon other & 10.1007/s10450-012-9397-z & 298 & 87 & single T entropy fixed & 4.7 & 0.02 \\
-Carbon & carbon other & 10.1007/s10450-013-9527-2 & 298 & 12 & single T entropy fixed & 13.8 & 0.64 \\
-Norit R1 Extra & activated carbon & 10.1007/s10450-013-9527-2 & 298 & 5 & single T entropy fixed & 8.2 & 0.15 \\
-GX31 superactivated carbon ( & activated carbon & 10.1007/s10450-013-9558-8 & 298 & 4 & single T entropy fixed & 18.8 & 0.73 \\
-GX31 superactivated carbon ( & activated carbon & 10.1007/s10450-013-9558-8 & 298 & 4 & single T entropy fixed & 19.1 & 0.74 \\
-GX31 superactivated carbon ( & activated carbon & 10.1007/s10450-013-9558-8 & 298 & 4 & single T entropy fixed & 18.8 & 0.73 \\
-GX31 superactivated carbon ( & activated carbon & 10.1007/s10450-013-9558-8 & 298 & 4 & single T entropy fixed & 19.0 & 0.74 \\
-Activated Charcoal & activated carbon & 10.1016/0011-2275(84)90001-8 & 77, 90, 110, 130, 150, 170, 190 & 144 & multi T & 4.0 & 0.02 \\
-Activated Carbon & activated carbon & 10.1016/j.carbon.2005.03.037 & 77, 298 & 13 & multi T & 4.6 & 0.02 \\
-Purified SWCNTs & SWCNT & 10.1016/j.carbon.2005.03.037 & 77, 298 & 10 & multi T & 9.5 & 0.21 \\
-Carbon & carbon other & 10.1016/j.carbon.2010.04.025 & 77 & 17 & single T entropy fixed & 6.8 & 0.10 \\
-Activated Carbon & activated carbon & 10.1016/j.carbon.2013.07.061 & 298 & 8 & single T entropy fixed & 16.5 & 0.85 \\
-Maxsorb MSC-30 & activated carbon & 10.1016/j.carbon.2013.07.061 & 298 & 24 & single T entropy fixed & 2.7 & 0.00 \\
-Graphite & graphene & 10.1016/j.fluid.2013.11.029 & 40, 50, 60, 77, 100, 125, 200, 300 & 190 & multi T & 3.9 & 0.00 \\
-MWCNT & MWCNT & 10.1016/j.ijhydene.2010.04.066 & 77, 298 & 17 & multi T & 2.7 & 0.01 \\
-Carbon AX-21\_33 & activated carbon & 10.1016/j.ijhydene.2010.09.057 & 77, 87, 298 & 238 & multi T & 4.0 & 0.01 \\
-Carbon & carbon other & 10.1016/j.ijhydene.2011.01.037 & 77, 298 & 66 & multi T & 6.4 & 0.01 \\
-Activated Carbon & activated carbon & 10.1016/j.ijhydene.2011.03.038 & 298 & 25 & single T entropy fixed & 2.2 & 0.00 \\
-SWNT & SWCNT & 10.1016/j.ijhydene.2011.03.109 & 77, 298 & 40 & multi T & 2.2 & 0.00 \\
-Carbon & carbon other & 10.1016/j.ijhydene.2011.11.023 & 77, 298 & 59 & multi T & 5.8 & 0.02 \\
-SWCNT & SWCNT & 10.1016/j.ijhydene.2012.01.166 & 77 & 24 & single T entropy fixed & 6.2 & 0.04 \\
-MAXSORB & activated carbon & 10.1016/j.ijhydene.2012.01.166 & 77 & 18 & single T entropy fixed & 4.7 & 0.02 \\
-Carbon Nanotube & MWCNT & 10.1016/j.ijhydene.2013.10.163 & 298 & 38 & single T entropy fixed & 5.8 & 0.07 \\
-MWCNT & MWCNT & 10.1016/j.ijhydene.2013.10.163 & 298 & 55 & single T entropy fixed & 4.1 & 0.01 \\
-PAN Fiber KOH-Activated at 6 & activated carbon & 10.1016/j.jallcom.2013.02.085 & 303 & 17 & single T entropy fixed & 6.5 & 0.01 \\
-PAN Fiber KOH-Activated at 7 & activated carbon & 10.1016/j.jallcom.2013.02.085 & 303 & 13 & single T entropy fixed & 6.8 & 0.01 \\
-Rice Husk KOH-Activated at 5 & activated carbon & 10.1016/j.jallcom.2013.02.085 & 303 & 7 & single T entropy fixed & 9.1 & 0.01 \\
-Rice Husk KOH-Activated at 7 & activated carbon & 10.1016/j.jallcom.2013.02.085 & 303 & 7 & single T entropy fixed & 4.2 & 0.02 \\
-AC & activated carbon & 10.1016/j.jcat.2014.07.010 & 300 & 7 & single T entropy fixed & 17.3 & 0.77 \\
-Activated Carbon & activated carbon & 10.1016/j.jpcs.2003.10.032 & 77 & 19 & single T entropy fixed & 6.5 & 0.04 \\
-MWCNT (Acid 2) & MWCNT & 10.1016/j.jssc.2013.11.026 & 77 & 15 & single T entropy fixed & 4.4 & 0.01 \\
-MWCNT (Acid 4) & MWCNT & 10.1016/j.jssc.2013.11.026 & 77 & 15 & single T entropy fixed & 4.3 & 0.01 \\
-MWCNT (Acid 1) & MWCNT & 10.1016/j.jssc.2013.11.026 & 77 & 13 & single T entropy fixed & 4.4 & 0.01 \\
-MWCNT (Acid 3) & MWCNT & 10.1016/j.jssc.2013.11.026 & 77 & 14 & single T entropy fixed & 4.2 & 0.01 \\
-MWCNT (Acid 5) & MWCNT & 10.1016/j.jssc.2013.11.026 & 77 & 15 & single T entropy fixed & 4.6 & 0.01 \\
-MWCNT & MWCNT & 10.1016/j.jssc.2013.11.026 & 77 & 14 & single T entropy fixed & 4.5 & 0.01 \\
-Carbon & carbon other & 10.1016/j.micromeso.2007.10.017 & 77 & 59 & single T entropy fixed & 6.0 & 0.04 \\
-Carbon & carbon other & 10.1016/j.micromeso.2008.09.029 & 77, 195, 303 & 75 & multi T & 4.2 & 0.00 \\
-Carbon & carbon other & 10.1016/j.micromeso.2008.09.044 & 77, 87 & 166 & multi T & 8.7 & 0.08 \\
-Carbon & carbon other & 10.1016/j.micromeso.2010.07.018 & 288 & 14 & single T entropy fixed & 4.6 & 0.04 \\
-Mesoporous Carbon & carbon other & 10.1016/j.micromeso.2013.02.016 & 77, 303 & 40 & multi T & 3.5 & 0.01 \\
-Carbon & carbon other & 10.1016/j.mseb.2003.10.095 & 77, 303 & 210 & multi T & 5.9 & 0.01 \\
-coconut AC & activated carbon & 10.1016/j.seppur.2006.11.004 & 293, 303, 313 & 54 & multi T & 8.9 & 0.02 \\
-Carbon & carbon other & 10.1016/j.seppur.2009.01.015 & 77, 195, 303 & 29 & multi T & 4.1 & 0.01 \\
-MWCNT & MWCNT & 10.1021/Cm803502y & 77, 298 & 21 & multi T & 3.0 & 0.01 \\
-Activated carbon: PCB & activated carbon & 10.1021/ie00068a032 & 293 & 7 & single T entropy fixed & 11.4 & 0.35 \\
-Carbon & carbon other & 10.1021/Ja203184k & 77 & 60 & single T entropy fixed & 5.3 & 0.01 \\
-Carbon & carbon other & 10.1021/Ja7106146 & 77 & 30 & single T entropy fixed & 5.3 & 0.03 \\
-Carbon & carbon other & 10.1021/Ja9015765 & 77 & 13 & single T entropy fixed & 5.8 & 0.02 \\
-purified SWNT & SWCNT & 10.1021/jp048169c & 293 & 6 & single T entropy fixed & 16.4 & 0.65 \\
-raw SWNT & SWCNT & 10.1021/jp048169c & 293 & 3 & single T entropy fixed & 19.6 & 0.76 \\
-Carbon & carbon other & 10.1021/Jp0563538 & 77 & 10 & single T entropy fixed & 6.3 & 0.11 \\
-Purified HiPco SWCNT & SWCNT & 10.1021/la052127d & 40 & 34 & single T entropy fixed & 4.4 & 0.02 \\
-SWNTs-700 & SWCNT & 10.1021/La061149c & 77, 83, 88, 93, 98, 295 & 258 & multi T & 13.8 & 0.22 \\
-SWNTs-Pr & SWCNT & 10.1021/La061149c & 77, 83, 88, 93, 98, 295 & 275 & multi T & 10.0 & 0.07 \\
-Carbon & carbon other & 10.1021/La302050m & 77, 87, 298 & 212 & multi T & 5.0 & 0.02 \\
-Phenol-Formaldehyde Resin-ba & activated carbon & 10.1021/la4004998 & 298, 318, 338 & 46 & multi T & 21.1 & 0.93 \\
-AC AP3-60 & activated carbon & 10.1021/la4004998 & 298, 318, 338 & 28 & multi T & 9.2 & 0.15 \\
-Carbon & carbon other & 10.1021/la4004998 & 298, 318, 338 & 155 & multi T & 21.1 & 0.95 \\
-Carbon & carbon other & 10.1039/C1nr10944h & 77 & 62 & single T entropy fixed & 6.2 & 0.02 \\
-Carbon & carbon other & 10.1039/C2ee22769j & 298 & 121 & single T entropy fixed & 5.0 & 0.02 \\
-Carbon & carbon other & 10.1039/C2jm15890f & 77, 87, 298 & 90 & multi T & 4.6 & 0.00 \\
-Carbon Nanotube & MWCNT & 10.1063/1.1423665 & 20 & 8 & single T entropy fixed & 8.6 & 0.08 \\
-Carbon & carbon other & 10.1063/1.1621073 & 77 & 28 & single T entropy fixed & 7.6 & 0.13 \\
-Carbon & carbon other & 10.1126/science.1101982 & 77 & 16 & single T entropy fixed & 5.8 & 0.04 \\
-Graphite(O2 milled) & graphene & 10.1166/jnn.2012.6407 & 298 & 14 & single T entropy fixed & 2.2 & 0.00 \\
-Graphite(Ar milled) & graphene & 10.1166/jnn.2012.6407 & 298 & 14 & single T entropy fixed & 2.3 & 0.00 \\
-Graphite & graphene & 10.1166/jnn.2012.6407 & 298 & 13 & single T entropy fixed & 5.7 & 0.05 \\
-Carbon & carbon other & 10.1166/jnn.2013.6930 & 77 & 31 & single T entropy fixed & 4.4 & 0.01 \\
-Activated carbon: D47/3 & activated carbon & 10.1260/026361705776316550 & 293, 333 & 21 & multi T & 8.1 & 0.02 \\
-Carbon & carbon other & 10.5012/bkcs.2014.35.2.377 & 77 & 28 & single T entropy fixed & 7.0 & 0.04 \\
+\endfirsthead
+\toprule
+Material & Class & DOI & Temperatures (K) & Points & Label & Mean energy (kJ/mol) & Strong fraction \\
+\midrule
+\endhead
 \bottomrule
-\end{tabular}
-\end{table}
+\endfoot
+Carbon & carbon other & 10.\allowbreak{}1002/\allowbreak{}adfm.\allowbreak{}200500830 & 77 & 62 & single T entropy fixed & 5.1 & 0.03 \\
+Carbon & carbon other & 10.\allowbreak{}1002/\allowbreak{}Er.\allowbreak{}1933 & 77 & 7 & single T entropy fixed & 5.4 & 0.10 \\
+Int-SWCNT & SWCNT & 10.\allowbreak{}1007/\allowbreak{}s10450-\allowbreak{}011-\allowbreak{}9358-y & 77 & 27 & single T entropy fixed & 2.2 & 0.00 \\
+Oxidized-\allowbreak{}SWCNT & SWCNT & 10.\allowbreak{}1007/\allowbreak{}s10450-\allowbreak{}011-\allowbreak{}9358-y & 77 & 36 & single T entropy fixed & 4.0 & 0.00 \\
+Methanol-\allowbreak{}SWCNT & SWCNT & 10.\allowbreak{}1007/\allowbreak{}s10450-\allowbreak{}011-\allowbreak{}9358-y & 77 & 28 & single T entropy fixed & 2.7 & 0.00 \\
+Toluene-\allowbreak{}SWCNT & SWCNT & 10.\allowbreak{}1007/\allowbreak{}s10450-\allowbreak{}011-\allowbreak{}9358-y & 77 & 26 & single T entropy fixed & 3.4 & 0.01 \\
+SWCNT & SWCNT & 10.\allowbreak{}1007/\allowbreak{}s10450-\allowbreak{}011-\allowbreak{}9358-y & 77 & 29 & single T entropy fixed & 5.2 & 0.01 \\
+Activated carbon: AP 3-60 & activated carbon & 10.\allowbreak{}1007/\allowbreak{}s10450-\allowbreak{}011-\allowbreak{}9382-y & 298 & 24 & single T entropy fixed & 7.6 & 0.03 \\
+Carbon & carbon other & 10.\allowbreak{}1007/\allowbreak{}s10450-\allowbreak{}012-\allowbreak{}9397-z & 298 & 87 & single T entropy fixed & 4.7 & 0.02 \\
+Carbon & carbon other & 10.\allowbreak{}1007/\allowbreak{}s10450-\allowbreak{}013-\allowbreak{}9527-2 & 298 & 12 & single T entropy fixed & 13.8 & 0.64 \\
+Norit R1 Extra & activated carbon & 10.\allowbreak{}1007/\allowbreak{}s10450-\allowbreak{}013-\allowbreak{}9527-2 & 298 & 5 & single T entropy fixed & 8.2 & 0.15 \\
+GX31 superactivated carbon ( & activated carbon & 10.\allowbreak{}1007/\allowbreak{}s10450-\allowbreak{}013-\allowbreak{}9558-8 & 298 & 4 & single T entropy fixed & 18.8 & 0.73 \\
+GX31 superactivated carbon ( & activated carbon & 10.\allowbreak{}1007/\allowbreak{}s10450-\allowbreak{}013-\allowbreak{}9558-8 & 298 & 4 & single T entropy fixed & 19.1 & 0.74 \\
+GX31 superactivated carbon ( & activated carbon & 10.\allowbreak{}1007/\allowbreak{}s10450-\allowbreak{}013-\allowbreak{}9558-8 & 298 & 4 & single T entropy fixed & 18.8 & 0.73 \\
+GX31 superactivated carbon ( & activated carbon & 10.\allowbreak{}1007/\allowbreak{}s10450-\allowbreak{}013-\allowbreak{}9558-8 & 298 & 4 & single T entropy fixed & 19.0 & 0.74 \\
+Activated Charcoal & activated carbon & 10.\allowbreak{}1016/\allowbreak{}0011-\allowbreak{}2275(84)90001-8 & 77, 90, 110, 130, 150, 170, 190 & 144 & multi T & 4.0 & 0.02 \\
+Activated Carbon & activated carbon & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}carbon.\allowbreak{}2005.\allowbreak{}03.\allowbreak{}037 & 77, 298 & 13 & multi T & 4.6 & 0.02 \\
+Purified SWCNTs & SWCNT & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}carbon.\allowbreak{}2005.\allowbreak{}03.\allowbreak{}037 & 77, 298 & 10 & multi T & 9.5 & 0.21 \\
+Carbon & carbon other & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}carbon.\allowbreak{}2010.\allowbreak{}04.\allowbreak{}025 & 77 & 17 & single T entropy fixed & 6.8 & 0.10 \\
+Activated Carbon & activated carbon & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}carbon.\allowbreak{}2013.\allowbreak{}07.\allowbreak{}061 & 298 & 8 & single T entropy fixed & 16.5 & 0.85 \\
+Maxsorb MSC-30 & activated carbon & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}carbon.\allowbreak{}2013.\allowbreak{}07.\allowbreak{}061 & 298 & 24 & single T entropy fixed & 2.7 & 0.00 \\
+Graphite & graphene & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}fluid.\allowbreak{}2013.\allowbreak{}11.\allowbreak{}029 & 40, 50, 60, 77, 100, 125, 200, 300 & 190 & multi T & 3.9 & 0.00 \\
+MWCNT & MWCNT & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}ijhydene.\allowbreak{}2010.\allowbreak{}04.\allowbreak{}066 & 77, 298 & 17 & multi T & 2.7 & 0.01 \\
+Carbon AX-21\_33 & activated carbon & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}ijhydene.\allowbreak{}2010.\allowbreak{}09.\allowbreak{}057 & 77, 87, 298 & 238 & multi T & 4.0 & 0.01 \\
+Carbon & carbon other & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}ijhydene.\allowbreak{}2011.\allowbreak{}01.\allowbreak{}037 & 77, 298 & 66 & multi T & 6.4 & 0.01 \\
+Activated Carbon & activated carbon & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}ijhydene.\allowbreak{}2011.\allowbreak{}03.\allowbreak{}038 & 298 & 25 & single T entropy fixed & 2.2 & 0.00 \\
+SWNT & SWCNT & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}ijhydene.\allowbreak{}2011.\allowbreak{}03.\allowbreak{}109 & 77, 298 & 40 & multi T & 2.2 & 0.00 \\
+Carbon & carbon other & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}ijhydene.\allowbreak{}2011.\allowbreak{}11.\allowbreak{}023 & 77, 298 & 59 & multi T & 5.8 & 0.02 \\
+SWCNT & SWCNT & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}ijhydene.\allowbreak{}2012.\allowbreak{}01.\allowbreak{}166 & 77 & 24 & single T entropy fixed & 6.2 & 0.04 \\
+MAXSORB & activated carbon & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}ijhydene.\allowbreak{}2012.\allowbreak{}01.\allowbreak{}166 & 77 & 18 & single T entropy fixed & 4.7 & 0.02 \\
+Carbon Nanotube & MWCNT & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}ijhydene.\allowbreak{}2013.\allowbreak{}10.\allowbreak{}163 & 298 & 38 & single T entropy fixed & 5.8 & 0.07 \\
+MWCNT & MWCNT & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}ijhydene.\allowbreak{}2013.\allowbreak{}10.\allowbreak{}163 & 298 & 55 & single T entropy fixed & 4.1 & 0.01 \\
+PAN Fiber KOH-\allowbreak{}Activated at 6 & activated carbon & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}jallcom.\allowbreak{}2013.\allowbreak{}02.\allowbreak{}085 & 303 & 17 & single T entropy fixed & 6.5 & 0.01 \\
+PAN Fiber KOH-\allowbreak{}Activated at 7 & activated carbon & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}jallcom.\allowbreak{}2013.\allowbreak{}02.\allowbreak{}085 & 303 & 13 & single T entropy fixed & 6.8 & 0.01 \\
+Rice Husk KOH-\allowbreak{}Activated at 5 & activated carbon & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}jallcom.\allowbreak{}2013.\allowbreak{}02.\allowbreak{}085 & 303 & 7 & single T entropy fixed & 9.1 & 0.01 \\
+Rice Husk KOH-\allowbreak{}Activated at 7 & activated carbon & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}jallcom.\allowbreak{}2013.\allowbreak{}02.\allowbreak{}085 & 303 & 7 & single T entropy fixed & 4.2 & 0.02 \\
+AC & activated carbon & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}jcat.\allowbreak{}2014.\allowbreak{}07.\allowbreak{}010 & 300 & 7 & single T entropy fixed & 17.3 & 0.77 \\
+Activated Carbon & activated carbon & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}jpcs.\allowbreak{}2003.\allowbreak{}10.\allowbreak{}032 & 77 & 19 & single T entropy fixed & 6.5 & 0.04 \\
+MWCNT (Acid 2) & MWCNT & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}jssc.\allowbreak{}2013.\allowbreak{}11.\allowbreak{}026 & 77 & 15 & single T entropy fixed & 4.4 & 0.01 \\
+MWCNT (Acid 4) & MWCNT & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}jssc.\allowbreak{}2013.\allowbreak{}11.\allowbreak{}026 & 77 & 15 & single T entropy fixed & 4.3 & 0.01 \\
+MWCNT (Acid 1) & MWCNT & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}jssc.\allowbreak{}2013.\allowbreak{}11.\allowbreak{}026 & 77 & 13 & single T entropy fixed & 4.4 & 0.01 \\
+MWCNT (Acid 3) & MWCNT & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}jssc.\allowbreak{}2013.\allowbreak{}11.\allowbreak{}026 & 77 & 14 & single T entropy fixed & 4.2 & 0.01 \\
+MWCNT (Acid 5) & MWCNT & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}jssc.\allowbreak{}2013.\allowbreak{}11.\allowbreak{}026 & 77 & 15 & single T entropy fixed & 4.6 & 0.01 \\
+MWCNT & MWCNT & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}jssc.\allowbreak{}2013.\allowbreak{}11.\allowbreak{}026 & 77 & 14 & single T entropy fixed & 4.5 & 0.01 \\
+Carbon & carbon other & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}micromeso.\allowbreak{}2007.\allowbreak{}10.\allowbreak{}017 & 77 & 59 & single T entropy fixed & 6.0 & 0.04 \\
+Carbon & carbon other & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}micromeso.\allowbreak{}2008.\allowbreak{}09.\allowbreak{}029 & 77, 195, 303 & 75 & multi T & 4.2 & 0.00 \\
+Carbon & carbon other & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}micromeso.\allowbreak{}2008.\allowbreak{}09.\allowbreak{}044 & 77, 87 & 166 & multi T & 8.7 & 0.08 \\
+Carbon & carbon other & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}micromeso.\allowbreak{}2010.\allowbreak{}07.\allowbreak{}018 & 288 & 14 & single T entropy fixed & 4.6 & 0.04 \\
+Mesoporous Carbon & carbon other & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}micromeso.\allowbreak{}2013.\allowbreak{}02.\allowbreak{}016 & 77, 303 & 40 & multi T & 3.5 & 0.01 \\
+Carbon & carbon other & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}mseb.\allowbreak{}2003.\allowbreak{}10.\allowbreak{}095 & 77, 303 & 210 & multi T & 5.9 & 0.01 \\
+coconut AC & activated carbon & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}seppur.\allowbreak{}2006.\allowbreak{}11.\allowbreak{}004 & 293, 303, 313 & 54 & multi T & 8.9 & 0.02 \\
+Carbon & carbon other & 10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}seppur.\allowbreak{}2009.\allowbreak{}01.\allowbreak{}015 & 77, 195, 303 & 29 & multi T & 4.1 & 0.01 \\
+MWCNT & MWCNT & 10.\allowbreak{}1021/\allowbreak{}Cm803502y & 77, 298 & 21 & multi T & 3.0 & 0.01 \\
+Activated carbon: PCB & activated carbon & 10.\allowbreak{}1021/\allowbreak{}ie00068a032 & 293 & 7 & single T entropy fixed & 11.4 & 0.35 \\
+Carbon & carbon other & 10.\allowbreak{}1021/\allowbreak{}Ja203184k & 77 & 60 & single T entropy fixed & 5.3 & 0.01 \\
+Carbon & carbon other & 10.\allowbreak{}1021/\allowbreak{}Ja7106146 & 77 & 30 & single T entropy fixed & 5.3 & 0.03 \\
+Carbon & carbon other & 10.\allowbreak{}1021/\allowbreak{}Ja9015765 & 77 & 13 & single T entropy fixed & 5.8 & 0.02 \\
+purified SWNT & SWCNT & 10.\allowbreak{}1021/\allowbreak{}jp048169c & 293 & 6 & single T entropy fixed & 16.4 & 0.65 \\
+raw SWNT & SWCNT & 10.\allowbreak{}1021/\allowbreak{}jp048169c & 293 & 3 & single T entropy fixed & 19.6 & 0.76 \\
+Carbon & carbon other & 10.\allowbreak{}1021/\allowbreak{}Jp0563538 & 77 & 10 & single T entropy fixed & 6.3 & 0.11 \\
+Purified HiPco SWCNT & SWCNT & 10.\allowbreak{}1021/\allowbreak{}la052127d & 40 & 34 & single T entropy fixed & 4.4 & 0.02 \\
+SWNTs-700 & SWCNT & 10.\allowbreak{}1021/\allowbreak{}La061149c & 77, 83, 88, 93, 98, 295 & 258 & multi T & 13.8 & 0.22 \\
+SWNTs-Pr & SWCNT & 10.\allowbreak{}1021/\allowbreak{}La061149c & 77, 83, 88, 93, 98, 295 & 275 & multi T & 10.0 & 0.07 \\
+Carbon & carbon other & 10.\allowbreak{}1021/\allowbreak{}La302050m & 77, 87, 298 & 212 & multi T & 5.0 & 0.02 \\
+Phenol-\allowbreak{}Formaldehyde Resin-ba & activated carbon & 10.\allowbreak{}1021/\allowbreak{}la4004998 & 298, 318, 338 & 46 & multi T & 21.1 & 0.93 \\
+AC AP3-60 & activated carbon & 10.\allowbreak{}1021/\allowbreak{}la4004998 & 298, 318, 338 & 28 & multi T & 9.2 & 0.15 \\
+Carbon & carbon other & 10.\allowbreak{}1021/\allowbreak{}la4004998 & 298, 318, 338 & 155 & multi T & 21.1 & 0.95 \\
+Carbon & carbon other & 10.\allowbreak{}1039/\allowbreak{}C1nr10944h & 77 & 62 & single T entropy fixed & 6.2 & 0.02 \\
+Carbon & carbon other & 10.\allowbreak{}1039/\allowbreak{}C2ee22769j & 298 & 121 & single T entropy fixed & 5.0 & 0.02 \\
+Carbon & carbon other & 10.\allowbreak{}1039/\allowbreak{}C2jm15890f & 77, 87, 298 & 90 & multi T & 4.6 & 0.00 \\
+Carbon Nanotube & MWCNT & 10.\allowbreak{}1063/\allowbreak{}1.\allowbreak{}1423665 & 20 & 8 & single T entropy fixed & 8.6 & 0.08 \\
+Carbon & carbon other & 10.\allowbreak{}1063/\allowbreak{}1.\allowbreak{}1621073 & 77 & 28 & single T entropy fixed & 7.6 & 0.13 \\
+Carbon & carbon other & 10.\allowbreak{}1126/\allowbreak{}science.\allowbreak{}1101982 & 77 & 16 & single T entropy fixed & 5.8 & 0.04 \\
+Graphite(O2 milled) & graphene & 10.\allowbreak{}1166/\allowbreak{}jnn.\allowbreak{}2012.\allowbreak{}6407 & 298 & 14 & single T entropy fixed & 2.2 & 0.00 \\
+Graphite(Ar milled) & graphene & 10.\allowbreak{}1166/\allowbreak{}jnn.\allowbreak{}2012.\allowbreak{}6407 & 298 & 14 & single T entropy fixed & 2.3 & 0.00 \\
+Graphite & graphene & 10.\allowbreak{}1166/\allowbreak{}jnn.\allowbreak{}2012.\allowbreak{}6407 & 298 & 13 & single T entropy fixed & 5.7 & 0.05 \\
+Carbon & carbon other & 10.\allowbreak{}1166/\allowbreak{}jnn.\allowbreak{}2013.\allowbreak{}6930 & 77 & 31 & single T entropy fixed & 4.4 & 0.01 \\
+Activated carbon: D47/3 & activated carbon & 10.\allowbreak{}1260/\allowbreak{}026361705776316550 & 293, 333 & 21 & multi T & 8.1 & 0.02 \\
+Carbon & carbon other & 10.\allowbreak{}5012/\allowbreak{}bkcs.\allowbreak{}2014.\allowbreak{}35.\allowbreak{}2.\allowbreak{}377 & 77 & 28 & single T entropy fixed & 7.0 & 0.04 \\
+\end{longtable}
+}

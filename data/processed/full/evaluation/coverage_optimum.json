@@ -1,7 +1,15 @@
 {
  "theta_grid": [
+  0.002,
+  0.005,
+  0.01,
+  0.015,
   0.02,
+  0.025,
+  0.03,
+  0.04,
   0.05,
+  0.075,
   0.1,
   0.15,
   0.2,
@@ -20,17 +28,17 @@
   "basal": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.15282860716231775
+     "q95": 0.016590171903876443
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -38,11 +46,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": true,
     "barrier_flags": [
      "composite_binding_plus_sticking",
@@ -55,17 +65,17 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.16754591415483086
+     "q95": 0.01678121767082033
     },
-    "theta_optimum_released": 1.0,
+    "theta_optimum_released": 0.3,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 0.0025318384183698594,
+     "q50": 0.5775442815465988,
+     "q95": 1.306969670936511
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -73,11 +83,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": true,
     "barrier_flags": [
      "composite_binding_plus_sticking",
@@ -90,17 +102,17 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": 0.025,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
-     "q50": 0.15544833173525147,
-     "q95": 0.16755911057654505
+     "q50": 0.18926106480490557,
+     "q95": 0.20936118728485453
     },
     "theta_optimum_released": 0.25,
     "D_released_at_optimum": {
-     "q05": 0.21960330470791012,
-     "q50": 0.7979245406933944,
-     "q95": 1.348528014405527
+     "q05": 0.1199980776374005,
+     "q50": 0.7819907404365051,
+     "q95": 1.3400925821726593
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -108,11 +120,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
-    "gain_over_saturation_q50": 0.15544833173525147,
+    "gain_over_saturation_q50": 0.18926106480490557,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": true,
     "barrier_flags": [
      "composite_binding_plus_sticking",
@@ -125,17 +139,17 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": 0.04,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
-     "q50": 0.16235679902725947,
-     "q95": 0.16755911057654505
+     "q50": 0.3054786071865818,
+     "q95": 0.33455763934823235
     },
     "theta_optimum_released": 0.25,
     "D_released_at_optimum": {
-     "q05": 0.7379199384897782,
-     "q50": 0.9066290100683765,
-     "q95": 1.4173887830908698
+     "q05": 0.6628958113212398,
+     "q50": 0.9003904752392113,
+     "q95": 1.4156811269883491
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -143,11 +157,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
-    "gain_over_saturation_q50": 0.16235679902725947,
+    "gain_over_saturation_q50": 0.3054786071865818,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": true,
     "barrier_flags": [
      "composite_binding_plus_sticking",
@@ -162,7 +178,7 @@
   "monovacancy": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -170,9 +186,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 3.5623992353083555e-25,
-     "q50": 1.0792325507373269e-16,
-     "q95": 3.2431823938271765e-08
+     "q05": 6.425317052100024e-25,
+     "q50": 1.3408754345880277e-16,
+     "q95": 2.0240127205876816e-08
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -180,20 +196,23 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 3.5623992353083555e-25,
-     "q50": 1.0792325507373269e-16,
-     "q95": 3.2431823938271765e-08
+     "q05": 6.425317052100024e-25,
+     "q50": 1.3408754345880277e-16,
+     "q95": 2.0240127205876816e-08
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "path_maximum_not_a_saddle",
+     "product_not_reached",
      "t2_uncalibrated"
     ]
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -201,9 +220,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 6.89637674335144e-19,
-     "q50": 8.688482041255527e-12,
-     "q95": 7.678276311394634e-05
+     "q05": 6.92970992825757e-19,
+     "q50": 8.647099892453418e-12,
+     "q95": 7.168754581185947e-05
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -211,20 +230,23 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 6.89637674335144e-19,
-     "q50": 8.688482041255527e-12,
-     "q95": 7.678276311394634e-05
+     "q05": 6.92970992825757e-19,
+     "q50": 8.647099892453418e-12,
+     "q95": 7.168754581185947e-05
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "path_maximum_not_a_saddle",
+     "product_not_reached",
      "t2_uncalibrated"
     ]
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -232,9 +254,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 2.286859605033324e-15,
-     "q50": 5.219794473318454e-09,
-     "q95": 0.012588261221387259
+     "q05": 2.317362185040829e-15,
+     "q50": 5.217071378108876e-09,
+     "q95": 0.008401177006062015
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -242,29 +264,32 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 2.286859605033324e-15,
-     "q50": 5.219794473318454e-09,
-     "q95": 0.012588261221387259
+     "q05": 2.317362185040829e-15,
+     "q50": 5.217071378108876e-09,
+     "q95": 0.008401177006062015
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "path_maximum_not_a_saddle",
+     "product_not_reached",
      "t2_uncalibrated"
     ]
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.004230775855942049
+     "q95": 0.0004230936957255391
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 3.522835004598008e-10,
-     "q50": 6.250559172209467e-05,
+     "q05": 3.864378709898657e-10,
+     "q50": 6.739229486363256e-05,
      "q95": 0.2111011631620116
     },
     "D_dischargeable_at_saturation": {
@@ -273,14 +298,17 @@
      "q95": 0.2111011631620116
     },
     "D_released_at_saturation": {
-     "q05": 3.522835004598008e-10,
-     "q50": 6.250559172209467e-05,
+     "q05": 3.864378709898657e-10,
+     "q50": 6.739229486363256e-05,
      "q95": 0.2111011631620116
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "path_maximum_not_a_saddle",
+     "product_not_reached",
      "t2_uncalibrated"
     ]
    }
@@ -288,7 +316,7 @@
   "divacancy_585": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -311,6 +339,8 @@
      "q95": 0.00021158675602772595
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -318,7 +348,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -341,6 +371,8 @@
      "q95": 0.13785204163502796
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -348,11 +380,11 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.00568875332520504
+     "q95": 0.0005689044597347373
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -371,6 +403,8 @@
      "q95": 0.2836470033219193
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -378,11 +412,11 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.005688753325205042
+     "q95": 0.0005689044597347378
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -401,6 +435,8 @@
      "q95": 0.2836470033219195
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -410,7 +446,7 @@
   "divacancy_555777": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -433,6 +469,8 @@
      "q95": 0.00031693065189323697
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -440,7 +478,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -463,6 +501,8 @@
      "q95": 0.2064852178861236
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -470,11 +510,11 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.00853288728035311
+     "q95": 0.0008533542622168786
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -493,6 +533,8 @@
      "q95": 0.4248679423895472
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -500,11 +542,11 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.008532887280353115
+     "q95": 0.000853354262216879
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -523,6 +565,8 @@
      "q95": 0.42486794238954745
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -532,7 +576,7 @@
   "stone_wales": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -555,6 +599,8 @@
      "q95": 0.0007232032862542874
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -562,7 +608,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -585,6 +631,8 @@
      "q95": 0.47117811813444144
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -592,11 +640,11 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.019576098004029454
+     "q95": 0.001957954762431797
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -615,6 +663,8 @@
      "q95": 0.9695051277770541
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -622,11 +672,11 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.019576098004029464
+     "q95": 0.0019579547624317983
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -645,6 +695,8 @@
      "q95": 0.9695051277770548
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -654,7 +706,7 @@
   "edge_zigzag": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -677,6 +729,8 @@
      "q95": 0.00010410780054429977
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -684,7 +738,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -707,6 +761,8 @@
      "q95": 0.06782784104541688
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -714,11 +770,11 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.0027951002491873878
+     "q95": 0.00027951705642248524
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -737,6 +793,8 @@
      "q95": 0.1395638659111403
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -744,11 +802,11 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.0027951002491873886
+     "q95": 0.0002795170564224854
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -767,6 +825,8 @@
      "q95": 0.1395638659111404
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -776,7 +836,7 @@
   "edge_armchair": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -799,6 +859,8 @@
      "q95": 0.00010410780054429977
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -806,7 +868,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -829,6 +891,8 @@
      "q95": 0.06782784104541688
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -836,11 +900,11 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.0027951002491873878
+     "q95": 0.00027951705642248524
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -859,6 +923,8 @@
      "q95": 0.1395638659111403
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -866,11 +932,11 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.0027951002491873886
+     "q95": 0.0002795170564224854
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -889,6 +955,8 @@
      "q95": 0.1395638659111404
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -898,7 +966,7 @@
   "cnt_armchair_d1.36": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -906,9 +974,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -916,11 +984,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "saturation_pathways_graphane_pair_and_cluster_edge",
@@ -931,7 +1001,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -939,9 +1009,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -949,11 +1019,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "saturation_pathways_graphane_pair_and_cluster_edge",
@@ -964,7 +1036,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -972,9 +1044,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -982,11 +1054,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "saturation_pathways_graphane_pair_and_cluster_edge",
@@ -997,7 +1071,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1005,9 +1079,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1015,11 +1089,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "saturation_pathways_graphane_pair_and_cluster_edge",
@@ -1032,7 +1108,7 @@
   "cnt_armchair_d1.76": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1040,9 +1116,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1050,11 +1126,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1066,7 +1144,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1074,9 +1152,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1084,11 +1162,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1100,7 +1180,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1108,9 +1188,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1118,11 +1198,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1134,7 +1216,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1142,9 +1224,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1152,11 +1234,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1170,7 +1254,7 @@
   "cnt_armchair_d2.03": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1178,9 +1262,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1188,11 +1272,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1204,7 +1290,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1212,9 +1298,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1222,11 +1308,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1238,7 +1326,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1246,9 +1334,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1256,11 +1344,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1272,7 +1362,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1280,9 +1370,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1290,11 +1380,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1308,7 +1400,7 @@
   "cnt_armchair_d2.44": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1316,9 +1408,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1326,11 +1418,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1342,7 +1436,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1350,9 +1444,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1360,11 +1454,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1376,7 +1472,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1384,9 +1480,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1394,11 +1490,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1410,7 +1508,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1418,9 +1516,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1428,11 +1526,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1446,7 +1546,7 @@
   "cnt_armchair_d0.54": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1454,9 +1554,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1464,11 +1564,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d0.68nm_tube",
@@ -1480,7 +1582,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1488,9 +1590,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1498,11 +1600,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d0.68nm_tube",
@@ -1514,7 +1618,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1522,9 +1626,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1532,11 +1636,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d0.68nm_tube",
@@ -1548,7 +1654,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1556,9 +1662,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1566,11 +1672,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d0.68nm_tube",
@@ -1584,7 +1692,7 @@
   "cnt_armchair_d0.81": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1592,9 +1700,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1602,11 +1710,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d0.68nm_tube",
@@ -1618,7 +1728,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1626,9 +1736,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1636,11 +1746,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d0.68nm_tube",
@@ -1652,7 +1764,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1660,9 +1772,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1670,11 +1782,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d0.68nm_tube",
@@ -1686,7 +1800,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1694,9 +1808,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1704,11 +1818,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d0.68nm_tube",
@@ -1722,7 +1838,7 @@
   "cnt_armchair_d0.95": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1730,9 +1846,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1740,11 +1856,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d0.68nm_tube",
@@ -1756,7 +1874,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1764,9 +1882,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1774,11 +1892,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d0.68nm_tube",
@@ -1790,7 +1910,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1798,9 +1918,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1808,11 +1928,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d0.68nm_tube",
@@ -1824,7 +1946,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1832,9 +1954,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1842,11 +1964,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d0.68nm_tube",
@@ -1860,7 +1984,7 @@
   "cnt_armchair_d1.22": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1868,9 +1992,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1878,11 +2002,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1894,7 +2020,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1902,9 +2028,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1912,11 +2038,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1928,7 +2056,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1936,9 +2064,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1946,11 +2074,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1962,7 +2092,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -1970,9 +2100,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1980,11 +2110,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
@@ -1998,7 +2130,7 @@
   "cnt_zigzag_d0.78": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2006,9 +2138,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2016,11 +2148,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2033,7 +2167,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2041,9 +2175,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2051,11 +2185,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2068,7 +2204,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2076,9 +2212,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2086,11 +2222,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2103,7 +2241,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2111,9 +2249,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2121,11 +2259,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2140,7 +2280,7 @@
   "cnt_zigzag_d1.02": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2148,9 +2288,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2158,11 +2298,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2175,7 +2317,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2183,9 +2325,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2193,11 +2335,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2210,7 +2354,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2218,9 +2362,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2228,11 +2372,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2245,7 +2391,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2253,9 +2399,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2263,11 +2409,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2282,7 +2430,7 @@
   "cnt_zigzag_d1.17": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2290,9 +2438,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2300,11 +2448,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2317,7 +2467,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2325,9 +2475,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2335,11 +2485,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2352,7 +2504,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2360,9 +2512,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2370,11 +2522,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2387,7 +2541,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2395,9 +2549,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2405,11 +2559,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2424,7 +2580,7 @@
   "cnt_zigzag_d1.41": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2432,9 +2588,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2442,11 +2598,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2458,7 +2616,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2466,9 +2624,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2476,11 +2634,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2492,7 +2652,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2500,9 +2660,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2510,11 +2670,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2526,7 +2688,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2534,9 +2696,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2544,11 +2706,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2562,7 +2726,7 @@
   "cnt_zigzag_d1.72": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2570,9 +2734,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2580,11 +2744,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2597,7 +2763,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2605,9 +2771,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2615,11 +2781,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2632,7 +2800,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2640,9 +2808,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2650,11 +2818,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2667,7 +2837,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2675,9 +2845,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2685,11 +2855,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2704,7 +2876,7 @@
   "cnt_zigzag_d2.04": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2712,9 +2884,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2722,11 +2894,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2739,7 +2913,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2747,9 +2921,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2757,11 +2931,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2774,7 +2950,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2782,9 +2958,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2792,11 +2968,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2809,7 +2987,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2817,9 +2995,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2827,11 +3005,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2846,7 +3026,7 @@
   "cnt_zigzag_d2.51": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2854,9 +3034,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2864,11 +3044,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2881,7 +3063,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2889,9 +3071,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2899,11 +3081,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2916,7 +3100,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2924,9 +3108,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2934,11 +3118,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2951,7 +3137,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2959,9 +3145,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -2969,11 +3155,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -2988,7 +3176,7 @@
   "cnt_zigzag_d0.63": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -2996,9 +3184,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -3006,11 +3194,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.0001679281883844134,
-     "q50": 0.44138475170639135,
-     "q95": 1.9881890822046706
+     "q05": 1.3487804084343255e-08,
+     "q50": 0.3188847303492537,
+     "q95": 1.930280672200057
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -3023,7 +3213,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3031,9 +3221,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -3041,11 +3231,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.1576580371436766,
-     "q50": 0.6762140531297058,
-     "q95": 2.1098559031401867
+     "q05": 5.4693947417555425e-05,
+     "q50": 0.533658065981145,
+     "q95": 2.0373531226000496
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -3058,7 +3250,7 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3066,9 +3258,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -3076,11 +3268,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26540147349298615,
-     "q50": 0.7377162583036143,
-     "q95": 2.1320713009637338
+     "q05": 0.007083200380963539,
+     "q50": 0.6334172814535332,
+     "q95": 2.0934167392097454
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -3093,7 +3287,7 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3101,9 +3295,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -3111,11 +3305,13 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.2714591033584158,
-     "q50": 0.7528894110015686,
-     "q95": 2.135908954480469
+     "q05": 0.26053553624431436,
+     "q50": 0.7302088130635566,
+     "q95": 2.129109843301955
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "sheet_proxy",
     "pending_tier1": true,
     "barrier_flags": [
      "armchair_exterior_barrier_applied_to_zigzag",
@@ -3130,7 +3326,7 @@
   "epoxide": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3153,6 +3349,8 @@
      "q95": 0.00020579248500590246
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3160,7 +3358,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3183,6 +3381,8 @@
      "q95": 0.13407698451358707
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3190,11 +3390,11 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.005532545356948968
+     "q95": 0.0005532820852189817
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -3213,6 +3413,8 @@
      "q95": 0.27587937342565155
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3220,11 +3422,11 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.00553254535694897
+     "q95": 0.000553282085218982
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -3243,6 +3445,8 @@
      "q95": 0.2758793734256518
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3252,7 +3456,7 @@
   "hydroxyl": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3275,6 +3479,8 @@
      "q95": 0.00015434436375442683
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3282,7 +3488,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3305,6 +3511,8 @@
      "q95": 0.10055773838519029
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3312,11 +3520,11 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.004146598715141822
+     "q95": 0.00041467534694452995
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -3335,6 +3543,8 @@
      "q95": 0.20690953006923868
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3342,11 +3552,11 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.004146598715141825
+     "q95": 0.00041467534694453016
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -3365,6 +3575,8 @@
      "q95": 0.2069095300692388
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3374,7 +3586,7 @@
   "carbonyl_pair": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3397,6 +3609,8 @@
      "q95": 0.00010360788086209046
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3404,7 +3618,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3427,6 +3641,8 @@
      "q95": 0.06750213564617603
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3434,11 +3650,11 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.0027816600439905907
+     "q95": 0.00027817296844274373
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -3457,6 +3673,8 @@
      "q95": 0.13889368823829137
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3464,11 +3682,11 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.002781660043990592
+     "q95": 0.0002781729684427439
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -3487,6 +3705,8 @@
      "q95": 0.13889368823829149
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3496,7 +3716,7 @@
   "carboxyl": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3519,6 +3739,8 @@
      "q95": 0.00020178581778154325
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3526,7 +3748,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3549,6 +3771,8 @@
      "q95": 0.13146657889369234
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3556,11 +3780,11 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.005424543411213035
+     "q95": 0.0005424808255183935
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -3579,6 +3803,8 @@
      "q95": 0.2705081527838987
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3586,11 +3812,11 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.005424543411213037
+     "q95": 0.0005424808255183938
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -3609,6 +3835,8 @@
      "q95": 0.2705081527838989
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3618,7 +3846,7 @@
   "mixed_vacancy_cnt": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3626,9 +3854,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 7.949269982022321e-25,
-     "q50": 2.1956199041641847e-16,
-     "q95": 6.268811347968513e-08
+     "q05": 1.843664620185304e-24,
+     "q50": 1.8759597193620606e-16,
+     "q95": 4.878615880108903e-08
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -3636,21 +3864,24 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 7.949269982022321e-25,
-     "q50": 2.1956199041641847e-16,
-     "q95": 6.268811347968513e-08
+     "q05": 1.843664620185304e-24,
+     "q50": 1.8759597193620606e-16,
+     "q95": 4.878615880108903e-08
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "path_maximum_not_a_saddle",
+     "product_not_reached",
      "t2_uncalibrated",
      "sheet_vacancy_barrier_applied_to_tube_vacancy"
     ]
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3658,9 +3889,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 1.1680572555720297e-18,
-     "q50": 1.6771307566397357e-11,
-     "q95": 0.0002446546745150113
+     "q05": 1.967897818158665e-18,
+     "q50": 1.2602280455768394e-11,
+     "q95": 0.0001799471405015931
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -3668,21 +3899,24 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 1.1680572555720297e-18,
-     "q50": 1.6771307566397357e-11,
-     "q95": 0.0002446546745150113
+     "q05": 1.967897818158665e-18,
+     "q50": 1.2602280455768394e-11,
+     "q95": 0.0001799471405015931
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "path_maximum_not_a_saddle",
+     "product_not_reached",
      "t2_uncalibrated",
      "sheet_vacancy_barrier_applied_to_tube_vacancy"
     ]
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3690,9 +3924,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 3.9714923393264924e-15,
-     "q50": 9.435946955338519e-09,
-     "q95": 0.02381396017254528
+     "q05": 6.431230970278608e-15,
+     "q50": 8.00823467068342e-09,
+     "q95": 0.02024935040759407
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -3700,30 +3934,33 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 3.9714923393264924e-15,
-     "q50": 9.435946955338519e-09,
-     "q95": 0.02381396017254528
+     "q05": 6.431230970278608e-15,
+     "q50": 8.00823467068342e-09,
+     "q95": 0.02024935040759407
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "path_maximum_not_a_saddle",
+     "product_not_reached",
      "t2_uncalibrated",
      "sheet_vacancy_barrier_applied_to_tube_vacancy"
     ]
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.008461193737742317
+     "q95": 0.0008461838113007184
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 5.152388439511355e-10,
-     "q50": 0.00011939686709885227,
+     "q05": 9.338442975399122e-10,
+     "q50": 0.00011241207130695434,
      "q95": 0.421312929828603
     },
     "D_dischargeable_at_saturation": {
@@ -3732,14 +3969,17 @@
      "q95": 0.421312929828603
     },
     "D_released_at_saturation": {
-     "q05": 5.152388439511355e-10,
-     "q50": 0.00011939686709885227,
+     "q05": 9.338442975399122e-10,
+     "q50": 0.00011241207130695434,
      "q95": 0.421312929828603
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "path_maximum_not_a_saddle",
+     "product_not_reached",
      "t2_uncalibrated",
      "sheet_vacancy_barrier_applied_to_tube_vacancy"
     ]
@@ -3748,7 +3988,7 @@
   "mixed_sw_cnt": {
    "W4_358": {
     "T_r_K": 358.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3771,6 +4011,8 @@
      "q95": 0.00020807040553770683
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3778,7 +4020,7 @@
    },
    "W4_423": {
     "T_r_K": 423.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
@@ -3801,6 +4043,8 @@
      "q95": 0.1355610849454233
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3808,11 +4052,11 @@
    },
    "W4_473": {
     "T_r_K": 473.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.005593953056674612
+     "q95": 0.0005594234701651393
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -3831,6 +4075,8 @@
      "q95": 0.2789330869225734
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"
@@ -3838,11 +4084,11 @@
    },
    "W4_573": {
     "T_r_K": 573.15,
-    "theta_optimum": 0.02,
+    "theta_optimum": null,
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.005593953056674613
+     "q95": 0.0005594234701651397
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -3861,6 +4107,8 @@
      "q95": 0.2789330869225736
     },
     "gain_over_saturation_q50": 0.0,
+    "optimum_at_grid_edge": false,
+    "saturation_source": "not_applicable",
     "pending_tier1": false,
     "barrier_flags": [
      "barrier_prior_no_pathway"

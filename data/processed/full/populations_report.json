@@ -1394,12 +1394,12 @@
  },
  "knockon_formulations": {
   "adopted": "source",
-  "registered": "component_momentum",
+  "registered": "source",
   "reproducing_80keV_tail": [
    "source",
    "isotropic_speed"
   ]
  },
  "sub_threshold_branch": "phenomenological: effective cross sections and adsorbate coverage drawn from the registry's wide log-uniform priors; reported separately from the knock-on populations",
- "wall_s": 337.3387338339817
+ "wall_s": 394.41665183298755
 }

@@ -8,15 +8,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 1.0253846513762286e-25,
-      "D_upper_q95": 1.7410831301632724e-19,
+      "D_upper_q50": 1.0285679098412633e-25,
+      "D_upper_q95": 1.0919909597613155e-19,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": -4.308301028415246e-23,
-      "D_upper_q95": -2.242412617091724e-28,
+      "D_upper_q50": -4.319432481396264e-23,
+      "D_upper_q95": -3.348134116762908e-28,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -38,7 +38,7 @@
       "p_below": 1.0,
       "p_above": 0.0,
       "D_upper_q50": 0.0,
-      "D_upper_q95": 1.9080010563742682e-14,
+      "D_upper_q95": 8.486514955326385e-15,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -52,15 +52,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 0.0016615702237350017,
-      "D_upper_q95": 0.1716774894281718,
+      "D_upper_q50": 0.0019668715995296423,
+      "D_upper_q95": 0.1723714559974366,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 0.004282227547532035,
-      "D_upper_q95": 0.25357868333162675,
+      "D_upper_q50": 0.005055034642965516,
+      "D_upper_q95": 0.25371093371358167,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -74,15 +74,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 0.0013750047444396744,
-      "D_upper_q95": 0.1704417703470871,
+      "D_upper_q50": 0.0015359302345823707,
+      "D_upper_q95": 0.17098141372768466,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 0.008304027363214908,
-      "D_upper_q95": 0.2527859897554593,
+      "D_upper_q50": 0.009501799571481628,
+      "D_upper_q95": 0.2529933878194146,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -96,15 +96,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 0.008266465163815538,
-      "D_upper_q95": 0.1632591959183881,
+      "D_upper_q50": 0.008634765921484858,
+      "D_upper_q95": 0.1616628936839727,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 0.027425324480996154,
-      "D_upper_q95": 0.256375894473214,
+      "D_upper_q50": 0.02886133698067512,
+      "D_upper_q95": 0.2542536148653627,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -118,15 +118,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 1.9017785641471758e-30,
-      "D_upper_q95": 1.648238954301829e-20,
+      "D_upper_q50": 3.891842801513897e-31,
+      "D_upper_q95": 1.4743097709467787e-21,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": -2.222525649687613e-27,
-      "D_upper_q95": -1.2120328776704598e-35,
+      "D_upper_q50": -5.932932446207688e-28,
+      "D_upper_q95": -6.438731789457574e-36,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -140,39 +140,37 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 4.347942955654021e-18,
-      "D_upper_q95": 4.743921288400955e-07,
+      "D_upper_q50": 3.7420208507667445e-17,
+      "D_upper_q95": 9.105617823272755e-08,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": -7.2653062883846e-18,
-      "D_upper_q95": 1.77458712151391e-08,
+      "D_upper_q50": -8.087554389423926e-17,
+      "D_upper_q95": -3.1875556797745378e-27,
       "D_q50_release_restricted": 0.0
      }
     },
     "status": "supported",
-    "preliminary": true,
-    "depends_on": [
-     "anchor pending"
-    ],
+    "preliminary": false,
+    "depends_on": [],
     "x_c": "amorphization bound (L_D,min = 1 nm)"
    },
    "cnt_armchair_d1.36": {
     "windows": {
      "W1": {
-      "p_below": 0.9989,
-      "p_above": 0.0011,
-      "D_upper_q50": 2.5468572134293282e-17,
-      "D_upper_q95": 2.3489419172270068e-08,
+      "p_below": 0.9993,
+      "p_above": 0.0007,
+      "D_upper_q50": 1.8936296534258047e-17,
+      "D_upper_q95": 1.0924242098470556e-08,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
-      "p_below": 0.9985,
-      "p_above": 0.0015,
-      "D_upper_q50": -2.483668629733049e-16,
-      "D_upper_q95": -6.3640130941815034e-24,
+      "p_below": 0.9988,
+      "p_above": 0.0012,
+      "D_upper_q50": -2.1746882029914767e-16,
+      "D_upper_q95": -9.736762699484206e-24,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -184,17 +182,17 @@
    "cnt_armchair_d1.76": {
     "windows": {
      "W1": {
-      "p_below": 0.9994,
-      "p_above": 0.0006,
-      "D_upper_q50": 5.360064454538289e-18,
-      "D_upper_q95": 6.7326898080920236e-09,
+      "p_below": 0.9993,
+      "p_above": 0.0007,
+      "D_upper_q50": 3.62327163370618e-18,
+      "D_upper_q95": 2.8114650370424242e-09,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
-      "p_below": 0.9991,
-      "p_above": 0.0009,
-      "D_upper_q50": -7.243122349212814e-17,
-      "D_upper_q95": -4.5227818291698746e-24,
+      "p_below": 0.999,
+      "p_above": 0.001,
+      "D_upper_q50": -5.896500940335087e-17,
+      "D_upper_q95": -6.359490031194134e-24,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -206,17 +204,17 @@
    "cnt_armchair_d2.03": {
     "windows": {
      "W1": {
-      "p_below": 0.9998,
-      "p_above": 0.0002,
-      "D_upper_q50": 3.768923441988821e-18,
-      "D_upper_q95": 2.4902359445738542e-09,
+      "p_below": 0.9999,
+      "p_above": 0.0001,
+      "D_upper_q50": 2.4725387318332834e-18,
+      "D_upper_q95": 9.995608333676076e-10,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
-      "p_below": 0.9996,
-      "p_above": 0.0004,
-      "D_upper_q50": -5.970531582895528e-17,
-      "D_upper_q95": -5.994930248734367e-24,
+      "p_below": 0.9997,
+      "p_above": 0.0003,
+      "D_upper_q50": -4.472313559809664e-17,
+      "D_upper_q95": -8.216532086082345e-24,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -230,15 +228,15 @@
      "W1": {
       "p_below": 0.9996,
       "p_above": 0.0004,
-      "D_upper_q50": 2.7451033802095864e-18,
-      "D_upper_q95": 1.215867529735444e-09,
+      "D_upper_q50": 1.732761999290533e-18,
+      "D_upper_q95": 4.4776893479597813e-10,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
-      "p_below": 0.9993,
-      "p_above": 0.0007,
-      "D_upper_q50": -4.824504132567845e-17,
-      "D_upper_q95": -6.408643499876238e-24,
+      "p_below": 0.9996,
+      "p_above": 0.0004,
+      "D_upper_q50": -3.415737712612602e-17,
+      "D_upper_q95": -8.256841583181885e-24,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -250,17 +248,17 @@
    "cnt_armchair_d0.54": {
     "windows": {
      "W1": {
-      "p_below": 0.9677,
-      "p_above": 0.0323,
-      "D_upper_q50": 8.029126700518557e-09,
-      "D_upper_q95": 0.28739107851564527,
+      "p_below": 0.9689,
+      "p_above": 0.0311,
+      "D_upper_q50": 9.6716761454093e-09,
+      "D_upper_q95": 0.276995162319546,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
-      "p_below": 0.9518,
-      "p_above": 0.0482,
-      "D_upper_q50": -7.937942065015638e-12,
-      "D_upper_q95": 0.8739475925899048,
+      "p_below": 0.9535,
+      "p_above": 0.0465,
+      "D_upper_q50": -1.1458566625674954e-11,
+      "D_upper_q95": 0.7574176185825863,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -272,17 +270,17 @@
    "cnt_armchair_d0.81": {
     "windows": {
      "W1": {
-      "p_below": 0.9997,
-      "p_above": 0.0003,
-      "D_upper_q50": 4.627593349940529e-15,
-      "D_upper_q95": 6.305268092724508e-08,
+      "p_below": 0.9998,
+      "p_above": 0.0002,
+      "D_upper_q50": 4.395308239323471e-15,
+      "D_upper_q95": 3.872432204413714e-08,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
-      "p_below": 0.9993,
-      "p_above": 0.0007,
-      "D_upper_q50": -2.1088672449831366e-14,
-      "D_upper_q95": -7.189989734922498e-21,
+      "p_below": 0.9996,
+      "p_above": 0.0004,
+      "D_upper_q50": -2.105593137699293e-14,
+      "D_upper_q95": -1.198652435304679e-20,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -294,17 +292,17 @@
    "cnt_armchair_d0.95": {
     "windows": {
      "W1": {
-      "p_below": 0.9989,
-      "p_above": 0.0011,
-      "D_upper_q50": 5.955988313262322e-16,
-      "D_upper_q95": 1.3115550176912326e-07,
+      "p_below": 0.9991,
+      "p_above": 0.0009,
+      "D_upper_q50": 5.383245393921065e-16,
+      "D_upper_q95": 7.206141928598678e-08,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
-      "p_below": 0.998,
-      "p_above": 0.002,
-      "D_upper_q50": -3.12683037962771e-15,
-      "D_upper_q95": -1.2581025509801918e-22,
+      "p_below": 0.9988,
+      "p_above": 0.0012,
+      "D_upper_q50": -3.1700097660627424e-15,
+      "D_upper_q95": -2.5404383744596734e-22,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -316,17 +314,17 @@
    "cnt_armchair_d1.22": {
     "windows": {
      "W1": {
-      "p_below": 0.9992,
-      "p_above": 0.0008,
-      "D_upper_q50": 3.926336237323303e-17,
-      "D_upper_q95": 5.604904986867632e-08,
+      "p_below": 0.9993,
+      "p_above": 0.0007,
+      "D_upper_q50": 3.24948696228825e-17,
+      "D_upper_q95": 2.6893527393405465e-08,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
-      "p_below": 0.9989,
-      "p_above": 0.0011,
-      "D_upper_q50": -3.762751635318116e-16,
-      "D_upper_q95": -1.1394245155012317e-23,
+      "p_below": 0.999,
+      "p_above": 0.001,
+      "D_upper_q50": -3.4206477719089423e-16,
+      "D_upper_q95": -1.903058403288869e-23,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -340,15 +338,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 5.862588490591612e-16,
-      "D_upper_q95": 6.636276601761064e-10,
+      "D_upper_q50": 5.85393249498803e-16,
+      "D_upper_q95": 4.4226212278630704e-10,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": -4.884218736883111e-15,
-      "D_upper_q95": -4.4718622724529014e-20,
+      "D_upper_q50": -4.908777038150349e-15,
+      "D_upper_q95": -6.517443464411112e-20,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -362,15 +360,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 7.721680653336357e-18,
-      "D_upper_q95": 3.160554963617113e-10,
+      "D_upper_q50": 7.194321115905043e-18,
+      "D_upper_q95": 1.8973458126315262e-10,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": -1.3323933543178907e-16,
-      "D_upper_q95": -1.0624527033063616e-22,
+      "D_upper_q50": -1.2345989152124717e-16,
+      "D_upper_q95": -1.3020163362997782e-22,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -384,15 +382,15 @@
      "W1": {
       "p_below": 0.9999,
       "p_above": 0.0001,
-      "D_upper_q50": 2.3508525768155263e-18,
-      "D_upper_q95": 3.091941506861004e-10,
+      "D_upper_q50": 2.0143845299387e-18,
+      "D_upper_q95": 1.7415279760592553e-10,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 0.9999,
       "p_above": 0.0001,
-      "D_upper_q50": -4.405572040294817e-17,
-      "D_upper_q95": -1.26285587992376e-23,
+      "D_upper_q50": -4.0320304839851205e-17,
+      "D_upper_q95": -1.687465021531612e-23,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -404,17 +402,17 @@
    "cnt_zigzag_d1.41": {
     "windows": {
      "W1": {
-      "p_below": 0.9998,
-      "p_above": 0.0002,
-      "D_upper_q50": 7.141999302718164e-19,
-      "D_upper_q95": 2.445067170070228e-10,
+      "p_below": 0.9999,
+      "p_above": 0.0001,
+      "D_upper_q50": 5.566723671048025e-19,
+      "D_upper_q95": 1.2098404809763695e-10,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 0.9998,
       "p_above": 0.0002,
-      "D_upper_q50": -1.6305859000783843e-17,
-      "D_upper_q95": -2.8706052903001938e-24,
+      "D_upper_q50": -1.4089992947012407e-17,
+      "D_upper_q95": -3.4956699393040414e-24,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -428,15 +426,15 @@
      "W1": {
       "p_below": 0.9998,
       "p_above": 0.0002,
-      "D_upper_q50": 3.6976076911553527e-19,
-      "D_upper_q95": 2.514487337779877e-10,
+      "D_upper_q50": 2.715676837092506e-19,
+      "D_upper_q95": 1.1298376465104744e-10,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
-      "p_below": 0.9996,
-      "p_above": 0.0004,
-      "D_upper_q50": -9.519385526989507e-18,
-      "D_upper_q95": -9.609568717589846e-25,
+      "p_below": 0.9997,
+      "p_above": 0.0003,
+      "D_upper_q50": -7.569511676112605e-18,
+      "D_upper_q95": -1.1876563804404683e-24,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -448,17 +446,17 @@
    "cnt_zigzag_d2.04": {
     "windows": {
      "W1": {
-      "p_below": 0.9998,
-      "p_above": 0.0002,
-      "D_upper_q50": 2.3892428807598026e-19,
-      "D_upper_q95": 1.4653661473656733e-10,
+      "p_below": 1.0,
+      "p_above": 0.0,
+      "D_upper_q50": 1.6823907912570334e-19,
+      "D_upper_q95": 6.333450976130912e-11,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
-      "p_below": 0.9998,
-      "p_above": 0.0002,
-      "D_upper_q50": -6.6111385995609414e-18,
-      "D_upper_q95": -9.175493170241949e-25,
+      "p_below": 0.9999,
+      "p_above": 0.0001,
+      "D_upper_q50": -5.151319300290467e-18,
+      "D_upper_q95": -1.230686858034687e-24,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -472,15 +470,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 1.581908760881593e-19,
-      "D_upper_q95": 5.912618450081409e-11,
+      "D_upper_q50": 1.0743297224104124e-19,
+      "D_upper_q95": 2.227394574783102e-11,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": -5.0480563107073205e-18,
-      "D_upper_q95": -1.3724432246392903e-24,
+      "D_upper_q50": -3.691715908524167e-18,
+      "D_upper_q95": -1.593050118214944e-24,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -492,17 +490,17 @@
    "cnt_zigzag_d0.63": {
     "windows": {
      "W1": {
-      "p_below": 0.9942,
-      "p_above": 0.0058,
-      "D_upper_q50": 4.1228078484847076e-12,
-      "D_upper_q95": 0.00014119810233529533,
+      "p_below": 0.9948,
+      "p_above": 0.0052,
+      "D_upper_q50": 4.88054994795823e-12,
+      "D_upper_q95": 0.00010556835637230215,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
-      "p_below": 0.9913,
-      "p_above": 0.0087,
-      "D_upper_q50": -1.382615022685768e-12,
-      "D_upper_q95": 2.4553986349264424e-05,
+      "p_below": 0.9924,
+      "p_above": 0.0076,
+      "D_upper_q50": -1.7896679416548858e-12,
+      "D_upper_q95": 1.528613288974462e-05,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -516,15 +514,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 2.4739357469548274e-16,
-      "D_upper_q95": 3.337036166620385e-10,
+      "D_upper_q50": 2.4789273852835816e-16,
+      "D_upper_q95": 2.1903034479206513e-10,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": -1.4484411018055335e-15,
-      "D_upper_q95": -1.1752040890646802e-20,
+      "D_upper_q50": -1.4868315264614724e-15,
+      "D_upper_q95": -1.7889620279996707e-20,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -538,15 +536,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 1.3090022752310835e-07,
-      "D_upper_q95": 0.039236070646696694,
+      "D_upper_q50": 1.3082609844808736e-07,
+      "D_upper_q95": 0.033826196005544866,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": -2.2848177257222897e-12,
-      "D_upper_q95": 0.10058846239638311,
+      "D_upper_q50": -3.3452812937065563e-12,
+      "D_upper_q95": 0.08561104137650555,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -560,15 +558,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 1.294710951958774e-32,
-      "D_upper_q95": 8.480186338838831e-26,
+      "D_upper_q50": 1.250435359562562e-32,
+      "D_upper_q95": 3.916907470835682e-26,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": -3.9176055207864966e-29,
-      "D_upper_q95": -5.228639272845066e-35,
+      "D_upper_q50": -3.8057541944860715e-29,
+      "D_upper_q95": -9.591919063572005e-35,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -582,15 +580,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 3.0862299917228457e-09,
-      "D_upper_q95": 0.002975757070339901,
+      "D_upper_q50": 3.0596421535689194e-09,
+      "D_upper_q95": 0.0020113441742742356,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": -1.0420433036938082e-11,
-      "D_upper_q95": 0.004208637968229022,
+      "D_upper_q50": -1.458763270474928e-11,
+      "D_upper_q95": 0.0024819389548455854,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -612,7 +610,7 @@
       "p_below": 1.0,
       "p_above": 0.0,
       "D_upper_q50": 0.0,
-      "D_upper_q95": 8.281537036819871e-15,
+      "D_upper_q95": 2.9023969112378937e-15,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -626,15 +624,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 0.00011241762603366648,
-      "D_upper_q95": 0.08253938280993058,
+      "D_upper_q50": 0.00014885736129266385,
+      "D_upper_q95": 0.0831769048170104,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 0.0001797888507068928,
-      "D_upper_q95": 0.1243381910128599,
+      "D_upper_q50": 0.0002621680964828572,
+      "D_upper_q95": 0.12442367224255603,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -650,13 +648,9 @@
   "n_undetermined": 0,
   "overall": "supported for every class",
   "status": "supported for every class",
-  "preliminary": true,
-  "depends_on": [
-   "anchor pending"
-  ],
-  "preliminary_classes": [
-   "edge_armchair"
-  ],
+  "preliminary": false,
+  "depends_on": [],
+  "preliminary_classes": [],
   "note": "the capacity with the H2 dissociative charging taken as admissible bounds the deliverable capacity from above, so a class supported here is supported whatever its charging and release kinetics; the landscape does not contain the H2 dissociation barrier, which the manual labels non-cyclable on the basal plane"
  },
  "H2": {
@@ -750,19 +744,23 @@
    "regime": "saturated sheet (graphane pair and cluster-edge pathways)",
    "p_f_below_half": 1.0,
    "p_f_above_half": 0.0,
-   "f_q50": 0.09033287794797161,
-   "f_q05": 0.03469051268893198,
-   "f_q95": 0.2741465071416282,
+   "f_q50": 0.07984484109458409,
+   "f_q05": 0.0011268137742580986,
+   "f_q95": 0.26548030571862297,
    "dilute_dimers_for_comparison": {
     "p_f_below_half": 0.3,
     "f_q50": 0.9301676536541534
    }
   },
+  "flat_sheet_clause_met": true,
   "curved_and_vacancy_classes": {
    "monovacancy": {
-    "p_f_above_half": 0.0278,
-    "release_q50": 2.4726507401157582e-08,
+    "p_f_above_half": 0.0231,
+    "release_q50": 2.471360792126467e-08,
     "D_dischargeable_q50": 0.0,
+    "saturation_source": "not_applicable",
+    "saturation_tier": null,
+    "barrier_prior_only": false,
     "depends_on": [
      "release barrier is a path maximum"
     ]
@@ -771,6 +769,9 @@
     "p_f_above_half": 0.1672,
     "release_q50": 1.683612991610052e-05,
     "D_dischargeable_q50": 0.0,
+    "saturation_source": "not_applicable",
+    "saturation_tier": null,
+    "barrier_prior_only": true,
     "depends_on": [
      "no computed release pathway (barrier prior)"
     ]
@@ -779,173 +780,20 @@
     "p_f_above_half": 0.1672,
     "release_q50": 1.683612991610052e-05,
     "D_dischargeable_q50": 0.0,
+    "saturation_source": "not_applicable",
+    "saturation_tier": null,
+    "barrier_prior_only": true,
     "depends_on": [
      "no computed release pathway (barrier prior)"
     ]
    },
-   "cnt_armchair_d1.36": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_armchair_d1.76": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_armchair_d2.03": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_armchair_d2.44": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_armchair_d0.54": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_armchair_d0.81": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_armchair_d0.95": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_armchair_d1.22": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_zigzag_d0.78": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_zigzag_d1.02": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_zigzag_d1.17": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_zigzag_d1.41": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_zigzag_d1.72": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_zigzag_d2.04": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_zigzag_d2.51": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
-   "cnt_zigzag_d0.63": {
-    "p_f_above_half": 0.0,
-    "release_q50": 0.09528406838702466,
-    "D_dischargeable_q50": 0.0,
-    "depends_on": [
-     "Tier-1 barrier scan pending",
-     "barrier transferred from another diameter or class",
-     "saturation pathways of the sheet applied to the tube"
-    ]
-   },
    "mixed_vacancy_cnt": {
-    "p_f_above_half": 0.0266,
-    "release_q50": 2.2396528298282262e-08,
+    "p_f_above_half": 0.025,
+    "release_q50": 1.900780655827795e-08,
     "D_dischargeable_q50": 0.0,
+    "saturation_source": "not_applicable",
+    "saturation_tier": null,
+    "barrier_prior_only": false,
     "depends_on": [
      "barrier transferred from another diameter or class",
      "release barrier is a path maximum"
@@ -955,32 +803,70 @@
     "p_f_above_half": 0.1672,
     "release_q50": 1.683612991610052e-05,
     "D_dischargeable_q50": 0.0,
+    "saturation_source": "not_applicable",
+    "saturation_tier": null,
+    "barrier_prior_only": true,
     "depends_on": [
      "no computed release pathway (barrier prior)"
     ]
    }
   },
+  "tube_classes_on_sheet_proxy": [
+   "cnt_armchair_d0.54",
+   "cnt_armchair_d0.81",
+   "cnt_armchair_d0.95",
+   "cnt_armchair_d1.22",
+   "cnt_armchair_d1.36",
+   "cnt_armchair_d1.76",
+   "cnt_armchair_d2.03",
+   "cnt_armchair_d2.44",
+   "cnt_zigzag_d0.63",
+   "cnt_zigzag_d0.78",
+   "cnt_zigzag_d1.02",
+   "cnt_zigzag_d1.17",
+   "cnt_zigzag_d1.41",
+   "cnt_zigzag_d1.72",
+   "cnt_zigzag_d2.04",
+   "cnt_zigzag_d2.51"
+  ],
+  "n_tube_classes": 16,
   "best_curved_or_vacancy_class": {
    "class": "divacancy_585",
    "p_f_above_half": 0.1672,
    "release_q50": 1.683612991610052e-05,
    "D_dischargeable_q50": 0.0,
+   "saturation_source": "not_applicable",
+   "saturation_tier": null,
+   "barrier_prior_only": true,
    "depends_on": [
     "no computed release pathway (barrier prior)"
    ]
   },
-  "status": "falsified at the registered criterion",
+  "best_class_with_computed_pathway": {
+   "class": "mixed_vacancy_cnt",
+   "p_f_above_half": 0.025,
+   "release_q50": 1.900780655827795e-08,
+   "D_dischargeable_q50": 0.0,
+   "saturation_source": "not_applicable",
+   "saturation_tier": null,
+   "barrier_prior_only": false,
+   "depends_on": [
+    "barrier transferred from another diameter or class",
+    "release barrier is a path maximum"
+   ]
+  },
+  "sensitivity_tier3_systematic": {},
+  "status": "undetermined",
   "preliminary": true,
   "depends_on": [
-   "Tier-1 barrier scan pending",
-   "Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue)",
+   "16 of 16 tube classes rest on the sheet proxy and are not evaluated",
+   "Tier-1 barrier scans pending",
    "barrier transferred from another diameter or class",
-   "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
+   "cluster-edge barrier of the sheet at T2, T3",
    "no computed release pathway (barrier prior)",
-   "release barrier is a path maximum",
-   "saturation pathways of the sheet applied to the tube"
+   "release barrier is a path maximum"
   ],
-  "note": "the flat-sheet statement is evaluated at saturation (the W4 charging state) through the graphane pair and the cluster-edge pathways; the registered criterion is binary, so the outcome is recorded as supported or not with both probabilities"
+  "note": "the flat-sheet clause is evaluated at saturation through the graphane pair and the cluster-edge pathways; the curved clause is evaluated over the classes with their own pathways (or, flagged, a barrier prior), and tubes on the sheet proxy are not evaluated; the registered criterion is unchanged"
  },
  "H5": {
   "hypothesis": "H5",
@@ -1143,7 +1029,7 @@
     "outlier_features": "single_T_entropy_fixed;digitized_only;generic_adsorbent_name;unclassified_carbon"
    }
   ],
-  "status": "consistent with the statement for the large majority of converged materials; the apparent violations are digitized, single-temperature or room-temperature-only sets",
+  "status": "46 of 60 converged materials are consistent with the statement; of the 19 apparent violations in the whole corpus 19 rest on single-temperature, room-temperature-only or digitized data",
   "preliminary": false,
   "depends_on": []
  },
@@ -1171,6 +1057,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
    },
    {
@@ -1184,6 +1071,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0002,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
    },
    {
@@ -1197,6 +1085,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
    },
    {
@@ -1208,8 +1097,9 @@
     "window": "W4_358",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0015,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0008,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
    },
    {
@@ -1221,8 +1111,9 @@
     "window": "W4_423",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0054,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0053,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
    },
    {
@@ -1234,8 +1125,9 @@
     "window": "W4_473",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0193,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0171,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
    },
    {
@@ -1247,8 +1139,9 @@
     "window": "W4_573",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0823,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0878,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
    },
    {
@@ -1262,6 +1155,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": true
    },
    {
@@ -1275,6 +1169,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": true
    },
    {
@@ -1288,6 +1183,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": true
    },
    {
@@ -1301,6 +1197,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": true
    },
    {
@@ -1314,6 +1211,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": true
    },
    {
@@ -1327,6 +1225,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": true
    },
    {
@@ -1340,27 +1239,28 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
+    "pure_tube_reference_on_sheet_proxy": true,
     "pending": true
    }
   ],
-  "max_p_mixed_exceeds_best_pure": 0.0823,
+  "max_p_mixed_exceeds_best_pure": 0.0878,
   "dD_dIDIG_graphene_100keV_W4_473_wt_per_unit": 0.0,
   "status": "supported",
   "preliminary": true,
+  "n_mixed_tests": 14,
+  "n_mixed_tests_with_a_nonzero_median": 0,
   "depends_on": [
    "Tier-1 barrier scans pending",
-   "anchor pending (mixed Stone-Wales tube, armchair edge)",
-   "no computed release pathway for the divacancies, the Stone-Wales defect and the mixed Stone-Wales tube (barrier priors)"
+   "no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors)",
+   "the pure tube of the mixed-class comparison rests on the sheet proxy under W4"
   ],
   "note": "the mixture functional is linear in the class densities apart from the mass denominator, so the bound holds by construction for the knock-on populations; the content of the test is the explicit comparison of the mixed configuration classes with the pure classes per site"
  },
  "summary": {
   "H1": {
    "status": "supported for every class",
-   "preliminary": true,
-   "depends_on": [
-    "anchor pending"
-   ]
+   "preliminary": false,
+   "depends_on": []
   },
   "H2": {
    "status": "undetermined",
@@ -1379,20 +1279,19 @@
    ]
   },
   "H4": {
-   "status": "falsified at the registered criterion",
+   "status": "undetermined",
    "preliminary": true,
    "depends_on": [
-    "Tier-1 barrier scan pending",
-    "Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue)",
+    "16 of 16 tube classes rest on the sheet proxy and are not evaluated",
+    "Tier-1 barrier scans pending",
     "barrier transferred from another diameter or class",
-    "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)",
+    "cluster-edge barrier of the sheet at T2, T3",
     "no computed release pathway (barrier prior)",
-    "release barrier is a path maximum",
-    "saturation pathways of the sheet applied to the tube"
+    "release barrier is a path maximum"
    ]
   },
   "H5": {
-   "status": "consistent with the statement for the large majority of converged materials; the apparent violations are digitized, single-temperature or room-temperature-only sets",
+   "status": "46 of 60 converged materials are consistent with the statement; of the 19 apparent violations in the whole corpus 19 rest on single-temperature, room-temperature-only or digitized data",
    "preliminary": false,
    "depends_on": []
   },
@@ -1401,8 +1300,8 @@
    "preliminary": true,
    "depends_on": [
     "Tier-1 barrier scans pending",
-    "anchor pending (mixed Stone-Wales tube, armchair edge)",
-    "no computed release pathway for the divacancies, the Stone-Wales defect and the mixed Stone-Wales tube (barrier priors)"
+    "no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors)",
+    "the pure tube of the mixed-class comparison rests on the sheet proxy under W4"
    ]
   }
  }

@@ -1,12 +1,12 @@
 Problem,Input,S1,S1 CI half-width,ST,ST CI half-width
-A molecular isothermal swing,eps kJ mol,0.023,0.015,0.456,0.012
-A molecular isothermal swing,delta S over R,0.359,0.018,0.857,0.019
+A molecular isothermal swing,eps kJ mol,0.023,0.016,0.456,0.013
+A molecular isothermal swing,delta S over R,0.359,0.018,0.857,0.018
 A molecular isothermal swing,T r K,0.001,0.006,0.079,0.003
 A molecular isothermal swing,P r bar,0.025,0.005,0.051,0.002
 A molecular isothermal swing,areal density nm2,0.086,0.008,0.127,0.004
-B atomic basal dimers W4,E para eV,0.191,0.026,0.368,0.020
-B atomic basal dimers W4,E ortho eV,0.051,0.017,0.134,0.015
-B atomic basal dimers W4,E para to meta eV,0.012,0.010,0.061,0.008
-B atomic basal dimers W4,log10 nu,0.028,0.012,0.079,0.007
-B atomic basal dimers W4,T r K,0.460,0.032,0.668,0.034
-B atomic basal dimers W4,ortho fraction,0.016,0.013,0.093,0.008
+B atomic basal dimers W4,E para eV,0.191,0.025,0.368,0.021
+B atomic basal dimers W4,E ortho eV,0.051,0.016,0.134,0.014
+B atomic basal dimers W4,E para to meta eV,0.012,0.010,0.061,0.007
+B atomic basal dimers W4,log10 nu,0.028,0.011,0.079,0.008
+B atomic basal dimers W4,T r K,0.460,0.031,0.668,0.028
+B atomic basal dimers W4,ortho fraction,0.016,0.015,0.093,0.009

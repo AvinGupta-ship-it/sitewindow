@@ -48,30 +48,30 @@
 \newcommand{\ControlPristineStatus}{fails}
 \newcommand{\ControlOptimum}{3.45}
 \newcommand{\NClasses}{29}
-\newcommand{\NAnchors}{\prelim{14}}
+\newcommand{\NAnchors}{\prelim{15}}
 \newcommand{\NAnchorsRegistered}{49}
-\newcommand{\TransferA}{-0.299}
-\newcommand{\TransferB}{1.010}
-\newcommand{\TransferResidual}{0.262}
+\newcommand{\TransferA}{-0.278}
+\newcommand{\TransferB}{1.026}
+\newcommand{\TransferResidual}{0.255}
 \newcommand{\LooCoverage}{1.00}
-\newcommand{\LooN}{14}
-\newcommand{\LooRmse}{0.28}
-\newcommand{\PredSdMin}{0.22}
-\newcommand{\PredSdMax}{0.42}
+\newcommand{\LooN}{15}
+\newcommand{\LooRmse}{0.27}
+\newcommand{\PredSdMin}{0.21}
+\newcommand{\PredSdMax}{0.35}
 \newcommand{\TierZeroOffset}{-0.129}
-\newcommand{\NClassesAwaiting}{\prelim{1}}
+\newcommand{\NClassesAwaiting}{0}
 \newcommand{\BasalDiluteRelease}{\prelim{0.93}}
 \newcommand{\BasalDiluteReleaseLo}{\prelim{0.007}}
 \newcommand{\BasalDiluteTNineZero}{\prelim{470}}
 \newcommand{\BasalDiluteAdmissibility}{\prelim{undecided}}
-\newcommand{\BasalSatRelease}{\prelim{0.09}}
+\newcommand{\BasalSatRelease}{\prelim{0.08}}
 \newcommand{\BasalSatReleaseHi}{\prelim{0.27}}
 \newcommand{\BasalSatTNineZero}{\prelim{1479}}
 \newcommand{\BasalSatAdmissibility}{\prelim{inadmissible}}
 \newcommand{\EdgeFraction}{\prelim{0.09}}
 \newcommand{\EdgeFractionLo}{\prelim{0.036}}
 \newcommand{\EdgeFractionHi}{\prelim{0.27}}
-\newcommand{\ClusterEdgeBarrier}{\prelim{1.02}}
+\newcommand{\ClusterEdgeBarrier}{\prelim{1.08}}
 \newcommand{\ClusterEdgeSource}{\prelim{computed}}
 \newcommand{\BarrierPara}{\prelim{1.34}}
 \newcommand{\BarrierParaTier}{T2}
@@ -85,8 +85,8 @@
 \newcommand{\BarrierVacancyTier}{T2}
 \newcommand{\BarrierClusterPara}{\prelim{2.79}}
 \newcommand{\BarrierClusterParaTier}{T3}
-\newcommand{\BarrierClusterOrtho}{\prelim{1.05}}
-\newcommand{\BarrierClusterOrthoTier}{T3}
+\newcommand{\BarrierClusterOrtho}{\prelim{1.09}}
+\newcommand{\BarrierClusterOrthoTier}{T2}
 \newcommand{\BarrierTubeSmall}{\prelim{2.46}}
 \newcommand{\BarrierTubeSmallTier}{T2}
 \newcommand{\BarrierTubeLarge}{\prelim{2.62}}
@@ -106,9 +106,9 @@
 \newcommand{\PeakTwoD}{\prelim{542}}
 \newcommand{\GraphaneReleaseHold}{\prelim{$5.2 \times 10^{-15}$}}
 \newcommand{\GraphaneTNineZero}{\prelim{1487}}
-\newcommand{\HoneSupported}{\prelim{29}}
+\newcommand{\HoneSupported}{29}
 \newcommand{\HoneClasses}{29}
-\newcommand{\HoneStatus}{\prelim{supported for every class}}
+\newcommand{\HoneStatus}{supported for every class}
 \newcommand{\HtwoPeak}{\prelim{530}}
 \newcommand{\HtwoPeakLo}{\prelim{405}}
 \newcommand{\HtwoPeakHi}{\prelim{659}}
@@ -128,17 +128,17 @@
 \newcommand{\SurfaceGeomWtwoMax}{4.86}
 \newcommand{\HfourPFlatBelowHalf}{\prelim{1.00}}
 \newcommand{\HfourFlatRegime}{\prelim{saturated sheet (graphane pair and cluster-edge pathways)}}
-\newcommand{\HfourFlatQfifty}{\prelim{0.090}}
-\newcommand{\HfourFlatQninetyfive}{\prelim{0.274}}
+\newcommand{\HfourFlatQfifty}{\prelim{0.080}}
+\newcommand{\HfourFlatQninetyfive}{\prelim{0.265}}
 \newcommand{\HfourDilutePBelowHalf}{\prelim{0.30}}
 \newcommand{\HfourBestClass}{\prelim{divacancy 585}}
 \newcommand{\HfourBestP}{\prelim{0.17}}
-\newcommand{\HfourStatus}{\prelim{falsified at the registered criterion}}
+\newcommand{\HfourStatus}{\prelim{undetermined}}
 \newcommand{\HfiveFraction}{0.77}
 \newcommand{\HfiveN}{60}
 \newcommand{\HfiveNViolations}{19}
 \newcommand{\HsixMinP}{\prelim{1.00}}
-\newcommand{\HsixMaxExceed}{\prelim{0.08}}
+\newcommand{\HsixMaxExceed}{\prelim{0.09}}
 \newcommand{\HsixSlope}{\prelim{0.000}}
 \newcommand{\HsixStatus}{\prelim{supported}}
 \newcommand{\BestWoneClass}{\prelim{basal}}
@@ -157,8 +157,8 @@
 \newcommand{\WfourTopDhi}{\prelim{0.97}}
 \newcommand{\WfourBasalDhi}{\prelim{0.00}}
 \newcommand{\WfourBasalDhiHot}{\prelim{0.00}}
-\newcommand{\WoneUpperMax}{0.008}
-\newcommand{\WtwoUpperMax}{0.027}
+\newcommand{\WoneUpperMax}{0.009}
+\newcommand{\WtwoUpperMax}{0.029}
 \newcommand{\NClassesPrior}{\prelim{10}}
 \newcommand{\GthreeHolds}{holds}
 \newcommand{\GtwoHolds}{met}
@@ -174,54 +174,62 @@
 \newcommand{\SobolBValueTwo}{0.37}
 \newcommand{\SobolBNameThree}{E ortho eV}
 \newcommand{\SobolBValueThree}{0.13}
-\newcommand{\CovOptBasalThetaFourSevenThree}{\prelim{0.02}}
-\newcommand{\CovOptBasalDFourSevenThree}{\prelim{0.16}}
+\newcommand{\CovOptBasalThetaFourSevenThree}{\prelim{0.03}}
+\newcommand{\CovOptBasalDFourSevenThree}{\prelim{0.19}}
 \newcommand{\CovOptBasalDloFourSevenThree}{\prelim{0.00}}
-\newcommand{\CovOptBasalDhiFourSevenThree}{\prelim{0.17}}
+\newcommand{\CovOptBasalDhiFourSevenThree}{\prelim{0.21}}
 \newcommand{\CovOptBasalThetaRelFourSevenThree}{\prelim{0.25}}
-\newcommand{\CovOptBasalRelFourSevenThree}{\prelim{0.80}}
-\newcommand{\CovOptBasalRelloFourSevenThree}{\prelim{0.22}}
-\newcommand{\CovOptBasalRelhiFourSevenThree}{\prelim{1.35}}
-\newcommand{\CovOptBasalThetaFiveSevenThree}{\prelim{0.02}}
-\newcommand{\CovOptBasalDFiveSevenThree}{\prelim{0.16}}
+\newcommand{\CovOptBasalRelFourSevenThree}{\prelim{0.78}}
+\newcommand{\CovOptBasalRelloFourSevenThree}{\prelim{0.12}}
+\newcommand{\CovOptBasalRelhiFourSevenThree}{\prelim{1.34}}
+\newcommand{\CovOptBasalThetaFiveSevenThree}{\prelim{0.04}}
+\newcommand{\CovOptBasalDFiveSevenThree}{\prelim{0.31}}
 \newcommand{\CovOptBasalDloFiveSevenThree}{\prelim{0.00}}
-\newcommand{\CovOptBasalDhiFiveSevenThree}{\prelim{0.17}}
+\newcommand{\CovOptBasalDhiFiveSevenThree}{\prelim{0.33}}
 \newcommand{\CovOptBasalThetaRelFiveSevenThree}{\prelim{0.25}}
-\newcommand{\CovOptBasalRelFiveSevenThree}{\prelim{0.91}}
-\newcommand{\CovOptBasalRelloFiveSevenThree}{\prelim{0.74}}
+\newcommand{\CovOptBasalRelFiveSevenThree}{\prelim{0.90}}
+\newcommand{\CovOptBasalRelloFiveSevenThree}{\prelim{0.66}}
 \newcommand{\CovOptBasalRelhiFiveSevenThree}{\prelim{1.42}}
-\newcommand{\CovOptTubeLargeThetaFourSevenThree}{\prelim{0.02}}
-\newcommand{\CovOptTubeLargeDFourSevenThree}{\prelim{0.00}}
-\newcommand{\CovOptTubeLargeDloFourSevenThree}{\prelim{0.00}}
-\newcommand{\CovOptTubeLargeDhiFourSevenThree}{\prelim{0.00}}
-\newcommand{\CovOptTubeLargeThetaRelFourSevenThree}{\prelim{1.00}}
-\newcommand{\CovOptTubeLargeRelFourSevenThree}{\prelim{0.74}}
-\newcommand{\CovOptTubeLargeRelloFourSevenThree}{\prelim{0.27}}
-\newcommand{\CovOptTubeLargeRelhiFourSevenThree}{\prelim{2.13}}
-\newcommand{\CovOptTubeLargeThetaFiveSevenThree}{\prelim{0.02}}
-\newcommand{\CovOptTubeLargeDFiveSevenThree}{\prelim{0.00}}
-\newcommand{\CovOptTubeLargeDloFiveSevenThree}{\prelim{0.00}}
-\newcommand{\CovOptTubeLargeDhiFiveSevenThree}{\prelim{0.00}}
-\newcommand{\CovOptTubeLargeThetaRelFiveSevenThree}{\prelim{1.00}}
-\newcommand{\CovOptTubeLargeRelFiveSevenThree}{\prelim{0.75}}
-\newcommand{\CovOptTubeLargeRelloFiveSevenThree}{\prelim{0.27}}
-\newcommand{\CovOptTubeLargeRelhiFiveSevenThree}{\prelim{2.14}}
-\newcommand{\CovOptStoneWalesThetaFourSevenThree}{\prelim{0.02}}
+\newcommand{\CovOptStoneWalesThetaFourSevenThree}{\prelim{n/a}}
 \newcommand{\CovOptStoneWalesDFourSevenThree}{\prelim{0.00}}
 \newcommand{\CovOptStoneWalesDloFourSevenThree}{\prelim{0.00}}
-\newcommand{\CovOptStoneWalesDhiFourSevenThree}{\prelim{0.02}}
+\newcommand{\CovOptStoneWalesDhiFourSevenThree}{\prelim{0.00}}
 \newcommand{\CovOptStoneWalesThetaRelFourSevenThree}{\prelim{1.00}}
 \newcommand{\CovOptStoneWalesRelFourSevenThree}{\prelim{$1.6 \times 10^{-5}$}}
 \newcommand{\CovOptStoneWalesRelloFourSevenThree}{\prelim{$9.3 \times 10^{-12}$}}
 \newcommand{\CovOptStoneWalesRelhiFourSevenThree}{\prelim{0.97}}
-\newcommand{\CovOptStoneWalesThetaFiveSevenThree}{\prelim{0.02}}
+\newcommand{\CovOptStoneWalesThetaFiveSevenThree}{\prelim{n/a}}
 \newcommand{\CovOptStoneWalesDFiveSevenThree}{\prelim{0.00}}
 \newcommand{\CovOptStoneWalesDloFiveSevenThree}{\prelim{0.00}}
-\newcommand{\CovOptStoneWalesDhiFiveSevenThree}{\prelim{0.02}}
+\newcommand{\CovOptStoneWalesDhiFiveSevenThree}{\prelim{0.00}}
 \newcommand{\CovOptStoneWalesThetaRelFiveSevenThree}{\prelim{1.00}}
 \newcommand{\CovOptStoneWalesRelFiveSevenThree}{\prelim{0.07}}
 \newcommand{\CovOptStoneWalesRelloFiveSevenThree}{\prelim{$4.4 \times 10^{-7}$}}
 \newcommand{\CovOptStoneWalesRelhiFiveSevenThree}{\prelim{0.97}}
+\newcommand{\BarrierLimitThreeFiveEight}{1.11}
+\newcommand{\BarrierLimitFourSevenThree}{1.47}
+\newcommand{\BarrierLimitFiveSevenThree}{1.78}
+\newcommand{\PrefactorDecadeShift}{6.4}
+\newcommand{\SwingMaxTwenty}{0.635}
+\newcommand{\FugacityEos}{0.918}
+\newcommand{\FugacityVirial}{0.744}
+\newcommand{\BarrierGraphaneTierThree}{\prelim{2.56}}
+\newcommand{\TubeCellShift}{0.75}
+\newcommand{\PhysEnergyWeakest}{-3.8}
+\newcommand{\PhysEnergyStrongest}{-13.9}
+\newcommand{\MedianCapacityStatement}{no class evaluated through its own pathways or a barrier prior has a positive median registered dischargeable capacity at any registered release temperature}
+\newcommand{\ParetoStatement}{The Pareto frontier of capacity against stability margin is empty under W4 because no class has a positive median capacity}
+\newcommand{\TubeSaturationStatus}{\prelim{All 16 tube classes rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature: no tube result at or near saturation is evidence about curvature.}}
+\newcommand{\TubeWfourStatement}{\prelim{Every tube class at saturation rests on the saturation pathways of the sheet as a proxy and repeats the sheet's release; no number is quoted, because the proxy carries no information about curvature.}}
+\newcommand{\TubeCoverageStatement}{\prelim{The coverage dependence of every tube class rests on the sheet proxy and is not reported as a tube result.}}
+\newcommand{\CounterfactualStatement}{lowering the saturation release barrier of the sheet by 1.0 eV leaves its median release at 473 K at 0.00; the curve of the tubes on the sheet proxy repeats the sheet's and is not a tube result}
+\newcommand{\HfourResults}{\prelim{The flat-sheet clause of H4 is met, with a posterior probability of 1.00 that the saturated sheet releases less than half of its hydrogen at 473 K. Of the 5 curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is 0.17, for the divacancy 585 class on its barrier prior. 16 of 16 tube classes rest on the sheet proxy and are not evaluated. H4 is undetermined.}}
+\newcommand{\HfourAbstract}{\prelim{the posterior probability that the saturated flat sheet releases less than half of its hydrogen is 1.00, the largest probability that an evaluated curved or vacancy-derived class releases a majority is 0.17, 16 of 16 tube classes rest on the sheet proxy and are not evaluated, and H4 is undetermined}}
+\newcommand{\HfourDiscussion}{\prelim{H4 is undetermined: its flat-sheet clause holds, no evaluated class releases a majority with the registered probability, and the 16 tube classes that could decide the curved clause rest on the sheet proxy.}}
+\newcommand{\HsixTubeStatement}{\prelim{in 14 of the 14 class and window comparisons both medians are zero, so that those comparisons carry no information, and the pure tube of the comparison rests on the sheet proxy under atomic-hydrogen charging}}
+\newcommand{\RamanSlopeStatement}{the registered dischargeable capacity does not change with the Raman coordinate, because the saturated host releases no registered capacity}
+\newcommand{\VacancyRoleStatement}{in the atomic channel neither the saturated host nor the vacancies have a registered dischargeable capacity, so the Raman coordinate carries no capacity signal at saturation}
+\newcommand{\LandscapePositionStatement}{The calibrated monomer energies straddle the window on the per-hydrogen scale, from -2.16 to 1.74 eV relative to one half H$_{2}$ (class medians); bound by more than 0.3 eV: edge armchair, edge zigzag, mixed vacancy cnt, monovacancy; unbound by more than 0.3 eV: basal, carbonyl pair, carboxyl, cnt armchair, cnt zigzag, epoxide, stone wales; within 0.3 eV of zero: divacancy 555777, divacancy 585, hydroxyl, mixed sw cnt.}
 \newcommand{\SigmaEightyRegistered}{$7.59 \times 10^{-5}$}
 \newcommand{\SigmaHundredRegistered}{0.255}
 \newcommand{\SigmaEightyFirst}{$9.99 \times 10^{-7}$}
@@ -238,7 +246,7 @@
 \newcommand{\CorpusMaterials}{79}
 \newcommand{\CorpusConverged}{60}
 \newcommand{\CorpusMedianEnergy}{5.7}
-\newcommand{\BfourcMedian}{n/a}
+\newcommand{\BfourcMedian}{4.7}
 \newcommand{\BenchBone}{passes}
 \newcommand{\BenchBtwo}{is reported without decision}
 \newcommand{\BenchBthree}{fails}
@@ -253,5 +261,5 @@
 \newcommand{\BenchBten}{passes}
 \newcommand{\BenchBeleven}{fails}
 \newcommand{\BenchBtwelve}{fails}
-\newcommand{\NFlaggedMacros}{128}
-\newcommand{\PreliminaryStatement}{H1 preliminary (anchor pending); H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak); H4 preliminary (Tier-1 barrier scan pending; Tier-1 barrier scans pending (basal and tube recombination barriers at Tier 2; the graphane pair scan in the queue); barrier transferred from another diameter or class; cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3); no computed release pathway (barrier prior); release barrier is a path maximum; saturation pathways of the sheet applied to the tube); H6 preliminary (Tier-1 barrier scans pending; anchor pending (mixed Stone-Wales tube, armchair edge); no computed release pathway for the divacancies, the Stone-Wales defect and the mixed Stone-Wales tube (barrier priors)); Tier-1 anchors: 14 of 49 computed; the calibration is rerun as they land; Tier-1 barrier scans pending (graphane\_pair\_recomb, monomer\_stick, ortho\_exterior\_recomb, ortho\_recomb, para\_recomb); every barrier is an uncalibrated Tier-2 value; benchmark B5 decided on Tier-2 barriers and rerun when the Tier-1 scans land; benchmark B6 decided on Tier-2 barriers and rerun when the Tier-1 scans land; classes awaiting their first Tier-1 anchor: edge\_armchair; classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl\_pair, carboxyl, divacancy\_555777, divacancy\_585, edge\_armchair, edge\_zigzag, epoxide, hydroxyl, mixed\_sw\_cnt, stone\_wales; cluster-edge barriers from Tier 3 only (Tier 2 computing, Tier 1 not queued); the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions}
+\newcommand{\NFlaggedMacros}{117}
+\newcommand{\PreliminaryStatement}{H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak); H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum); H6 preliminary (Tier-1 barrier scans pending; no computed release pathway (divacancy\_555777, divacancy\_585, mixed\_sw\_cnt, stone\_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4); Tier-1 anchors: 15 of 49 computed; the calibration is rerun as they land; Tier-1 barrier scans pending (graphane\_pair\_recomb, monomer\_stick, ortho\_exterior\_recomb, ortho\_recomb, para\_recomb); the barriers of those pathways are uncalibrated Tier-2 values; all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature; benchmark B5 decided on Tier-2 barriers and rerun when the Tier-1 scans land; benchmark B6 decided on Tier-2 barriers and rerun when the Tier-1 scans land; classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl\_pair, carboxyl, divacancy\_555777, divacancy\_585, edge\_armchair, edge\_zigzag, epoxide, hydroxyl, mixed\_sw\_cnt, stone\_wales; cluster-edge barriers of the sheet at T2, T3; every other tier is pending; the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions}
