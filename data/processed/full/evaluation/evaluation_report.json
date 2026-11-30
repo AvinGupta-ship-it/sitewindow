@@ -484,17 +484,18 @@
    "network": "cnt_armchair_d0.68",
    "barrier_flags": [
     "barrier_of_d0.68nm_tube",
+    "disc_domain_on_tube",
+    "own_saturation_pathways_t2",
     "saturation_pathways_graphane_pair_and_cluster_edge",
-    "sheet_saturation_pathways_applied_to_tube",
     "t2_uncalibrated",
     "tier1_pending"
    ],
    "pending_tier1": true,
    "anchor_status": "offset_calibrated",
    "barrier_prior_eV": null,
-   "saturation_source": "sheet_proxy",
-   "saturation_tier": null,
-   "saturation_detail": "no pathway computed"
+   "saturation_source": "own",
+   "saturation_tier": "T2",
+   "saturation_detail": "every pathway at T2"
   },
   "cnt_armchair_d0.81": {
    "name": "cnt_armchair_d0.81",
@@ -1186,13 +1187,79 @@
    "name": "cnt_armchair_d0.54",
    "site_class": "cnt_armchair",
    "diameter_nm": 0.5425076330950434,
-   "source": "sheet_proxy",
-   "tier": null,
-   "detail": "no pathway computed",
-   "barriers": {},
+   "source": "own",
+   "tier": "T2",
+   "detail": "every pathway at T2",
+   "barriers": {
+    "cluster_ortho_recomb": {
+     "key": "cnt_armchair/cluster_ortho_recomb",
+     "value_eV": 1.8146285569782776,
+     "sigma_independent_eV": 0.05,
+     "tier": "T2",
+     "engine": "tblite:GFN2-xTB",
+     "method": "ci_neb",
+     "saddle_located": true,
+     "calibrated": false,
+     "offset_applied_eV": 0.0,
+     "reaction_energy_eV": -0.28964369285222347,
+     "reverse_barrier_eV": 2.104272249830501,
+     "source": "cnt_armchair/swcnt_4_4_x6/cluster_ortho_recomb@ci_neb (data/processed/verify/tube_saturation/cnt_armchair_d0.54/barriers_verify.parquet)",
+     "flags": [
+      "t2_uncalibrated"
+     ],
+     "alternatives": {
+      "T2:ci_neb:tblite:GFN2-xTB": 1.8146285569782776
+     },
+     "tier1_pending": false
+    },
+    "cluster_para_recomb": {
+     "key": "cnt_armchair/cluster_para_recomb",
+     "value_eV": 1.9114982881183096,
+     "sigma_independent_eV": 0.05,
+     "tier": "T2",
+     "engine": "tblite:GFN2-xTB",
+     "method": "ci_neb",
+     "saddle_located": true,
+     "calibrated": false,
+     "offset_applied_eV": 0.0,
+     "reaction_energy_eV": -0.04596935965400917,
+     "reverse_barrier_eV": 1.9574676477723187,
+     "source": "cnt_armchair/swcnt_4_4_x6/cluster_para_recomb@ci_neb (data/processed/verify/tube_saturation/cnt_armchair_d0.54/barriers_verify.parquet)",
+     "flags": [
+      "t2_uncalibrated"
+     ],
+     "alternatives": {
+      "T2:ci_neb:tblite:GFN2-xTB": 1.9114982881183096
+     },
+     "tier1_pending": false
+    },
+    "graphane_pair_recomb": {
+     "key": "cnt_armchair/graphane_pair_recomb",
+     "value_eV": 5.158127019760286,
+     "sigma_independent_eV": 0.05,
+     "tier": "T2",
+     "engine": "tblite:GFN2-xTB",
+     "method": "ci_neb",
+     "saddle_located": true,
+     "calibrated": false,
+     "offset_applied_eV": 0.0,
+     "reaction_energy_eV": 5.146590020372059,
+     "reverse_barrier_eV": 0.011536999388226832,
+     "source": "cnt_armchair/swcnt_4_4_x4/graphane_pair_recomb@ci_neb (data/processed/verify/tube_saturation/cnt_armchair_d0.54/barriers_verify.parquet)",
+     "flags": [
+      "t2_uncalibrated"
+     ],
+     "alternatives": {
+      "T2:ci_neb:tblite:GFN2-xTB": 5.158127019760286
+     },
+     "tier1_pending": false
+    }
+   },
    "excluded": {},
    "flags": [
-    "sheet_saturation_pathways_applied_to_tube"
+    "disc_domain_on_tube",
+    "own_saturation_pathways_t2",
+    "t2_uncalibrated"
    ]
   },
   "cnt_armchair_d0.81": {
@@ -2308,12 +2375,14 @@
    "status": "undetermined",
    "preliminary": true,
    "depends_on": [
-    "16 of 16 tube classes rest on the sheet proxy and are not evaluated",
+    "15 of 16 tube classes rest on the sheet proxy and are not evaluated",
+    "Tier-1 barrier scan pending",
     "Tier-1 barrier scans pending",
     "barrier transferred from another diameter or class",
     "cluster-edge barrier of the sheet at T2, T3",
     "no computed release pathway (barrier prior)",
-    "release barrier is a path maximum"
+    "release barrier is a path maximum",
+    "tube saturation pathways at T2 only"
    ]
   },
   "H5": {
@@ -2365,5 +2434,5 @@
    "stone_wales"
   ]
  },
- "wall_s": 4242.437353459012
+ "wall_s": 4427.766982708999
 }

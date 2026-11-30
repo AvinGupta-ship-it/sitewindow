@@ -787,6 +787,19 @@
      "no computed release pathway (barrier prior)"
     ]
    },
+   "cnt_armchair_d0.54": {
+    "p_f_above_half": 0.0,
+    "release_q50": 7.177656006980814e-05,
+    "D_dischargeable_q50": 0.0,
+    "saturation_source": "own",
+    "saturation_tier": "T2",
+    "barrier_prior_only": false,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class",
+     "tube saturation pathways at T2 only"
+    ]
+   },
    "mixed_vacancy_cnt": {
     "p_f_above_half": 0.025,
     "release_q50": 1.900780655827795e-08,
@@ -812,7 +825,6 @@
    }
   },
   "tube_classes_on_sheet_proxy": [
-   "cnt_armchair_d0.54",
    "cnt_armchair_d0.81",
    "cnt_armchair_d0.95",
    "cnt_armchair_d1.22",
@@ -859,12 +871,14 @@
   "status": "undetermined",
   "preliminary": true,
   "depends_on": [
-   "16 of 16 tube classes rest on the sheet proxy and are not evaluated",
+   "15 of 16 tube classes rest on the sheet proxy and are not evaluated",
+   "Tier-1 barrier scan pending",
    "Tier-1 barrier scans pending",
    "barrier transferred from another diameter or class",
    "cluster-edge barrier of the sheet at T2, T3",
    "no computed release pathway (barrier prior)",
-   "release barrier is a path maximum"
+   "release barrier is a path maximum",
+   "tube saturation pathways at T2 only"
   ],
   "note": "the flat-sheet clause is evaluated at saturation through the graphane pair and the cluster-edge pathways; the curved clause is evaluated over the classes with their own pathways (or, flagged, a barrier prior), and tubes on the sheet proxy are not evaluated; the registered criterion is unchanged"
  },
@@ -1282,12 +1296,14 @@
    "status": "undetermined",
    "preliminary": true,
    "depends_on": [
-    "16 of 16 tube classes rest on the sheet proxy and are not evaluated",
+    "15 of 16 tube classes rest on the sheet proxy and are not evaluated",
+    "Tier-1 barrier scan pending",
     "Tier-1 barrier scans pending",
     "barrier transferred from another diameter or class",
     "cluster-edge barrier of the sheet at T2, T3",
     "no computed release pathway (barrier prior)",
-    "release barrier is a path maximum"
+    "release barrier is a path maximum",
+    "tube saturation pathways at T2 only"
    ]
   },
   "H5": {

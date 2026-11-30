@@ -28,3 +28,6 @@ basal,,,cluster para recomb,"2.79 ± 0.05 eV (T3, saddle)",t3_uncalibrated
 basal,,,cluster ortho recomb,"1.09 ± 0.30 eV (T2, path maximum)",path_maximum_not_a_saddle; t2_uncalibrated
 basal,,,monomer stick,"0.25 ± 0.05 eV (T2, saddle)",t2_uncalibrated; tier1_pending
 basal,,,monomer atom desorption,"1.08 ± 0.23 eV (T2, saddle)",composite_binding_plus_sticking; t2_uncalibrated; tier1_pend
+cnt armchair d0.54,,,cluster ortho recomb,"1.81 ± 0.05 eV (T2, saddle)",own saturation pathway
+cnt armchair d0.54,,,cluster para recomb,"1.91 ± 0.05 eV (T2, saddle)",own saturation pathway
+cnt armchair d0.54,,,graphane pair recomb,"5.16 ± 0.05 eV (T2, saddle)",own saturation pathway

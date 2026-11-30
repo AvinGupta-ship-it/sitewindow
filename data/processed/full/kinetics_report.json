@@ -577,7 +577,7 @@
    "tier1_pending": false
   }
  },
- "n_barrier_records": 27,
+ "n_barrier_records": 30,
  "omitted_steps": {},
  "networks": {
   "basal": {
@@ -1778,14 +1778,118 @@
     "name": "cnt_armchair_d0.54",
     "site_class": "cnt_armchair",
     "diameter_nm": 0.5425076330950434,
-    "source": "sheet_proxy",
-    "tier": null,
-    "detail": "no pathway computed",
-    "barriers": {},
+    "source": "own",
+    "tier": "T2",
+    "detail": "every pathway at T2",
+    "barriers": {
+     "cluster_ortho_recomb": {
+      "key": "cnt_armchair/cluster_ortho_recomb",
+      "value_eV": 1.8146285569782776,
+      "sigma_independent_eV": 0.05,
+      "tier": "T2",
+      "engine": "tblite:GFN2-xTB",
+      "method": "ci_neb",
+      "saddle_located": true,
+      "calibrated": false,
+      "offset_applied_eV": 0.0,
+      "reaction_energy_eV": -0.28964369285222347,
+      "reverse_barrier_eV": 2.104272249830501,
+      "source": "cnt_armchair/swcnt_4_4_x6/cluster_ortho_recomb@ci_neb (data/processed/verify/tube_saturation/cnt_armchair_d0.54/barriers_verify.parquet)",
+      "flags": [
+       "t2_uncalibrated"
+      ],
+      "alternatives": {
+       "T2:ci_neb:tblite:GFN2-xTB": 1.8146285569782776
+      },
+      "tier1_pending": false
+     },
+     "cluster_para_recomb": {
+      "key": "cnt_armchair/cluster_para_recomb",
+      "value_eV": 1.9114982881183096,
+      "sigma_independent_eV": 0.05,
+      "tier": "T2",
+      "engine": "tblite:GFN2-xTB",
+      "method": "ci_neb",
+      "saddle_located": true,
+      "calibrated": false,
+      "offset_applied_eV": 0.0,
+      "reaction_energy_eV": -0.04596935965400917,
+      "reverse_barrier_eV": 1.9574676477723187,
+      "source": "cnt_armchair/swcnt_4_4_x6/cluster_para_recomb@ci_neb (data/processed/verify/tube_saturation/cnt_armchair_d0.54/barriers_verify.parquet)",
+      "flags": [
+       "t2_uncalibrated"
+      ],
+      "alternatives": {
+       "T2:ci_neb:tblite:GFN2-xTB": 1.9114982881183096
+      },
+      "tier1_pending": false
+     },
+     "graphane_pair_recomb": {
+      "key": "cnt_armchair/graphane_pair_recomb",
+      "value_eV": 5.158127019760286,
+      "sigma_independent_eV": 0.05,
+      "tier": "T2",
+      "engine": "tblite:GFN2-xTB",
+      "method": "ci_neb",
+      "saddle_located": true,
+      "calibrated": false,
+      "offset_applied_eV": 0.0,
+      "reaction_energy_eV": 5.146590020372059,
+      "reverse_barrier_eV": 0.011536999388226832,
+      "source": "cnt_armchair/swcnt_4_4_x4/graphane_pair_recomb@ci_neb (data/processed/verify/tube_saturation/cnt_armchair_d0.54/barriers_verify.parquet)",
+      "flags": [
+       "t2_uncalibrated",
+       "tier1_pending"
+      ],
+      "alternatives": {
+       "T2:ci_neb:tblite:GFN2-xTB": 5.158127019760286
+      },
+      "tier1_pending": true
+     }
+    },
     "excluded": {},
     "flags": [
-     "sheet_saturation_pathways_applied_to_tube"
+     "disc_domain_on_tube",
+     "own_saturation_pathways_t2",
+     "t2_uncalibrated",
+     "tier1_pending"
     ]
+   },
+   "saturated": {
+    "theta": 1.0,
+    "edge_fraction": {
+     "q05": 0.034447278322169185,
+     "q50": 0.10103969280586914,
+     "q95": 0.28367459942296525,
+     "p_undefined": 0.0
+    },
+    "graphane_release_at_window": {
+     "q05": 1.039529541257915e-43,
+     "q50": 9.68274905021723e-40,
+     "q95": 4.7620500728420545e-36,
+     "p_undefined": 0.0
+    },
+    "cluster_edge_release_at_window": {
+     "q05": 1.7848436563161487e-07,
+     "q50": 0.0008461389236306127,
+     "q95": 0.9946518579251226,
+     "p_undefined": 0.0
+    },
+    "release_fraction_at_window": {
+     "q05": 1.75412537435526e-08,
+     "q50": 8.983723244070606e-05,
+     "q95": 0.09190221679072773,
+     "p_undefined": 0.0
+    },
+    "p_release_ge_eta": 0.0,
+    "p_release_above_half": 0.0,
+    "T90_K": {
+     "q05": 1516.8092574870545,
+     "q50": 1655.4773662883952,
+     "q95": 1828.8196712380832,
+     "p_undefined": 0.0
+    },
+    "admissibility": "inadmissible"
    }
   },
   "cnt_armchair_d0.81": {
@@ -5675,5 +5779,5 @@
    ]
   }
  },
- "wall_s": 1929.1396037079976
+ "wall_s": 1852.9180984579725
 }
