@@ -93,6 +93,32 @@ def id_idprime_mixture(fractions: dict[str, float]) -> float:
     return sum(_ID_IDP_BY_TYPE[k] * v for k, v in fractions.items()) / tot
 
 
+def population_raman(
+    x_V: ArrayLike,
+    x_DV: ArrayLike,
+    x_SW: ArrayLike,
+    theta_H: ArrayLike = 0.0,
+    E_L_eV: float = 2.41,
+    params: RamanParameters = DEFAULT_RAMAN_PARAMETERS,
+    stone_wales_class: str = "vacancy",
+) -> dict[str, NDArray[np.float64]]:
+    """Raman coordinates of a defect population (manual C5): every vacancy, divacancy,
+    Stone-Wales defect and hydrogenated carbon counts as one scattering defect for the
+    inter-defect distance L_D and I_D/I_G; I_D/I_D' is the class-fraction mixture with the
+    vacancy and divacancy as vacancy-like, the hydrogenated carbons as sp3 and the Stone-Wales
+    defects in the class given (an assumption recorded in the registry)."""
+    xv, xdv, xsw, th = (np.asarray(a, dtype=float) for a in (x_V, x_DV, x_SW, theta_H))
+    n_def = xv + xdv + xsw + th
+    with np.errstate(divide="ignore", invalid="ignore"):
+        L_D = np.where(n_def > 0, LD_from_defects_per_carbon(np.maximum(n_def, 1e-300)), np.inf)
+        ratio = np.where(np.isfinite(L_D), id_ig_ratio(np.where(np.isfinite(L_D), L_D, 1.0), E_L_eV, params), 0.0)
+        vac = xv + xdv + (xsw if stone_wales_class == "vacancy" else 0.0)
+        sp3 = th + (xsw if stone_wales_class == "sp3" else 0.0)
+        tot = vac + sp3
+        idp = np.where(tot > 0, (_ID_IDP_BY_TYPE["vacancy"] * vac + _ID_IDP_BY_TYPE["sp3"] * sp3) / np.where(tot > 0, tot, 1.0), np.nan)
+    return {"n_defects_per_C": n_def, "L_D_nm": L_D, "ID_IG": ratio, "ID_IDprime": idp}
+
+
 __all__ = [
     "RamanParameters",
     "id_ig_ratio",
@@ -101,4 +127,5 @@ __all__ = [
     "LD_from_defects_per_carbon",
     "defects_per_carbon_from_LD",
     "id_idprime_mixture",
+    "population_raman",
 ]

@@ -1,0 +1,110 @@
+{
+ "energies_keV": [
+  80.0,
+  90.0,
+  95.0,
+  100.0,
+  105.0,
+  110.0
+ ],
+ "E_d_eV": 22.0,
+ "T_K": 300.0,
+ "reference": {
+  "sigma_80keV_barn": 0.0001,
+  "sigma_100keV_barn": 0.2,
+  "onset_keV": 108.0
+ },
+ "static_onset_keV": 108.74063113078877,
+ "formulations": {
+  "component_momentum": {
+   "sigma_barn": {
+    "80.0": 9.990360206392457e-07,
+    "90.0": 0.0013550710566518792,
+    "95.0": 0.017335469825149167,
+    "100.0": 0.12105103227712623,
+    "105.0": 0.5004541904156625,
+    "110.0": 1.3424167732921966
+   },
+   "sigma_80keV_barn": 9.990360206392457e-07,
+   "sigma_100keV_barn": 0.12105103227712623,
+   "sigma_100keV_13C_barn": 0.004729206339241352,
+   "ratio_80keV_to_reference": 0.009990360206392457,
+   "ratio_100keV_to_reference": 0.6052551613856311,
+   "reproduces_80keV_tail": false,
+   "reproduces_100keV": true,
+   "13C_below_12C": true,
+   "velocity_sd_m_s": 606.3365102819672,
+   "kinematics": "momentum addition",
+   "variance_convention": "per-component Debye variance"
+  },
+  "source": {
+   "sigma_barn": {
+    "80.0": 7.587227801442097e-05,
+    "90.0": 0.010601953480752881,
+    "95.0": 0.06318106733105182,
+    "100.0": 0.25490364397540266,
+    "105.0": 0.7334405038131138,
+    "110.0": 1.5909500759543116
+   },
+   "sigma_80keV_barn": 7.587227801442097e-05,
+   "sigma_100keV_barn": 0.25490364397540266,
+   "sigma_100keV_13C_barn": 0.024001232578026648,
+   "ratio_80keV_to_reference": 0.7587227801442097,
+   "ratio_100keV_to_reference": 1.2745182198770133,
+   "reproduces_80keV_tail": true,
+   "reproduces_100keV": true,
+   "13C_below_12C": true,
+   "velocity_sd_m_s": 742.6075313053128,
+   "kinematics": "source equation 4",
+   "variance_convention": "half of the full Debye mean-square velocity (source equations 10 and 11)"
+  },
+  "source_kinematics_component_variance": {
+   "sigma_barn": {
+    "80.0": 9.992896394170571e-07,
+    "90.0": 0.0013551739164901575,
+    "95.0": 0.01733608970841628,
+    "100.0": 0.12105280064527621,
+    "105.0": 0.500456784694815,
+    "110.0": 1.342419309616861
+   },
+   "sigma_80keV_barn": 9.992896394170571e-07,
+   "sigma_100keV_barn": 0.12105280064527621,
+   "sigma_100keV_13C_barn": 0.004729431520422275,
+   "ratio_80keV_to_reference": 0.00999289639417057,
+   "ratio_100keV_to_reference": 0.605264003226381,
+   "reproduces_80keV_tail": false,
+   "reproduces_100keV": true,
+   "13C_below_12C": true,
+   "velocity_sd_m_s": 606.3365102819672,
+   "kinematics": "source equation 4",
+   "variance_convention": "per-component Debye variance"
+  },
+  "isotropic_speed": {
+   "sigma_barn": {
+    "80.0": 5.2769575334440146e-05,
+    "90.0": 0.03478646752800876,
+    "95.0": 0.28784716851001046,
+    "100.0": 1.2295866861035296,
+    "105.0": 2.9934461157068957,
+    "110.0": 4.870658351787112
+   },
+   "sigma_80keV_barn": 5.2769575334440146e-05,
+   "sigma_100keV_barn": 1.2295866861035296,
+   "sigma_100keV_13C_barn": 0.0970715819306664,
+   "ratio_80keV_to_reference": 0.5276957533444014,
+   "ratio_100keV_to_reference": 6.147933430517647,
+   "reproduces_80keV_tail": true,
+   "reproduces_100keV": false,
+   "13C_below_12C": true,
+   "velocity_sd_m_s": 606.3365102819672,
+   "kinematics": "momentum addition",
+   "variance_convention": "three-dimensional speed with the recoil along the velocity"
+  }
+ },
+ "registered_formulation": "component_momentum",
+ "adopted_formulation": "source",
+ "formulations_reproducing_80keV_tail": [
+  "source",
+  "isotropic_speed"
+ ]
+}

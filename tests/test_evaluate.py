@@ -1,0 +1,139 @@
+"""Capacity evaluation (C7): site tables, class capacity, heterogeneity, controls, workflow."""
+
+import json
+
+import numpy as np
+import pytest
+
+from sitewindow.constants import M_C_AMU, M_H_AMU
+from sitewindow.evaluate import capacity as cap
+from sitewindow.evaluate import counterfactual as cf
+from sitewindow.evaluate import heterogeneity as het
+from sitewindow.evaluate import sites
+from sitewindow.theory.window import W1, OperatingWindow
+
+
+def test_landscapes_follow_the_catalogue_and_the_tier1_offset():
+    L = sites.chemisorption_landscapes()
+    assert "basal" in L and L["basal"].whole_material and L["basal"].network is not None
+    assert L["basal"].sites[0].eps_mean_eV == pytest.approx(-0.828 + sites.HALF_H2_OFFSET_EV, abs=0.01)
+    assert L["monovacancy"].delta_mass_per_defect_amu < 0 and L["monovacancy"].sites_per_defect == 3
+    tubes = [k for k in L if k.startswith("cnt_armchair_d")]
+    assert len(tubes) == 8 and all(L[k].whole_material and L[k].diameter_nm for k in tubes)
+    assert "barrier_prior_no_pathway" in L["divacancy_585"].barrier_flags and L["divacancy_585"].barrier_prior == sites.BARRIER_PRIOR_RANGE_EV
+    assert L["edge_armchair"].anchor_status == "awaiting_anchors"
+
+
+def test_dissociative_occupancy_limits_and_entropy_sign():
+    ds = cap.atomic_entropy_eV_K(298.15, 1.0)
+    assert -1.0e-3 < ds < -5.0e-4
+    th = cap.dissociative_occupancy(np.array([-2.0, 0.0, 2.0]), 298.15, 100.0, ds)
+    assert th[0] > 0.999 and th[2] < 1e-6 and 0.0 < th[1] < 1.0
+    # Stronger binding fills the site; the swing between 100 and 5 bar is largest near zero free energy.
+    eps = np.linspace(-1.0, 1.0, 201)
+    sw = cap.dissociative_occupancy(eps, 298.15, 100.0, ds) - cap.dissociative_occupancy(eps, 298.15, 5.0, ds)
+    assert sw.max() > 0.3 and abs(eps[np.argmax(sw)] - 298.15 * ds) < 0.15
+
+
+def _landscape(name="test", whole=False, eps=(-1.5,), g=(3,), dm=-12.0, prior=(1.3, 2.6)):
+    s = [sites.SiteEnergy(f"s{i}", e, 0.1, m, "offset_calibrated") for i, (e, m) in enumerate(zip(eps, g))]
+    return sites.ClassLandscape(name, name, s, dm, whole, None, None, ("barrier_prior_no_pathway",), False, "offset_calibrated", prior)
+
+
+def test_class_capacity_respects_the_bound_and_the_admissibility_threshold():
+    cl = _landscape()
+    w4 = OperatingWindow("W4_473", T_c=300.0, P_c=0.0, T_r=473.15, P_r=5.0, charging_mode="atomic_H_source")
+    n = 50
+    eps = np.full((n, 1), -1.5)
+    rel = np.linspace(0.0, 1.0, n)
+    bound = 100.0 * M_H_AMU / (M_C_AMU + M_H_AMU)
+    d = cap.class_capacity(cl, w4, 0.008, eps, rel, bound)
+    assert np.all(d.D_wt[rel < 0.9] == 0.0) and np.all(d.D_wt[rel >= 0.9] > 0.0)
+    assert np.all(d.D_wt <= d.D_upper_wt + 1e-12) and d.D_wt.max() < bound
+    expected = 100.0 * 0.008 * 3 * 1.0 * M_H_AMU / (M_C_AMU + 0.008 * -12.0 + 0.008 * 3 * M_H_AMU)
+    assert d.D_wt[-1] == pytest.approx(expected, rel=1e-9)
+    # H2-gas window: a strongly bound site has no thermodynamic swing.
+    d1 = cap.class_capacity(cl, W1, 0.008, eps, np.ones(n), bound)
+    assert d1.D_upper_wt.max() < 1e-6 and d1.limiting_mechanism in {"thermodynamic", "kinetic_release", "mass_limited", "kinetic_charge"}
+    with pytest.raises(AssertionError):
+        cap.class_capacity(cl, w4, 0.008, eps, rel, 0.001)
+
+
+def test_release_sampler_prior_and_evaluation_table():
+    L = {"a": _landscape("a"), "b": _landscape("b", whole=True, eps=(0.05,), g=(1,), dm=0.0)}
+    settings = cap.EvalSettings(n_samples=40, seed=1, x_grid_points=3)
+    sampler = cap.ReleaseSampler(L, settings)
+    f = sampler.release_fraction(L["a"], 473.15, 1.0e3)
+    assert f.shape == (40,) and np.all((f >= 0) & (f <= 1)) and 0.0 < f.mean() < 1.0
+    assert np.array_equal(f, sampler.release_fraction(L["a"], 473.15, 1.0e3))
+    windows = [W1, OperatingWindow("W4_473", T_c=300.0, P_c=0.0, T_r=473.15, P_r=5.0, charging_mode="atomic_H_source")]
+    table, at_bounds = cap.evaluate_classes(L, windows, settings, sampler)
+    assert set(table["class"]) == {"a", "b"} and "L_D_min_1nm" in set(table["x_label"])
+    assert set(at_bounds["a"]["W1"]) == {"L_D_min_1nm", "L_D_min_2nm"} and set(at_bounds["b"]["W1"]) == {"whole"}
+    row = table[(table["class"] == "b") & (table.window == "W1")].iloc[0]
+    assert row["D_upper_q50"] >= row["D_q50"] >= 0.0 and row["x_c"] == 1.0
+
+
+def test_heterogeneity_capacity_and_threshold_direction():
+    n_total = het.basal_sites_per_C()
+    assert 0.4 < n_total < 0.7
+    from sitewindow.theory.entropy import ConstantEntropy
+
+    eps1 = -0.04
+    d0 = het.capacity_two_site(eps1, -0.09, 0.0, W1, ConstantEntropy(), n_total)
+    d1 = het.capacity_two_site(eps1, -0.09, 0.1, W1, ConstantEntropy(), n_total)
+    assert d1 > d0 > 0.0  # a stronger site below eps_c raises the capacity
+    windows = cap.load_windows()
+    res = het.heterogeneity_analysis(windows[:2], n_samples=30, seed=0)
+    assert set(res["H3"]) >= {"W1", "W2"}
+    assert 0.0 <= res["H3"]["W1"]["p_delta_D_below_half_wt_all_adjacent_classes"] <= 1.0
+    t = res["table"]
+    assert set(t["kind"]) == {"adjacent", "surface"}
+    surf = t[t.kind == "surface"]
+    assert (surf["D_surface_q50"] > surf["D_basal_q50"]).all()  # stronger whole-surface sites give more capacity
+    adj = t[t.kind == "adjacent"]
+    assert (adj["delta_D_g6_q95"] < 0.5).all() and adj["site_fraction_g6"].max() < 0.2
+
+
+def test_negative_controls_and_regime_labels():
+    c = cf.negative_controls()
+    assert c["homogeneous_optimum_recovers_bound"]
+    # The pristine sheet delivers 1 to 2 wt% at W1 under the model (the two-faced monolayer at
+    # 2630 m2/g with a swing of about 0.14 per site), so the near-zero control as registered fails
+    # and the report records it as such.
+    assert not c["pristine_graphene_near_zero"]
+    assert all(0.5 < v < 3.0 for v in c["pristine_graphene_W1_wt_percent"].values())
+    assert c["homogeneous_optimum_W1_wt_percent"] == pytest.approx(c["D_max_W1_wt_percent"], rel=1e-3)
+    r = cf.regime_diagram(n_eps=5, n_E=5)
+    assert set(r["mechanism_W4"]) <= {"kinetic_release", "mass_limited", "thermodynamic"}
+    assert set(r["mechanism_W1"]) <= {"thermodynamic", "kinetic_release", "kinetic_charge"}
+    assert (r["D_dischargeable_W4_wt"] <= 100.0 * M_H_AMU / (M_C_AMU + M_H_AMU) + 1e-9).all()
+    low = r[(r.E_release_eV == r.E_release_eV.min())]
+    assert (low["release_W4_473K"] > 0.99).all()
+
+
+def test_sobol_models_and_small_study():
+    from sitewindow.evaluate import sobol as sb
+
+    X = np.array([[-8.0, -8.0, 298.15, 5.0, 10.0], [-12.0, -8.0, 298.15, 5.0, 10.0]])
+    y = sb.model_a(X)
+    assert y.shape == (2,) and (y > 0).all()
+    yb = sb.model_b(np.array([[1.3, 1.6, 1.4, 13.0, 473.15, 0.5]]))
+    assert 0.0 < yb[0] < 8.0
+    study = sb.sobol_study(sb.PROBLEM_A, sb.model_a, powers=(4,), n_boot=10)
+    assert set(study["stability"]) == set(sb.PROBLEM_A["names"]) and len(study["top_three_total_order"]) == 3
+
+
+def test_workflow_runs_end_to_end(tmp_path):
+    from sitewindow.evaluate.workflow import run_evaluation
+
+    settings = cap.EvalSettings(n_samples=25, seed=2, x_grid_points=3)
+    report = run_evaluation(tmp_path, settings, maps_grid=(4, 4), skip_sobol=True)
+    assert (tmp_path / "class_capacity.parquet").exists() and (tmp_path / "hypotheses.json").exists()
+    hyp = json.loads((tmp_path / "hypotheses.json").read_text())
+    assert set(hyp) >= {"H1", "H2", "H3", "H4", "H5", "H6"}
+    assert hyp["H1"]["n_classes"] >= 15 and hyp["H1"]["form"].startswith("H1 is supported for a class if P(D_class(W1) < 1 wt%) > 0.95")
+    assert report["bound_never_violated_G3"] and report["negative_controls"]["homogeneous_optimum_recovers_bound"]
+    assert "W1" in report["best_class_by_window"] and "W4_473" in report["best_class_by_window"]
+    assert all(h["status"] for h in report["hypotheses"].values())
+    assert (tmp_path / "theory_window_tables.parquet").exists() and (tmp_path / "regime_diagram.parquet").exists()

@@ -250,7 +250,7 @@ def estimate_barriers(
     offsets: dict[str, tuple[float, float, int]] = {}
     for cls in {req.site_class for req in requests}:
         diffs = []
-        for req, best, cands in chosen.values():
+        for req, _best, cands in chosen.values():
             if req.site_class != cls:
                 continue
             t1 = [r for r in cands if r.tier == "T1"]

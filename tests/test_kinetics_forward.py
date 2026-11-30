@@ -6,8 +6,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from sitewindow.constants import K_B_EV
-from sitewindow.kinetics import admissibility, barrier_sources as bs, pathways, tpd_forward as tf
+from sitewindow.kinetics import admissibility, pathways
+from sitewindow.kinetics import barrier_sources as bs
+from sitewindow.kinetics import tpd_forward as tf
 from sitewindow.kinetics.polanyi_wigner import redhead_peak_temperature, t90_first_order
 from sitewindow.validation import runners
 
@@ -79,8 +80,6 @@ def test_second_order_pairing_consumes_two_monomers():
         "pair", "basal", "pairing", ("m", "p"), {"m": 1, "p": 2},
         (pathways.Step("pairing", "m", "p", "hop", order=2, consumes=2),), {"m": 1.0, "p": 0.0},
     )
-    steps = {"pairing": 0.0}
-    pre = {"pairing": 1.0}
     # dm/dt = -2 m^2 with m(0) = 1: m(t) = 1/(1 + 2 t).
     nu, react, order, h2, h = tf._stoichiometry(net)
     assert nu[0, 0] == -2 and nu[0, 1] == 1 and order[0] == 2
@@ -176,7 +175,7 @@ def _report(peaks_h=(445.0, 560.0), peaks_d=(490.0, 580.0), n=200, pending=False
             "sample": np.arange(n), "network": "basal", "isotope": iso, "T90_K": 500.0, "release_fraction": 0.1,
             "T99_ramp_K": 700.0, "n_peaks": 2, "peak1_K": pk[0] + rng.normal(0, 10, n), "peak2_K": pk[1] + rng.normal(0, 10, n),
         }))
-    for name, d, t90 in (("cnt_armchair_d0.68", 0.68, 800.0), ("cnt_armchair_d1.36", 1.36, 850.0)):
+    for name, _d, t90 in (("cnt_armchair_d0.68", 0.68, 800.0), ("cnt_armchair_d1.36", 1.36, 850.0)):
         rows.append(pd.DataFrame({
             "sample": np.arange(n), "network": name, "isotope": "H", "T90_K": t90 + rng.normal(0, 10, n), "release_fraction": 0.0,
             "T99_ramp_K": t90 + 20 + rng.normal(0, 10, n), "n_peaks": 1, "peak1_K": t90, "peak2_K": np.nan,

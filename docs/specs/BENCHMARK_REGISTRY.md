@@ -95,6 +95,7 @@ Columns: source; identifier; physical system; quantity; conditions; acquisition;
 - Independence: external validation (no parameter is fitted to this benchmark).
 - Acceptance: static onset within 2 keV of 108 keV; predicted ¹²C cross section at 100 keV within a factor of 2 of 0.2 barn; predicted 80 keV value within one order of magnitude of 10⁻⁴ barn; ¹³C below ¹²C at 95 and 100 keV; ≥ 80% of digitized points within their digitization error bars. A failure of the 80 keV criterion is treated as evidence of a model-form difference in the smearing kinematics and is reported, with the alternative kinematic formulations compared.
 - Limitations: digitization of figure data; the source's kinematic treatment is reproduced from its description rather than from its equations.
+- Record: the registered form (DERIVATIONS 6.2) and three alternative kinematic formulations (the source's equations 4, 10 and 11; the source's kinematics with the per-component variance; the isotropic speed) are compared in `data/processed/full/knockon_formulations.json` and in the B9 validation record (C5 execution). The registered form decides the benchmark and fails the 80 keV criterion; the alternatives are recorded, no threshold or parameter is changed, and the population model's choice of formulation is recorded in the manual.
 
 ## B10. Raman defect relations
 

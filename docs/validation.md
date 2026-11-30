@@ -6,7 +6,7 @@ Status `reported` marks runners that report a value without a pass criterion at 
 | ID | Result | Summary |
 |---|---|---|
 | B8 | pass | dH*=-15.11 kJ/mol (ref -15.1), T_opt=114 K (ref 115) |
-| B9 | fail | onset 108.7 keV; sigma(100 keV)=0.121 barn (ref ~0.2); sigma(80 keV)=9.9e-07 barn (ref ~1e-4); checks={'onset': True, '100keV_within_factor': True, '80keV_within_decade': False, '13C_below_12C': True} |
+| B9 | fail | registered formulation (component_momentum): onset 108.7 keV; sigma(100 keV)=0.121 barn (ref ~0.2); sigma(80 keV)=1.0e-06 barn (ref ~1e-04); checks={'onset': True, '100keV_within_factor': True, '80keV_within_decade': False, '13C_below_12C': True}; source: 80 keV 7.6e-05, 100 keV 0.255 barn; source_kinematics_component_variance: 80 keV 1.0e-06, 100 keV 0.121 barn; isotropic_speed: 80 keV 5.3e-05, 100 keV 1.230 barn; the 80 keV tail is reproduced by source, isotropic_speed |
 | B10 | pass | asymptote deviation 0.016; I_D/I_G maximum at L_D=3.33 nm |
 | B1 | reported | T2 basal monomer -0.819 eV (12x12, 6000 K smearing, zero-temperature extrapolation) vs DMC -0.691 / PBE -0.821 eV: offsets -0.13 / +0.00 eV (input to C3 calibration) |
 | B1 | reported | T3 basal monomer -1.845 eV (12x12) vs DMC -0.691 / PBE -0.821 eV: offsets -1.15 / -1.02 eV (input to C3 calibration) |

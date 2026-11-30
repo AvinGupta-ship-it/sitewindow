@@ -269,10 +269,13 @@ def propagate_network(
     keep_spectra: bool = False,
     hold: tuple[float, float] | None = None,
     prefactor_draws: Mapping[str, np.ndarray] | None = None,
+    want_t90: bool = True,
 ) -> NetworkDraws:
     """Posterior draws of the release statistics of one network (module docstring).
     ``prefactor_draws`` (by step name) replaces the network's own prefactor draws, so that one
-    elementary process on several substrates can share its prefactor (sensitivity study)."""
+    elementary process on several substrates can share its prefactor (sensitivity study);
+    ``want_t90=False`` skips the release-temperature root finding when only the release fraction
+    at the hold condition is needed (the capacity evaluation of C7)."""
     n = settings.n_samples
     keys = {s.barrier_key: _network_key(net, s.barrier_key) for s in net.steps}
     values: dict[str, np.ndarray] = {}
@@ -308,7 +311,8 @@ def propagate_network(
         bar = {key: float(values[key][k] + zpe[k]) for key in keys}
         steps = resolve_step_barriers(net, bar, reaction)
         pre = {name: float(arr[k]) for name, arr in nus.items()}
-        T90[k] = release_temperature(net, steps, pre, settings.tau_r_s)
+        if want_t90:
+            T90[k] = release_temperature(net, steps, pre, settings.tau_r_s)
         frac[k] = integrate_isothermal(net, steps, pre, hold_T, hold_tau)
         if want_ramp:
             ramp = integrate_ramp(

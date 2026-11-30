@@ -19,12 +19,16 @@ tier2_app = typer.Typer(help="Tier-2 (GFN2-xTB) protocol studies (C2).")
 schema_app = typer.Typer(help="Canonical data schema.")
 corpus_app = typer.Typer(help="Experimental corpus inference: isosteric heats and AED inversion (C6).")
 kinetics_app = typer.Typer(help="Kinetics and forward desorption model (C4; benchmarks B5, B6, B12).")
+defects_app = typer.Typer(help="Defect populations under irradiation and Raman coordinates (C5; E7; B9).")
+evaluate_app = typer.Typer(help="Deliverable-capacity evaluation, sensitivity and hypothesis tests (C7).")
 app.add_typer(landscape_app, name="landscape")
 app.add_typer(tier1_app, name="tier1")
 app.add_typer(tier2_app, name="tier2")
 app.add_typer(schema_app, name="schema")
 app.add_typer(corpus_app, name="corpus")
 app.add_typer(kinetics_app, name="kinetics")
+app.add_typer(defects_app, name="defects")
+app.add_typer(evaluate_app, name="evaluate")
 
 
 def _data_root() -> Path:
@@ -729,6 +733,8 @@ def tier1_barriers(
         grid_step_A=grid_step,
         stick_recipes=stick_recipes,
         tube_diameters_nm=diameters,
+        graphane_supercell=int(section.get("graphane_supercell", 6)),
+        order=tuple(names) if section.get("order_as_listed", False) else None,
     )
     if dry_run:
         for pw in list_pathways(spec):
@@ -747,6 +753,46 @@ def tier1_barriers(
     typer.echo(
         frame[["identifier", "tier", "engine", "value_eV", "converged"]].to_string(index=False)
     )
+
+
+@tier1_app.command("zpe")
+def tier1_zpe(
+    profiles: Path = typer.Option(
+        None, help="Barrier profile file of the Tier-1 scans (default: tier1/barrier_profiles_full.json)"
+    ),
+    pathways: str = typer.Option(None, help="Comma-separated pathway names (default: all)"),
+    vacuum: float = typer.Option(15.0),
+    ecut: float = typer.Option(500.0),
+    delta: float = typer.Option(0.01, help="Finite-difference displacement (A)"),
+    cache: Path = typer.Option(None, help="Cache directory (default: the Tier-1 anchor cache)"),
+    out: Path = typer.Option(None, help="Output JSON (default: tier1/zpe_corrections.json)"),
+    verbose: bool = typer.Option(False, "--verbose", "-v"),
+) -> None:
+    """Zero-point corrections of the Tier-1 barrier pathways for the deuterium shift (manual C4):
+    finite-difference hydrogen Hessians at the initial and transition structures of the scans
+    with the Tier-1 LCAO calculator."""
+    from sitewindow.atomistic.workflows.tier1 import Tier1Settings, _require_gpaw
+    from sitewindow.atomistic.workflows.zpe import barrier_zpe_corrections
+
+    _configure_logging(verbose)
+    profiles = profiles or _data_root() / "processed" / "tier1" / "barrier_profiles_full.json"
+    if not Path(profiles).exists():
+        raise typer.BadParameter(f"{profiles} not found (run tier1 barriers first)")
+    _require_gpaw()
+    cache = cache or _data_root() / "raw" / "cache_tier1_gpaw"
+    out = out or _data_root() / "processed" / "tier1" / "zpe_corrections.json"
+    settings = Tier1Settings(vacuum_A=vacuum, ecut_eV=ecut)
+    doc = barrier_zpe_corrections(
+        profiles, settings.lcao(), cache, out,
+        pathways=[p.strip() for p in pathways.split(",")] if pathways else None,
+    )
+    if not _is_master():
+        return
+    for key, r in doc["pathways"].items():
+        typer.echo(
+            f"{key}: stretch {r['H']['stretch_initial_cm1']:.0f} cm^-1, shift D-H {r['delta_barrier_D_minus_H_eV']:+.3f} eV"
+        )
+    typer.echo(json.dumps(doc["classes"], indent=2))
 
 
 @tier1_app.command("converge")
@@ -1041,6 +1087,74 @@ def kinetics_run(
     if rows:
         typer.echo(pd.DataFrame(rows).to_string(index=False))
     typer.echo(json.dumps({"omitted_steps": report["omitted_steps"], "tier1": report["tier1"], "wall_s": round(report["wall_s"], 1)}, indent=2))
+
+
+@defects_app.command("populations")
+def defects_populations(
+    out: Path = typer.Option(None, help="Output directory (default: $SITEWINDOW_DATA/processed/full)"),
+    samples: int = typer.Option(300, help="Parameter samples from the registry intervals"),
+    seed: int = typer.Option(0),
+    formulation: str = typer.Option(None, help="Smearing formulation (default: the registry's adopted one)"),
+    verbose: bool = typer.Option(False, "--verbose", "-v"),
+) -> None:
+    """Experiment E7: defect-class populations versus beam energy and fluence for graphene and
+    nanotubes, the amorphization interval, the Raman coordinates and the sub-threshold branch;
+    writes populations.parquet, populations_draws.parquet, populations_report.json and the
+    knock-on formulation comparison of benchmark B9."""
+    from sitewindow.defects.populations import run_populations
+
+    _configure_logging(verbose)
+    out = out or _data_root() / "processed" / "full"
+    report = run_populations(out, n_samples=samples, seed=seed, formulation=formulation)
+    for key, e in report["entries"].items():
+        f1 = e["fluence_to_bound_e_nm2"]["L_D_min_1nm"]
+        typer.echo(f"{key:24s} sigma_V {e['sigma_V_barn']['q50']:.3e} barn; fluence to the 1 nm bound {f1['q50']:.2e} e/nm2 (reached in {f1['p_reached']:.0%}); shares V/DV/SW at the bound {e['composition_at_bound']['L_D_min_1nm']['share_V_q50']:.2f}/{e['composition_at_bound']['L_D_min_1nm']['share_DV_q50']:.2f}/{e['composition_at_bound']['L_D_min_1nm']['share_SW_q50']:.2f}; I_D/I_G {e['composition_at_bound']['L_D_min_1nm']['ID_IG_q50']:.2f}")
+    typer.echo(json.dumps(report["knockon_formulations"], indent=2))
+
+
+@defects_app.command("knockon-compare")
+def defects_knockon_compare(
+    out: Path = typer.Option(None, help="Output JSON (default: $SITEWINDOW_DATA/processed/full/knockon_formulations.json)"),
+) -> None:
+    """Compare the thermal-smearing formulations of the knock-on cross section against the
+    published 80 and 100 keV values and the static onset (benchmark B9), without fitting."""
+    from sitewindow.defects.thermal import compare_formulations
+
+    cmp_ = compare_formulations()
+    out = out or _data_root() / "processed" / "full" / "knockon_formulations.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(cmp_, indent=1, default=float))
+    typer.echo(f"static onset {cmp_['static_onset_keV']:.1f} keV")
+    for f, r in cmp_["formulations"].items():
+        typer.echo(f"{f:40s} 80 keV {r['sigma_80keV_barn']:.2e}  100 keV {r['sigma_100keV_barn']:.3f} barn  tail {r['reproduces_80keV_tail']}  100 keV {r['reproduces_100keV']}  13C below 12C {r['13C_below_12C']}")
+    typer.echo(f"written {out}")
+
+
+@evaluate_app.command("run")
+def evaluate_run(
+    out: Path = typer.Option(None, help="Output directory (default: $SITEWINDOW_DATA/processed/full/evaluation)"),
+    samples: int = typer.Option(2000, help="Posterior samples per class and window"),
+    seed: int = typer.Option(0),
+    maps: int = typer.Option(60, help="Grid points per axis of the E3 window maps"),
+    sobol_max_power: int = typer.Option(14, help="Largest Saltelli sample size as a power of two"),
+    skip_sobol: bool = typer.Option(False, help="Skip the Sobol study"),
+    verbose: bool = typer.Option(False, "--verbose", "-v"),
+) -> None:
+    """Experiments E3, E4, E5, E7 (capacity side), E9, the Sobol study and the hypothesis
+    statements H1 to H6 from the calibrated landscape, the forward model and the populations as
+    they stand; every outcome carries the pending inputs it depends on."""
+    from sitewindow.evaluate.capacity import EvalSettings
+    from sitewindow.evaluate.workflow import run_evaluation
+
+    _configure_logging(verbose)
+    out = out or _data_root() / "processed" / "full" / "evaluation"
+    powers = tuple(p for p in (10, 12, 14) if p <= sobol_max_power) or (10,)
+    report = run_evaluation(out, EvalSettings(n_samples=samples, seed=seed), maps_grid=(maps, maps), sobol_powers=powers, skip_sobol=skip_sobol)
+    for w, b in report["best_class_by_window"].items():
+        typer.echo(f"{w:8s} best {b['best_class']:22s} D {b['D_q50_wt']:.3f} wt% [{b['limiting_mechanism']}] pending Tier-1 {b['pending_tier1']}")
+    for h, v in report["hypotheses"].items():
+        typer.echo(f"{h}: {v['status']}{' (preliminary)' if v['preliminary'] else ''}")
+    typer.echo(json.dumps({"negative_controls": {k: v for k, v in report["negative_controls"].items() if k.endswith(("near_zero", "recovers_bound"))}, "bound_never_violated": report["bound_never_violated_G3"], "sobol_G2": report["sobol_G2"], "wall_s": round(report["wall_s"])}, indent=2))
 
 
 @schema_app.command("export")

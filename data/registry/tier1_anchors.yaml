@@ -89,10 +89,17 @@ anchors:
 # anchor set, so that every class has a calibration anchor before the barrier scans start.
 barrier_anchors:
   after_round: 1
-  pathways: [monomer_stick, ortho_recomb, para_recomb, ortho_exterior_recomb]
+  # Run in the listed order: the four scans that decide B2 and replace the Tier-2 recombination
+  # barriers of B5 and B6 first, then the graphane same-side pair recombination (its Tier-2 and
+  # Tier-3 values differ by 2 eV; the 5x5 chair-graphane cell holds 100 atoms), followed by the
+  # zero-point corrections of every scanned pathway (`sitewindow tier1 zpe`).
+  pathways: [monomer_stick, ortho_recomb, para_recomb, ortho_exterior_recomb, graphane_pair_recomb]
+  order_as_listed: true
+  graphane_supercell: 5
   recipes:
     basal: {supercell: 5}
     cnt_armchair: {diameters_nm: [0.68], length: 3}
   stick_recipes:
     basal: {supercell: 5}
   tube_diameters_nm: [0.68]
+  after_scans: [zpe]

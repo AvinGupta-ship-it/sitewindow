@@ -19,24 +19,72 @@
       "id": "B9",
       "passed": false,
       "predicted": {
+        "formulation": "component_momentum",
         "onset_keV": 108.74063113078877,
-        "sigma_100keV_barn": 0.12105104377883391,
-        "sigma_80keV_barn": 9.91694438399996e-07,
-        "sigma_100keV_13C_barn": 0.004729193842590234
+        "sigma_100keV_barn": 0.12105103227712623,
+        "sigma_80keV_barn": 9.990360206392457e-07,
+        "sigma_100keV_13C_barn": 0.004729206339241352,
+        "alternative_formulations": {
+          "component_momentum": {
+            "sigma_80keV_barn": 9.990360206392457e-07,
+            "sigma_100keV_barn": 0.12105103227712623,
+            "reproduces_80keV_tail": false,
+            "reproduces_100keV": true,
+            "13C_below_12C": true,
+            "velocity_sd_m_s": 606.3365102819672,
+            "variance_convention": "per-component Debye variance",
+            "kinematics": "momentum addition"
+          },
+          "source": {
+            "sigma_80keV_barn": 7.587227801442097e-05,
+            "sigma_100keV_barn": 0.25490364397540266,
+            "reproduces_80keV_tail": true,
+            "reproduces_100keV": true,
+            "13C_below_12C": true,
+            "velocity_sd_m_s": 742.6075313053128,
+            "variance_convention": "half of the full Debye mean-square velocity (source equations 10 and 11)",
+            "kinematics": "source equation 4"
+          },
+          "source_kinematics_component_variance": {
+            "sigma_80keV_barn": 9.992896394170571e-07,
+            "sigma_100keV_barn": 0.12105280064527621,
+            "reproduces_80keV_tail": false,
+            "reproduces_100keV": true,
+            "13C_below_12C": true,
+            "velocity_sd_m_s": 606.3365102819672,
+            "variance_convention": "per-component Debye variance",
+            "kinematics": "source equation 4"
+          },
+          "isotropic_speed": {
+            "sigma_80keV_barn": 5.2769575334440146e-05,
+            "sigma_100keV_barn": 1.2295866861035296,
+            "reproduces_80keV_tail": true,
+            "reproduces_100keV": false,
+            "13C_below_12C": true,
+            "velocity_sd_m_s": 606.3365102819672,
+            "variance_convention": "three-dimensional speed with the recoil along the velocity",
+            "kinematics": "momentum addition"
+          }
+        },
+        "formulations_reproducing_80keV_tail": [
+          "source",
+          "isotropic_speed"
+        ],
+        "adopted_for_populations": "source"
       },
       "reference": {
         "onset_keV": 108.0,
         "sigma_100keV_barn": 0.2,
         "sigma_80keV_barn": 0.0001
       },
-      "metric": "endpoint ratios; onset",
+      "metric": "endpoint ratios; onset; registered formulation decides, alternatives recorded",
       "checks": {
         "onset": true,
         "100keV_within_factor": true,
         "80keV_within_decade": false,
         "13C_below_12C": true
       },
-      "summary": "onset 108.7 keV; sigma(100 keV)=0.121 barn (ref ~0.2); sigma(80 keV)=9.9e-07 barn (ref ~1e-4); checks={'onset': True, '100keV_within_factor': True, '80keV_within_decade': False, '13C_below_12C': True}"
+      "summary": "registered formulation (component_momentum): onset 108.7 keV; sigma(100 keV)=0.121 barn (ref ~0.2); sigma(80 keV)=1.0e-06 barn (ref ~1e-04); checks={'onset': True, '100keV_within_factor': True, '80keV_within_decade': False, '13C_below_12C': True}; source: 80 keV 7.6e-05, 100 keV 0.255 barn; source_kinematics_component_variance: 80 keV 1.0e-06, 100 keV 0.121 barn; isotropic_speed: 80 keV 5.3e-05, 100 keV 1.230 barn; the 80 keV tail is reproduced by source, isotropic_speed"
     },
     {
       "id": "B10",

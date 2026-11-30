@@ -112,8 +112,39 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   materials whose data identify the energy scale, qualified by the temperature span found
   identifiable in the synthetic recovery tests and by the posterior predictive check; registered
   beside B4, whose registered statistic and failure stay on record (`evaluate_B4c`).
+- Thermal-smearing kinematics of the knock-on cross section in four formulations (the registered
+  per-component form, the source's equations 4, 10 and 11, the source's kinematics with the
+  per-component variance, the isotropic speed) compared against the B9 endpoints without fitting,
+  and the angular displacement threshold of nanotube walls with its diameter dependence
+  (`defects/thermal.py`, `sitewindow defects knockon-compare`).
+- Defect-population workflow of C5 and experiment E7 (`defects/populations.py`, `sitewindow defects
+  populations`): posterior sampling of the irradiation parameters from
+  `data/registry/irradiation_parameters.yaml`, rate equations with the divacancy channel, the
+  Stone-Wales channel and the phenomenological sub-threshold hydrogenation branch, the amorphization
+  bound as an interval, Raman coordinates per population, admissibility against both bounds.
+- Zero-point corrections of the Tier-1 barrier pathways from finite-difference hydrogen Hessians
+  at the initial and transition structures, with the deuterium shift (`atomistic/workflows/zpe.py`,
+  `sitewindow tier1 zpe`); the Tier-1 barrier queue lists its pathways in registry order with the
+  graphane same-side pair recombination after the four B2/B5/B6 scans, and
+  `scripts/rerun_after_landing.sh` reruns the calibration, the forward desorption model, the
+  populations and the evaluation when anchors or barrier scans land.
+- Capacity evaluation of C7 (`evaluate/`, `sitewindow evaluate run`): calibrated site tables per
+  class with the Tier-1 offset to the half-H2 reference and the tier, anchor and saddle flags
+  (`sites.py`), window maps and theory tables on the T_r-pressure-ratio grid (`maps.py`),
+  class-resolved deliverable, upper-bound and dischargeable capacity with posterior propagation of
+  the site energies and of the release fractions from the C4 networks or from a barrier prior for
+  classes without a computed pathway (`capacity.py`), the heterogeneity threshold test
+  (`heterogeneity.py`), population-resolved capacity and the mixture bound (`irradiation.py`),
+  barrier and molecular counterfactuals, negative controls and the regime diagram
+  (`counterfactual.py`), Sobol sensitivity with bootstrap intervals over 2^10 to 2^14 samples
+  (`sobol.py`), the hypothesis statements H1 to H6 in the manual's forms with preliminary flags
+  (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- The B9 runner decides the benchmark with the registered smearing formulation and records the
+  three alternative formulations, which of them reproduce the 80 keV tail and which the population
+  model adopts; DERIVATIONS 6.2 keeps the registered form and adds the variance convention of the
+  source as 6.2'.
 - The B5 registry entry records the ramp rate of the source spectra (1 K/s) and B6 the thermal
   protocol of the source (a flash anneal to 873 K), both read in open sources named in the entries;
   the manual's C4 section corrects the assignment of the direct and the meta-mediated recombination
@@ -141,6 +172,10 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   to the current HEAD. The lock file records the mirror URL together with the commit.
 
 ### Fixed
+- The vacancy-adatom recombination of the defect rate equations carried no activation energy, so
+  that vacancies were annihilated at their formation rate and the accumulation fell about 250 times
+  below the published loss rate; the rate now carries the adatom migration energy (0.4 eV) and
+  the accumulation check against the source's loss rate is recorded in the registry.
 - Type annotations in `theory` and `kinetics` satisfy mypy strict with current numpy stubs: the
   `EntropyModel` protocol exposes `name` as a read-only property so that frozen dataclass models
   conform, array-returning functions declare their dtype, and `rate_constant` accepts array

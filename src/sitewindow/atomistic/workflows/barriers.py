@@ -234,6 +234,8 @@ class BarrierSpec:
     graphane_supercell: int = 6
     """Cell of the chair-graphane pair recombination (the full-tier configuration is enumerated
     at this supercell for every tier, the pathway being a representative pair)."""
+    order: tuple[str, ...] | None = None
+    """Pathway names in the order they are to run (default: the catalogue order)."""
     stick_recipes: dict[str, dict[str, Any]] = field(default_factory=dict)
     stick_calculator_settings: dict[str, Any] = field(default_factory=dict)
     seed_profiles: Path | None = None
@@ -370,6 +372,9 @@ def pathways(spec: BarrierSpec) -> list[Pathway]:
     if spec.pathways:
         wanted = set(spec.pathways)
         out = [p for p in out if p.key in wanted or p.name in wanted]
+    if spec.order:
+        rank = {name: k for k, name in enumerate(spec.order)}
+        out.sort(key=lambda p: rank.get(p.name, rank.get(p.key, len(rank))))
     return out
 
 

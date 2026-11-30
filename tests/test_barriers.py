@@ -555,3 +555,53 @@ def test_build_barriers_runs_a_migration_pathway_with_both_methods(tmp_path):
     assert band["final_state"] == "H on the target carbon"
     assert len(band["image_energies_eV"]) == 3
     assert out["manifest"]["primary_method"]["migration"] == CI_NEB
+
+
+def test_zero_point_corrections_of_a_pathway_with_the_test_calculator(tmp_path):
+    from sitewindow.atomistic.structures.builders import add_hydrogens
+    from sitewindow.atomistic.workflows import zpe
+
+    spec = BarrierSpec(tier="verify", recipes={"basal": {"supercell": 3}})
+    pw = next(p for p in pathways(spec) if p.name == "monomer_stick")
+    calc = EMTCalculator()
+    init = add_hydrogens(pw.config.substrate, pw.config.placements)
+    init, res = relax(init, calc, tmp_path / "cache", fmax=0.005, steps=400)
+    assert res.converged
+    h = list(pw.hydrogens)
+    ts = init.copy()
+    ts.positions[h[0], 2] += 0.6  # a stretched C-H as a stand-in for the scan maximum
+    r = zpe.pathway_zpe(init, ts, h, calc, tmp_path / "cache")
+    f_h = np.asarray(r["H"]["frequencies_initial_cm1"])
+    f_d = np.asarray(r["D"]["frequencies_initial_cm1"])
+    assert f_h.shape == (3,) and np.all(f_h > 0)
+    # With the framework held, deuterium modes are the hydrogen modes scaled by sqrt(m_H/m_D).
+    assert np.allclose(f_d, f_h * np.sqrt(zpe.M_H_AMU / zpe.M_D_AMU), rtol=1e-6)
+    assert r["H"]["zpe_initial_eV"] > r["D"]["zpe_initial_eV"] > 0.0
+    assert r["H"]["stretch_initial_cm1"] == pytest.approx(f_h.max())
+    # The transition structure drops its lowest mode; the shift is the difference of corrections.
+    assert len([f for f in r["H"]["frequencies_transition_cm1"]]) == 3
+    assert r["delta_barrier_D_minus_H_eV"] == pytest.approx(
+        r["D"]["zpe_barrier_correction_eV"] - r["H"]["zpe_barrier_correction_eV"]
+    )
+    # Cached force evaluations make a second call free of new calculations and identical.
+    r2 = zpe.pathway_zpe(init, ts, h, calc, tmp_path / "cache")
+    assert r2["H"]["zpe_initial_eV"] == pytest.approx(r["H"]["zpe_initial_eV"])
+    # Frequencies of a known diagonal Hessian: k = 1 eV/A^2 on a hydrogen gives 1.0e-20/... check.
+    H = np.diag([1.0, 1.0, 1.0])
+    f = zpe.frequencies_cm1(H, np.array([1.0]))
+    omega = np.sqrt(1.0 * 1.602176634e-19 / 1e-20 / (1.0 * 1.66053906660e-27))
+    assert np.allclose(f, omega / (2 * np.pi * 2.99792458e10))
+    assert zpe.zero_point_energy_eV(np.array([-500.0, 1000.0, 3000.0]), drop_lowest=True) == pytest.approx(
+        0.5 * (1000.0 + 3000.0) * 1.2398e-4, rel=1e-3
+    )
+
+
+def test_pathway_order_follows_the_registry_listing():
+    spec = BarrierSpec(
+        tier="verify", recipes={"basal": {"supercell": 3}}, graphane_supercell=3,
+        pathways=["monomer_stick", "ortho_recomb", "para_recomb", "graphane_pair_recomb"],
+        order=("monomer_stick", "ortho_recomb", "para_recomb", "graphane_pair_recomb"),
+    )
+    assert [p.name for p in pathways(spec)] == ["monomer_stick", "ortho_recomb", "para_recomb", "graphane_pair_recomb"]
+    spec2 = BarrierSpec(tier="verify", recipes={"basal": {"supercell": 3}}, graphane_supercell=3, pathways=["graphane_pair_recomb", "para_recomb"])
+    assert [p.name for p in pathways(spec2)] == ["para_recomb", "graphane_pair_recomb"]

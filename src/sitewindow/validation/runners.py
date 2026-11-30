@@ -53,40 +53,54 @@ def run_B8(reg: dict) -> dict:
 
 
 def run_B9_endpoints(reg: dict) -> dict:
-    from scipy.optimize import brentq
-
-    from sitewindow.defects.knockon import (
-        debye_mean_square_velocity,
-        t_max_eV,
-        thermally_smeared_cross_section_barn,
+    """Benchmark B9: the registered smearing formulation (DERIVATIONS 6.2 as first written) is
+    the prediction that passes or fails; every alternative formulation of the thermal-smearing
+    kinematics is evaluated beside it without a fitted parameter and the comparison recorded
+    (which reproduces the 80 keV tail, the 100 keV value and the isotope ordering)."""
+    from sitewindow.defects.thermal import (
+        REGISTERED_FORMULATION,
+        compare_formulations,
     )
 
     thr = reg["B9"]["thresholds"]
-    v2 = debye_mean_square_velocity(1287.0, 300.0)
-    s100 = thermally_smeared_cross_section_barn(100.0, 22.0, v2)
-    s80 = thermally_smeared_cross_section_barn(80.0, 22.0, v2)
-    onset = float(brentq(lambda E: float(t_max_eV(E)) - 22.0, 50.0, 200.0))
-    v2_13 = debye_mean_square_velocity(1287.0 * np.sqrt(12 / 13), 300.0, 13.003355)
-    s100_13 = thermally_smeared_cross_section_barn(100.0, 22.0, v2_13, mass_amu=13.003355)
+    ref = reg["B9"]["reference"]
+    cmp_ = compare_formulations(reference={"sigma_80keV_barn": float(ref["sigma_80keV_barn"]), "sigma_100keV_barn": float(ref["sigma_100keV_barn"]), "onset_keV": float(ref["onset_keV"])})
+    onset = float(cmp_["static_onset_keV"])
+    regd = cmp_["formulations"][REGISTERED_FORMULATION]
+    s100, s80, s100_13 = regd["sigma_100keV_barn"], regd["sigma_80keV_barn"], regd["sigma_100keV_13C_barn"]
     checks = {
-        "onset": abs(onset - 108.0) < thr["onset_keV"],
-        "100keV_within_factor": 1 / thr["factor_100keV"] < s100 / 0.2 < thr["factor_100keV"],
-        "80keV_within_decade": 0.1 < s80 / 1e-4 < 10.0,
-        "13C_below_12C": s100_13 < s100,
+        "onset": abs(onset - float(ref["onset_keV"])) < thr["onset_keV"],
+        "100keV_within_factor": 1 / thr["factor_100keV"] < s100 / float(ref["sigma_100keV_barn"]) < thr["factor_100keV"],
+        "80keV_within_decade": 0.1 < s80 / float(ref["sigma_80keV_barn"]) < 10.0,
+        "13C_below_12C": bool(regd["13C_below_12C"]),
     }
+    alt = {
+        f: {k: r[k] for k in ("sigma_80keV_barn", "sigma_100keV_barn", "reproduces_80keV_tail", "reproduces_100keV", "13C_below_12C", "velocity_sd_m_s", "variance_convention", "kinematics")}
+        for f, r in cmp_["formulations"].items()
+    }
+    reproducing = cmp_["formulations_reproducing_80keV_tail"]
     return {
         "id": "B9",
         "passed": bool(all(checks.values())),
         "predicted": {
+            "formulation": REGISTERED_FORMULATION,
             "onset_keV": onset,
             "sigma_100keV_barn": s100,
             "sigma_80keV_barn": s80,
             "sigma_100keV_13C_barn": s100_13,
+            "alternative_formulations": alt,
+            "formulations_reproducing_80keV_tail": reproducing,
+            "adopted_for_populations": cmp_["adopted_formulation"],
         },
-        "reference": {"onset_keV": 108.0, "sigma_100keV_barn": 0.2, "sigma_80keV_barn": 1e-4},
-        "metric": "endpoint ratios; onset",
+        "reference": {"onset_keV": float(ref["onset_keV"]), "sigma_100keV_barn": float(ref["sigma_100keV_barn"]), "sigma_80keV_barn": float(ref["sigma_80keV_barn"])},
+        "metric": "endpoint ratios; onset; registered formulation decides, alternatives recorded",
         "checks": checks,
-        "summary": f"onset {onset:.1f} keV; sigma(100 keV)={s100:.3f} barn (ref ~0.2); sigma(80 keV)={s80:.1e} barn (ref ~1e-4); checks={checks}",
+        "summary": (
+            f"registered formulation ({REGISTERED_FORMULATION}): onset {onset:.1f} keV; sigma(100 keV)={s100:.3f} barn (ref ~{ref['sigma_100keV_barn']}); "
+            f"sigma(80 keV)={s80:.1e} barn (ref ~{ref['sigma_80keV_barn']:.0e}); checks={checks}; "
+            + "; ".join(f"{f}: 80 keV {r['sigma_80keV_barn']:.1e}, 100 keV {r['sigma_100keV_barn']:.3f} barn" for f, r in alt.items() if f != REGISTERED_FORMULATION)
+            + f"; the 80 keV tail is reproduced by {', '.join(reproducing) if reproducing else 'no formulation'}"
+        ),
     }
 
 
@@ -720,7 +734,6 @@ def evaluate_B4c(summary, aed_table, reg: dict) -> dict:
     and by the posterior predictive check of the AED fit (p-value inside [0.05, 0.95]). The
     median over every qualifying carbon is the statistic; the activated-carbon and graphitic
     subsets are reported. Three qualifying materials are needed for a decision."""
-    import pandas as pd
 
     q = reg["B4c"]["qualification"]
     span_min = float(q["min_temperature_span_K"])
@@ -856,7 +869,7 @@ KINETICS_DRAWS = Path("data/processed/full/kinetics_draws.parquet")
 
 def kinetics_outputs(
     report_path: Path = KINETICS_REPORT, draws_path: Path = KINETICS_DRAWS
-) -> tuple[dict | None, "pd.DataFrame | None"]:
+) -> tuple[dict | None, pd.DataFrame | None]:
     import pandas as pd
 
     if not report_path.exists():
