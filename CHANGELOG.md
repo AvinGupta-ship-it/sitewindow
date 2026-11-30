@@ -6,6 +6,15 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Saturated-regime pathways of the tube classes (`landscape barriers --tube-saturation`,
+  `kinetics/saturation.py`) with the own-or-proxy status of every tube as a registry flag from
+  which the evaluation, figures, tables, captions and manuscript sentences are generated.
+- Verification of every bibliography entry against its publisher record
+  (`scripts/verify_references.py`); the bibliography is generated from the verified fields only.
+- `sitewindow reproduce` with canonical hashes, tier labels and a manifest beside every output set,
+  and tier-aware result paths (`SITEWINDOW_DATA`, `SITEWINDOW_TIER`).
+- Documentation site: installation, quick start, guides, theory, benchmark commands, reproduction,
+  extension and generated command reference, with the research manual included.
 - Window theory: Langmuir and dissociative occupancy, swing functions, isothermal optimum and
   efficiency, heterogeneity threshold, entropy model set, fugacity fallback (`theory/`).
 - Deliverable-capacity functional with mass accounting and the variational bound (`theory/deliverable.py`).
@@ -215,6 +224,20 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   to the current HEAD. The lock file records the mirror URL together with the commit.
 
 ### Fixed
+- A relaxation or single point whose structure loses the point group of its starting geometry is
+  retried once without point-group symmetry under the same Hamiltonian and cache key; the Tier-1
+  barrier scans had aborted there.
+- A barrier path that ends in another product than its pathway's own never replaces a path that
+  reaches the product; the Tier-2 scan of the para cluster-edge pair ends in the ortho product.
+- The Monte Carlo streams of the evaluation are seeded by a stable hash (they had used the
+  per-process randomized string hash), the coverage grid starts at 0.002 and no optimum is reported
+  where the median capacity is zero or, unflagged, at the edge of the grid.
+- H4 no longer evaluates or cites a tube whose saturation pathways are the sheet's, and the status
+  of H5 is generated from the corpus counts instead of being a fixed sentence.
+- Two citations of the reference registry: the article number and author initials of Thomas2022
+  and the volume and page of Gavardi2009.
+- Continuous integration: formatting, static types in a non-editable installation, and tests that
+  assumed optional packages.
 - The vacancy-adatom recombination of the defect rate equations carried no activation energy, so
   that vacancies were annihilated at their formation rate and the accumulation fell about 250 times
   below the published loss rate; the rate now carries the adatom migration energy (0.4 eV) and

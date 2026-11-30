@@ -1,20 +1,82 @@
 site_name: SiteWindow
+site_description: Site-energy landscapes and deliverable-capacity limits for hydrogen storage in defect-engineered sp2 carbon
 docs_dir: docs
+strict: true
+hooks:
+  - scripts/mkdocs_hooks.py
 nav:
   - Overview: index.md
-  - Research manual: ../RESEARCH_MANUAL.md
+  - Installation: installation.md
+  - Quick start: quickstart.md
+  - Guides:
+      - Window theory: guides/theory.md
+      - Atomistic tiers and barriers: guides/atomistic.md
+      - Landscape and calibration: guides/landscape.md
+      - Kinetics: guides/kinetics.md
+      - Defect populations: guides/defects.md
+      - Corpus inference: guides/corpus.md
+      - Evaluation: guides/evaluation.md
+      - Figures and manuscripts: guides/figures.md
+      - Workflow examples: guides/experiments.md
+  - Theory: theory.md
+  - Outputs: outputs.md
+  - Validation:
+      - Latest report: validation.md
+      - Benchmark commands: benchmarks.md
+  - Reproduction:
+      - Verification tier: reproduce/verify.md
+      - Manuscript 1: reproduce/manuscript_1.md
+  - Known limitations: limitations.md
+  - Extending: extending.md
+  - Reference:
+      - Commands: cli.md
+      - Theory: api/theory.md
+      - Kinetics: api/kinetics.md
+      - Defects: api/defects.md
+      - Evaluation: api/evaluate.md
+      - Corpus: api/experimental.md
+      - Atomistic: api/atomistic.md
+      - Landscape: api/landscape.md
+      - Figures: api/figures.md
+      - Validation and reproduction: api/validation.md
+      - Schema and tables: api/schema.md
   - Specifications:
+      - Research manual: research_manual.md
       - Source registry: specs/SOURCE_REGISTRY.md
       - Benchmark registry: specs/BENCHMARK_REGISTRY.md
       - Data schema: specs/DATA_SCHEMA.md
       - Derivations: specs/DERIVATIONS.md
       - Acceptance criteria: specs/ACCEPTANCE_CRITERIA.md
-  - Validation: validation.md
+  - Citation: citation.md
+  - Changelog: changelog.md
 theme:
   name: material
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
 plugins:
   - search
   - mkdocstrings:
       handlers:
         python:
           paths: [src]
+          options:
+            show_source: false
+            show_root_heading: true
+            heading_level: 2
+            members_order: source

@@ -18,5 +18,13 @@ domain_nucleation_density_per_C:
   origin: "domains of 100 to 10^4 hydrogen atoms at saturation of a pristine sheet; for a defective sheet the defect density is the nucleation density; no measurement of domain sizes under atomic-hydrogen dosing anchors the prior"
 cluster_edge_barrier:
   bracket: "uniform between the lowest dimer recombination barrier and the graphane pair barrier of the same tier"
-  status: bracket_until_computed
-  origin: "the computed pathways cluster_para_recomb and cluster_ortho_recomb (the para and the ortho pair at the periphery of a same-side tetramer) replace the bracket as their records land; Tier 3 landed (2.79 and 1.05 eV, located saddles), Tier 2 computing, Tier 1 not queued"
+  status: computed_where_a_record_reaches_its_product
+  origin: "the computed pathways cluster_para_recomb and cluster_ortho_recomb (the para and the ortho pair at the periphery of a same-side tetramer) replace the bracket as their records land; para: Tier 3 located saddle 2.79 eV (the Tier-2 scan ends in the ortho product and is not a para barrier); ortho: Tier 2 path maximum 1.09 eV (product reached, saddle not located), Tier 3 located saddle 1.05 eV; Tier 1 not queued"
+tube_saturation:
+  pathways: [graphane_pair_recomb, cluster_para_recomb, cluster_ortho_recomb]
+  own_when: "one single tier holds graphane_pair_recomb and at least one cluster-edge pathway that reaches its product, the remaining one recorded or excluded"
+  otherwise: sheet_proxy
+  flag: sheet_saturation_pathways_applied_to_tube
+  status: per_tube_from_the_barrier_tables
+  origin: "manual C4, saturated tubes; the status of every tube is in the tube_saturation block of kinetics_report.json"
+  geometry: {status: unanchored_assumption, origin: "the disc-domain edge fraction of the sheet is carried over to the tube; interior hydrogens of the chair pattern and the axial strain are not anchored"}
