@@ -296,8 +296,11 @@ def relax(
         meta_p = cache_dir / f"{key}.json"
         if _cached(meta_p):
             meta = json.loads(meta_p.read_text())
+            stored = meta.pop("positions", None)
             relaxed = atoms.copy()
-            relaxed.positions = read(cache_dir / f"{key}.extxyz").positions
+            if stored is None:
+                stored = read(cache_dir / f"{key}.extxyz").positions
+            relaxed.positions = np.asarray(stored, dtype=float)
             return relaxed, RelaxResult(**{**meta, "cached": True})
     a = atoms.copy()
     if constraints is not None:
@@ -361,7 +364,10 @@ def relax(
         res.wall_s,
     )
     if cache_dir is not None:
-        _store(cache_dir, key, a, {k: v for k, v in asdict(res).items() if k != "cached"})
+        # The structure file holds eight decimals; a resumed workflow continues from the positions
+        # of the uninterrupted one only if they are kept in full.
+        meta = {k: v for k, v in asdict(res).items() if k != "cached"}
+        _store(cache_dir, key, a, {**meta, "positions": a.positions.tolist()})
     return a, res
 
 

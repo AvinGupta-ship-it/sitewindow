@@ -227,3 +227,18 @@ def test_convergence_diagnosis_names_the_failure():
         },
     }
     assert aed.convergence_diagnosis(quiet) == ["unidentified_log_capacities"]
+
+
+def test_models_compile_with_strict_arithmetic():
+    pytensor = pytest.importorskip("pytensor")
+    from sitewindow.experimental.aed import _pymc
+
+    before = getattr(pytensor.config, "numba__fastmath", None)
+    if before is None:
+        pytest.skip("this PyTensor has no compiled reassociation")
+    try:
+        pytensor.config.numba__fastmath = True
+        _pymc()
+        assert pytensor.config.numba__fastmath is False
+    finally:
+        pytensor.config.numba__fastmath = before

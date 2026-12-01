@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 
 from sitewindow.errors import SiteWindowError
+from sitewindow.sampling import strict_arithmetic
 
 
 class MetaAnalysisUnavailable(SiteWindowError):
@@ -83,6 +84,7 @@ def _require_pymc() -> tuple[Any, Any]:
         raise MetaAnalysisUnavailable(
             "pymc and arviz are required for the meta-analysis (pip install 'sitewindow[bayes]')"
         ) from exc
+    strict_arithmetic()
     return pm, az
 
 

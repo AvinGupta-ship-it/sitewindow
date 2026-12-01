@@ -4,7 +4,11 @@ Two regenerations of a result agree when their numbers agree; wall times, dates,
 the container details of a file (key order, compression, writer version) are not results. A file
 is therefore hashed in a canonical form: JSON with the volatile keys removed and every float
 rounded to a fixed number of significant digits, tables column by column and array archives array
-by array under the same rounding, and text with the result-file hashes and the configured roots replaced. Figures are hashed as
+by array under the same rounding, and text and captions with the result-file hashes and the configured
+roots replaced. A quantity that is zero in exact arithmetic (an offset of one anchor from itself, the
+moment of a closed-shell sheet, the force a symmetry forbids) is rounding noise without significant
+digits; below the resolution of its unit it is hashed as zero. The byte hashes a workflow manifest
+lists under ``files`` are dropped, since every file they name is hashed canonically itself. Figures are hashed as
 written (the workflow pins the timestamp their writers embed)."""
 
 from __future__ import annotations
@@ -40,6 +44,7 @@ VOLATILE_KEYS = frozenset(
         "sampling_time",
     }
 )
+ABSOLUTE_RESOLUTION = {"_eV": 1.0e-6, "_eV_A": 1.0e-6, "_muB": 1.0e-4}
 _HASH_TOKEN = re.compile(r"\b[0-9a-f]{8}\b|\b[0-9a-f]{64}\b")
 _TEXT = {".tex", ".txt", ".md", ".csv", ".bib", ".yaml", ".svg"}
 _FIGURES = {".pdf", ".png"}
@@ -59,27 +64,46 @@ def round_significant(x: float, digits: int = SIGNIFICANT_DIGITS) -> float | str
     return float(f"{x:.{digits - 1}e}")
 
 
-def canonical_value(v: Any, roots: tuple[str, ...] = (), digits: int = SIGNIFICANT_DIGITS) -> Any:
-    """The canonical form of a JSON-like value."""
+def resolution(key: str) -> float:
+    """Absolute resolution of a quantity by the unit its name ends with; zero for no unit."""
+    return max((r for unit, r in ABSOLUTE_RESOLUTION.items() if key.endswith(unit)), default=0.0)
+
+
+def _file_hashes(key: str, v: Any) -> bool:
+    return (
+        key == "files"
+        and isinstance(v, dict)
+        and all(isinstance(x, str) and re.fullmatch(r"[0-9a-f]{64}", x) for x in v.values())
+    )
+
+
+def canonical_value(
+    v: Any, roots: tuple[str, ...] = (), digits: int = SIGNIFICANT_DIGITS, key: str = ""
+) -> Any:
+    """The canonical form of a JSON-like value; ``key`` is the name it is stored under."""
+    if _file_hashes(key, v):
+        return sorted(v)
     if isinstance(v, dict):
         return {
-            str(k): canonical_value(x, roots, digits)
+            str(k): canonical_value(x, roots, digits, str(k))
             for k, x in sorted(v.items(), key=lambda kv: str(kv[0]))
             if not _volatile(str(k))
         }
     if isinstance(v, (list, tuple)):
-        return [canonical_value(x, roots, digits) for x in v]
+        return [canonical_value(x, roots, digits, key) for x in v]
     if isinstance(v, np.ndarray):
-        return [canonical_value(x, roots, digits) for x in v.tolist()]
+        return [canonical_value(x, roots, digits, key) for x in v.tolist()]
     if isinstance(v, (bool, np.bool_)):
         return bool(v)
     if isinstance(v, (int, np.integer)):
         return int(v)
     if isinstance(v, (float, np.floating)):
-        return round_significant(float(v), digits)
+        x = float(v)
+        return 0.0 if abs(x) < resolution(key) else round_significant(x, digits)
     if v is None:
         return None
-    return canonical_text(str(v), roots)
+    text = canonical_text(str(v), roots)
+    return _HASH_TOKEN.sub("<hash>", text) if key == "caption" else text
 
 
 def canonical_text(text: str, roots: tuple[str, ...] = ()) -> str:
@@ -96,7 +120,7 @@ def _table_digest(df: pd.DataFrame, roots: tuple[str, ...], digits: int) -> str:
         values = df[c].tolist()
         h.update(c.encode())
         h.update(
-            json.dumps([canonical_value(x, roots, digits) for x in values], default=str).encode()
+            json.dumps([canonical_value(x, roots, digits, c) for x in values], default=str).encode()
         )
     return h.hexdigest()
 
@@ -132,7 +156,7 @@ def canonical_hash(
         return _table_digest(pd.read_parquet(path), roots, digits)
     if kind == "arrays":
         with np.load(path) as z:
-            data = {k: canonical_value(z[k].tolist(), roots, digits) for k in sorted(z.files)}
+            data = {k: canonical_value(z[k].tolist(), roots, digits, k) for k in sorted(z.files)}
         return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
     if kind == "text":
         text = _HASH_TOKEN.sub("<hash>", canonical_text(path.read_text(), roots))
@@ -141,6 +165,7 @@ def canonical_hash(
 
 
 __all__ = [
+    "ABSOLUTE_RESOLUTION",
     "SIGNIFICANT_DIGITS",
     "VOLATILE_KEYS",
     "canonical_hash",
@@ -148,5 +173,6 @@ __all__ = [
     "canonical_value",
     "file_kind",
     "raw_hash",
+    "resolution",
     "round_significant",
 ]

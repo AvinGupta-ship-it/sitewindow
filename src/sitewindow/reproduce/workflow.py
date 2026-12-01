@@ -367,13 +367,14 @@ def reproduce(s: ReproduceSettings) -> dict[str, Any]:
         json.loads(record_path.read_text()) if s.resume and record_path.exists() else {}
     )
     load = {"start": _load_average()}
+    source = mf.git_commit()  # the code the stages run, not what is committed while they run
     t0 = time.perf_counter()
     run_plan(plan, s, env, done, record_path)
     load["end"] = _load_average()
     lock = mf.dependency_lock()
     rep = cfg["reproduce"]
     common = {
-        "source": mf.git_commit(),
+        "source": source,
         "isodb_commit": json.loads((s.root / "sources.lock").read_text()).get("isodb_commit"),
         "dependency_lock": lock,
         "platform_signature": mf.platform_signature(lock),

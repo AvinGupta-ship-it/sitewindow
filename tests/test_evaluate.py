@@ -172,6 +172,7 @@ def test_sobol_models_and_small_study():
     yb = sb.model_b(np.array([[1.3, 1.6, 1.4, 13.0, 473.15, 0.5]]))
     assert 0.0 < yb[0] < 8.0
     study = sb.sobol_study(sb.PROBLEM_A, sb.model_a, powers=(4,), n_boot=10)
+    assert study == sb.sobol_study(sb.PROBLEM_A, sb.model_a, powers=(4,), n_boot=10)
     assert (
         set(study["stability"]) == set(sb.PROBLEM_A["names"])
         and len(study["top_three_total_order"]) == 3

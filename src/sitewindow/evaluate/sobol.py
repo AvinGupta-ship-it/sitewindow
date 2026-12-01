@@ -103,7 +103,7 @@ def sobol_study(
             calc_second_order=False,
             num_resamples=n_boot,
             conf_level=0.95,
-            seed=seed,
+            seed=seed + 1,  # SALib takes a zero seed for no seed
             print_to_console=False,
         )
         results[str(N)] = {

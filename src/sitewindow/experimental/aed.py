@@ -72,6 +72,7 @@ from sitewindow.experimental.eos import (
     eos_provenance,
     h2_density_mol_m3,
 )
+from sitewindow.sampling import strict_arithmetic
 from sitewindow.theory.entropy import ConstantEntropy
 from sitewindow.theory.window import W1, W2, W3, OperatingWindow, swing
 
@@ -245,6 +246,7 @@ def _pymc():
         import pymc as pm
         import pytensor.tensor as pt
 
+        strict_arithmetic()
         return pm, pt
     except Exception as e:  # pragma: no cover - optional dependency
         raise InversionUnavailable("pymc is required for the AED inversion") from e

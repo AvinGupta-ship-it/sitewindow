@@ -224,6 +224,14 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   to the current HEAD. The lock file records the mirror URL together with the commit.
 
 ### Fixed
+- Posterior samplers compile with strict arithmetic; the same seed had given different chains with a
+  cold and a warm compile cache.
+- A cached relaxation returns its positions in full precision, so that a resumed barrier scan
+  continues from the geometries of an uninterrupted one.
+- GPAW estimates its Fourier-transform plans instead of timing them, so that energies repeat between
+  runs and ranks; the Sobol bootstrap is seeded (the library had taken the seed 0 for none).
+- The canonical hash of a regeneration treats numerical zeros as zero and no longer compares the byte
+  hashes that workflow manifests list; a manifest records the source commit the run started from.
 - An engine error that reaches one rank of a parallel run ends every rank with its own exit status
   instead of leaving the others in a collective call; the failed point restarts with the damped
   mixer. A Tier-1 barrier run had hung on a density that one rank rejected as charged.

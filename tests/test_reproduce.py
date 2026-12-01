@@ -34,6 +34,37 @@ def test_json_hash_ignores_order_wall_time_and_root_but_not_numbers(tmp_path):
     assert ha == canonical_hash(b, ("/two/root",)) != canonical_hash(c, ("/two/root",))
 
 
+def test_numerical_zeros_and_byte_hashes_of_listed_files_are_not_results(tmp_path):
+    a, b, c = (tmp_path / f"{x}.json" for x in "abc")
+    base = {"offset_eV": 0.0, "max_force_eV_A": 9.1e-12, "total_muB": 4.0e-6, "rate": 2.0e-25}
+    a.write_text(json.dumps({**base, "files": {"t.parquet": "0" * 64}}))
+    b.write_text(
+        json.dumps(
+            {**base, "offset_eV": -5.5e-17, "total_muB": 1e-6, "files": {"t.parquet": "1" * 64}}
+        )
+    )
+    assert canonical_hash(a) == canonical_hash(b)
+    for change in ({"rate": 3.0e-25}, {"offset_eV": 2.0e-6}, {"total_muB": 2.0e-4}):
+        c.write_text(json.dumps({**base, **change, "files": {"t.parquet": "0" * 64}}))
+        assert canonical_hash(c) != canonical_hash(a), change
+    c.write_text(json.dumps({**base, "files": {"u.parquet": "0" * 64}}))
+    assert canonical_hash(c) != canonical_hash(a)
+    a.write_text(
+        json.dumps([{"caption": "Rate 1.5; inputs x 0a1b2c3d", "config_hash": "0a1b2c3d"}])
+    )
+    b.write_text(
+        json.dumps([{"caption": "Rate 1.5; inputs x ffffffff", "config_hash": "0a1b2c3d"}])
+    )
+    c.write_text(
+        json.dumps([{"caption": "Rate 1.5; inputs x 0a1b2c3d", "config_hash": "ffffffff"}])
+    )
+    assert canonical_hash(a) == canonical_hash(b) != canonical_hash(c)
+    df = pd.DataFrame({"value_eV": [0.0, 1.0]})
+    df.to_parquet(tmp_path / "a.parquet")
+    df.assign(value_eV=[1e-13, 1.0]).to_parquet(tmp_path / "b.parquet")
+    assert canonical_hash(tmp_path / "a.parquet") == canonical_hash(tmp_path / "b.parquet")
+
+
 def test_table_hash_ignores_column_order_and_compression(tmp_path):
     df = pd.DataFrame({"a": [1.0, np.nan], "b": ["x", "y"], "wall_s": [1.0, 2.0]})
     df.to_parquet(tmp_path / "a.parquet", compression="snappy")

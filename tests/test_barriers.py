@@ -431,6 +431,20 @@ def test_relax_retries_once_without_symmetry_and_keeps_the_key(tmp_path):
         relax(hydrogen_molecule(), SymmetricCalculator(recover=False), tmp_path / "x", fmax=0.05)
 
 
+def test_cached_relaxation_returns_the_positions_of_the_uninterrupted_run(tmp_path):
+    fresh, res = relax(hydrogen_molecule(), EMTCalculator(), tmp_path, fmax=0.05)
+    again, cached = relax(hydrogen_molecule(), EMTCalculator(), tmp_path, fmax=0.05)
+    assert cached.cached and not res.cached
+    assert np.array_equal(fresh.positions, again.positions)
+    # An entry written before the positions were kept in full is read from its structure file.
+    meta = next(tmp_path.glob("*.json"))
+    data = json.loads(meta.read_text())
+    data.pop("positions")
+    meta.write_text(json.dumps(data))
+    old, _ = relax(hydrogen_molecule(), EMTCalculator(), tmp_path, fmax=0.05)
+    assert np.allclose(old.positions, fresh.positions, atol=1e-7)
+
+
 def test_engine_error_on_one_rank_ends_the_run_and_the_next_starts_damped(tmp_path, monkeypatch):
     from sitewindow.atomistic.workflows import adsorption
     from sitewindow.errors import ConvergenceError

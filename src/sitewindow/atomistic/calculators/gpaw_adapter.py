@@ -98,6 +98,7 @@ class GPAWCalculator:
             raise CalculatorUnavailable(
                 "gpaw is not installed; create the conda-forge environment in environment.yml"
             ) from e
+        _estimated_fft_plans()
         kwargs: dict[str, Any] = dict(
             xc=self.xc,
             kpts={"size": self.kpoints(atoms), "gamma": True},
@@ -148,6 +149,18 @@ class GPAWCalculator:
             s["basis"] = self.basis
             s["grid_spacing_A"] = self.grid_spacing_A
         return s
+
+
+def _estimated_fft_plans() -> None:
+    """Have GPAW choose its transforms by estimate instead of by timing them. Timed plans differ from
+    run to run and from rank to rank, and with them the energies in their tenth digit; estimated
+    plans make them repeatable. The choice enters no setting that identifies a result."""
+    try:
+        from gpaw import fftw
+    except ImportError:  # pragma: no cover - optional dependency
+        return
+    if hasattr(getattr(fftw, "FFTWPlans", None), "_overwrite_flags"):
+        fftw.FFTWPlans._overwrite_flags = fftw.ESTIMATE
 
 
 def _with_dispersion(base: Any, xc: str, dispersion: str) -> Any:
