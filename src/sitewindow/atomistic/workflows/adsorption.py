@@ -29,7 +29,7 @@ from ase.io import read, write
 from ase.optimize import BFGS, FIRE
 
 from sitewindow.atomistic.calculators.base import Calculator, CalculatorSpec
-from sitewindow.atomistic.parallel import barrier, broadcast_array, is_master
+from sitewindow.atomistic.parallel import abort, barrier, broadcast_array, is_master, rank, size
 from sitewindow.atomistic.structures.builders import (
     hydrogen_atom,
     hydrogen_molecule,
@@ -111,6 +111,55 @@ def is_scf_failure(exc: BaseException) -> bool:
 def is_symmetry_failure(exc: BaseException) -> bool:
     """Whether an engine reports that a structure no longer has the symmetry it started with."""
     return any(c.__name__ in SYMMETRY_FAILURE_NAMES for c in type(exc).__mro__)
+
+
+RANK_FAILURE_EXIT = 43
+MAX_RANK_FAILURES = 2
+
+
+def rank_failures(cache_dir: Path | None, key: str) -> int:
+    """How many earlier runs this calculation ended by an engine error outside the collective
+    failures, counted by rank 0 so that every rank takes the same path."""
+    if cache_dir is None:
+        return 0
+    n = 0
+    if is_master():
+        while (cache_dir / f"{key}.rankfail{n}").exists():
+            n += 1
+    return int(broadcast_array([float(n)])[0])
+
+
+def stop_every_rank(exc: BaseException, cache_dir: Path | None, key: str, earlier: int) -> None:
+    """End the parallel run on an engine error that need not have reached every rank.
+
+    GPAW distributes the k-points, so that each rank solves its own electrostatic problem and one
+    rank alone can reject a diverged density; the others wait in a collective call that the failed
+    rank never enters. The error is recorded beside the cache entry and every rank ends with
+    ``RANK_FAILURE_EXIT``; the next run starts this calculation with the damped mixer and, after a
+    second failure, reports it as not converged. Nothing happens in a serial run or for an error
+    raised outside the engine."""
+    frames = [f.f_code.co_filename for f, _ in walk_tb(exc.__traceback__)]
+    if size() == 1 or cache_dir is None or not (frames and "gpaw" in frames[-1]):
+        return
+    log.error("%s: %s on rank %d: %s", key, type(exc).__name__, rank(), exc)
+    (cache_dir / f"{key}.rankfail{earlier}").write_text(
+        json.dumps({"error": f"{type(exc).__name__}: {exc}", "rank": rank()})
+    )
+    abort(RANK_FAILURE_EXIT)
+
+
+def _start(
+    calc: Calculator, kind: str, key: str, earlier: int
+) -> tuple[Calculator, bool, set[str]]:
+    """The calculator a calculation begins with and whether that is a retry: the damped mixer
+    after a run that an engine error ended on one rank."""
+    if earlier == 0:
+        return calc, False, set()
+    robust = _robust(calc)
+    if robust is None or earlier >= MAX_RANK_FAILURES:
+        raise ConvergenceError(f"{kind} {key}: an engine error ended {earlier} earlier runs")
+    log.warning("%s %s: ended by an engine error before, starting with the damped mixer", kind, key)
+    return robust, True, {"with the damped mixer"}
 
 
 def final_magnetic_moments(atoms: Atoms) -> list[float] | None:
@@ -253,10 +302,11 @@ def relax(
     a = atoms.copy()
     if constraints is not None:
         a.set_constraint(list(constraints))
-    calc.attach(a)
+    earlier = rank_failures(cache_dir, key)
+    current, retried, used = _start(calc, "relax", key, earlier)
+    current.attach(a)
     t0 = time.perf_counter()
-    current, retried, done = calc, False, 0
-    used: set[str] = set()
+    done = 0
     for attempt in range(MAX_FALLBACKS + 1):
         opt = (BFGS if optimizer == "BFGS" else FIRE)(a, logfile=None)
         try:
@@ -264,6 +314,7 @@ def relax(
             break
         except Exception as exc:
             if not (is_scf_failure(exc) or is_symmetry_failure(exc)):
+                stop_every_rank(exc, cache_dir, key, earlier)
                 raise
             nxt, what = _fallback(current, exc)
             if nxt is None or what in used:
@@ -333,16 +384,17 @@ def single_point(
             meta = json.loads(meta_p.read_text())
             return SinglePointResult(**{**meta, "cached": True})
     a = atoms.copy()
-    calc.attach(a)
+    earlier = rank_failures(cache_dir, key)
+    current, retried, used = _start(calc, "single point", key, earlier)
+    current.attach(a)
     t0 = time.perf_counter()
-    current, retried = calc, False
-    used: set[str] = set()
     for attempt in range(MAX_FALLBACKS + 1):
         try:
             e_local = a.get_potential_energy()
             break
         except Exception as exc:
             if not (is_scf_failure(exc) or is_symmetry_failure(exc)):
+                stop_every_rank(exc, cache_dir, key, earlier)
                 raise
             nxt, what = _fallback(current, exc)
             if nxt is None or what in used:

@@ -10,7 +10,7 @@ from ase.build import add_adsorbate, fcc100
 from ase.constraints import FixAtoms, FixBondLength
 
 from sitewindow.atomistic.structures.builders import hydrogen_molecule
-from sitewindow.atomistic.workflows.adsorption import relax
+from sitewindow.atomistic.workflows.adsorption import relax, single_point
 from sitewindow.atomistic.workflows.barriers import (
     CI_NEB,
     CONSTRAINED_SCAN,
@@ -429,6 +429,69 @@ def test_relax_retries_once_without_symmetry_and_keeps_the_key(tmp_path):
 
     with pytest.raises(ConvergenceError):
         relax(hydrogen_molecule(), SymmetricCalculator(recover=False), tmp_path / "x", fmax=0.05)
+
+
+def test_engine_error_on_one_rank_ends_the_run_and_the_next_starts_damped(tmp_path, monkeypatch):
+    from sitewindow.atomistic.workflows import adsorption
+    from sitewindow.errors import ConvergenceError
+
+    ended = []
+
+    class Ended(BaseException):
+        pass
+
+    def abort(code):
+        ended.append(code)
+        raise Ended
+
+    monkeypatch.setattr(adsorption, "abort", abort)
+    monkeypatch.setattr(adsorption, "size", lambda: 5)
+    scope = {}
+    source = "def solve():\n    raise NotImplementedError('charged system')\n"
+    exec(compile(source, "gpaw/poisson.py", "exec"), scope)
+    attached = []
+
+    @dataclass
+    class ChargedCalculator(EMTCalculator):
+        name: str = "charged"
+        damped: bool = False
+        recover: bool = True
+
+        def attach(self, atoms):
+            from ase.calculators.emt import EMT
+
+            attached.append(self.damped)
+            broken = not (self.damped and self.recover)
+
+            class Maybe(EMT):
+                def calculate(self, *args, **kwargs):
+                    if broken:
+                        scope["solve"]()
+                    super().calculate(*args, **kwargs)
+
+            atoms.calc = Maybe()
+
+        def robust(self):
+            return ChargedCalculator(damped=True, recover=self.recover)
+
+    with pytest.raises(Ended):
+        relax(hydrogen_molecule(), ChargedCalculator(), tmp_path, fmax=0.05)
+    assert ended == [adsorption.RANK_FAILURE_EXIT]
+    _, res = relax(hydrogen_molecule(), ChargedCalculator(), tmp_path, fmax=0.05)
+    assert attached == [False, True] and res.converged and res.scf_retried
+
+    failing, calc = tmp_path / "x", ChargedCalculator(recover=False)
+    for _ in range(adsorption.MAX_RANK_FAILURES):
+        with pytest.raises(Ended):
+            relax(hydrogen_molecule(), calc, failing, fmax=0.05)
+    with pytest.raises(ConvergenceError):
+        relax(hydrogen_molecule(), calc, failing, fmax=0.05)
+    with pytest.raises(Ended):
+        single_point(hydrogen_molecule(), calc, failing)
+    # A serial run and an error raised outside the engine propagate unchanged.
+    monkeypatch.setattr(adsorption, "size", lambda: 1)
+    with pytest.raises(NotImplementedError):
+        relax(hydrogen_molecule(), ChargedCalculator(), tmp_path / "serial", fmax=0.05)
 
 
 def test_gpaw_without_symmetry_keeps_its_settings():

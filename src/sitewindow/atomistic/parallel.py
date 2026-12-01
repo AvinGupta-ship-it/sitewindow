@@ -53,4 +53,12 @@ def broadcast_array(values: Any) -> Any:
     return arr
 
 
-__all__ = ["rank", "size", "is_master", "barrier", "broadcast_array"]
+def abort(code: int) -> None:
+    """End every rank with the exit status ``code``; without MPI nothing happens and the caller's
+    exception propagates."""
+    w = _world()
+    if w is not None and w.size > 1:
+        w.abort(code)
+
+
+__all__ = ["rank", "size", "is_master", "barrier", "broadcast_array", "abort"]
