@@ -82,6 +82,25 @@ def test_text_hash_masks_result_hashes(tmp_path):
     assert canonical_hash(a) == canonical_hash(b)
 
 
+def test_text_hash_keeps_decimals_and_csv_numbers_are_rounded(tmp_path):
+    a, b = tmp_path / "a.tex", tmp_path / "b.tex"
+    a.write_text("0.12345678 and x 0a1b2c3d.")
+    b.write_text("0.12345679 and x 0a1b2c3d.")
+    assert canonical_hash(a) != canonical_hash(b)
+    b.write_text("0.12345678 and x 01234567.")
+    assert canonical_hash(a) == canonical_hash(b)
+    a, b, c, d = (tmp_path / f"{x}.csv" for x in "abcd")
+    a.write_text("# verification tier\nx,name\n0.30000000000000004,u # v\n")
+    b.write_text("# verification tier\nx,name\n0.3,u # v\n")
+    c.write_text("# verification tier\nx,name\n0.3001,u # v\n")
+    d.write_text("# verification tier\nx,name\n0.3,u # w\n")
+    assert canonical_hash(a) == canonical_hash(b)
+    assert len({canonical_hash(f) for f in (b, c, d)}) == 3
+    a.write_text("# verification tier\n")
+    b.write_text("")
+    assert canonical_hash(a) != canonical_hash(b)
+
+
 def test_every_kind_of_result_file_can_carry_the_label(tmp_path):
     (tmp_path / "o.json").write_text('{"a": 1}')
     (tmp_path / "l.json").write_text('[{"a": 1}, {"a": 2}]')

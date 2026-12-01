@@ -3,7 +3,7 @@
 Two regenerations of a result agree when their numbers agree; wall times, dates, machine paths and
 the container details of a file (key order, compression, writer version) are not results. A file
 is therefore hashed in a canonical form: JSON with the volatile keys removed and every float
-rounded to a fixed number of significant digits, tables column by column and array archives array
+rounded to a fixed number of significant digits, tables (Parquet and CSV) column by column and array archives array
 by array under the same rounding, and text and captions with the result-file hashes and the configured
 roots replaced. A quantity that is zero in exact arithmetic (an offset of one anchor from itself, the
 moment of a closed-shell sheet, the force a symmetry forbids) is rounding noise without significant
@@ -14,6 +14,7 @@ written (the workflow pins the timestamp their writers embed)."""
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import math
 import re
@@ -45,7 +46,8 @@ VOLATILE_KEYS = frozenset(
     }
 )
 ABSOLUTE_RESOLUTION = {"_eV": 1.0e-6, "_eV_A": 1.0e-6, "_muB": 1.0e-4}
-_HASH_TOKEN = re.compile(r"\b[0-9a-f]{8}\b|\b[0-9a-f]{64}\b")
+# Eight hexadecimal digits, but not the digits of a decimal number.
+_HASH_TOKEN = re.compile(r"(?<![\w.])(?:[0-9a-f]{64}|[0-9a-f]{8})(?!\w|\.\d)")
 _TEXT = {".tex", ".txt", ".md", ".csv", ".bib", ".yaml", ".svg"}
 _FIGURES = {".pdf", ".png"}
 
@@ -125,6 +127,17 @@ def _table_digest(df: pd.DataFrame, roots: tuple[str, ...], digits: int) -> str:
     return h.hexdigest()
 
 
+def _csv_table(path: Path) -> pd.DataFrame | None:
+    """A comma-separated file as a table, its leading comments removed; none when it has no header."""
+    lines = path.read_text().splitlines(keepends=True)
+    while lines and lines[0].startswith("#"):
+        lines.pop(0)
+    try:
+        return pd.read_csv(io.StringIO("".join(lines)))
+    except pd.errors.EmptyDataError:
+        return None
+
+
 def raw_hash(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -158,6 +171,10 @@ def canonical_hash(
         with np.load(path) as z:
             data = {k: canonical_value(z[k].tolist(), roots, digits, k) for k in sorted(z.files)}
         return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+    if path.suffix.lower() == ".csv":
+        table = _csv_table(path)
+        if table is not None:
+            return _table_digest(table, roots, digits)
     if kind == "text":
         text = _HASH_TOKEN.sub("<hash>", canonical_text(path.read_text(), roots))
         return hashlib.sha256(text.encode()).hexdigest()
