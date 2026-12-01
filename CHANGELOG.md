@@ -13,6 +13,8 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`scripts/verify_references.py`); the bibliography is generated from the verified fields only.
 - `sitewindow reproduce` with canonical hashes, tier labels and a manifest beside every output set,
   and tier-aware result paths (`SITEWINDOW_DATA`, `SITEWINDOW_TIER`).
+- Stored reference of the verification tier (`data/registry/reproduction_verify.json`), matched by an
+  independent second regeneration in all 241 files.
 - Documentation site: installation, quick start, guides, theory, benchmark commands, reproduction,
   extension and generated command reference, with the research manual included.
 - Window theory: Langmuir and dissociative occupancy, swing functions, isothermal optimum and

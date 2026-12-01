@@ -48,4 +48,15 @@ exits with status 1 on any difference. Figures are compared byte by byte only un
 
 ## Recorded regenerations
 
-No complete regeneration is stored at this version; the first stored one becomes `data/registry/reproduction_verify.json`.
+`data/registry/reproduction_verify.json` is a complete regeneration at commit c3bb629. An independent second one, every stage again from the raw sources, matches it: 0 differences in 241 files of 11 output sets (76 text, 64 JSON, 50 figures, 31 tables, 20 array archives), every file labelled, none skipped.
+
+| | Stored | Second |
+|---|---|---|
+| Wall time, sum of the stages | 16 551 s (4.6 h) | 16 564 s (4.6 h) |
+| Processor time | 15 227 s | 15 235 s |
+| Cores, niceness | 1, 10 | 1, 10 |
+| Hardware | Apple M4, 10 logical cores, 24 GiB, shared with other computations (load average 13 to 19) | the same |
+
+The longest stages are the barriers (5620 s), the landscape (4855 s), the energy distributions (2485 s), the Tier-1 anchor (2109 s) and the evaluation (680 s). The two-hour target of the manual on a two-core machine is not met: the processor time is 2.1 h over two cores.
+
+Two earlier regenerations agreed in 146 of 241 files. The causes (reassociated arithmetic of the sampler, resumed scans from rounded geometries, timed Fourier plans, an unseeded bootstrap and numerical zeros) are described in manual Section 12.
