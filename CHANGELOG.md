@@ -224,6 +224,9 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   to the current HEAD. The lock file records the mirror URL together with the commit.
 
 ### Fixed
+- An engine error that reaches one rank of a parallel run ends every rank with its own exit status
+  instead of leaving the others in a collective call; the failed point restarts with the damped
+  mixer. A Tier-1 barrier run had hung on a density that one rank rejected as charged.
 - A relaxation or single point whose structure loses the point group of its starting geometry is
   retried once without point-group symmetry under the same Hamiltonian and cache key; the Tier-1
   barrier scans had aborted there.

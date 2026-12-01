@@ -662,7 +662,7 @@
             ]
           },
           "basal/monomer_atom_desorption": {
-            "value_eV": 1.0830525463150593,
+            "value_eV": 1.083642797097736,
             "tier": "T2",
             "saddle_located": true,
             "calibrated": true,

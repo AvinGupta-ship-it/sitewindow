@@ -289,13 +289,13 @@
    "flag_text": []
   },
   "NAnchors": {
-   "value": "16",
+   "value": "17",
    "source": "calibration_report.json",
    "flags": [
     "anchors"
    ],
    "flag_text": [
-    "Tier-1 anchors: 16 of 49 computed; the calibration is rerun as they land"
+    "Tier-1 anchors: 17 of 49 computed; the calibration is rerun as they land"
    ]
   },
   "NAnchorsRegistered": {
@@ -305,19 +305,19 @@
    "flag_text": []
   },
   "TransferA": {
-   "value": "-0.274",
+   "value": "-0.261",
    "source": "calibration_report.json",
    "flags": [],
    "flag_text": []
   },
   "TransferB": {
-   "value": "1.027",
+   "value": "1.031",
    "source": "calibration_report.json",
    "flags": [],
    "flag_text": []
   },
   "TransferResidual": {
-   "value": "0.246",
+   "value": "0.238",
    "source": "calibration_report.json",
    "flags": [],
    "flag_text": []
@@ -329,19 +329,19 @@
    "flag_text": []
   },
   "LooN": {
-   "value": "16",
+   "value": "17",
    "source": "calibration_report.json",
    "flags": [],
    "flag_text": []
   },
   "LooRmse": {
-   "value": "0.26",
+   "value": "0.25",
    "source": "calibration_report.json",
    "flags": [],
    "flag_text": []
   },
   "PredSdMin": {
-   "value": "0.18",
+   "value": "0.17",
    "source": "landscape_calibrated.parquet",
    "flags": [],
    "flag_text": []
@@ -2229,7 +2229,7 @@
   }
  },
  "flags": {
-  "anchors": "Tier-1 anchors: 16 of 49 computed; the calibration is rerun as they land",
+  "anchors": "Tier-1 anchors: 17 of 49 computed; the calibration is rerun as they land",
   "tier1_barriers": "Tier-1 barrier scans pending (graphane_pair_recomb, monomer_stick, ortho_exterior_recomb, ortho_recomb, para_recomb); the barriers of those pathways are uncalibrated Tier-2 values",
   "cluster_edge": "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
   "barrier_prior": "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, stone_wales",
