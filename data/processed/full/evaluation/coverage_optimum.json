@@ -1408,9 +1408,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 1.3487804084343255e-08,
-     "q50": 0.3188847303492537,
-     "q95": 1.930280672200057
+     "q05": 1.5004016812159985e-21,
+     "q50": 1.191718577040101e-16,
+     "q95": 8.34556301590716e-12
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1418,19 +1418,22 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 1.3487804084343255e-08,
-     "q50": 0.3188847303492537,
-     "q95": 1.930280672200057
+     "q05": 1.5004016812159985e-21,
+     "q50": 1.191718577040101e-16,
+     "q95": 8.34556301590716e-12
     },
     "gain_over_saturation_q50": 0.0,
     "optimum_at_grid_edge": false,
-    "saturation_source": "sheet_proxy",
+    "saturation_source": "own",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
+     "disc_domain_on_tube",
+     "own_saturation_pathways_t3",
+     "saturation_channel_excluded",
      "saturation_pathways_graphane_pair_and_cluster_edge",
-     "sheet_saturation_pathways_applied_to_tube",
      "t2_uncalibrated",
+     "t3_uncalibrated",
      "tier1_pending"
     ]
    },
@@ -1444,9 +1447,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 5.4693947417555425e-05,
-     "q50": 0.533658065981145,
-     "q95": 2.0373531226000496
+     "q05": 8.778708046782479e-16,
+     "q50": 1.2752379380648395e-11,
+     "q95": 1.795817346121324e-07
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1454,19 +1457,22 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 5.4693947417555425e-05,
-     "q50": 0.533658065981145,
-     "q95": 2.0373531226000496
+     "q05": 8.778708046782479e-16,
+     "q50": 1.2752379380648395e-11,
+     "q95": 1.795817346121324e-07
     },
     "gain_over_saturation_q50": 0.0,
     "optimum_at_grid_edge": false,
-    "saturation_source": "sheet_proxy",
+    "saturation_source": "own",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
+     "disc_domain_on_tube",
+     "own_saturation_pathways_t3",
+     "saturation_channel_excluded",
      "saturation_pathways_graphane_pair_and_cluster_edge",
-     "sheet_saturation_pathways_applied_to_tube",
      "t2_uncalibrated",
+     "t3_uncalibrated",
      "tier1_pending"
     ]
    },
@@ -1480,9 +1486,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.007083200380963539,
-     "q50": 0.6334172814535332,
-     "q95": 2.0934167392097454
+     "q05": 1.984934513343823e-12,
+     "q50": 1.0784640107144572e-08,
+     "q95": 5.7780094086434816e-05
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1490,19 +1496,22 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.007083200380963539,
-     "q50": 0.6334172814535332,
-     "q95": 2.0934167392097454
+     "q05": 1.984934513343823e-12,
+     "q50": 1.0784640107144572e-08,
+     "q95": 5.7780094086434816e-05
     },
     "gain_over_saturation_q50": 0.0,
     "optimum_at_grid_edge": false,
-    "saturation_source": "sheet_proxy",
+    "saturation_source": "own",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
+     "disc_domain_on_tube",
+     "own_saturation_pathways_t3",
+     "saturation_channel_excluded",
      "saturation_pathways_graphane_pair_and_cluster_edge",
-     "sheet_saturation_pathways_applied_to_tube",
      "t2_uncalibrated",
+     "t3_uncalibrated",
      "tier1_pending"
     ]
    },
@@ -1516,9 +1525,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.26053553624431436,
-     "q50": 0.7302088130635566,
-     "q95": 2.129109843301955
+     "q05": 1.726498413092539e-07,
+     "q50": 0.0002256723068060393,
+     "q95": 0.29767733285358633
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -1526,19 +1535,22 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 0.26053553624431436,
-     "q50": 0.7302088130635566,
-     "q95": 2.129109843301955
+     "q05": 1.726498413092539e-07,
+     "q50": 0.0002256723068060393,
+     "q95": 0.29767733285358633
     },
     "gain_over_saturation_q50": 0.0,
     "optimum_at_grid_edge": false,
-    "saturation_source": "sheet_proxy",
+    "saturation_source": "own",
     "pending_tier1": true,
     "barrier_flags": [
      "barrier_of_d1.36nm_tube",
+     "disc_domain_on_tube",
+     "own_saturation_pathways_t3",
+     "saturation_channel_excluded",
      "saturation_pathways_graphane_pair_and_cluster_edge",
-     "sheet_saturation_pathways_applied_to_tube",
      "t2_uncalibrated",
+     "t3_uncalibrated",
      "tier1_pending"
     ]
    }

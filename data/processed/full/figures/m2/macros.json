@@ -967,7 +967,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (15 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only)"
+    "H4 preliminary (14 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only; tube saturation pathways at T3 only)"
    ]
   },
   "HfourFlatRegime": {
@@ -977,7 +977,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (15 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only)"
+    "H4 preliminary (14 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only; tube saturation pathways at T3 only)"
    ]
   },
   "HfourFlatQfifty": {
@@ -987,7 +987,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (15 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only)"
+    "H4 preliminary (14 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only; tube saturation pathways at T3 only)"
    ]
   },
   "HfourFlatQninetyfive": {
@@ -997,7 +997,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (15 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only)"
+    "H4 preliminary (14 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only; tube saturation pathways at T3 only)"
    ]
   },
   "HfourDilutePBelowHalf": {
@@ -1007,7 +1007,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (15 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only)"
+    "H4 preliminary (14 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only; tube saturation pathways at T3 only)"
    ]
   },
   "HfourBestClass": {
@@ -1017,7 +1017,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (15 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only)"
+    "H4 preliminary (14 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only; tube saturation pathways at T3 only)"
    ]
   },
   "HfourBestP": {
@@ -1027,7 +1027,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (15 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only)"
+    "H4 preliminary (14 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only; tube saturation pathways at T3 only)"
    ]
   },
   "HfourStatus": {
@@ -1037,7 +1037,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (15 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only)"
+    "H4 preliminary (14 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only; tube saturation pathways at T3 only)"
    ]
   },
   "HfiveFraction": {
@@ -1909,53 +1909,53 @@
    "sentence": true
   },
   "TubeSaturationStatus": {
-   "value": "1 of 16 tube classes use their own saturated-regime pathways, the pair of the chair-hydrogenated tube and the two cluster-edge pairs, at T2 (armchair 0.54 nm); the other 15 (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, armchair 2.44 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature.",
+   "value": "2 of 16 tube classes use their own saturated-regime pathways, the pair of the chair-hydrogenated tube and the two cluster-edge pairs, at T2, T3 (armchair 0.54 nm and armchair 2.44 nm); the other 14 (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature.",
    "source": "evaluation_report.json",
    "flags": [
     "tube_proxy",
     "tube_own"
    ],
    "flag_text": [
-    "15 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, armchair 2.44 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
-    "tube saturation pathways at T2 for armchair 0.54 nm"
+    "14 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
+    "tube saturation pathways at T2, T3 for armchair 0.54 nm and armchair 2.44 nm"
    ],
    "sentence": true
   },
   "TubeWfourStatement": {
-   "value": "The saturated tubes on their own pathways (armchair 0.54 nm; T2) release a median fraction of 0.00 of their hydrogen at 473 K and 0.05 at 573 K, with median registered dischargeable capacities of 0.00 and 0.00 wt%. The other 15 tube classes at saturation rest on the saturation pathways of the sheet as a proxy and repeat the sheet's release; no number is quoted, because the proxy carries no information about curvature.",
+   "value": "The saturated tubes on their own pathways (armchair 0.54 nm and armchair 2.44 nm; T2, T3) release a median fraction of 0.00 of their hydrogen at 473 K and 0.00 to 0.05 at 573 K, with median registered dischargeable capacities of 0.00 and 0.00 wt%. The other 14 tube classes at saturation rest on the saturation pathways of the sheet as a proxy and repeat the sheet's release; no number is quoted, because the proxy carries no information about curvature.",
    "source": "evaluation_report.json",
    "flags": [
     "tube_proxy",
     "tube_own"
    ],
    "flag_text": [
-    "15 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, armchair 2.44 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
-    "tube saturation pathways at T2 for armchair 0.54 nm"
+    "14 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
+    "tube saturation pathways at T2, T3 for armchair 0.54 nm and armchair 2.44 nm"
    ],
    "sentence": true
   },
   "TubeCoverageStatement": {
-   "value": "The tubes on their own pathways (armchair 0.54 nm; T2) release at most 0.00 wt% at 473 K, at coverages of 1.00. The coverage dependence of the other 15 tube classes rests on the sheet proxy and is not reported as a tube result.",
+   "value": "The tubes on their own pathways (armchair 0.54 nm and armchair 2.44 nm; T2, T3) release at most 0.00 wt% at 473 K, at coverages of 1.00. The coverage dependence of the other 14 tube classes rests on the sheet proxy and is not reported as a tube result.",
    "source": "evaluation_report.json",
    "flags": [
     "tube_proxy",
     "tube_own"
    ],
    "flag_text": [
-    "15 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, armchair 2.44 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
-    "tube saturation pathways at T2 for armchair 0.54 nm"
+    "14 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
+    "tube saturation pathways at T2, T3 for armchair 0.54 nm and armchair 2.44 nm"
    ],
    "sentence": true
   },
   "CounterfactualStatement": {
-   "value": "lowering the saturation release barrier of the sheet by 1.0 eV leaves its median release at 473 K at 0.00, and that of the tubes on their own pathways at 0.00; the curve of the tubes on the sheet proxy repeats the sheet's and is not a tube result",
+   "value": "lowering the saturation release barrier of the sheet by 1.0 eV leaves its median release at 473 K at 0.00, and that of the tubes on their own pathways at 0.00 to 1.00; the curve of the tubes on the sheet proxy repeats the sheet's and is not a tube result",
    "source": "evaluation_report.json",
    "flags": [],
    "flag_text": [],
    "sentence": true
   },
   "HfourResults": {
-   "value": "The flat-sheet clause of H4 is met, with a posterior probability of 1.00 that the saturated sheet releases less than half of its hydrogen at 473 K. Of the 6 curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is 0.17, for the divacancy 585 class on its barrier prior. 15 of 16 tube classes rest on the sheet proxy and are not evaluated. H4 is undetermined.",
+   "value": "The flat-sheet clause of H4 is met, with a posterior probability of 1.00 that the saturated sheet releases less than half of its hydrogen at 473 K. Of the 7 curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is 0.17, for the divacancy 585 class on its barrier prior. With the Tier-3 systematic widened to the 1.05 eV by which the two tiers differ on paired pathways, the largest probability among the Tier-3 tubes is 0.22, for the armchair 2.44 nm tube. 14 of 16 tube classes rest on the sheet proxy and are not evaluated. H4 is undetermined.",
    "source": "evaluation_report.json",
    "flags": [
     "hypothesis_H4",
@@ -1963,14 +1963,14 @@
     "tube_own"
    ],
    "flag_text": [
-    "H4 preliminary (15 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only)",
-    "15 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, armchair 2.44 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
-    "tube saturation pathways at T2 for armchair 0.54 nm"
+    "H4 preliminary (14 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only; tube saturation pathways at T3 only)",
+    "14 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
+    "tube saturation pathways at T2, T3 for armchair 0.54 nm and armchair 2.44 nm"
    ],
    "sentence": true
   },
   "HfourAbstract": {
-   "value": "the posterior probability that the saturated flat sheet releases less than half of its hydrogen is 1.00, the largest probability that an evaluated curved or vacancy-derived class releases a majority is 0.17, 15 of 16 tube classes rest on the sheet proxy and are not evaluated, and H4 is undetermined",
+   "value": "the posterior probability that the saturated flat sheet releases less than half of its hydrogen is 1.00, the largest probability that an evaluated curved or vacancy-derived class releases a majority is 0.17, 14 of 16 tube classes rest on the sheet proxy and are not evaluated, and H4 is undetermined",
    "source": "evaluation_report.json",
    "flags": [
     "hypothesis_H4",
@@ -1978,14 +1978,14 @@
     "tube_own"
    ],
    "flag_text": [
-    "H4 preliminary (15 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only)",
-    "15 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, armchair 2.44 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
-    "tube saturation pathways at T2 for armchair 0.54 nm"
+    "H4 preliminary (14 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only; tube saturation pathways at T3 only)",
+    "14 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
+    "tube saturation pathways at T2, T3 for armchair 0.54 nm and armchair 2.44 nm"
    ],
    "sentence": true
   },
   "HfourDiscussion": {
-   "value": "H4 is undetermined: its flat-sheet clause holds, no evaluated class releases a majority with the registered probability, and the 15 tube classes that could decide the curved clause rest on the sheet proxy.",
+   "value": "H4 is undetermined: its flat-sheet clause holds, no evaluated class releases a majority with the registered probability, and the 14 tube classes that could decide the curved clause rest on the sheet proxy.",
    "source": "evaluation_report.json",
    "flags": [
     "hypothesis_H4",
@@ -1993,9 +1993,9 @@
     "tube_own"
    ],
    "flag_text": [
-    "H4 preliminary (15 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only)",
-    "15 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, armchair 2.44 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
-    "tube saturation pathways at T2 for armchair 0.54 nm"
+    "H4 preliminary (14 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only; tube saturation pathways at T3 only)",
+    "14 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
+    "tube saturation pathways at T2, T3 for armchair 0.54 nm and armchair 2.44 nm"
    ],
    "sentence": true
   },
@@ -2007,8 +2007,8 @@
     "tube_own"
    ],
    "flag_text": [
-    "15 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, armchair 2.44 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
-    "tube saturation pathways at T2 for armchair 0.54 nm"
+    "14 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
+    "tube saturation pathways at T2, T3 for armchair 0.54 nm and armchair 2.44 nm"
    ],
    "sentence": true
   },
@@ -2234,13 +2234,13 @@
   "cluster_edge": "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
   "barrier_prior": "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, stone_wales",
   "hypothesis_H2": "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)",
-  "hypothesis_H4": "H4 preliminary (15 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only)",
+  "hypothesis_H4": "H4 preliminary (14 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 barrier scans pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; tube saturation pathways at T2 only; tube saturation pathways at T3 only)",
   "hypothesis_H6": "H6 preliminary (Tier-1 barrier scans pending; no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4)",
   "benchmark_B5": "benchmark B5 decided on Tier-2 barriers and rerun when the Tier-1 scans land",
   "benchmark_B6": "benchmark B6 decided on Tier-2 barriers and rerun when the Tier-1 scans land",
   "coverage_model": "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-  "tube_proxy": "15 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, armchair 2.44 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
-  "tube_own": "tube saturation pathways at T2 for armchair 0.54 nm"
+  "tube_proxy": "14 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, zigzag 0.63 nm, zigzag 0.78 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature",
+  "tube_own": "tube saturation pathways at T2, T3 for armchair 0.54 nm and armchair 2.44 nm"
  },
  "n_flagged": 117
 }

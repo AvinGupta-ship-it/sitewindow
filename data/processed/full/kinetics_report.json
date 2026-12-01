@@ -577,7 +577,7 @@
    "tier1_pending": false
   }
  },
- "n_barrier_records": 36,
+ "n_barrier_records": 42,
  "omitted_steps": {},
  "networks": {
   "basal": {
@@ -1987,14 +1987,100 @@
     "name": "cnt_armchair_d2.44",
     "site_class": "cnt_armchair",
     "diameter_nm": 2.4412843489276956,
-    "source": "sheet_proxy",
-    "tier": null,
-    "detail": "no pathway computed",
-    "barriers": {},
-    "excluded": {},
+    "source": "own",
+    "tier": "T3",
+    "detail": "every pathway at T3; excluded: ['cluster_para_recomb']",
+    "barriers": {
+     "cluster_ortho_recomb": {
+      "key": "cnt_armchair/cluster_ortho_recomb",
+      "value_eV": 3.993134775701492,
+      "sigma_independent_eV": 0.05,
+      "tier": "T3",
+      "engine": "mace",
+      "method": "ci_neb",
+      "saddle_located": true,
+      "calibrated": false,
+      "offset_applied_eV": 0.0,
+      "reaction_energy_eV": -0.1336579789112875,
+      "reverse_barrier_eV": 4.126792754612779,
+      "source": "cnt_armchair/swcnt_18_18_x6/cluster_ortho_recomb@ci_neb (data/processed/verify/tier3/tube_saturation/cnt_armchair_d2.44/barriers_verify.parquet)",
+      "flags": [
+       "t3_uncalibrated"
+      ],
+      "alternatives": {
+       "T3:ci_neb:mace": 3.993134775701492
+      },
+      "tier1_pending": false
+     },
+     "graphane_pair_recomb": {
+      "key": "cnt_armchair/graphane_pair_recomb",
+      "value_eV": 2.3295679620500778,
+      "sigma_independent_eV": 0.05,
+      "tier": "T3",
+      "engine": "mace",
+      "method": "ci_neb",
+      "saddle_located": true,
+      "calibrated": false,
+      "offset_applied_eV": 0.0,
+      "reaction_energy_eV": 2.3284819910827537,
+      "reverse_barrier_eV": 0.0010859709673241014,
+      "source": "cnt_armchair/swcnt_18_18_x4/graphane_pair_recomb@ci_neb (data/processed/verify/tier3/tube_saturation/cnt_armchair_d2.44/barriers_verify.parquet)",
+      "flags": [
+       "t3_uncalibrated",
+       "tier1_pending"
+      ],
+      "alternatives": {
+       "T3:ci_neb:mace": 2.3295679620500778
+      },
+      "tier1_pending": true
+     }
+    },
+    "excluded": {
+     "cluster_para_recomb": "the path does not end in the product of the pathway"
+    },
     "flags": [
-     "sheet_saturation_pathways_applied_to_tube"
+     "disc_domain_on_tube",
+     "own_saturation_pathways_t3",
+     "saturation_channel_excluded",
+     "t3_uncalibrated",
+     "tier1_pending"
     ]
+   },
+   "saturated": {
+    "theta": 1.0,
+    "edge_fraction": {
+     "q05": 0.035348663960598575,
+     "q50": 0.09694668277757504,
+     "q95": 0.27591302870313206,
+     "p_undefined": 0.0
+    },
+    "graphane_release_at_window": {
+     "q05": 2.79697449796448e-13,
+     "q50": 2.4138251934381845e-09,
+     "q95": 6.5437889112247424e-06,
+     "p_undefined": 0.0
+    },
+    "cluster_edge_release_at_window": {
+     "q05": 0.0,
+     "q50": 0.0,
+     "q95": 0.0,
+     "p_undefined": 0.0
+    },
+    "release_fraction_at_window": {
+     "q05": 2.60859184024922e-13,
+     "q50": 2.1112227654085216e-09,
+     "q95": 5.692551538593673e-06,
+     "p_undefined": 0.0
+    },
+    "p_release_ge_eta": 0.0,
+    "p_release_above_half": 0.0,
+    "T90_K": {
+     "q05": 668.0908274214873,
+     "q50": 914.519579629638,
+     "q95": 1349.2796902367697,
+     "p_undefined": 0.0
+    },
+    "admissibility": "inadmissible"
    }
   },
   "cnt_zigzag_d0.63": {
@@ -2123,8 +2209,8 @@
    "T2",
    "T3"
   ],
-  "n_pairs": 8,
-  "rms_eV": 1.1611108776727765,
+  "n_pairs": 10,
+  "rms_eV": 1.0536754788268028,
   "differences_eV": {
    "basal/graphene_10x10/monomer_stick": 0.014468493686536021,
    "basal/graphene_9x9/para_recomb": -0.8456576679809586,
@@ -2133,7 +2219,9 @@
    "basal/graphene_9x9/meta_to_ortho_hop": 0.5804156173110187,
    "basal/graphene_9x9/meta_recomb": 0.5473322460854888,
    "basal/graphene_6x6/graphane_pair_recomb": 2.0485644712350677,
-   "cnt_armchair/swcnt_4_4_x4/graphane_pair_recomb": 2.0350252433472633
+   "cnt_armchair/swcnt_4_4_x4/graphane_pair_recomb": 2.0350252433472633,
+   "cnt_zigzag/swcnt_8_0_x4/cluster_para_recomb": -0.45791201876750165,
+   "cnt_zigzag/swcnt_8_0_x4/cluster_ortho_recomb": -0.3274278055951072
   }
  },
  "sensitivity": {
@@ -5780,5 +5868,5 @@
    ]
   }
  },
- "wall_s": 3033.457466291962
+ "wall_s": 2187.219539334008
 }
