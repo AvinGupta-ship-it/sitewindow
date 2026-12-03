@@ -112,6 +112,78 @@ def test_second_order_pairing_consumes_two_monomers():
     assert sol.y[1, -1] == pytest.approx(0.5 * (1 - 1 / 7), rel=1e-5)
 
 
+def test_analytic_jacobian_matches_finite_differences():
+    net = pathways.basal_network(ortho_fraction=0.4, monomer_fraction=0.3)
+    nu, react, order, h2, h = tf._stoichiometry(net)
+    rng = np.random.default_rng(1)
+    k = 10.0 ** rng.uniform(-3, 3, len(net.steps))
+    y = np.array([0.2, 0.15, 0.05, 0.1])
+    weight = 2.0 * h2 + h
+
+    def f(state):
+        r = tf._rates(k, state[: len(y)], react, order)
+        return np.concatenate([r @ nu, [weight @ r]])
+
+    # At positive populations, and with the monomer below zero, where its first-order desorption
+    # stays linear and its second-order pairing is zero.
+    for pops in (y, np.array([-1e-3, 0.15, 0.05, 0.1])):
+        state = np.concatenate([pops, [0.0]])
+        numeric = np.empty((len(state), len(state)))
+        for j in range(len(state)):
+            e = np.zeros(len(state))
+            e[j] = 1e-6
+            numeric[:, j] = (f(state + e) - f(state - e)) / 2e-6
+        analytic = tf._jacobian(k, pops, nu, react, order, weight)
+        assert np.allclose(analytic, numeric, rtol=1e-5, atol=1e-8)
+
+
+def test_net_flux_of_reversible_pairs_keeps_the_rate_law_and_matches_the_exact_solution():
+    net = pathways.basal_network(ortho_fraction=0.5)
+    nu, react, order, h2, h = tf._stoichiometry(net)
+    P = tf._net_flux_matrix(net, nu)
+    r = np.random.default_rng(2).uniform(0.0, 1.0, len(net.steps))
+    assert np.allclose((P @ r) @ nu, r @ nu, rtol=1e-14, atol=1e-15)
+    # The two reverse hops carry no flux of their own; their forward steps carry the net flux.
+    assert [s.name for s, row in zip(net.steps, P) if not row.any()] == [
+        "ortho_to_meta",
+        "meta_to_para",
+    ]
+    # A draw of the basal network whose para-meta hop has no barrier in either direction: the
+    # hop rates exceed the slow steps by up to 10^16 over the hold. The network is linear (no
+    # monomer), and the matrix exponential of its rate matrix at 60 significant digits gives the
+    # released fraction 0.462334777122 after 10^3 s at 600 K. Evaluated step by step, the
+    # rounding of the two hop rates drifts the para plus meta population and the integration
+    # converges to 0.46042 at every tolerance.
+    steps = {
+        "para_recomb": 1.68,
+        "ortho_recomb": 3.02,
+        "meta_recomb": 3.43,
+        "meta_to_ortho": 2.49,
+        "ortho_to_meta": 3.13,
+        "para_to_meta": 0.0,
+        "meta_to_para": 0.0,
+        "monomer_desorption": 1.07,
+        "monomer_pairing": 0.81,
+    }
+    pre = {
+        "para_recomb": 1.5e12,
+        "ortho_recomb": 4.5e13,
+        "meta_recomb": 3.7e12,
+        "meta_to_ortho": 2.8e13,
+        "ortho_to_meta": 7.9e12,
+        "para_to_meta": 1.5e13,
+        "meta_to_para": 4.3e12,
+        "monomer_desorption": 3.3e13,
+        "monomer_pairing": 5.3e13,
+    }
+    assert tf.integrate_isothermal(net, steps, pre, 600.0, 1e3) == pytest.approx(
+        0.462334777122, abs=1e-6
+    )
+    assert tf.integrate_isothermal(net, steps, pre, 900.0, 1e3) == pytest.approx(
+        0.718239569667, abs=1e-6
+    )
+
+
 def test_find_peaks_and_complete_release():
     T = np.linspace(300, 800, 1001)
     rate = np.exp(-(((T - 450) / 15) ** 2)) + 0.4 * np.exp(-(((T - 560) / 20) ** 2))

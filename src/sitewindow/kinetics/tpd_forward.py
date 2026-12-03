@@ -6,8 +6,9 @@ constants k_i(T) = nu_i exp(-E_i / k_B T), the rate of step i is r_i = k_i y_{re
 (n_i = 1, or 2 for the pairing of monomers). Under a linear ramp T = T_0 + beta t the populations
 obey dy/dT = (1/beta) sum_i r_i (products - reactants), the H2 release rate per kelvin is
 (1/beta) sum_i h2_i r_i and the H-atom rate (1/beta) sum_i h_i r_i; the integrator is scipy's
-BDF at the manual's tolerance. Reverse steps take E_rev = E_fwd - dE with dE the reaction energy
-of the forward pathway (detailed balance). The release fraction is the released hydrogen (two
+BDF at the manual's tolerance with the analytic Jacobian of the rate law, and every reversible
+pair of steps enters the populations as one net flux (``_net_flux_matrix``; manual C4). Reverse steps take
+E_rev = E_fwd - dE with dE the reaction energy of the forward pathway (detailed balance). The release fraction is the released hydrogen (two
 atoms per H2) over the initial hydrogen of the network. T90 is the temperature at which the
 isothermal release within tau reaches 0.9 (DERIVATIONS 4.6; closed form for a single
 first-order step, root finding otherwise), and the complete-release temperature of a ramp the
@@ -30,6 +31,7 @@ from sitewindow.kinetics.pathways import Network, Step
 
 RTOL = 1e-8
 ATOL = 1e-12
+METHOD = "BDF"
 
 
 def resolve_step_barriers(
@@ -95,11 +97,57 @@ def _stoichiometry(
     return nu, react, order, h2, h
 
 
+def _net_flux_matrix(network: Network, nu: NDArray[np.float64]) -> NDArray[np.float64]:
+    """Matrix P with P @ r the step rates in which every forward step of a reversible pair carries
+    the net flux of the pair (forward minus reverse rate, one subtraction) and the reverse step
+    none. Mathematically P @ r @ nu equals r @ nu; numerically the pair's two rates, which can
+    exceed the slow fluxes by thirteen orders of magnitude when a hop barrier is near zero, then
+    enter the two populations as one rounded value with opposite signs, so that their rounding
+    error never reaches the sum of the two populations, which is what the slow steps change. A
+    reverse step whose stoichiometry is not the exact opposite of its forward step is kept
+    separate."""
+    n_st = len(network.steps)
+    index = {s.name: i for i, s in enumerate(network.steps)}
+    P = np.eye(n_st)
+    for j, s in enumerate(network.steps):
+        i = index.get(s.reverse_of) if s.reverse_of is not None else None
+        if i is not None and np.array_equal(nu[j], -nu[i]):
+            P[i, j] = -1.0
+            P[j, j] = 0.0
+    return P
+
+
 def _rates(
     k: NDArray[np.float64], y: NDArray[np.float64], react: NDArray[np.int_], order: NDArray[np.int_]
 ) -> NDArray[np.float64]:
+    """Step rates k_i y^n_i. A first-order rate is linear in its population on both sides of zero,
+    so that a population driven a rounding error below zero decays back and the rate law has no
+    kink where a population is exhausted; a second-order rate takes a negative population as
+    zero, since its square would otherwise consume a population that is not there."""
+    pop = y[react]
+    return np.where(order == 1, k * pop, k * np.maximum(pop, 0.0) ** order)
+
+
+def _jacobian(
+    k: NDArray[np.float64],
+    y: NDArray[np.float64],
+    nu: NDArray[np.float64],
+    react: NDArray[np.int_],
+    order: NDArray[np.int_],
+    released: NDArray[np.float64],
+) -> NDArray[np.float64]:
+    """Analytic Jacobian of the state derivative (populations, then released hydrogen) with
+    respect to the state: dr_i/dy_j = n_i k_i y_j^(n_i - 1) for the reactant j of step i (k_i for
+    a first-order step, zero for a higher-order step whose reactant is not positive, as in
+    ``_rates``), mapped through the stoichiometry. The released hydrogen enters no rate, so its
+    column is zero."""
+    n_st, n_sp = nu.shape
+    drdy = np.zeros((n_st, n_sp + 1))
     pop = np.maximum(y[react], 0.0)
-    return k * pop**order
+    drdy[np.arange(n_st), react] = np.where(
+        order == 1, k, k * order * pop ** np.maximum(order - 1, 0)
+    )
+    return np.vstack([nu.T @ drdy, released @ drdy])
 
 
 @dataclass
@@ -135,19 +183,31 @@ def integrate_ramp(
     def k_of(T: float) -> NDArray[np.float64]:
         return np.exp(lognu - E / (K_B_EV * T))
 
-    def rhs(T: float, state: NDArray[np.float64]) -> NDArray[np.float64]:
+    net = _net_flux_matrix(network, nu)
+
+    # The integration variable is the temperature rise s = T - T0, so that the first steps,
+    # which resolve rates up to 10^13 per kelvin, are not limited by the spacing of floating-point
+    # numbers near T0 (5.7e-14 K at 300 K).
+    def rhs(s: float, state: NDArray[np.float64]) -> NDArray[np.float64]:
         y = state[:n_sp]
-        r = _rates(k_of(T), y, react, order)
-        dy = r @ nu
+        r = _rates(k_of(T0 + s), y, react, order)
+        dy = (net @ r) @ nu
         return np.concatenate([dy, [2.0 * (h2 @ r) + (h @ r)]]) / beta_K_s
+
+    released_weight = 2.0 * h2 + h
+
+    def jac(s: float, state: NDArray[np.float64]) -> NDArray[np.float64]:
+        k = k_of(T0 + s)
+        return _jacobian(k, state[:n_sp], nu, react, order, released_weight) / beta_K_s
 
     T_grid = np.linspace(T0, T1, n_points)
     sol = solve_ivp(
         rhs,
-        (T0, T1),
+        (0.0, T1 - T0),
         np.concatenate([y0, [0.0]]),
-        t_eval=T_grid,
-        method="BDF",
+        t_eval=T_grid - T0,
+        method=METHOD,
+        jac=jac,
         rtol=rtol,
         atol=atol,
     )
@@ -190,12 +250,25 @@ def integrate_isothermal(
     rates = rate_constants(network, step_barriers, prefactors, T)
     n_sp = len(network.species)
 
+    net = _net_flux_matrix(network, nu)
+
     def rhs(t: float, state: NDArray[np.float64]) -> NDArray[np.float64]:
         r = _rates(rates, state[:n_sp], react, order)
-        return np.concatenate([r @ nu, [2.0 * (h2 @ r) + (h @ r)]])
+        return np.concatenate([(net @ r) @ nu, [2.0 * (h2 @ r) + (h @ r)]])
+
+    released_weight = 2.0 * h2 + h
+
+    def jac(t: float, state: NDArray[np.float64]) -> NDArray[np.float64]:
+        return _jacobian(rates, state[:n_sp], nu, react, order, released_weight)
 
     sol = solve_ivp(
-        rhs, (0.0, tau_s), np.concatenate([y0, [0.0]]), method="BDF", rtol=rtol, atol=atol
+        rhs,
+        (0.0, tau_s),
+        np.concatenate([y0, [0.0]]),
+        method=METHOD,
+        jac=jac,
+        rtol=rtol,
+        atol=atol,
     )
     return float(min(max(sol.y[n_sp, -1], 0.0) / h_init, 1.0)) if h_init > 0 else 0.0
 

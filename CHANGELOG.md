@@ -183,6 +183,11 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Integration of the rate equations: each reversible pair of steps enters the populations as one
+  net flux, first-order rates are linear through zero, the ramp is integrated in the temperature
+  rise and the analytic Jacobian is supplied (BDF kept). Removes a rounding drift of up to
+  1.7e-3 in the release of draws with near-zero hop barriers and the undefined ramps of such
+  draws; checked against the exact solution of the linear basal network.
 - A tube leaves the sheet proxy only on a complete set of saturated-regime pathways at Tier 2 or
   Tier 1; a complete Tier-3 set is reported beside the decision and never used in it
   (`tier3_tube_pathways_reported_not_deciding`).
