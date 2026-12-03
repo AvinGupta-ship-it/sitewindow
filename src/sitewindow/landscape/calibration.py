@@ -707,7 +707,31 @@ def loo_coverage(
         else float("nan"),
         "standardized_residual_sd": float(np.nanstd(zs)) if n > 1 else float("nan"),
         "passes_0.85_0.95": bool(n and 0.85 <= float(np.mean(hits)) <= 0.95),
+        "binomial_diagnostic": coverage_binomial(int(sum(hits)), n, level),
         "anchors": rows,
+    }
+
+
+def coverage_binomial(
+    k: int, n: int, level: float = 0.9, band: tuple[float, float] = (0.85, 0.95)
+) -> dict[str, Any]:
+    """Diagnostic beside the registered leave-one-out decision (added after registration, manual
+    C3): the binomial probability of the observed number of covered anchors if every interval had
+    its nominal coverage, the probability of at least that many, and the probability that nominal
+    intervals give a coverage inside the registered band at this number of anchors."""
+    from scipy.stats import binom
+
+    if n <= 0:
+        return {"label": "diagnostic added after registration", "n": 0}
+    inside = [j for j in range(n + 1) if band[0] <= j / n <= band[1]]
+    return {
+        "label": "diagnostic added after registration",
+        "n": n,
+        "covered": k,
+        "nominal_level": level,
+        "p_observed_count": float(binom.pmf(k, n, level)),
+        "p_at_least_observed": float(binom.sf(k - 1, n, level)),
+        "p_inside_registered_band_if_nominal": float(sum(binom.pmf(j, n, level) for j in inside)),
     }
 
 
@@ -879,6 +903,7 @@ def tier0_offset(
 
 __all__ = [
     "DESCRIPTORS",
+    "coverage_binomial",
     "HELD_OUT_GROUPS",
     "Calibration",
     "GPHyper",

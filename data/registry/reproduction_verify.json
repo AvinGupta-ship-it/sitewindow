@@ -439,7 +439,7 @@
    },
    "isodb_carbon_h2_excluded.csv": {
     "kind": "text",
-    "canonical_sha256": "f47e3f8b9db11efc565be8c5e33154fb3d9381c9a99190c6deee769dc9450964",
+    "canonical_sha256": "27ba692442623f06a63aead8f48249e870a4fafad6e768405f4b88c932c81100",
     "labelled": true
    }
   },
@@ -505,7 +505,7 @@
    },
    "barriers_verify_excluded.csv": {
     "kind": "text",
-    "canonical_sha256": "7666195c4872a2b00948fa1c02b4b652370231f9c64540725d9e4247526a7fec",
+    "canonical_sha256": "cb069957a1868a786e28bb9279957103021ed021641e6f2ca73fb8cc7c513709",
     "labelled": true
    },
    "calibration_report.json": {
@@ -515,7 +515,7 @@
    },
    "corpus_excluded_isotherms.csv": {
     "kind": "text",
-    "canonical_sha256": "d2b6ef5d5865149b661ae2fd49f5f93202da106a80ca7a859b58ac6391098a42",
+    "canonical_sha256": "4c61ba40b54a7d4fda796e93f6d595a942b3407a98d94f196e83e06ffd72bd2e",
     "labelled": true
    },
    "isosteric_heats.parquet": {
@@ -525,7 +525,7 @@
    },
    "isosteric_heats_log.csv": {
     "kind": "text",
-    "canonical_sha256": "b39e95f814827a331e0aba2d16ad1e9a296f7de2defd1b6b467f47fdbe5bf0a9",
+    "canonical_sha256": "f1dec07895aa5bfc0c323351dc253fa95001e01b32b8b695ab56149fce47ac67",
     "labelled": true
    },
    "isosteric_heats_summary.parquet": {
@@ -620,7 +620,7 @@
    },
    "theory_window_tables.csv": {
     "kind": "text",
-    "canonical_sha256": "a91989ac908f15151b22370ae9f5e22d7ee551fed99c0782e9fff0bcea4f4f7b",
+    "canonical_sha256": "0efe27f6768d74ebb7b5f5555d348c1cd24e92d56cd5112c738b7dc42707f8e2",
     "labelled": true
    },
    "theory_window_tables.parquet": {
@@ -1038,7 +1038,7 @@
    },
    "theory_window_tables.csv": {
     "kind": "text",
-    "canonical_sha256": "6dbabf859e8060b6133fa6f65d7bb22149e3a095b3c80e80d2c58e306b017983",
+    "canonical_sha256": "bbf07ac78403b7154a0e7b6d2e5c8ab310a8936dde93226bde4c7612290162b5",
     "labelled": true
    },
    "theory_window_tables.parquet": {
@@ -1360,7 +1360,7 @@
    },
    "references.bib": {
     "kind": "text",
-    "canonical_sha256": "d3a0a95a82658b12c29de87e2f257bd96d4c0499e33668bfbd82581266fbeb86",
+    "canonical_sha256": "4439e4d29a68123334f5418c6b9029b6132d4a528991eb98e4da92c05a9cddf0",
     "labelled": true
    },
    "references_excluded.txt": {
@@ -1377,7 +1377,7 @@
    },
    "tab1_windows.csv": {
     "kind": "text",
-    "canonical_sha256": "847bd2120de3845b542dc5d7df8cca2c29d5bbec7e244c1c868a2dd838927740",
+    "canonical_sha256": "304aad4be646adc8b40552cbe7add3797e6104525c88cefcc64b441e0a85c0af",
     "labelled": true
    },
    "tab1_windows.tex": {
@@ -1392,7 +1392,7 @@
    },
    "tab2_site_class_catalogue.csv": {
     "kind": "text",
-    "canonical_sha256": "4d8e2b92fb71b1eb1e91a40f19e46569439f48e3eafb73bcb527d5021b1d6233",
+    "canonical_sha256": "ffe8762879643aa3fd0b61d9531ccaef936a4343ea2a37ddb5dedaba2ba6a62d",
     "labelled": true
    },
    "tab2_site_class_catalogue.tex": {
@@ -1407,7 +1407,7 @@
    },
    "tab3_class_energies_barriers.csv": {
     "kind": "text",
-    "canonical_sha256": "914affd7c7c074852f3182120004948338781c41a9b923059ddacd5a00332c4a",
+    "canonical_sha256": "2a7c02112c16db7d3acd76ab216681aa8289d093bb2bfdc5dbf73f3877609bac",
     "labelled": true
    },
    "tab3_class_energies_barriers.tex": {
@@ -1422,7 +1422,7 @@
    },
    "tab4_bounds.csv": {
     "kind": "text",
-    "canonical_sha256": "bf3637067d531aad06608001c3da8fa59ff3078a34da3892cfe8d4ced2fad9d8",
+    "canonical_sha256": "cdd31eac5b9ba8247979ec60ddf30bc5d676541b80ba1561bf9b75d92bc2300e",
     "labelled": true
    },
    "tab4_bounds.tex": {
@@ -1437,7 +1437,7 @@
    },
    "tab5_hypotheses.csv": {
     "kind": "text",
-    "canonical_sha256": "9717e6e558e8fe546c61ff0d45a1835d04056e34aa484fd4d8d078c723093a0e",
+    "canonical_sha256": "b868a500dad374eef739bd1f187ab2ad4d258ae10b12b392a676158d47ed194a",
     "labelled": true
    },
    "tab5_hypotheses.tex": {
@@ -1452,7 +1452,7 @@
    },
    "tab6_benchmarks.csv": {
     "kind": "text",
-    "canonical_sha256": "e798556bc849938964c4f071f6c59cb04a11ccbe0f8513f60114c0ae23feff68",
+    "canonical_sha256": "4e83d1899929d39f9eeed1562414c1b569e53086503a4570393d67fffd4b1be6",
     "labelled": true
    },
    "tab6_benchmarks.tex": {
@@ -1482,7 +1482,7 @@
    },
    "tabS2_published_values.csv": {
     "kind": "text",
-    "canonical_sha256": "feb4136e3bfc6f4df55eae8b76985421188b33f4a2df95721fc8ffa7304b8141",
+    "canonical_sha256": "6b910432a9ae56d8641f7d767de97fa964d150acd6c8ac3cfcd20fd5282f2c4b",
     "labelled": true
    },
    "tabS2_published_values.tex": {
@@ -1497,7 +1497,7 @@
    },
    "tabS3_corpus_materials.csv": {
     "kind": "text",
-    "canonical_sha256": "f534d1cb893331396a6ef9a9587368cb1ce5717aa2066c0df98c3280c5e97453",
+    "canonical_sha256": "b311080502d8c95437186e5f18e18763f1b2e728d2f6dd702780e2d7a2aa4d91",
     "labelled": true
    },
    "tabS3_corpus_materials.tex": {
@@ -1512,7 +1512,7 @@
    },
    "tabS4_sobol.csv": {
     "kind": "text",
-    "canonical_sha256": "8504d73526fc9cf2a37266e61d11fc5f489ce505ce302861a681477e9cb90cc1",
+    "canonical_sha256": "a1466602e5b5f4c25d4fef0dbd01ade5b53f6c5f75d059923c4236e5e822fc8d",
     "labelled": true
    },
    "tabS4_sobol.tex": {
@@ -1527,7 +1527,7 @@
    },
    "tabS5_coverage_optimum.csv": {
     "kind": "text",
-    "canonical_sha256": "4561292a04cb550de4828773ab7d8af18ab20d4cbcd3921427d5f10f9f978e67",
+    "canonical_sha256": "e0dbbaa6763c11040c855ce0868c7e89f52a1c93117411311514f6e8752c3209",
     "labelled": true
    },
    "tabS5_coverage_optimum.tex": {
@@ -1649,7 +1649,7 @@
    },
    "references.bib": {
     "kind": "text",
-    "canonical_sha256": "d3a0a95a82658b12c29de87e2f257bd96d4c0499e33668bfbd82581266fbeb86",
+    "canonical_sha256": "4439e4d29a68123334f5418c6b9029b6132d4a528991eb98e4da92c05a9cddf0",
     "labelled": true
    },
    "references_excluded.txt": {

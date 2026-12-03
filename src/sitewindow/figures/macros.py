@@ -217,6 +217,9 @@ def build_macros(out_dir: Path | str) -> dict[str, Any]:
     add("LooCoverage", loo.get("coverage"), "calibration_report.json")
     add("LooN", loo["n"], "calibration_report.json", 0)
     add("LooRmse", loo.get("rmse_eV"), "calibration_report.json")
+    bd = loo.get("binomial_diagnostic") or {}
+    add("LooBinomialP", bd.get("p_observed_count"), "calibration_report.json")
+    add("LooBandProb", bd.get("p_inside_registered_band_if_nominal"), "calibration_report.json")
     sds = R.calibrated
     t2 = sds[(sds.tier == "T2") & (sds.quantity == "E_bind_H_atom")]
     add("PredSdMin", t2.calibrated_sd_T1_eV.min(), "landscape_calibrated.parquet")
@@ -496,6 +499,13 @@ def build_macros(out_dir: Path | str) -> dict[str, Any]:
         ("hypothesis_H6",),
     )
     add("HsixStatus", h6["status"], "hypotheses.json", 0, ("hypothesis_H6",))
+    cl6 = h6.get("clauses") or {}
+    mb6, mc6 = cl6.get("mixture_bound") or {}, cl6.get("mixed_class") or {}
+    add("HsixMixtureClause", mb6.get("outcome"), "hypotheses.json", 0, ("hypothesis_H6",))
+    add("HsixMixedClause", mc6.get("outcome"), "hypotheses.json", 0, ("hypothesis_H6",))
+    add("HsixNConditions", mb6.get("n_conditions"), "hypotheses.json", 0)
+    add("HsixNVacuous", mb6.get("n_conditions_both_medians_zero"), "hypotheses.json", 0)
+    add("HsixFirstStatus", h6.get("status_as_first_reported"), "hypotheses.json", 0)
     # --- class results
     best_by = ev["best_class_by_window"]
     for w in ("W1", "W2", "W4_473", "W4_573"):

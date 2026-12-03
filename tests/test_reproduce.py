@@ -50,13 +50,13 @@ def test_numerical_zeros_and_byte_hashes_of_listed_files_are_not_results(tmp_pat
     c.write_text(json.dumps({**base, "files": {"u.parquet": "0" * 64}}))
     assert canonical_hash(c) != canonical_hash(a)
     a.write_text(
-        json.dumps([{"caption": "Rate 1.5; inputs x 0a1b2c3d", "config_hash": "0a1b2c3d"}])
+        json.dumps([{"caption": "Rate 1.5; inputs x.json 0a1b2c3d", "config_hash": "0a1b2c3d"}])
     )
     b.write_text(
-        json.dumps([{"caption": "Rate 1.5; inputs x ffffffff", "config_hash": "0a1b2c3d"}])
+        json.dumps([{"caption": "Rate 1.5; inputs x.json ffffffff", "config_hash": "0a1b2c3d"}])
     )
     c.write_text(
-        json.dumps([{"caption": "Rate 1.5; inputs x 0a1b2c3d", "config_hash": "ffffffff"}])
+        json.dumps([{"caption": "Rate 1.5; inputs x.json 0a1b2c3d", "config_hash": "ffffffff"}])
     )
     assert canonical_hash(a) == canonical_hash(b) != canonical_hash(c)
     df = pd.DataFrame({"value_eV": [0.0, 1.0]})
@@ -84,11 +84,17 @@ def test_text_hash_masks_result_hashes(tmp_path):
 
 def test_text_hash_keeps_decimals_and_csv_numbers_are_rounded(tmp_path):
     a, b = tmp_path / "a.tex", tmp_path / "b.tex"
-    a.write_text("0.12345678 and x 0a1b2c3d.")
-    b.write_text("0.12345679 and x 0a1b2c3d.")
+    a.write_text("0.12345678 and x.\\allowbreak{}json 0a1b2c3d.")
+    b.write_text("0.12345679 and x.\\allowbreak{}json 0a1b2c3d.")
     assert canonical_hash(a) != canonical_hash(b)
-    b.write_text("0.12345678 and x 01234567.")
+    b.write_text("0.12345678 and x.\\allowbreak{}json 01234567.")
     assert canonical_hash(a) == canonical_hash(b)
+    # Eight digits that are not written as a hash are content.
+    a.write_text("fluence 10000000; doi 10.1038/386377a0")
+    b.write_text("fluence 20000000; doi 10.1038/386377a0")
+    assert canonical_hash(a) != canonical_hash(b)
+    b.write_text("fluence 10000000; doi 10.1038/386377a1")
+    assert canonical_hash(a) != canonical_hash(b)
     a, b, c, d = (tmp_path / f"{x}.csv" for x in "abcd")
     a.write_text("# verification tier\nx,name\n0.30000000000000004,u # v\n")
     b.write_text("# verification tier\nx,name\n0.3,u # v\n")
@@ -256,3 +262,122 @@ def test_regenerated_verification_tier_matches_the_stored_reference():
         manifests[stored["output_set"]] = stored
     ref = json.loads(REFERENCE.read_text())
     assert mf.compare(ref, mf.reference(manifests)) == []
+
+
+# One file of every kind the comparator hashes, with the parts its rule masks (wall times, data
+# roots, result-file hashes, byte hashes of listed files, zeros below the resolution of their unit).
+def _write_outputs(d: Path, root: Path, volatile: float) -> None:
+    d.mkdir(parents=True)
+    (d / "r.json").write_text(
+        json.dumps(
+            {
+                "rates": [{"k": 2.5e-3, "barrier_eV": 0.84}],
+                "offset_eV": 1.0e-9 * volatile,
+                "name": "basal",
+                "path": f"{root}/processed/x.parquet",
+                "wall_s": volatile,
+                "files": {"t.parquet": f"{int(volatile):064d}"},
+                "caption": f"Rate 1.5; n 10000000; inputs t.parquet {int(volatile):08d}",
+            }
+        )
+    )
+    pd.DataFrame(
+        {"value_eV": [0.84, 1.0e-9 * volatile], "site": ["a", "b"], "wall_s": [volatile, 1.0]}
+    ).to_parquet(d / "t.parquet")
+    (d / "t.csv").write_text("# verification tier; cutoff 500 eV\nx,name\n0.3,u\n")
+    np.savez(d / "a.npz", x=np.array([1.0, 2.0]), n=np.array([3, 4]))
+    (d / "f.caption.txt").write_text(
+        f"Release 0.08 at 473 K; inputs t.parquet {int(volatile):08d}; root {root}\n"
+    )
+    (d / "m.tex").write_text(
+        f"% verification tier\n\\newcommand{{\\Bt}}{{0.140}}\n"
+        f"t.\\allowbreak{{}}parquet {int(volatile):08d}; files with combined hash "
+        f"{int(volatile):08d}\n"
+    )
+    (d / "v.md").write_text("| benchmark | value |\n| B2 | 0.140 |\n")
+    (d / "references.bib").write_text("@article{a,\n  doi = {10.1038/386377a0}\n}\n")
+    (d / "s.yaml").write_text("cutoff_eV: 500\n")
+    (d / "w.svg").write_text('<svg><rect x="1.5" y="2"/></svg>\n')
+    (d / "f.pdf").write_bytes(b"%PDF-1.4 figure 1")
+    (d / "f.png").write_bytes(b"\x89PNG figure 1")
+    (d / "s.extxyz").write_text("1\nlattice\nH 0.0 0.0 1.1\n")
+
+
+# Every mutation alters one value outside the masked parts, by more than the rounding resolution.
+MUTATIONS = {
+    "r.json": [("0.84", "0.8401"), ('"basal"', '"edge"'), ("Rate 1.5", "Rate 1.6"),
+               ("n 10000000", "n 10000001"), ("0.0025", "0.00025")],
+    "t.parquet": [("value_eV", 0, 0.8401), ("site", 1, "c")],
+    "t.csv": [("0.3,u", "0.31,u"), ("500 eV", "400 eV")],
+    "a.npz": [("x", 1, 2.001), ("n", 0, 5)],
+    "f.caption.txt": [("0.08", "0.09"), ("473 K", "573 K")],
+    "m.tex": [("0.140", "0.141")],
+    "v.md": [("0.140", "0.150")],
+    "references.bib": [("386377a0", "386377a1")],
+    "s.yaml": [("500", "550")],
+    "w.svg": [('x="1.5"', 'x="1.6"')],
+    "f.pdf": [("figure 1", "figure 2")],
+    "f.png": [("figure 1", "figure 2")],
+    "s.extxyz": [("1.1", "1.2")],
+}  # fmt: skip
+
+
+def _mutate(path: Path, change: tuple) -> None:
+    if path.suffix == ".parquet":
+        col, row, value = change
+        df = pd.read_parquet(path)
+        df.loc[row, col] = value
+        df.to_parquet(path)
+    elif path.suffix == ".npz":
+        key, i, value = change
+        with np.load(path) as z:
+            arrays = {k: z[k].copy() for k in z.files}
+        arrays[key][i] = value
+        np.savez(path, **arrays)
+    else:
+        old, new = (x.encode() for x in change)
+        data = path.read_bytes()
+        assert data.count(old) == 1, (path.name, change)
+        path.write_bytes(data.replace(old, new))
+
+
+def _reference(root: Path) -> dict:
+    common = {
+        "isodb_commit": "c",
+        "settings_sha256": "s",
+        "platform_signature": "p",
+        "settings": {},
+        "seeds": {"global": 0},
+        "dependency_lock": {"sha256": "l"},
+        "hardware": mf.hardware(),
+        "stages": {},
+        "wall_s": 1.0,
+    }
+    return mf.reference(mf.write_manifests(root, "verify", common))
+
+
+def test_comparator_reports_one_altered_value_in_every_kind_of_output(tmp_path):
+    """Mutation test of the comparison rule (manual Section 12): an unaltered regeneration that
+    differs only in masked parts matches, and one altered value in any file is reported for that
+    file and no other."""
+    base = tmp_path / "base"
+    _write_outputs(base / "processed" / "verify" / "set", base, volatile=1.0)
+    ref = _reference(base)
+    kinds = {f: r["kind"] for f, r in ref["sets"]["verify/set"].items()}
+    assert set(kinds.values()) == {"json", "table", "text", "arrays", "figure", "binary"}
+    assert set(kinds) == set(MUTATIONS)
+    same = tmp_path / "same"
+    _write_outputs(same / "processed" / "verify" / "set", same, volatile=7.0)
+    assert mf.compare(ref, _reference(same)) == []
+    reported = 0
+    for name, changes in MUTATIONS.items():
+        for i, change in enumerate(changes):
+            root = tmp_path / f"{name}-{i}"
+            d = root / "processed" / "verify" / "set"
+            _write_outputs(d, root, volatile=7.0)
+            _mutate(d / name, change)
+            assert mf.compare(ref, _reference(root)) == [
+                f"verify/set/{name}: {kinds[name]} differs"
+            ], (name, change)
+            reported += 1
+    assert reported == sum(len(c) for c in MUTATIONS.values())

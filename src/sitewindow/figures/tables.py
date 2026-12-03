@@ -322,7 +322,17 @@ def _h6_text(h6: dict[str, Any]) -> str:
     exceed = h6["max_p_mixed_exceeds_best_pure"]
     bound = "not evaluated" if holds is None else f"{holds:.2f}"
     mixed = "no mixed class in the landscape" if exceed is None else f"{exceed:.2f}"
-    return f"min P(mixture bound holds) = {bound}; max P(mixed class exceeds best pure by 20 %) = {mixed}"
+    cl = h6.get("clauses") or {}
+    mb, mc = cl.get("mixture_bound") or {}, cl.get("mixed_class") or {}
+    tail = ""
+    if mb:
+        tail = (
+            f"; mixture bound {mb['outcome']} ({mb['n_conditions_both_medians_zero']} of"
+            f" {mb['n_conditions']} conditions compare zero with zero); mixed-class comparison"
+            f" {mc.get('outcome', 'not evaluated')} ({mc.get('n_comparisons_both_medians_zero', 0)}"
+            f" of {mc.get('n_comparisons', 0)} compare zero with zero)"
+        )
+    return f"min P(mixture bound holds) = {bound}; max P(mixed class exceeds best pure by 20 %) = {mixed}{tail}"
 
 
 def t5_hypotheses(R: Results, out: Path) -> dict[str, Any]:

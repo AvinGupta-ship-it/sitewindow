@@ -388,6 +388,7 @@ def synthetic_recovery(
     chains: int = 2,
     seed: int = 0,
     level: float = 0.90,
+    cores: int | None = None,
 ) -> dict[str, Any]:
     """Acceptance criterion (iii) for the meta-analysis: site means are planted on the design of
     the registry frame (its sites, methods, studies, cell sizes and standard errors), values are
@@ -418,6 +419,7 @@ def synthetic_recovery(
                 draws=draws,
                 tune=draws,
                 chains=chains,
+                cores=cores,
                 random_seed=seed + rep,
                 progressbar=False,
                 compute_convergence_checks=False,

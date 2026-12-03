@@ -174,11 +174,24 @@ def h4_results(R: Results) -> str:
     s = f"The flat-sheet clause of H4 is {'met' if h.get('flat_sheet_clause_met', fl.get('p_f_below_half', 0) > 0.9) else 'not met'}, with a posterior probability of {fl.get('p_f_below_half', float('nan')):.2f} that the saturated sheet releases less than half of its hydrogen at 473 K. "
     if best:
         s += f"Of the {n_eval} curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is {best.get('p_f_above_half', float('nan')):.2f}, for the {_class_phrase(best)}. "
-    sens = h.get("sensitivity_tier3_systematic") or {}
-    if sens:
-        sd = next(iter(sens.values()))["tier3_systematic_eV"]
-        top = max(sens.items(), key=lambda kv: kv[1]["p_f_above_half"])
-        s += f"With the Tier-3 systematic widened to the {sd:.2f} eV by which the two tiers differ on paired pathways, the largest probability among the Tier-3 tubes is {top[1]['p_f_above_half']:.2f}, for the {_label(top[0])} tube. "
+    disc = h.get("tier_discrepancy_propagated") or {}
+    if disc:
+        parts = [
+            f"Tier {t[1]} against Tier {d['against'][1]}, {d['rms_eV']:.2f} eV over {d['n_pairs']} pathways"
+            for t, d in sorted(disc.items())
+        ]
+        s += (
+            "Every Tier-2 and Tier-3 barrier enters the release with the measured inter-tier discrepancy of its tier (root mean square of the paired differences: "
+            + "; ".join(parts)
+            + "). "
+        )
+    rep = h.get("tubes_reported_at_tier3") or {}
+    if rep:
+        s += f"{len(rep)} tubes have a complete set of pathways at Tier 3 only; their release is reported and does not replace the sheet proxy. "
+    lim = h.get("large_diameter_limit_check") or {}
+    off = [t for t, v in sorted(lim.items()) if v == "not approached"]
+    if off:
+        s += f"In the large-diameter limit check, a diagnostic added after registration, the widest tubes do not approach the flat sheet at {', '.join('Tier ' + t[1] for t in off)}. "
     if n_proxy:
         s += f"{n_proxy} of {n_tubes} tube classes rest on the sheet proxy and are not evaluated. "
     return s + f"H4 is {h['status']}."
@@ -216,6 +229,21 @@ def h6_tube(R: Results) -> str:
     if any(t.get("pure_tube_reference_on_sheet_proxy", True) for t in tests):
         s += ", and the pure tube of the comparison rests on the sheet proxy under atomic-hydrogen charging"
     return s
+
+
+def h6_abstract(R: Results) -> str:
+    """Abstract clause on H6 that does not present a comparison of zeros as a result."""
+    h = R.hypotheses["H6"]
+    cl = h.get("clauses") or {}
+    mb = cl.get("mixture_bound") or {}
+    if mb.get("outcome") == "not tested":
+        return (
+            "Irradiation populations and their best single classes both deliver zero median capacity in"
+            f" every simulated condition, so neither clause of H6 is tested and H6 is {h['status']}"
+        )
+    return (
+        f"Irradiation populations deliver no more than their best single class (H6 {h['status']})"
+    )
 
 
 def raman_slope(R: Results) -> str:
@@ -291,6 +319,7 @@ STATEMENTS = {
     "HfourAbstract": h4_abstract,
     "HfourDiscussion": h4_discussion,
     "HsixTubeStatement": h6_tube,
+    "HsixAbstract": h6_abstract,
     "RamanSlopeStatement": raman_slope,
     "VacancyRoleStatement": vacancy_role,
     "LandscapePositionStatement": landscape_position,

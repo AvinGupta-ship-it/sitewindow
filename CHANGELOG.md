@@ -6,6 +6,10 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Large-diameter limit check of the tube pathways and release against the sheet at each tier
+  (`large_diameter_limit` in the kinetics report), a diagnostic added after registration.
+- Binomial diagnostic of the leave-one-anchor-out coverage beside its registered decision.
+- Mutation test of the reproduction comparator: one altered value in every kind of output file.
 - Saturated-regime pathways of the tube classes (`landscape barriers --tube-saturation`,
   `kinetics/saturation.py`) with the own-or-proxy status of every tube as a registry flag from
   which the evaluation, figures, tables, captions and manuscript sentences are generated.
@@ -179,6 +183,15 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- A tube leaves the sheet proxy only on a complete set of saturated-regime pathways at Tier 2 or
+  Tier 1; a complete Tier-3 set is reported beside the decision and never used in it
+  (`tier3_tube_pathways_reported_not_deciding`).
+- Every barrier carries the measured discrepancy of its tier against the next higher tier as an
+  extra independent standard deviation in the release evaluation (`tier_discrepancy`).
+- H6 reports a clause whose comparisons all set zero against zero as not tested; its outcome
+  follows the registered criterion with that clause not tested, and the first status is kept.
+- The canonical hash masks an abbreviated result-file hash only where a hash is written and hashes
+  the leading comment lines of a CSV file; the stored verification reference is rehashed.
 - The molecular-channel entropy model and monolayer areal density of C1 are selected from the
   per-area isotherm comparison (harmonic oscillator, 6.37 molecules per nm^2, the commensurate
   monolayer) in place of the baseline (constant -8 R, 10 per nm^2); the baseline stays in the

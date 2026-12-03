@@ -3,8 +3,8 @@
 Two regenerations of a result agree when their numbers agree; wall times, dates, machine paths and
 the container details of a file (key order, compression, writer version) are not results. A file
 is therefore hashed in a canonical form: JSON with the volatile keys removed and every float
-rounded to a fixed number of significant digits, tables (Parquet and CSV) column by column and array archives array
-by array under the same rounding, and text and captions with the result-file hashes and the configured
+rounded to a fixed number of significant digits, tables (Parquet and CSV, with the leading comment lines of a CSV as
+text) column by column and array archives array by array under the same rounding, and text and captions with the result-file hashes and the configured
 roots replaced. A quantity that is zero in exact arithmetic (an offset of one anchor from itself, the
 moment of a closed-shell sheet, the force a symmetry forbids) is rounding noise without significant
 digits; below the resolution of its unit it is hashed as zero. The byte hashes a workflow manifest
@@ -46,8 +46,23 @@ VOLATILE_KEYS = frozenset(
     }
 )
 ABSOLUTE_RESOLUTION = {"_eV": 1.0e-6, "_eV_A": 1.0e-6, "_muB": 1.0e-4}
-# Eight hexadecimal digits, but not the digits of a decimal number.
-_HASH_TOKEN = re.compile(r"(?<![\w.])(?:[0-9a-f]{64}|[0-9a-f]{8})(?!\w|\.\d)")
+# A result-file hash written into text: a full SHA-256 anywhere, or its first eight hexadecimal
+# digits where a hash is written (after a file name, "name.parquet 0a1b2c3d", the extension
+# possibly behind a LaTeX line-break hint, or after the word "hash"). Eight digits elsewhere (a
+# number, a fragment of a DOI) are content and are not masked.
+_EXTENSIONS = "parquet|json|yaml|csv|npz|tex|txt|md|bib|svg|pdf|png|lock|extxyz"
+_HASH_TOKEN = re.compile(
+    r"(?P<pre>(?:\.(?:\\allowbreak\{\})?(?:" + _EXTENSIONS + r")|\bhash) )"
+    r"[0-9a-f]{8}(?!\w|\.\d)"
+    r"|(?<![\w.])[0-9a-f]{64}(?!\w)"
+)
+
+
+def mask_hashes(text: str) -> str:
+    """Replace every result-file hash in ``text`` by ``<hash>``."""
+    return _HASH_TOKEN.sub(lambda m: (m.group("pre") or "") + "<hash>", text)
+
+
 _TEXT = {".tex", ".txt", ".md", ".csv", ".bib", ".yaml", ".svg"}
 _FIGURES = {".pdf", ".png"}
 
@@ -105,7 +120,7 @@ def canonical_value(
     if v is None:
         return None
     text = canonical_text(str(v), roots)
-    return _HASH_TOKEN.sub("<hash>", text) if key == "caption" else text
+    return mask_hashes(text) if key == "caption" else text
 
 
 def canonical_text(text: str, roots: tuple[str, ...] = ()) -> str:
@@ -127,15 +142,17 @@ def _table_digest(df: pd.DataFrame, roots: tuple[str, ...], digits: int) -> str:
     return h.hexdigest()
 
 
-def _csv_table(path: Path) -> pd.DataFrame | None:
-    """A comma-separated file as a table, its leading comments removed; none when it has no header."""
+def _csv_table(path: Path) -> tuple[list[str], pd.DataFrame | None]:
+    """A comma-separated file as its leading comment lines and its table; no table when it has no
+    header."""
     lines = path.read_text().splitlines(keepends=True)
+    comments = []
     while lines and lines[0].startswith("#"):
-        lines.pop(0)
+        comments.append(lines.pop(0).rstrip("\n"))
     try:
-        return pd.read_csv(io.StringIO("".join(lines)))
+        return comments, pd.read_csv(io.StringIO("".join(lines)))
     except pd.errors.EmptyDataError:
-        return None
+        return comments, None
 
 
 def raw_hash(path: Path) -> str:
@@ -172,11 +189,14 @@ def canonical_hash(
             data = {k: canonical_value(z[k].tolist(), roots, digits, k) for k in sorted(z.files)}
         return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
     if path.suffix.lower() == ".csv":
-        table = _csv_table(path)
+        comments, table = _csv_table(path)
         if table is not None:
-            return _table_digest(table, roots, digits)
+            h = hashlib.sha256()
+            h.update(json.dumps([mask_hashes(canonical_text(c, roots)) for c in comments]).encode())
+            h.update(_table_digest(table, roots, digits).encode())
+            return h.hexdigest()
     if kind == "text":
-        text = _HASH_TOKEN.sub("<hash>", canonical_text(path.read_text(), roots))
+        text = mask_hashes(canonical_text(path.read_text(), roots))
         return hashlib.sha256(text.encode()).hexdigest()
     return raw_hash(path)
 
@@ -189,6 +209,7 @@ __all__ = [
     "canonical_text",
     "canonical_value",
     "file_kind",
+    "mask_hashes",
     "raw_hash",
     "resolution",
     "round_significant",

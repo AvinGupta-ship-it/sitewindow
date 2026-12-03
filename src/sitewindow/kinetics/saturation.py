@@ -6,11 +6,17 @@ carries the sheet's saturation pathways as a proxy, which is not evidence about 
 module decides, tube by tube, which of the two holds, from the barrier tables and the exclusion
 lists present:
 
-- ``own``: one tier holds a record of the pair pathway and of at least one cluster-edge pathway,
-  and the third pathway has a record or a logged exclusion at that tier. All pathways of a tube
-  come from that one tier (the most preferred tier that is complete), so that the release of a
-  tube never mixes the energies of two tiers.
-- ``sheet_proxy``: no tier is complete on the tube.
+- ``own``: Tier 1 or Tier 2 holds a record of the pair pathway and of at least one cluster-edge
+  pathway, and the third pathway has a record or a logged exclusion at that tier. All pathways of
+  a tube come from that one tier (the most preferred tier that is complete), so that the release
+  of a tube never mixes the energies of two tiers.
+- ``sheet_proxy``: no deciding tier is complete on the tube.
+
+Tube evidence rule (manual C4, revision after the (18,18) Tier-3 release was seen): Tier 3 and
+Tier 2 differ by about 1 eV root mean square over the pathways both computed, so a Tier-3 tube
+set does not replace the proxy. A tube complete at Tier 3 only stays on the proxy; its Tier-3 set
+is kept as ``reported_estimates`` and its release is reported beside the decision, never used in
+it. Every barrier also carries its measured inter-tier discrepancy (``barrier_sources``).
 
 Every figure, table and statement about a tube at or near saturation reads this status.
 """
@@ -35,6 +41,7 @@ from sitewindow.kinetics.barrier_sources import (
     BarrierRequest,
     estimate_barriers,
     load_barrier_records,
+    tier_discrepancy,
 )
 
 log = logging.getLogger(__name__)
@@ -45,7 +52,9 @@ PATHWAYS = (PAIR, *CLUSTER)
 OWN = "own"
 SHEET_PROXY = "sheet_proxy"
 PROXY_FLAG = "sheet_saturation_pathways_applied_to_tube"
+REPORTED_FLAG = "tier3_tube_pathways_reported_not_deciding"
 TUBE_CLASSES = ("cnt_armchair", "cnt_zigzag")
+DECIDING_TIERS = ("T1", "T2")
 
 
 @dataclass(frozen=True)
@@ -59,6 +68,10 @@ class TubeSaturation:
     estimates: dict[str, BarrierEstimate] = field(default_factory=dict)
     excluded: dict[str, str] = field(default_factory=dict)
     detail: str = ""
+    reported_tier: str | None = None
+    """Tier of a complete set that the evidence rule does not let decide (Tier 3)."""
+    reported_estimates: dict[str, BarrierEstimate] = field(default_factory=dict)
+    reported_excluded: dict[str, str] = field(default_factory=dict)
 
     @property
     def name(self) -> str:
@@ -71,7 +84,7 @@ class TubeSaturation:
     @property
     def flags(self) -> tuple[str, ...]:
         if not self.is_own:
-            return (PROXY_FLAG,)
+            return (PROXY_FLAG, REPORTED_FLAG) if self.reported_tier else (PROXY_FLAG,)
         out = {f"own_saturation_pathways_{(self.tier or '').lower()}", "disc_domain_on_tube"}
         for e in self.estimates.values():
             out.update(e.flags)
@@ -90,6 +103,9 @@ class TubeSaturation:
             "barriers": {k: e.as_dict() for k, e in self.estimates.items()},
             "excluded": dict(self.excluded),
             "flags": list(self.flags),
+            "reported_tier": self.reported_tier,
+            "reported_barriers": {k: e.as_dict() for k, e in self.reported_estimates.items()},
+            "reported_excluded": dict(self.reported_excluded),
         }
 
 
@@ -148,6 +164,8 @@ def resolve(
     records: Sequence[BarrierRecord],
     exclusions: dict[tuple[str, str], str],
     tier1_queue: set[str] | None = None,
+    discrepancy: dict[str, dict[str, Any]] | None = None,
+    deciding_tiers: Sequence[str] = DECIDING_TIERS,
 ) -> TubeSaturation:
     """The saturation pathways of one tube (module docstring)."""
     mine = [
@@ -173,6 +191,7 @@ def resolve(
                 r.name, "the path does not end in the product of the pathway"
             )
     mine = [r for r in mine if r.product_reached is not False]
+    reported: tuple[str, dict[str, BarrierEstimate], dict[str, str]] | None = None
     for tier in TIER_PREFERENCE:
         have = {r.name for r in mine if r.tier == tier}
         lost = {k: v for k, v in skipped.get(tier, {}).items() if k not in have}
@@ -183,20 +202,36 @@ def resolve(
                 [r for r in mine if r.tier == tier],
                 [BarrierRequest(site_class, n) for n in sorted(have)],
                 tier1_queue,
+                discrepancy=discrepancy,
             )
-            return TubeSaturation(
-                site_class,
-                diameter_nm,
-                OWN,
-                tier,
-                {k.split("/", 1)[1]: e for k, e in est.items()},
-                lost,
-                f"every pathway at {tier}" + (f"; excluded: {sorted(lost)}" if lost else ""),
+            named = {k.split("/", 1)[1]: e for k, e in est.items()}
+            if tier in deciding_tiers:
+                return TubeSaturation(
+                    site_class,
+                    diameter_nm,
+                    OWN,
+                    tier,
+                    named,
+                    lost,
+                    f"every pathway at {tier}" + (f"; excluded: {sorted(lost)}" if lost else ""),
+                )
+            if reported is None:
+                reported = (tier, named, lost)
+            partial.append(
+                f"{tier}: complete (reported; a {tier} tube set does not replace the proxy)"
+                + (f", excluded {sorted(lost)}" if lost else "")
             )
+            continue
         done = sorted(have)
         partial.append(f"{tier}: computed {done or 'none'}, excluded {sorted(lost) or 'none'}")
     return TubeSaturation(
-        site_class, diameter_nm, SHEET_PROXY, detail="; ".join(partial) or "no pathway computed"
+        site_class,
+        diameter_nm,
+        SHEET_PROXY,
+        detail="; ".join(partial) or "no pathway computed",
+        reported_tier=None if reported is None else reported[0],
+        reported_estimates={} if reported is None else reported[1],
+        reported_excluded={} if reported is None else reported[2],
     )
 
 
@@ -206,9 +241,10 @@ def tube_saturation(
     """Saturation pathways of every catalogue tube, by class name."""
     records = load_barrier_records(roots)
     exclusions = load_exclusions(roots)
+    discrepancy = tier_discrepancy(records)
     out = {}
     for cls, d in tube_classes():
-        ts = resolve(cls, d, records, exclusions, tier1_queue)
+        ts = resolve(cls, d, records, exclusions, tier1_queue, discrepancy)
         out[ts.name] = ts
     return out
 
@@ -235,6 +271,8 @@ def paired_tier_spread(
 
 __all__ = [
     "CLUSTER",
+    "DECIDING_TIERS",
+    "REPORTED_FLAG",
     "OWN",
     "PAIR",
     "PATHWAYS",

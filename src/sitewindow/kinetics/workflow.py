@@ -45,9 +45,11 @@ from sitewindow.kinetics.barrier_sources import (
     TIER_SYSTEMATIC_EV,
     BarrierEstimate,
     BarrierRequest,
+    _rank,
     estimate_barriers,
     load_barrier_records,
     tier1_barrier_queue,
+    tier_discrepancy,
 )
 from sitewindow.kinetics.pathways import (
     MONOMER_DESORPTION_KEY,
@@ -159,6 +161,7 @@ def build_estimates(
     """Barrier estimates for every key the networks use: computed pathways from the barrier
     tables, the composite monomer desorption barrier, and the physisorption well depths."""
     records = load_barrier_records(roots)
+    discrepancy = tier_discrepancy(records)
     requests: list[BarrierRequest] = []
     for net in networks:
         for key in net.barrier_keys:
@@ -169,7 +172,7 @@ def build_estimates(
     if any(MONOMER_DESORPTION_KEY in net.barrier_keys for net in networks):
         requests.append(BarrierRequest("basal", "monomer_stick"))
     uniq = {r.key: r for r in requests}
-    est = estimate_barriers(records, uniq.values(), tier1_queue)
+    est = estimate_barriers(records, uniq.values(), tier1_queue, discrepancy=discrepancy)
     out: dict[str, BarrierEstimate] = {}
     for req in uniq.values():
         if req.key in est:
@@ -524,67 +527,274 @@ def saturated_regime(
     }
 
 
+def _tube_release(
+    name: str,
+    estimates: Mapping[str, BarrierEstimate],
+    tier_offsets: Mapping[str, np.ndarray],
+    prior: PriorSettings,
+    settings: RunSettings,
+) -> dict[str, Any]:
+    """Saturated release of one tube through a complete set of its own pathways: the
+    chair-hydrogenated pair for the interior of the domains and the cluster-edge pairs in parallel
+    for their edges, at the window condition."""
+    n = settings.n_samples
+    rng = np.random.default_rng([settings.seed, zlib.crc32(name.encode())])
+    x_nuc = cov.nucleation_density_draws(rng, n)
+    f_edge = cov.edge_fraction(cov.domain_size(1.0, x_nuc))
+    energies: dict[str, np.ndarray] = {}
+    lognu: dict[str, np.ndarray] = {}
+    for key, e in sorted(estimates.items()):
+        energies[key] = (
+            e.value_eV
+            + tier_offsets.get(e.tier, np.zeros(n))
+            + rng.normal(0.0, e.sigma_independent_eV, n)
+        )
+        lognu[key] = rng.normal(np.log10(prior.nu_median_s), prior.nu_log10_sd, n)
+    f_g = cov.first_order_release(
+        energies[sat.PAIR], lognu[sat.PAIR], settings.T_r_K, settings.tau_r_s
+    )
+    edges = [k for k in sat.CLUSTER if k in energies]
+    kept = np.ones(n)
+    for k in edges:
+        kept *= 1.0 - cov.first_order_release(
+            energies[k], lognu[k], settings.T_r_K, settings.tau_r_s
+        )
+    f_e = 1.0 - kept
+    f_sat = cov.combine_release(1.0, np.zeros(n), f_e, f_g, x_nuc)
+    E_edge = np.min(np.column_stack([energies[k] for k in edges]), axis=1)
+    T90 = cov.saturated_release_temperature(
+        f_edge,
+        E_edge,
+        lognu[edges[0]],
+        energies[sat.PAIR],
+        lognu[sat.PAIR],
+        settings.tau_r_s,
+    )
+    status, p_ok = classify_release(f_sat, settings.eta_r)
+    return {
+        "theta": 1.0,
+        "edge_fraction": _q(f_edge),
+        "graphane_release_at_window": _q(f_g),
+        "cluster_edge_release_at_window": _q(f_e),
+        "release_fraction_at_window": _q(f_sat),
+        "p_release_ge_eta": p_ok,
+        "p_release_above_half": float(np.mean(f_sat > 0.5)),
+        "T90_K": _q(T90),
+        "admissibility": status,
+    }
+
+
 def tube_saturated_regimes(
     tubes: Mapping[str, sat.TubeSaturation],
     tier_offsets: Mapping[str, np.ndarray],
     prior: PriorSettings,
     settings: RunSettings,
 ) -> dict[str, Any]:
-    """Release of each saturated tube through its own pathways at the window condition: the
-    chair-hydrogenated pair for the interior of the domains and the cluster-edge pairs in parallel
-    for their edges. A tube on the sheet proxy is listed with its status and no number, because
-    the proxy carries no information about curvature."""
+    """Release of each saturated tube through its own pathways at the window condition. A tube on
+    the sheet proxy is listed with its status and no number, because the proxy carries no
+    information about curvature; a tube complete at Tier 3 only has that set's release under
+    ``reported`` (manual C4 tube evidence rule: reported, not used in any decision)."""
     out: dict[str, Any] = {}
-    n = settings.n_samples
     for name, ts in tubes.items():
         entry: dict[str, Any] = {"saturation": ts.as_dict()}
         if ts.is_own:
-            rng = np.random.default_rng([settings.seed, zlib.crc32(name.encode())])
-            x_nuc = cov.nucleation_density_draws(rng, n)
-            f_edge = cov.edge_fraction(cov.domain_size(1.0, x_nuc))
-            energies: dict[str, np.ndarray] = {}
-            lognu: dict[str, np.ndarray] = {}
-            for key, e in sorted(ts.estimates.items()):
-                energies[key] = (
-                    e.value_eV
-                    + tier_offsets.get(e.tier, np.zeros(n))
-                    + rng.normal(0.0, e.sigma_independent_eV, n)
-                )
-                lognu[key] = rng.normal(np.log10(prior.nu_median_s), prior.nu_log10_sd, n)
-            f_g = cov.first_order_release(
-                energies[sat.PAIR], lognu[sat.PAIR], settings.T_r_K, settings.tau_r_s
-            )
-            edges = [k for k in sat.CLUSTER if k in energies]
-            kept = np.ones(n)
-            for k in edges:
-                kept *= 1.0 - cov.first_order_release(
-                    energies[k], lognu[k], settings.T_r_K, settings.tau_r_s
-                )
-            f_e = 1.0 - kept
-            f_sat = cov.combine_release(1.0, np.zeros(n), f_e, f_g, x_nuc)
-            E_edge = np.min(np.column_stack([energies[k] for k in edges]), axis=1)
-            T90 = cov.saturated_release_temperature(
-                f_edge,
-                E_edge,
-                lognu[edges[0]],
-                energies[sat.PAIR],
-                lognu[sat.PAIR],
-                settings.tau_r_s,
-            )
-            status, p_ok = classify_release(f_sat, settings.eta_r)
-            entry["saturated"] = {
-                "theta": 1.0,
-                "edge_fraction": _q(f_edge),
-                "graphane_release_at_window": _q(f_g),
-                "cluster_edge_release_at_window": _q(f_e),
-                "release_fraction_at_window": _q(f_sat),
-                "p_release_ge_eta": p_ok,
-                "p_release_above_half": float(np.mean(f_sat > 0.5)),
-                "T90_K": _q(T90),
-                "admissibility": status,
+            entry["saturated"] = _tube_release(name, ts.estimates, tier_offsets, prior, settings)
+        elif ts.reported_tier is not None:
+            entry["reported"] = {
+                "tier": ts.reported_tier,
+                "used_in_decisions": False,
+                **_tube_release(name, ts.reported_estimates, tier_offsets, prior, settings),
             }
         out[name] = entry
     return out
+
+
+LIMIT_TOLERANCE_EV = 0.2
+"""Registered barrier uncertainty of the uncalibrated tiers (manual H2), the tolerance of the
+large-diameter limit check."""
+
+
+def _point_release(estimates: Mapping[str, BarrierEstimate], settings: RunSettings) -> float:
+    """Saturated release at the computed barriers, the median prefactor and the median domain
+    edge fraction: a deterministic like-for-like comparison of two pathway sets."""
+    x_nuc = float(np.sqrt(np.prod(cov.NUCLEATION_DENSITY_PRIOR)))
+    nu = np.full(1, 13.0)
+    f_g = cov.first_order_release(
+        np.full(1, estimates[sat.PAIR].value_eV), nu, settings.T_r_K, settings.tau_r_s
+    )
+    kept = np.ones(1)
+    for k in sat.CLUSTER:
+        if k in estimates:
+            kept *= 1.0 - cov.first_order_release(
+                np.full(1, estimates[k].value_eV), nu, settings.T_r_K, settings.tau_r_s
+            )
+    f = cov.combine_release(1.0, np.zeros(1), 1.0 - kept, f_g, np.full(1, x_nuc))
+    return float(np.clip(f, 0.0, 1.0)[0])
+
+
+def _diameter(record: Any) -> float:
+    """Diameter (nm) of the tube a barrier record was computed on; -1 for a substrate that is no
+    tube (never one of the records the limit check selects)."""
+    d = sat._tube_of(record.substrate)
+    return -1.0 if d is None else d
+
+
+def large_diameter_limit(
+    records: Sequence[Any],
+    tubes: Mapping[str, sat.TubeSaturation],
+    settings: RunSettings,
+) -> dict[str, Any]:
+    """Large-diameter limit check (diagnostic added after registration, manual C4): at each tier,
+    the saturation pathways and the saturated release of the widest tube computed at that tier
+    against the flat sheet's at the same tier. A tube of 2.4 to 2.5 nm should approach the sheet;
+    the limit is reported as approached when every pathway both computed with a located saddle
+    on a path reaching the product lies within the registered barrier uncertainty (0.2 eV) of the
+    sheet's, and as not approached otherwise."""
+    out: dict[str, Any] = {
+        "label": "diagnostic added after registration",
+        "tolerance_eV": LIMIT_TOLERANCE_EV,
+        "window": {"T_r_K": settings.T_r_K, "tau_r_s": settings.tau_r_s},
+        "tiers": {},
+    }
+    ranked = sorted(records, key=_rank)
+    for tier in ("T1", "T2", "T3"):
+        sheet: dict[str, Any] = {}
+        for r in ranked:
+            if r.tier == tier and r.site_class == "basal" and r.name in sat.PATHWAYS:
+                sheet.setdefault(r.name, r)
+        tube_recs = [
+            r
+            for r in ranked
+            if r.tier == tier
+            and r.site_class in sat.TUBE_CLASSES
+            and r.name in sat.PATHWAYS
+            and sat._tube_of(r.substrate) is not None
+        ]
+        if not tube_recs:
+            out["tiers"][tier] = {
+                "status": "not assessable: no tube saturation pathway at this tier"
+            }
+            continue
+        entries = []
+        for chirality in sat.TUBE_CLASSES:
+            widest_d = max(
+                (ts.diameter_nm for ts in tubes.values() if ts.site_class == chirality),
+                default=None,
+            )
+            if widest_d is None:
+                continue
+            mine = [
+                r
+                for r in tube_recs
+                if r.site_class == chirality and abs(_diameter(r) - widest_d) < 0.02
+            ]
+            if mine:
+                entries.append(_limit_entry(mine, sheet, records, tubes, tier, settings))
+            else:
+                entries.append(
+                    {
+                        "tube": f"{chirality}_d{widest_d:.2f}",
+                        "diameter_nm": widest_d,
+                        "status": "not assessable: the widest tube has no pathway at this tier",
+                    }
+                )
+        statuses = [e["status"] for e in entries]
+        if "not approached" in statuses:
+            status = "not approached"
+        elif "approached" in statuses:
+            status = "approached"
+        else:
+            status = statuses[0]
+        out["tiers"][tier] = {"status": status, "widest_tubes": entries}
+    return out
+
+
+def _limit_entry(
+    tube_recs: Sequence[Any],
+    sheet: Mapping[str, Any],
+    records: Sequence[Any],
+    tubes: Mapping[str, sat.TubeSaturation],
+    tier: str,
+    settings: RunSettings,
+) -> dict[str, Any]:
+    """One widest tube against the sheet at one tier (``large_diameter_limit``)."""
+    widest_d = max(_diameter(r) for r in tube_recs)
+    widest = [r for r in tube_recs if abs(_diameter(r) - widest_d) < 0.02]
+    tube: dict[str, Any] = {}
+    for r in widest:
+        tube.setdefault(r.name, r)
+    cls = widest[0].site_class
+    rows = {}
+    comparable = []
+    for name in sat.PATHWAYS:
+        t, sh = tube.get(name), sheet.get(name)
+        row: dict[str, Any] = {
+            "tube_eV": None if t is None else t.value_eV,
+            "sheet_eV": None if sh is None else sh.value_eV,
+            "tube_saddle_located": None if t is None else t.saddle_located,
+            "sheet_saddle_located": None if sh is None else sh.saddle_located,
+            "tube_product_reached": None if t is None else t.product_reached,
+            "sheet_product_reached": None if sh is None else sh.product_reached,
+        }
+        if t is not None and sh is not None:
+            row["difference_eV"] = t.value_eV - sh.value_eV
+            ok = (
+                t.saddle_located
+                and sh.saddle_located
+                and t.product_reached is not False
+                and sh.product_reached is not False
+            )
+            row["comparable"] = bool(ok)
+            if ok:
+                comparable.append(abs(row["difference_eV"]))
+        rows[name] = row
+    name_t = f"{cls}_d{widest_d:.2f}"
+    ts = tubes.get(name_t)
+    tube_est = None
+    if ts is not None:
+        if ts.is_own and ts.tier == tier:
+            tube_est = ts.estimates
+        elif ts.reported_tier == tier:
+            tube_est = ts.reported_estimates
+    sheet_req = [BarrierRequest("basal", n) for n in sorted(sheet)]
+    sheet_est = {
+        k.split("/", 1)[1]: e
+        for k, e in estimate_barriers(
+            [r for r in records if r.tier == tier and r.site_class == "basal"], sheet_req
+        ).items()
+    }
+    sheet_complete = (
+        sat.PAIR in sheet_est
+        and sheet[sat.PAIR].product_reached is not False
+        and any(c in sheet_est and sheet[c].product_reached is not False for c in sat.CLUSTER)
+    )
+    if sheet_complete:
+        sheet_est = {k: e for k, e in sheet_est.items() if sheet[k].product_reached is not False}
+    entry: dict[str, Any] = {
+        "tube": name_t,
+        "diameter_nm": widest_d,
+        "pathways": rows,
+        "sheet_release_at_point_values": _point_release(sheet_est, settings)
+        if sheet_complete
+        else None,
+        "tube_release_at_point_values": _point_release(tube_est, settings) if tube_est else None,
+    }
+    if not comparable:
+        entry["status"] = (
+            "not assessable: no pathway with a located saddle reaching the product at both"
+        )
+    elif max(comparable) <= LIMIT_TOLERANCE_EV:
+        entry["status"] = "approached"
+    else:
+        entry["status"] = "not approached"
+    if (
+        entry["sheet_release_at_point_values"] is not None
+        and entry["tube_release_at_point_values"] is not None
+    ):
+        entry["release_difference"] = (
+            entry["tube_release_at_point_values"] - entry["sheet_release_at_point_values"]
+        )
+    return entry
 
 
 def run_kinetics(
@@ -812,6 +1022,7 @@ def run_kinetics(
         draw_rows.append(coverage_regimes.pop("draws"))
     tubes_sat = sat.tube_saturation(roots, queue)
     tube_regimes = tube_saturated_regimes(tubes_sat, tier_offsets, prior, settings)
+    limit_check = large_diameter_limit(records, tubes_sat, settings)
     draws = pd.concat(draw_rows, ignore_index=True) if draw_rows else pd.DataFrame()
     release_rows = []
     for name, r in results.items():
@@ -853,6 +1064,8 @@ def run_kinetics(
         "coverage_regimes": coverage_regimes,
         "tube_saturation": tube_regimes,
         "paired_tier_spread_T2_T3": sat.paired_tier_spread(records),
+        "tier_discrepancy": tier_discrepancy(records),
+        "large_diameter_limit": limit_check,
         "sensitivity": sensitivity,
         "tpd_basal": tpd,
         "wall_s": time.perf_counter() - t_start,

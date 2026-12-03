@@ -198,6 +198,19 @@ def test_loo_coverage_and_held_out_groups():
     )
     assert held["oxygen"]["n_held_out"] == 6 and held["curvature"]["n_held_out"] == 0
     assert held["oxygen"]["rmse_eV"] < 0.5
+    diag = loo["binomial_diagnostic"]
+    assert diag["label"] == "diagnostic added after registration" and diag["n"] == 12
+
+
+def test_binomial_diagnostic_of_the_leave_one_out_coverage():
+    d = cal.coverage_binomial(17, 18)
+    # 18 * 0.9**17 * 0.1 for exactly 17 covered; 16 and 17 of 18 lie inside the band [0.85, 0.95].
+    assert d["p_observed_count"] == pytest.approx(18 * 0.9**17 * 0.1, rel=1e-12)
+    assert d["p_at_least_observed"] == pytest.approx(18 * 0.9**17 * 0.1 + 0.9**18, rel=1e-12)
+    assert d["p_inside_registered_band_if_nominal"] == pytest.approx(
+        153 * 0.9**16 * 0.01 + 18 * 0.9**17 * 0.1, rel=1e-12
+    )
+    assert cal.coverage_binomial(0, 0)["n"] == 0
 
 
 def test_synthetic_recovery_meets_the_acceptance_criterion():

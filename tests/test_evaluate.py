@@ -17,9 +17,21 @@ from sitewindow.theory.window import W1, OperatingWindow
 def test_landscapes_follow_the_catalogue_and_the_tier1_offset():
     L = sites.chemisorption_landscapes()
     assert "basal" in L and L["basal"].whole_material and L["basal"].network is not None
-    assert L["basal"].sites[0].eps_mean_eV == pytest.approx(
-        -0.828 + sites.HALF_H2_OFFSET_EV, abs=0.01
+    # The basal site carries the calibrated Tier-1-scale energy of its table row, shifted by the
+    # half-H2 offset; the calibrated value moves with every anchor, so it is checked against the
+    # Tier-1 basal binding (-0.828 eV, PBE-D3) within three posterior standard deviations.
+    t = pd.read_parquet(sites.LANDSCAPE_CALIBRATED)
+    row = t[
+        (t["quantity"] == "E_bind_H_atom")
+        & (t["n_H"] == 1)
+        & (t["tier"] == "T2")
+        & (t["site_class"] == "basal")
+    ].iloc[0]
+    basal = L["basal"].sites[0]
+    assert basal.eps_mean_eV == pytest.approx(
+        float(row["calibrated_mean_T1_eV"]) + sites.HALF_H2_OFFSET_EV, abs=1e-12
     )
+    assert abs(basal.eps_mean_eV - sites.HALF_H2_OFFSET_EV + 0.828) < 3.0 * basal.eps_sd_eV
     assert L["monovacancy"].delta_mass_per_defect_amu < 0 and L["monovacancy"].sites_per_defect == 3
     tubes = [k for k in L if k.startswith("cnt_armchair_d")]
     assert len(tubes) == 8 and all(L[k].whole_material and L[k].diameter_nm for k in tubes)
@@ -241,3 +253,55 @@ def test_workflow_runs_end_to_end(tmp_path):
     assert (tmp_path / "pareto.parquet").exists() and all(
         v >= 1 for v in report["pareto_frontier_points"].values()
     )
+
+
+def _population_rows(d_mix, d_best, p_hold=1.0):
+    return pd.DataFrame(
+        {
+            "window": ["W1"] * len(d_mix),
+            "material": ["graphene"] * len(d_mix),
+            "E_keV": [100.0] * len(d_mix),
+            "ID_IG_q50": np.linspace(0.1, 1.0, len(d_mix)),
+            "p_admissible": [1.0] * len(d_mix),
+            "p_mixture_bound_holds": [p_hold] * len(d_mix),
+            "D_mixture_q50": d_mix,
+            "D_mixture_q95": [x + 0.01 for x in d_mix],
+            "D_best_single_class_q50": d_best,
+        }
+    )
+
+
+def _mixed(q_mixed, q_pure, p_exceed=0.0):
+    return {
+        "mixed_class": "mixed_vacancy_cnt",
+        "window": "W1",
+        "per_site_delivered_mixed_q50": q_mixed,
+        "per_site_delivered_best_pure_q50": q_pure,
+        "p_mixed_exceeds_best_pure_by_20_percent": p_exceed,
+        "both_zero": q_mixed == 0.0 and q_pure == 0.0,
+    }
+
+
+def test_h6_clause_comparing_zero_with_zero_is_not_tested():
+    from sitewindow.evaluate.hypotheses import h6_statement
+
+    vacuous = h6_statement(_population_rows([0.0, 0.0, 0.0], [0.0, 0.0, 0.0]), [_mixed(0, 0)])
+    assert vacuous["status_as_first_reported"] == "supported"
+    assert vacuous["status"] == "not tested"
+    assert vacuous["clauses"]["mixture_bound"]["outcome"] == "not tested"
+    assert vacuous["clauses"]["mixture_bound"]["n_conditions_both_medians_zero"] == 3
+    assert vacuous["clauses"]["mixed_class"]["outcome"] == "not tested"
+
+    informative = h6_statement(
+        _population_rows([0.0, 0.1, 0.2], [0.0, 0.12, 0.25]), [_mixed(0.1, 0.2, 0.01)]
+    )
+    assert informative["status"] == "supported"
+    assert informative["clauses"]["mixture_bound"]["outcome"] == "holds"
+    assert informative["clauses"]["mixed_class"]["outcome"] == "does not falsify"
+
+    falsified = h6_statement(_population_rows([0.0, 0.0], [0.0, 0.0]), [_mixed(0.3, 0.1, 0.95)])
+    assert falsified["status"] == "falsified"
+
+    failing = h6_statement(_population_rows([0.1, 0.2], [0.1, 0.1], p_hold=0.5), [_mixed(0, 0)])
+    assert failing["clauses"]["mixture_bound"]["outcome"] == "does not hold"
+    assert failing["status"] == "undetermined"

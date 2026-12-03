@@ -30,6 +30,19 @@ its tier a systematic offset of standard deviation ``TIER_SYSTEMATIC_EV`` (0.2 e
 uncalibrated tiers, the barrier uncertainty the manual states for H2; 0.1 eV for Tier 1). The
 shared offset cancels in orderings and differences between pathways of one tier and enters
 absolute release temperatures in full.
+
+Measured inter-tier discrepancy (decision recorded in manual C4, added after the Tier-3 release
+of the (18,18) tube was seen). Beyond the registered tier systematic, every estimate of tier T2
+or T3 carries an independent term for the disagreement measured between its tier and the next
+higher tier (``tier_discrepancy``): the root mean square of the paired differences over the
+pathways whose saddle both tiers located (Tier 3 against Tier 2; Tier 2 against Tier 1, and
+against Tier 3 while fewer than ``DISCREPANCY_MIN_PAIRS`` Tier-1 pairs exist, that being the only
+measured disagreement involving Tier 2). The term's standard deviation is the part of the
+measured root mean square that the registered systematic does not already carry,
+sqrt(max(rms^2 - systematic^2, 0)), so that a barrier's total tier uncertainty equals the measured
+disagreement whenever that exceeds the registered value. A Tier-2 estimate shifted by its class's
+Tier-1 offset already carries the residual spread of its pairs and takes no further term; Tier-1
+estimates carry their registered systematic only.
 """
 
 from __future__ import annotations
@@ -55,6 +68,8 @@ TIER_PREFERENCE: tuple[str, ...] = ("T1", "T2", "T3")
 TIER_SYSTEMATIC_EV: dict[str, float] = {"T1": 0.10, "T2": 0.20, "T3": 0.20}
 UNLOCATED_SIGMA_EV = 0.30
 REFINED_METHOD = "constrained_scan_refined"
+DISCREPANCY_MIN_PAIRS = 3
+DISCREPANCY_REFERENCE: dict[str, tuple[str, ...]] = {"T3": ("T2",), "T2": ("T1", "T3")}
 TIER1_QUEUE_REGISTRY = Path("data/registry/tier1_anchors.yaml")
 
 
@@ -117,6 +132,8 @@ class BarrierEstimate:
     source: str
     flags: tuple[str, ...]
     alternatives: dict[str, float] = field(default_factory=dict)
+    sigma_discrepancy_eV: float = 0.0
+    """Part of ``sigma_independent_eV`` that propagates the measured inter-tier discrepancy."""
 
     @property
     def tier1_pending(self) -> bool:
@@ -237,13 +254,77 @@ def _rank(rec: BarrierRecord) -> tuple[int, int, int, int]:
     return (product_rank, tier_rank, 0 if rec.saddle_located else 1, method_rank)
 
 
+def paired_differences(records: Sequence[BarrierRecord], a: str, b: str) -> dict[str, float]:
+    """Tier ``a`` minus tier ``b`` barrier of every pathway whose saddle both tiers located on a
+    path that reaches the pathway's product: the same substrate where both tiers computed it,
+    otherwise the same class, pathway and tube diameter in different cells."""
+    best: dict[tuple[str, str], BarrierRecord] = {}
+    for r in sorted(records, key=_rank):
+        if r.saddle_located and r.product_reached is not False and r.tier in (a, b):
+            best.setdefault((r.pathway, r.tier), r)
+    diffs: dict[str, float] = {}
+    paired: set[tuple[str, str]] = set()
+    for (path, tier), r in best.items():
+        if tier == a and (path, b) in best:
+            diffs[path] = r.value_eV - best[(path, b)].value_eV
+            paired.add((r.site_class, r.name))
+
+    def label(r: BarrierRecord) -> tuple[str, str, float | None]:
+        d = None if r.diameter_nm is None else round(r.diameter_nm, 2)
+        return (r.site_class, r.name, d)
+
+    by_label: dict[tuple[tuple[str, str, float | None], str], BarrierRecord] = {}
+    for (_path, tier), r in best.items():
+        by_label.setdefault((label(r), tier), r)
+    for (lab, tier), r in sorted(by_label.items(), key=lambda kv: str(kv[0])):
+        if tier != a or (lab[0], lab[1]) in paired or (lab, b) not in by_label:
+            continue
+        o = by_label[(lab, b)]
+        diffs[f"{r.pathway} - {o.substrate}"] = r.value_eV - o.value_eV
+    return diffs
+
+
+def tier_discrepancy(
+    records: Sequence[BarrierRecord],
+    tier_systematic: dict[str, float] | None = None,
+    min_pairs: int = DISCREPANCY_MIN_PAIRS,
+) -> dict[str, dict[str, Any]]:
+    """Measured inter-tier discrepancy of Tier 2 and Tier 3 and the independent standard
+    deviation it adds to their estimates (module docstring)."""
+    reg = tier_systematics(tier_systematic)
+    out: dict[str, dict[str, Any]] = {}
+    for tier, references in DISCREPANCY_REFERENCE.items():
+        for ref in references:
+            diffs = paired_differences(records, tier, ref)
+            if len(diffs) >= min_pairs:
+                arr = np.asarray(list(diffs.values()), dtype=float)
+                rms = float(np.sqrt(np.mean(arr**2)))
+                out[tier] = {
+                    "against": ref,
+                    "n_pairs": len(diffs),
+                    "rms_eV": rms,
+                    "mean_eV": float(arr.mean()),
+                    "registered_systematic_eV": float(reg.get(tier, 0.0)),
+                    "extra_sd_eV": float(np.sqrt(max(rms**2 - reg.get(tier, 0.0) ** 2, 0.0))),
+                    "differences_eV": diffs,
+                    "pairs_against_higher_tier": len(
+                        paired_differences(records, tier, references[0])
+                    ),
+                }
+                break
+    return out
+
+
 def estimate_barriers(
     records: Sequence[BarrierRecord],
     requests: Iterable[BarrierRequest],
     tier1_queue: set[str] | None = None,
     tier_systematic: dict[str, float] | None = None,
+    discrepancy: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, BarrierEstimate]:
-    """The barrier estimate of every request that has a record (see the module docstring)."""
+    """The barrier estimate of every request that has a record (see the module docstring).
+    ``discrepancy`` (from ``tier_discrepancy`` over every record) adds the measured inter-tier
+    discrepancy of the estimate's tier."""
     tier1_queue = set(tier1_queue or ())
     requests = list(requests)
     chosen: dict[str, tuple[BarrierRequest, BarrierRecord, list[BarrierRecord]]] = {}
@@ -290,6 +371,14 @@ def estimate_barriers(
             flags.append(f"class_offset_from_{n}_tier1_pair(s)")
         else:
             flags.append(f"{best.tier.lower()}_uncalibrated")
+        extra = 0.0
+        disc = (discrepancy or {}).get(best.tier)
+        if disc and offset == 0.0 and disc.get("extra_sd_eV", 0.0) > 0.0:
+            extra = float(disc["extra_sd_eV"])
+            sigma = float(np.hypot(sigma, extra))
+            flags.append(
+                f"{best.tier.lower()}_discrepancy_against_{disc['against'].lower()}_propagated"
+            )
         if req.name in tier1_queue and best.tier != "T1":
             flags.append("tier1_pending")
         alternatives: dict[str, float] = {}
@@ -311,6 +400,7 @@ def estimate_barriers(
             source=f"{best.pathway}@{best.method} ({best.source_file})",
             flags=tuple(flags),
             alternatives=alternatives,
+            sigma_discrepancy_eV=extra,
         )
     return out
 
@@ -328,6 +418,8 @@ __all__ = [
     "UNLOCATED_SIGMA_EV",
     "estimate_barriers",
     "load_barrier_records",
+    "paired_differences",
+    "tier_discrepancy",
     "tier1_barrier_queue",
     "tier_systematics",
 ]

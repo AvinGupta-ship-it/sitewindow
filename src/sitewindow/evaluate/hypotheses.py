@@ -280,20 +280,15 @@ def h4_statement(
             "barrier_prior_only": "barrier_prior_no_pathway" in cl.barrier_flags,
             "depends_on": _dependencies(cl),
         }
-    spread = (report.get("paired_tier_spread_T2_T3") or {}).get("rms_eV")
-    sensitivity: dict[str, Any] = {}
-    if sampler is not None and spread is not None and np.isfinite(spread):
-        for name, cl in landscapes.items():
-            if cl.saturation is None or not cl.saturation.is_own or cl.saturation.tier != "T3":
-                continue
-            registered = float(sampler.prior.tier_systematics.get("T3", 0.0))
-            extra = float(np.sqrt(max(spread**2 - registered**2, 0.0)))
-            f_g, f_e = sampler.tube_saturation_release(cl.saturation, 473.15, 1.0e3, extra)
-            f = sampler.combine_saturated(f_g, f_e)
-            sensitivity[name] = {
-                "tier3_systematic_eV": float(spread),
-                "p_f_above_half": float(np.mean(f > 0.5)),
-                "release_q50": float(np.median(f)),
+    reported: dict[str, Any] = {}
+    for name, entry in (report.get("tube_saturation") or {}).items():
+        rep = entry.get("reported")
+        if rep:
+            reported[name] = {
+                "tier": rep.get("tier"),
+                "used_in_decisions": False,
+                "p_f_above_half": rep.get("p_release_above_half"),
+                "release_q50": (rep.get("release_fraction_at_window") or {}).get("q50"),
             }
     best = max(evaluated.items(), key=lambda kv: kv[1]["p_f_above_half"]) if evaluated else None
     computed = {k: v for k, v in evaluated.items() if not v["barrier_prior_only"]}
@@ -341,7 +336,15 @@ def h4_statement(
         "best_class_with_computed_pathway": None
         if best_computed is None
         else {"class": best_computed[0], **best_computed[1]},
-        "sensitivity_tier3_systematic": sensitivity,
+        "tubes_reported_at_tier3": reported,
+        "tier_discrepancy_propagated": {
+            t: {k: v for k, v in d.items() if k != "differences_eV"}
+            for t, d in (report.get("tier_discrepancy") or {}).items()
+        },
+        "large_diameter_limit_check": {
+            t: e.get("status")
+            for t, e in ((report.get("large_diameter_limit") or {}).get("tiers") or {}).items()
+        },
         "status": status,
         "preliminary": True,
         "depends_on": sorted(depends),
@@ -419,8 +422,46 @@ def h6_statement(
     )
     min_hold = min(holds.values()) if holds else None
     exceed = max((t["p_mixed_exceeds_best_pure_by_20_percent"] for t in mixed_tests), default=None)
-    falsified = exceed is not None and exceed > level
-    supported = min_hold is not None and min_hold >= level and not falsified
+    falsified_as_registered = exceed is not None and exceed > level
+    status_as_first_reported = (
+        "supported"
+        if min_hold is not None and min_hold >= level and not falsified_as_registered
+        else ("falsified" if falsified_as_registered else "undetermined")
+    )
+    # Vacuity rule (manual H6, added after the result was seen): a comparison whose two posterior
+    # medians are both zero compares nothing; a clause all of whose comparisons are such is not
+    # tested and counts neither for nor against the hypothesis.
+    if len(adm):
+        zero = (adm["D_mixture_q50"] == 0.0) & (adm["D_best_single_class_q50"] == 0.0)
+        tested = adm[~zero]
+        n_conditions, n_vacuous = len(adm), int(zero.sum())
+        n_tail = int((adm["D_mixture_q95"] > 0.0).sum())
+    else:
+        tested, n_conditions, n_vacuous, n_tail = adm, 0, 0, 0
+    if not len(tested):
+        mixture_clause = "not tested"
+    elif float(tested["p_mixture_bound_holds"].min()) >= level:
+        mixture_clause = "holds"
+    else:
+        mixture_clause = "does not hold"
+    informative = [t for t in mixed_tests if not t.get("both_zero", False)]
+    exceed_informative = max(
+        (t["p_mixed_exceeds_best_pure_by_20_percent"] for t in informative), default=None
+    )
+    if not informative:
+        mixed_clause = "not tested"
+    elif exceed_informative is not None and exceed_informative > level:
+        mixed_clause = "falsifies"
+    else:
+        mixed_clause = "does not falsify"
+    if mixed_clause == "falsifies":
+        status = "falsified"
+    elif mixture_clause == "holds":
+        status = "supported"
+    elif mixture_clause == "not tested":
+        status = "not tested"
+    else:
+        status = "undetermined"
     deps = set()
     if landscapes is not None:
         awaiting = sorted(k for k, v in landscapes.items() if v.anchor_status == "awaiting_anchors")
@@ -439,7 +480,6 @@ def h6_statement(
             deps.add("Tier-1 barrier scans pending")
     if any(t.get("pure_tube_reference_on_sheet_proxy") for t in mixed_tests):
         deps.add("the pure tube of the mixed-class comparison rests on the sheet proxy under W4")
-    informative = [t for t in mixed_tests if not t.get("both_zero", False)]
     slope = None
     if len(adm):
         g = adm[
@@ -457,7 +497,28 @@ def h6_statement(
         "mixed_class_tests": mixed_tests,
         "max_p_mixed_exceeds_best_pure": exceed,
         "dD_dIDIG_graphene_100keV_W4_473_wt_per_unit": slope,
-        "status": "supported" if supported else ("falsified" if falsified else "undetermined"),
+        "clauses": {
+            "mixture_bound": {
+                "outcome": mixture_clause,
+                "n_conditions": n_conditions,
+                "n_conditions_both_medians_zero": n_vacuous,
+                "n_conditions_with_nonzero_upper_tail": n_tail,
+                "why": "the population and its best single class both have zero median capacity in every simulated condition, and where capacity is delivered the bound follows from the linearity of the capacity in the class densities"
+                if mixture_clause == "not tested"
+                else "",
+            },
+            "mixed_class": {
+                "outcome": mixed_clause,
+                "n_comparisons": len(mixed_tests),
+                "n_comparisons_both_medians_zero": len(mixed_tests) - len(informative),
+                "why": "the mixed class and the best pure class both deliver zero median capacity per site in every window"
+                if mixed_clause == "not tested"
+                else "",
+            },
+        },
+        "vacuity_rule": "a comparison whose two posterior medians are both zero is vacuous; a clause whose comparisons are all vacuous is reported as not tested and counts neither as support nor against (rule added after the result was seen)",
+        "status_as_first_reported": status_as_first_reported,
+        "status": status,
         "preliminary": True,
         "n_mixed_tests": len(mixed_tests),
         "n_mixed_tests_with_a_nonzero_median": len(informative),
