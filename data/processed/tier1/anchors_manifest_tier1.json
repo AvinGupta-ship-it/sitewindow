@@ -1,8 +1,8 @@
 {
   "tier": "T1",
   "package_version": "0.1.0",
-  "n_anchors": 17,
-  "n_records": 84,
+  "n_anchors": 18,
+  "n_records": 88,
   "classes": [
     "basal",
     "carbonyl_pair",
@@ -62,6 +62,13 @@
       "converged": true,
       "E_bind_H_atom_PBE_D3": -1.4137075280526534,
       "wall_s": 12347.972184124985
+    },
+    {
+      "key": "cnt_zigzag/swcnt_8_0_x2/monomer_exterior",
+      "n_atoms": 65,
+      "converged": true,
+      "E_bind_H_atom_PBE_D3": -1.6148009960341898,
+      "wall_s": 24321.018048583006
     },
     {
       "key": "divacancy_555777/divacancy_555777_7x7/seq1",
@@ -141,9 +148,9 @@
       "wall_s": 11218.666441334004
     }
   ],
-  "wall_s_total": 259603.65232508007,
+  "wall_s_total": 283924.6703736631,
   "failed": [],
   "files": {
-    "anchors_tier1.parquet": "a6ecb620cb7778b3adb31623e25711d9199fc984dbf9880e30a27881757ae250"
+    "anchors_tier1.parquet": "9772becb5c36da98f6c4ff23d0ed3bd0d37c11a404c4dda5873a139193722ba7"
   }
 }
