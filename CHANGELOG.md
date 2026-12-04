@@ -6,8 +6,17 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
-- Large-diameter limit check of the tube pathways and release against the sheet at each tier
-  (`large_diameter_limit` in the kinetics report), a diagnostic added after registration.
+- Verified first-order saddles of the barrier pathways (`saddle_search`: partitioned
+  rational-function optimization on a partial Hessian, one imaginary mode, relaxation into both
+  basins), a fixed pair registry of the tube pathways per chirality, and the verdict of a saddle
+  search applied to every table of its pathway and tier.
+- Graphene limit of the curvature series evaluated as the registered criterion C2(v) at every
+  tier (binding energies and the tube saturation pathways, `large_diameter_limit` in the kinetics
+  report); first reported as a diagnostic added after registration under a 0.2 eV tolerance.
+- Sensitivity of B6 and the saturated tube releases to a discrepancy model with a component shared
+  by pathway type, and the class offset over located saddle pairs, in the kinetics report.
+- Zero-point shift of deuterium from the verified Tier-1 saddles (`tier1 zpe --method
+  saddle_search`), replacing the baseline in the kinetics once computed.
 - Binomial diagnostic of the leave-one-anchor-out coverage beside its registered decision.
 - Mutation test of the reproduction comparator: one altered value in every kind of output file.
 - Saturated-regime pathways of the tube classes (`landscape barriers --tube-saturation`,
@@ -183,6 +192,10 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- The tube pathways of the first construction are set aside at Tiers 2 and 3
+  (`data/processed/superseded/tube_construction`): a climbing-image band accepted across a scan
+  discontinuity without a Hessian or basin test, and a pair registry that changed with the diameter.
+  Every tube returns to the sheet proxy until its pathways are recomputed with verified saddles.
 - Manuscript sentences on the coverage optimum of the basal plane, the mixture-bound and
   mixed-class clauses of H6 and benchmark B5 are generated from the result files
   (`BasalCoverageStatement`, `BasalCoverageDiscussion`, `HsixMixtureStatement`,

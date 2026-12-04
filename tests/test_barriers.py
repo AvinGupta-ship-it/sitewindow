@@ -746,3 +746,85 @@ def test_pathway_order_follows_the_registry_listing():
         pathways=["graphane_pair_recomb", "para_recomb"],
     )
     assert [p.name for p in pathways(spec2)] == ["para_recomb", "graphane_pair_recomb"]
+
+
+def _saddle_spec(**kw):
+    from sitewindow.atomistic.workflows.barriers import SADDLE
+
+    base = dict(
+        tier="verify",
+        pathways=["ortho_recomb"],
+        recipes={"basal": {"supercell": 3}},
+        methods=(CONSTRAINED_SCAN, CI_NEB, SADDLE),
+        fmax=0.3,
+        steps=60,
+        grid_step_A=0.3,
+        refine_step_A=0.1,
+        refine_halfwidth_A=0.3,
+        recomb_distance_A=2.4,
+        neb_images=3,
+        neb_steps=30,
+        saddle_steps=15,
+        saddle_attempts=2,
+    )
+    base.update(kw)
+    return BarrierSpec(**base)
+
+
+def test_saddle_search_is_recorded_with_its_verification_and_governs_located(tmp_path):
+    from sitewindow.atomistic.workflows.barriers import REFINED_SADDLE, SADDLE
+
+    spec = _saddle_spec(refine_calculator=EMTCalculator(extra={"role": "refine"}))
+    out = build_barriers(spec, EMTCalculator(), tmp_path / "cache", tmp_path / "out")
+    prof = out["profiles"][0]
+    r = prof["methods"][SADDLE]
+    assert r["attempts"] or r["rejected_starts"]
+    for a in r["attempts"]:
+        assert "start" in a
+    if r["saddle_located"]:
+        assert prof["primary_method"] == SADDLE
+        assert r["n_imaginary"] == 1 and r["imaginary_cm1"] < 0
+        assert sorted(r["endpoints"].values()) == ["initial", "product"]
+        assert REFINED_SADDLE in prof["methods"]
+    else:
+        assert r["barrier_eV"] is None
+        assert REFINED_SADDLE not in prof["methods"]
+        for m, other in prof["methods"].items():
+            if m != SADDLE:
+                assert not other["saddle_located"]
+    row = out["records"][out["records"]["identifier"].str.endswith(prof["primary_method"])]
+    assert (
+        bool(row["converged"].iloc[0]) == prof["methods"][prof["primary_method"]]["saddle_located"]
+    )
+
+
+def test_saddle_seeds_transplant_a_transition_structure_from_another_cell(tmp_path):
+    import io
+
+    from ase.io import read as ase_read
+
+    from sitewindow.atomistic.structures.builders import add_hydrogens
+    from sitewindow.atomistic.workflows.barriers import SADDLE, saddle_seeds
+
+    first = build_barriers(
+        _saddle_spec(methods=(CONSTRAINED_SCAN,)), EMTCalculator(), tmp_path / "c", tmp_path / "a"
+    )
+    src = first["profiles"][0]
+    src_ts = ase_read(
+        io.StringIO(src["methods"][CONSTRAINED_SCAN]["transition_structure"]), format="extxyz"
+    )
+    s1, s2 = src["hydrogen_indices"]
+    files = (tmp_path / "a" / "barrier_profiles_verify.json",)
+    pw = pathways(_saddle_spec(recipes={"basal": {"supercell": 4}}, methods=(SADDLE,)))[0]
+    init = add_hydrogens(pw.config.substrate, pw.config.placements)
+    seeds = saddle_seeds(pw, init, list(pw.hydrogens), files)
+    assert len(seeds) == 1
+    label, start = seeds[0]
+    assert label.startswith("transplanted constrained_scan of basal/graphene_3x3/ortho_recomb")
+    assert len(start) == len(init)
+    h1, h2 = pw.hydrogens
+    assert start.get_distance(h1, h2) == pytest.approx(src_ts.get_distance(s1, s2), abs=0.05)
+    src_init = ase_read(io.StringIO(src["initial_structure"]), format="extxyz")
+    same = saddle_seeds(pathways(_saddle_spec())[0], src_init, [s1, s2], files)
+    assert same[0][0].startswith("constrained_scan of basal/graphene_3x3/ortho_recomb")
+    assert np.allclose(same[0][1].positions, src_ts.positions)

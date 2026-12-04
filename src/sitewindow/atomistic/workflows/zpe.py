@@ -207,7 +207,43 @@ def barrier_zpe_corrections(
     return _write(out_path, results, t_start)
 
 
-def _write(out_path: Path, results: dict[str, Any], t_start: float) -> dict[str, Any]:
+def saddle_zpe_corrections(
+    profiles_path: Path | list[Path] | tuple[Path, ...], out_path: Path
+) -> dict[str, Any]:
+    """Zero-point corrections from the verified saddles of a barrier profile file: the hydrogen
+    blocks recorded by the saddle search at the saddle (lowest mode dropped) and at the initial
+    state, for every pathway whose saddle search located a saddle with them. The document has the
+    layout of ``barrier_zpe_corrections`` with ``source`` set to ``saddle_search``."""
+    t_start = time.perf_counter()
+    results: dict[str, Any] = {}
+    files = [profiles_path] if isinstance(profiles_path, (str, Path)) else list(profiles_path)
+    every = [prof for f in files for prof in json.loads(Path(f).read_text())]
+    for prof in every:
+        r = (prof.get("methods") or {}).get("saddle_search") or {}
+        z = r.get("zpe")
+        if not r.get("saddle_located") or not z:
+            continue
+        key = prof["pathway"]
+        results[key] = {
+            "site_class": key.split("/")[0],
+            "name": key.split("/")[-1],
+            "method": "saddle_search",
+            "barrier_eV": r.get("barrier_eV"),
+            "saddle_located": True,
+            "imaginary_cm1": r.get("imaginary_cm1"),
+            "H": {"zpe_barrier_correction_eV": z["zpe_barrier_correction_H_eV"]},
+            "D": {"zpe_barrier_correction_eV": z["zpe_barrier_correction_D_eV"]},
+            "delta_barrier_D_minus_H_eV": z["delta_barrier_D_minus_H_eV"],
+            "zpe_initial": z["initial"],
+            "zpe_saddle": z["saddle"],
+        }
+    doc = _write(out_path, results, t_start, source="saddle_search")
+    return doc
+
+
+def _write(
+    out_path: Path, results: dict[str, Any], t_start: float, source: str = "constrained_scan"
+) -> dict[str, Any]:
     by_class: dict[str, list[float]] = {}
     for r in results.values():
         by_class.setdefault(r["site_class"], []).append(float(r["delta_barrier_D_minus_H_eV"]))
@@ -222,6 +258,7 @@ def _write(out_path: Path, results: dict[str, Any], t_start: float) -> dict[str,
     doc = {
         "package_version": __version__,
         "method": "finite-difference hydrogen Hessian block, lowest transition mode dropped",
+        "source": source,
         "pathways": results,
         "classes": classes,
         "wall_s": time.perf_counter() - t_start,
@@ -239,5 +276,6 @@ __all__ = [
     "frequencies_cm1",
     "hydrogen_hessian_block",
     "pathway_zpe",
+    "saddle_zpe_corrections",
     "zero_point_energy_eV",
 ]

@@ -410,6 +410,84 @@ def _cnt(kind: SiteClassName) -> Callable[[dict[str, Any], str], list[Configurat
     return enumerate_
 
 
+TUBE_REGISTRY_DEG: dict[str, dict[str, float]] = {
+    "armchair": {"ortho": 30.0, "para": 30.0, "pair": 60.0},
+    "zigzag": {"ortho": 0.0, "para": 60.0, "pair": 90.0},
+}
+"""Registry of the saturated-regime pathways on a tube (manual C4): the angle between the tube axis
+and the vector joining the two carbons of the recombining pair, fixed for every diameter of a
+chirality so that the curvature series compares one site type. They are the registries of the
+narrowest tubes, (4,4), (8,0) and (10,0), whose Tier-2 sets were the first computed: the ortho bond
+and the para pair of the tetramer with the largest axial component the lattice offers, the
+second-neighbour pair of the chair-hydrogenated tube with the smallest."""
+REGISTRY_TOLERANCE_DEG = 10.0
+
+
+def pair_axis_angle_deg(atoms: Atoms, a: int, b: int) -> float:
+    """Angle between the tube axis (z) and the minimum-image vector from atom ``a`` to ``b``."""
+    v = atoms.get_distance(int(a), int(b), mic=True, vector=True)
+    return float(np.degrees(np.arccos(min(1.0, abs(v[2]) / float(np.linalg.norm(v))))))
+
+
+def _hexagon_orders(atoms: Atoms, c0: int) -> list[list[int]]:
+    """Every hexagon containing ``c0`` in every ring order (each starting atom, both directions),
+    the hexagon of ``builders.hexagon`` first in its own order."""
+    nb = b.neighbor_map(atoms)
+    rings: list[list[int]] = []
+    first = nb[c0]
+    for x in range(len(first)):
+        for y in range(x + 1, len(first)):
+            n1, n5 = first[x], first[y]
+            for n2 in nb[n1]:
+                if n2 == c0:
+                    continue
+                for n4 in nb[n5]:
+                    if n4 in (c0, n2):
+                        continue
+                    common = set(nb[n2]) & set(nb[n4]) - {n1, n5, c0}
+                    if common:
+                        ring = [c0, n1, n2, min(common), n4, n5]
+                        if sorted(ring) not in [sorted(r) for r in rings]:
+                            rings.append(ring)
+    h0 = b.hexagon(atoms, c0)
+    out: list[list[int]] = [h0, h0[1:] + h0[:1]]
+    for ring in rings:
+        for direction in (ring, [ring[0], *reversed(ring[1:])]):
+            for k in range(6):
+                order = direction[k:] + direction[:k]
+                if order not in out:
+                    out.append(order)
+    return out
+
+
+def registered_ring(
+    atoms: Atoms,
+    c0: int,
+    pairs: dict[str, tuple[int, int]],
+    targets: dict[str, float],
+    first_ok: Callable[[int], bool] | None = None,
+) -> list[int]:
+    """The ring order through ``c0`` whose pairs (positions in the ring, by name) lie at the
+    registered angles to the tube axis (``TUBE_REGISTRY_DEG``), the order of ``builders.hexagon``
+    kept when it does; ``first_ok`` restricts the atom at the ring's origin."""
+    best: tuple[float, list[int]] | None = None
+    for order in _hexagon_orders(atoms, c0):
+        if first_ok is not None and not first_ok(order[0]):
+            continue
+        dev = max(
+            abs(pair_axis_angle_deg(atoms, order[i], order[j]) - targets[name])
+            for name, (i, j) in pairs.items()
+        )
+        if dev <= REGISTRY_TOLERANCE_DEG:
+            return order
+        if best is None or dev < best[0]:
+            best = (dev, order)
+    raise ValueError(
+        f"no hexagon through atom {c0} carries the registered pair angles {targets} "
+        f"(closest deviation {None if best is None else round(best[0], 1)} deg)"
+    )
+
+
 def tube_saturation_configurations(
     kind: SiteClassName, diameter_nm: float, chair_length: int, cluster_length: int
 ) -> dict[str, tuple[Configuration, list[int]]]:
@@ -426,9 +504,14 @@ def tube_saturation_configurations(
     placements = b.graphane_placements(chair)
     side = {int(c): s for c, s in placements}
     c0 = b.tube_middle_atom(chair)
-    ring = b.hexagon(chair, c0)
-    if side[ring[0]] != "up":
-        ring = ring[1:] + ring[:1]
+    registry = TUBE_REGISTRY_DEG[chirality]
+    ring = registered_ring(
+        chair,
+        c0,
+        {"pair": (0, 2)},
+        {"pair": registry["pair"]},
+        first_ok=lambda k: side[int(k)] == "up",
+    )
     site = _spec("exterior_top", [ring[0]], chair, 1)
     out["graphane"] = (
         _cfg(
@@ -445,7 +528,13 @@ def tube_saturation_configurations(
     )
     clean = b.swcnt(n, m, length=cluster_length)
     c1 = b.tube_middle_atom(clean)
-    h = b.hexagon(clean, c1)
+    h = registered_ring(
+        clean,
+        c1,
+        {"ortho": (0, 1), "para": (0, 3)},
+        {"ortho": registry["ortho"], "para": registry["para"]},
+        first_ok=lambda k: int(k) == c1,
+    )
     out["tetramer"] = (
         _cfg(
             kind,

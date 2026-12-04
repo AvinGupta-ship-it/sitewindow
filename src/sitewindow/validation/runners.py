@@ -1180,7 +1180,10 @@ def evaluate_B6(draws, report: dict, reg: dict) -> dict:
     passed = bool(p_order >= level and all(p >= level for p in p_complete.values()))
     dep = {t[0]: _dependence(report, t[0]) for t in tubes}
     pending = any(d["pending_tier1"] for d in dep.values())
-    shared = (report.get("sensitivity") or {}).get("tube_ordering_shared_prefactor") or {}
+    sens = report.get("sensitivity") or {}
+    shared = sens.get("tube_ordering_shared_prefactor") or {}
+    by_type = (sens.get("discrepancy_shared_by_pathway_type") or {}).get("B6") or {}
+    p_by_type = (by_type.get("p_ordering") or {}).get("shared_by_type")
     summary = (
         f"T90 {small[1]['isotopes']['H']['T90_K']['q50']:.0f} K at d = {small[1]['diameter_nm']:.2f} nm vs "
         f"{large[1]['isotopes']['H']['T90_K']['q50']:.0f} K at {large[1]['diameter_nm']:.2f} nm, P(ordering) {p_order:.2f}; "
@@ -1191,6 +1194,11 @@ def evaluate_B6(draws, report: dict, reg: dict) -> dict:
         + (
             f"; P(ordering) {shared['p_ordering']:.2f} with one prefactor shared across diameters (sensitivity)"
             if shared.get("p_ordering") is not None
+            else ""
+        )
+        + (
+            f"; P(ordering) {p_by_type:.2f} with the inter-tier discrepancy shared by pathway type (sensitivity)"
+            if p_by_type is not None
             else ""
         )
         + (
@@ -1206,6 +1214,7 @@ def evaluate_B6(draws, report: dict, reg: dict) -> dict:
         "predicted": {
             "p_ordering": p_order,
             "p_ordering_shared_prefactor": shared.get("p_ordering"),
+            "discrepancy_shared_by_pathway_type": by_type or None,
             "T90_K": {t[0]: t[1]["isotopes"]["H"]["T90_K"] for t in tubes},
             "T99_ramp_K": t99,
             "p_complete_release_below_reference": p_complete,
@@ -1275,6 +1284,90 @@ def run_B12(reg: dict) -> dict:
     return evaluate_B12(draws, report or {}, reg)
 
 
+GRAPHENE_LIMIT_TOLERANCE_EV = 0.05
+GRAPHENE_LIMIT_DIAMETER_NM = 2.5
+"""Registered graphene limit of the curvature series (manual C2 acceptance (v), E2 acceptance,
+ACCEPTANCE_CRITERIA B4; Section 18 physical consistency): within 0.05 eV of the flat sheet at
+d = 2.5 nm."""
+
+
+def evaluate_graphene_limit(frames: dict[str, pd.DataFrame], barrier_limit: dict | None) -> dict:
+    """The registered graphene limit of the curvature series at every tier where comparable
+    values exist. Binding energies: the exterior and the interior monomer of the tube of each
+    chirality nearest 2.5 nm against the monomer of the 12x12 sheet of the same landscape table
+    (``E_bind_H_atom``); each site series is a curvature series and must lie within the tolerance.
+    Barriers: the saturation pathways of the same tubes against the sheet's
+    (``large_diameter_limit`` of the kinetics report, verified saddles only). The mean of the
+    exterior and interior monomers is reported beside the decision, not as part of it."""
+    tol = GRAPHENE_LIMIT_TOLERANCE_EV
+    binding: dict[str, dict] = {}
+    for tier, f in frames.items():
+        mono = f[(f["quantity"] == "E_bind_H_atom") & (f["n_H"] == 1)]
+        sheet = mono[(mono["site_class"] == "basal") & (mono["supercell"] == "graphene_12x12")]
+        if sheet.empty:
+            continue
+        e_sheet = float(sheet["value_eV"].iloc[0])
+        rows = {}
+        for cls in ("cnt_armchair", "cnt_zigzag"):
+            tube = mono[(mono["site_class"] == cls) & (mono["curvature_inv_nm"] > 0)]
+            if tube.empty:
+                continue
+            d = 1.0 / tube["curvature_inv_nm"].astype(float)
+            pick = tube[
+                np.isclose(d, d.iloc[int(np.argmin(np.abs(d - GRAPHENE_LIMIT_DIAMETER_NM)))])
+            ]
+            diffs = {str(r["site_id"]): float(r["value_eV"]) - e_sheet for _, r in pick.iterrows()}
+            rows[str(pick["supercell"].iloc[0])] = {
+                "diameter_nm": float(1.0 / float(pick["curvature_inv_nm"].iloc[0])),
+                "difference_eV": diffs,
+                "mean_exterior_interior_difference_eV": float(np.mean(list(diffs.values()))),
+                "met": bool(all(abs(v) <= tol for v in diffs.values())),
+            }
+        if rows:
+            binding[tier] = {
+                "sheet_monomer_eV": e_sheet,
+                "tubes": rows,
+                "status": "met" if all(r["met"] for r in rows.values()) else "not met",
+            }
+    barriers = {t: e.get("status") for t, e in ((barrier_limit or {}).get("tiers") or {}).items()}
+    decided = [v["status"] for v in binding.values()] + [
+        v for v in barriers.values() if v in ("met", "not met")
+    ]
+    passed = None if not decided else all(v == "met" for v in decided)
+    parts = []
+    for tier, b in binding.items():
+        for name, r in b["tubes"].items():
+            dd = ", ".join(f"{k} {v:+.3f}" for k, v in r["difference_eV"].items())
+            parts.append(f"{tier} binding {name} ({r['diameter_nm']:.2f} nm): {dd} eV")
+    for tier, st in barriers.items():
+        parts.append(f"{tier} saturation barriers: {st}")
+    return {
+        "id": "C2(v)",
+        "passed": passed,
+        "predicted": {"binding_energies": binding, "barriers": barriers},
+        "reference": {"tolerance_eV": tol, "diameter_nm": GRAPHENE_LIMIT_DIAMETER_NM},
+        "metric": "difference from the flat sheet at the tube of each chirality nearest 2.5 nm "
+        "(registered criterion, C2 acceptance (v) and E2)",
+        "summary": "Graphene limit of the curvature series: "
+        + ("; ".join(parts) if parts else "no comparable values")
+        + f"; tolerance {tol:g} eV",
+    }
+
+
+def run_graphene_limit(tier: str = "verify") -> dict:
+    """The registered graphene limit from the Tier-2 and Tier-3 landscape tables and the kinetics
+    report (``evaluate_graphene_limit``)."""
+    import pandas as pd
+
+    frames = {}
+    for label, sub in (("T2", ""), ("T3", "tier3")):
+        found = _landscape_table(tier, sub)
+        if found is not None:
+            frames[label] = pd.read_parquet(found[0])
+    report, _ = kinetics_outputs()
+    return evaluate_graphene_limit(frames, (report or {}).get("large_diameter_limit"))
+
+
 def run_all(tier: str = "verify") -> dict:
     reg = _registry()
     results = [
@@ -1296,6 +1389,7 @@ def run_all(tier: str = "verify") -> dict:
         run_B7(reg),
         run_B11(reg, tier),
         run_B12(reg),
+        run_graphene_limit(tier),
     ]
     return {"tier": tier, "benchmarks": [r for r in results if r is not None]}
 
@@ -1325,6 +1419,8 @@ __all__ = [
     "run_B7",
     "evaluate_B11",
     "run_B11",
+    "run_graphene_limit",
+    "evaluate_graphene_limit",
     "evaluate_B5",
     "evaluate_B6",
     "evaluate_B12",

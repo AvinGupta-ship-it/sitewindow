@@ -115,6 +115,16 @@ from sitewindow.atomistic.workflows.adsorption import (
     relax_tube_radius,
     single_point,
 )
+from sitewindow.atomistic.workflows.saddles import (
+    channel_check,
+    deuterium_shift,
+    initial_state_zpe,
+    locate_saddle,
+    recombination_classifier,
+    sticking_classifier,
+    transplant,
+)
+from sitewindow.errors import ConvergenceError
 from sitewindow.io import sha256_file, write_table
 from sitewindow.landscape.classes import (
     Configuration,
@@ -145,7 +155,9 @@ HOP_PLACEMENT_HEIGHT_A = 1.1
 CONSTRAINED_SCAN = "constrained_scan"
 CI_NEB = "ci_neb"
 REFINED_SCAN = "constrained_scan_refined"
-METHODS = (CONSTRAINED_SCAN, CI_NEB)
+SADDLE = "saddle_search"
+REFINED_SADDLE = "saddle_search_refined"
+METHODS = (CONSTRAINED_SCAN, CI_NEB, SADDLE)
 H2_BOND_A = 0.75
 PRODUCT_H_H_FACTOR = 1.3
 SCAN_SLOPE_LIMIT_EV_A = 10.0
@@ -259,6 +271,19 @@ class BarrierSpec:
     seed_profiles: Path | None = None
     seed_pathways: tuple[str, ...] | None = None
     seed_label: str = "seeded"
+    saddle_seed_profiles: tuple[Path, ...] = ()
+    """Profile files whose transition structures of the same pathway (by name) start the saddle
+    search, used as they are for the same configuration and transplanted onto the pathway's
+    initial state otherwise (``saddle_seeds``)."""
+    saddle_steps: int = 150
+    saddle_attempts: int = 3
+    """Starting structures tried in turn until one yields a verified saddle."""
+    saddle_relax_steps: int = 100
+    """Relaxation steps from the structures displaced along the saddle mode, after which the
+    structure is classified (initial state, product or other) whether or not it has converged."""
+    saddle_zpe: bool = False
+    """Zero-point energies of the hydrogen block at the verified saddle and the initial state, and
+    the deuterium shift of the barrier (DERIVATIONS 4.8), recorded with the saddle search."""
     refine_calculator: Any | None = None
     """A second calculator whose single points on the stationary structures of the constrained
     scan (substrate, initial state, maximum, final state) give the refined barrier recorded under
@@ -846,6 +871,111 @@ def neb_barrier(
 # --------------------------------------------------------------------------- records
 
 
+def _bound_carbons(atoms: Atoms, hydrogens: Sequence[int]) -> list[int]:
+    carbons = [k for k in range(len(atoms)) if atoms.numbers[k] == 6]
+    return [
+        int(carbons[int(np.argmin(atoms.get_distances(int(h), carbons, mic=True)))])
+        for h in hydrogens
+    ]
+
+
+def _pair_normal(atoms: Atoms, carbons: Sequence[int], hydrogens: Sequence[int]) -> np.ndarray:
+    """Unit vector from the midpoint of ``carbons`` to the midpoint of their ``hydrogens``."""
+    v = np.zeros(3)
+    for c, h in zip(carbons, hydrogens, strict=True):
+        v += atoms.get_distance(int(c), int(h), mic=True, vector=True)
+    return np.asarray(v / np.linalg.norm(v))
+
+
+SEED_ORDER = (SADDLE, CI_NEB, CONSTRAINED_SCAN)
+SEED_ALIASES: dict[str, tuple[str, ...]] = {"ortho_exterior_recomb": ("ortho_recomb",)}
+"""Pathways whose saddle search may also start from the saddle of another pathway of the same
+pair type: the exterior ortho pair of a tube from the ortho pair of a sheet."""
+
+
+def saddle_seeds(
+    pw: Pathway,
+    init: Atoms,
+    hydrogens: Sequence[int],
+    files: Sequence[Path],
+    cache: dict[str, Any] | None = None,
+) -> list[tuple[str, Atoms]]:
+    """Starting structures of the saddle search from other runs: from each profile file, the
+    transition structure of the pathway with the same name (the same key preferred, then the same
+    name, then a pathway of ``SEED_ALIASES``) whose method
+    comes first in ``SEED_ORDER`` among the located results, then among those in the
+    recombination channel. A structure of the same configuration (same key and atom count) is used
+    as it is; any other is transplanted onto ``init`` (``saddles.transplant``) by the frames of the
+    two pair carbons and their hydrogens, which needs a pair."""
+    cache = {} if cache is None else cache
+    out: list[tuple[str, Atoms]] = []
+    for path in files:
+        path = Path(path)
+        if not path.exists():
+            continue
+        if str(path) not in cache:
+            cache[str(path)] = json.loads(path.read_text())
+        names = (pw.name, *SEED_ALIASES.get(pw.name, ()))
+        profiles = [p for p in cache[str(path)] if p["pathway"].split("/")[-1] in names]
+        profiles.sort(
+            key=lambda p: (
+                p["pathway"] != pw.key,
+                names.index(p["pathway"].split("/")[-1]),
+                p["pathway"],
+            )
+        )
+        for prof in profiles:
+            src_h = [int(h) for h in prof["hydrogen_indices"]]
+            same = prof["pathway"] == pw.key and int(prof["n_atoms"]) == len(init)
+            if not same and (len(src_h) != 2 or len(hydrogens) != 2):
+                continue
+            pick: tuple[str, Atoms] | None = None
+            for located in (True, False):
+                for m in SEED_ORDER:
+                    r = (prof.get("methods") or {}).get(m) or {}
+                    if (
+                        not r.get("transition_structure")
+                        or bool(r.get("saddle_located")) != located
+                    ):
+                        continue
+                    ts = cast(
+                        Atoms, ase_read(io.StringIO(r["transition_structure"]), format="extxyz")
+                    )
+                    if len(src_h) == 2 and not channel_check(ts, src_h)[0]:
+                        continue
+                    pick = (f"{m} of {prof['pathway']} ({path.parent.name})", ts)
+                    break
+                if pick is not None:
+                    break
+            if pick is None:
+                continue
+            label, ts = pick
+            start = init.copy()
+            if same:
+                start.positions = ts.positions
+            else:
+                src_init = cast(
+                    Atoms, ase_read(io.StringIO(prof["initial_structure"]), format="extxyz")
+                )
+                src_c = _bound_carbons(src_init, src_h)
+                tgt_c = _bound_carbons(init, hydrogens)
+                start = transplant(
+                    init,
+                    ts,
+                    tgt_c,
+                    src_c,
+                    list(hydrogens),
+                    src_h,
+                    target_normal=_pair_normal(init, tgt_c, hydrogens).tolist(),
+                    source_normal=_pair_normal(src_init, src_c, src_h).tolist(),
+                    source_initial=src_init,
+                )
+                label = "transplanted " + label
+            out.append((label, start))
+            break
+    return out
+
+
 def _extxyz(atoms: Atoms) -> str:
     buf = io.StringIO()
     out = atoms.copy()
@@ -902,12 +1032,14 @@ def _located(result: dict[str, Any]) -> bool:
 
 
 def primary_method(kind: str, results: dict[str, dict[str, Any]]) -> str | None:
-    """The method whose barrier enters the table: the constrained scan for sticking, the NEB for
-    recombination, falling back to the other method when the preferred one is absent or has not
+    """The method whose barrier enters the table: a verified saddle of the saddle search first,
+    then the constrained scan for sticking and the NEB for recombination, falling back to the other method when the preferred one is absent or has not
     located the saddle. When neither method has located it the scan is reported before the NEB,
     because the constrained minima are meaningful points of the surface while an unconverged
     band is not."""
-    order = [CONSTRAINED_SCAN, CI_NEB] if kind == STICK else [CI_NEB, CONSTRAINED_SCAN]
+    order = (
+        [SADDLE, CONSTRAINED_SCAN, CI_NEB] if kind == STICK else [SADDLE, CI_NEB, CONSTRAINED_SCAN]
+    )
     usable = {
         m: r
         for m, r in results.items()
@@ -1248,6 +1380,8 @@ def build_barriers(
 
         scan_seed: list[Atoms] = []
         scan_final: tuple[Atoms, RelaxResult] | None = None
+        scan_top: Atoms | None = None
+        neb_top: Atoms | None = None
         if CONSTRAINED_SCAN in methods:
             t0 = time.perf_counter()
             if is_hop:
@@ -1309,6 +1443,7 @@ def build_barriers(
                 discontinuity=step,
                 far_offset_eV=far_offset,
             )
+            scan_top = top.atoms
             k_top = next(k for k, q in enumerate(all_points) if q is top)
             if any(q.excluded for q in all_points[max(0, k_top - 1) : k_top + 2]):
                 caveat = "; ".join(
@@ -1534,6 +1669,7 @@ def build_barriers(
         if neb_final is not None:
             finite_e = np.where(np.isfinite(res.energies_eV), res.energies_eV, -np.inf)
             top_i = int(np.argmax(finite_e))
+            neb_top = res.images[top_i]
             barrier = float(np.nanmax(res.energies_eV)) - e_ref
             neb_distance, neb_product = product_of(res.images[-1])
             neb_converged = res.converged and final_res.converged
@@ -1589,6 +1725,175 @@ def build_barriers(
                 res.wall_s,
             )
 
+        if SADDLE in methods and pw.kind in (RECOMB, STICK):
+            t2 = time.perf_counter()
+            candidates: list[tuple[str, Atoms]] = []
+            rejected: list[dict[str, Any]] = []
+            raw: list[tuple[str, Atoms | None]] = [
+                ("climbing image of the band", neb_top),
+                *saddle_seeds(pw, init, hydrogens, spec.saddle_seed_profiles, seed_cache),
+                ("maximum of the constrained scan", scan_top),
+            ]
+            for label, a in raw:
+                if a is None:
+                    continue
+                start_a = init.copy()
+                start_a.positions = a.positions
+                if pw.kind == RECOMB:
+                    ok, why = channel_check(start_a, hydrogens)
+                    if not ok:
+                        rejected.append({"start": label, "reason": why})
+                        continue
+                candidates.append((label, start_a))
+            classify = (
+                recombination_classifier(init, hydrogens, refs["H2_bond_A"])
+                if pw.kind == RECOMB
+                else sticking_classifier(i, j, spec.far_distance_A)
+            )
+            attempts: list[dict[str, Any]] = []
+            found: Any = None
+            for label, a in candidates[: spec.saddle_attempts]:
+                try:
+                    sres = locate_saddle(
+                        a,
+                        c,
+                        hydrogens,
+                        classify,
+                        cache_dir,
+                        initial=init,
+                        fmax=spec.fmax,
+                        max_steps=spec.saddle_steps,
+                        relax_steps=spec.saddle_relax_steps,
+                        start_label=label,
+                        zpe_hydrogens=hydrogens if spec.saddle_zpe else None,
+                    )
+                except (CalculationFailed, ConvergenceError, RuntimeError) as exc:
+                    attempts.append({"start": label, "failure": str(exc).splitlines()[0]})
+                    log.warning("saddle search of %s from %s failed: %s", pw.key, label, exc)
+                    continue
+                summary = sres.summary()
+                if pw.kind == RECOMB:
+                    ok, why = channel_check(sres.structure, hydrogens)
+                    if not ok:
+                        summary["saddle_located"] = False
+                        summary["saddle_caveat"] = "; ".join(
+                            x for x in (summary["saddle_caveat"], why) if x
+                        )
+                summary["E_barrier_eV"] = sres.energy_eV - e_ref
+                summary["transition_structure"] = _extxyz(sres.structure)
+                attempts.append(summary)
+                if summary["saddle_located"]:
+                    found = (label, sres, summary)
+                    break
+            if found is not None:
+                label, sres, summary = found
+                e_prod = next(
+                    (
+                        sres.endpoint_energies_eV[k]
+                        for k, v in sres.endpoints.items()
+                        if v == ("product" if pw.kind == RECOMB else "initial")
+                    ),
+                    None,
+                )
+                saddle_r: dict[str, Any] = {
+                    "barrier_eV": sres.energy_eV - e_ref,
+                    "barrier_from_initial_eV": sres.energy_eV - init_res.energy_eV,
+                    "barrierless": bool(sres.energy_eV - e_ref <= 0.0),
+                    "E_transition_eV": sres.energy_eV,
+                    "E_final_eV": e_prod,
+                    "reaction_energy_eV": (
+                        None if e_prod is None or pw.kind != RECOMB else e_prod - init_res.energy_eV
+                    ),
+                    "start": label,
+                    "imaginary_cm1": sres.imaginary_cm1,
+                    "n_imaginary": sres.n_imaginary,
+                    "frequencies_cm1": sres.frequencies_cm1,
+                    "active_atoms": sres.active,
+                    "endpoints": sres.endpoints,
+                    "max_force_eV_A": sres.max_force_eV_A,
+                    "n_steps": sres.n_steps,
+                    "product_reached": True,
+                    "saddle_located": True,
+                    "saddle_caveat": None,
+                    "converged": True,
+                    "transition_structure": _extxyz(sres.structure),
+                }
+                if spec.saddle_zpe and sres.zpe is not None:
+                    zi = initial_state_zpe(init, c, hydrogens, cache_dir)
+                    saddle_r["zpe"] = {
+                        "initial": zi,
+                        "saddle": sres.zpe,
+                        **deuterium_shift(zi, sres.zpe),
+                    }
+            else:
+                saddle_r = {
+                    "barrier_eV": None,
+                    "saddle_located": False,
+                    "saddle_caveat": (
+                        f"no verified first-order saddle from {len(attempts)} start(s)"
+                        if attempts
+                        else "no starting structure in the recombination channel"
+                    ),
+                    "converged": False,
+                }
+                # Without a verified saddle no other method of the pathway counts as located.
+                for r in profile["methods"].values():
+                    if r.get("saddle_located"):
+                        r["saddle_located"] = False
+                        r["saddle_caveat"] = "not a verified first-order saddle (saddle search)"
+            saddle_r["attempts"] = attempts
+            saddle_r["rejected_starts"] = rejected
+            saddle_r["wall_s"] = time.perf_counter() - t2
+            profile["methods"][SADDLE] = saddle_r
+            log.info(
+                "barrier %s %s E=%s (%s) wall=%.0fs",
+                pw.key,
+                SADDLE,
+                "none" if saddle_r["barrier_eV"] is None else f"{saddle_r['barrier_eV']:.3f} eV",
+                saddle_r.get("start") or saddle_r["saddle_caveat"],
+                saddle_r["wall_s"],
+            )
+            if refine is not None and found is not None:
+                rc2: Calculator = refine["calc"]
+                rrefs2: dict[str, float] = refine["refs"]
+                try:
+                    e_sub_s = single_point(sub, rc2, cache_dir).energy_eV
+                    e_init_s = single_point(init, rc2, cache_dir).energy_eV
+                    e_ts_s = single_point(found[1].structure, rc2, cache_dir).energy_eV
+                except (CalculationFailed, RuntimeError) as exc:
+                    log.warning(
+                        "refinement of the saddle of %s failed: %s",
+                        pw.key,
+                        str(exc).splitlines()[0],
+                    )
+                else:
+                    e_ref_s = e_sub_s + rrefs2["E_H"] if pw.kind == STICK else e_init_s
+                    profile["methods"][REFINED_SADDLE] = {
+                        "barrier_eV": e_ts_s - e_ref_s,
+                        "barrier_from_initial_eV": e_ts_s - e_init_s,
+                        "barrierless": bool(e_ts_s - e_ref_s <= 0.0),
+                        "E_substrate_eV": e_sub_s,
+                        "E_initial_eV": e_init_s,
+                        "E_reference_eV": e_ref_s,
+                        "E_transition_eV": e_ts_s,
+                        "E_H_eV": rrefs2["E_H"],
+                        "E_H2_eV": rrefs2["E_H2"],
+                        "product_reached": True,
+                        "saddle_located": True,
+                        "saddle_caveat": None,
+                        "converged": True,
+                        "engine": refine["engine"],
+                        "settings_hash": refine["settings_hash"],
+                        "structures_from": SADDLE,
+                    }
+                    log.info(
+                        "barrier %s %s E=%.3f eV (single points of %s on the saddle)",
+                        pw.key,
+                        REFINED_SADDLE,
+                        e_ts_s - e_ref_s,
+                        refine["engine"],
+                    )
+
         primary = primary_method(pw.kind, profile["methods"])
         profile["primary_method"] = primary
         if primary is not None:
@@ -1608,13 +1913,15 @@ def build_barriers(
                     sigma,
                 )
             )
-        if refine is not None and REFINED_SCAN in profile["methods"]:
-            r = profile["methods"][REFINED_SCAN]
+        for refined in (REFINED_SCAN, REFINED_SADDLE):
+            if refine is None or refined not in profile["methods"]:
+                continue
+            r = profile["methods"][refined]
             records.append(
                 _record(
                     pw,
                     chash,
-                    REFINED_SCAN,
+                    refined,
                     r["barrier_eV"],
                     refine["settings_hash"],
                     refine["tier"],
@@ -1641,6 +1948,11 @@ def build_barriers(
         "stick_settings_hash": engines[STICK]["settings_hash"],
         "methods": list(methods),
         "primary_method": {STICK: CONSTRAINED_SCAN, RECOMB: CI_NEB, MIGRATION: CI_NEB},
+        "verified_saddle_first": SADDLE in methods,
+        "saddle_seed_profiles": [str(x) for x in spec.saddle_seed_profiles],
+        "saddle_steps": spec.saddle_steps,
+        "saddle_attempts": spec.saddle_attempts,
+        "saddle_relax_steps": spec.saddle_relax_steps,
         "graphane_supercell": spec.graphane_supercell,
         "grid_step_A": spec.grid_step_A,
         "refine_step_A": spec.refine_step_A,
@@ -1695,6 +2007,7 @@ __all__ = [
     "primary_method",
     "product_distance",
     "profile_seed",
+    "saddle_seeds",
     "resample_path",
     "saddle_caveat",
     "scan_profile",

@@ -19,6 +19,13 @@ spectra, the Tier-1 dependence), ``kinetics_draws.parquet`` (every posterior dra
 release fraction at the window condition, the complete-release temperature of the ramp and the
 TPD peak temperatures, per network and isotope), ``kinetics_release.parquet`` (the per-network
 summary table) and ``kinetics_tpd.parquet`` (posterior bands of the basal spectra).
+
+Sensitivity of the discrepancy model (manual C4). The registered propagation draws the measured
+inter-tier discrepancy independently for every barrier. The sensitivity study replaces it by one
+draw shared by every barrier of one tier and pathway type and a residual of each barrier
+(``barrier_sources.discrepancy_components``), with the same total uncertainty per barrier, and
+reports B6 and the saturated tube releases under it beside the registered values; decisions stay on
+the registered model.
 """
 
 from __future__ import annotations
@@ -46,8 +53,10 @@ from sitewindow.kinetics.barrier_sources import (
     BarrierEstimate,
     BarrierRequest,
     _rank,
+    discrepancy_components,
     estimate_barriers,
     load_barrier_records,
+    pathway_type,
     tier1_barrier_queue,
     tier_discrepancy,
 )
@@ -94,6 +103,39 @@ class PriorSettings:
     @property
     def tier_systematics(self) -> dict[str, float]:
         return dict(self.tier_systematic_eV)
+
+
+TIER1_ZPE = paths.processed() / "tier1" / "zpe_corrections.json"
+
+
+def zero_point_prior(path: Path | str = TIER1_ZPE) -> tuple[PriorSettings, dict[str, Any]]:
+    """The prior with the deuterium zero-point shift of the Tier-1 verified saddles (manual C4:
+    the 0.040 +- 0.015 eV baseline of DERIVATIONS 4.8 holds until the Tier-1 zero-point
+    corrections are computed). The shift is the mean D-H barrier shift over the located saddles of
+    the file, with their standard deviation, or the baseline's when fewer than two; corrections
+    computed at scan maxima, which are not stationary points, are not used."""
+    path = Path(path)
+    info: dict[str, Any] = {"source": "baseline", "mean_eV": ZPE_SHIFT_D_MEAN_EV}
+    if not path.exists():
+        return PriorSettings(), info
+    doc = json.loads(path.read_text())
+    shifts = [
+        float(r["delta_barrier_D_minus_H_eV"])
+        for r in (doc.get("pathways") or {}).values()
+        if doc.get("source") == "saddle_search" and r.get("saddle_located")
+    ]
+    if not shifts:
+        info["note"] = "no Tier-1 zero-point correction at a verified saddle"
+        return PriorSettings(), info
+    sd = float(np.std(shifts, ddof=1)) if len(shifts) > 1 else ZPE_SHIFT_D_SD_EV
+    info = {
+        "source": str(path),
+        "mean_eV": float(np.mean(shifts)),
+        "sd_eV": sd,
+        "n_pathways": len(shifts),
+        "pathways": sorted(doc["pathways"]),
+    }
+    return PriorSettings(zpe_shift_D_mean_eV=float(np.mean(shifts)), zpe_shift_D_sd_eV=sd), info
 
 
 @dataclass(frozen=True)
@@ -270,6 +312,51 @@ class NetworkDraws:
     T_grid: np.ndarray | None
 
 
+class TypeSharedDiscrepancy:
+    """Discrepancy model of the sensitivity study (module docstring): an estimate that propagates
+    the measured inter-tier discrepancy takes the draw shared by its tier and pathway type and
+    its own residual in place of its independent discrepancy term; every other estimate is
+    propagated as registered. The shared draws are made once per tier and type, on first use."""
+
+    def __init__(
+        self, components: Mapping[str, Mapping[str, Any]], rng: np.random.Generator, n: int
+    ) -> None:
+        self.components = components
+        self._rng = rng
+        self._n = n
+        self.draws: dict[tuple[str, str], np.ndarray] = {}
+
+    def split(self, e: BarrierEstimate) -> tuple[np.ndarray | float, float]:
+        """The shared component (draws) and the independent standard deviation of ``e``."""
+        comp = self.components.get(e.tier)
+        if comp is None or e.sigma_discrepancy_eV <= 0.0:
+            return 0.0, e.sigma_independent_eV
+        key = (e.tier, pathway_type(e.key))
+        if key not in self.draws:
+            self.draws[key] = self._rng.normal(0.0, float(comp["type_sd_eV"]), self._n)
+        base = math.sqrt(max(e.sigma_independent_eV**2 - e.sigma_discrepancy_eV**2, 0.0))
+        return self.draws[key], float(math.hypot(base, float(comp["residual_sd_eV"])))
+
+
+def _barrier_draws(
+    e: BarrierEstimate,
+    tier_offsets: Mapping[str, np.ndarray],
+    rng: np.random.Generator,
+    n: int,
+    discrepancy_model: TypeSharedDiscrepancy | None = None,
+) -> np.ndarray:
+    """Posterior draws of one barrier: the estimate, its tier's shared offset and its independent
+    deviation (under ``discrepancy_model``, the type-shared discrepancy and the residual)."""
+    off = tier_offsets.get(e.tier)
+    shared, sigma = (
+        (0.0, e.sigma_independent_eV) if discrepancy_model is None else discrepancy_model.split(e)
+    )
+    return np.asarray(
+        e.value_eV + (off if off is not None else 0.0) + shared + rng.normal(0.0, sigma, n),
+        dtype=float,
+    )
+
+
 def propagate_network(
     net: Network,
     estimates: Mapping[str, BarrierEstimate],
@@ -283,24 +370,21 @@ def propagate_network(
     hold: tuple[float, float] | None = None,
     prefactor_draws: Mapping[str, np.ndarray] | None = None,
     want_t90: bool = True,
+    discrepancy_model: TypeSharedDiscrepancy | None = None,
 ) -> NetworkDraws:
     """Posterior draws of the release statistics of one network (module docstring).
     ``prefactor_draws`` (by step name) replaces the network's own prefactor draws, so that one
     elementary process on several substrates can share its prefactor (sensitivity study);
-    ``want_t90=False`` skips the release-temperature root finding when only the release fraction
-    at the hold condition is needed (the capacity evaluation of C7)."""
+    ``discrepancy_model`` replaces the independent inter-tier discrepancy by the type-shared model
+    (sensitivity study); ``want_t90=False`` skips the release-temperature root finding when only
+    the release fraction at the hold condition is needed (the capacity evaluation of C7)."""
     n = settings.n_samples
     keys = {s.barrier_key: _network_key(net, s.barrier_key) for s in net.steps}
     values: dict[str, np.ndarray] = {}
     reaction: dict[str, float | None] = {}
     for key, ekey in keys.items():
         e = estimates[ekey]
-        off = tier_offsets.get(e.tier)
-        values[key] = (
-            e.value_eV
-            + (off if off is not None else 0.0)
-            + rng.normal(0.0, e.sigma_independent_eV, n)
-        )
+        values[key] = _barrier_draws(e, tier_offsets, rng, n, discrepancy_model)
         reaction[key] = e.reaction_energy_eV
     nu_median = (
         PHYSISORPTION_PREFACTOR if net.name.startswith("physisorption") else prior.nu_median_s
@@ -527,16 +611,18 @@ def saturated_regime(
     }
 
 
-def _tube_release(
+def _tube_release_draws(
     name: str,
     estimates: Mapping[str, BarrierEstimate],
     tier_offsets: Mapping[str, np.ndarray],
     prior: PriorSettings,
     settings: RunSettings,
-) -> dict[str, Any]:
-    """Saturated release of one tube through a complete set of its own pathways: the
-    chair-hydrogenated pair for the interior of the domains and the cluster-edge pairs in parallel
-    for their edges, at the window condition."""
+    discrepancy_model: TypeSharedDiscrepancy | None = None,
+) -> dict[str, np.ndarray]:
+    """Posterior draws of the saturated release of one tube through a complete set of its own
+    pathways: the chair-hydrogenated pair for the interior of the domains and the cluster-edge
+    pairs in parallel for their edges, at the window condition. The draws of one tube come from
+    its own stream, so that the registered and the sensitivity model are compared draw by draw."""
     n = settings.n_samples
     rng = np.random.default_rng([settings.seed, zlib.crc32(name.encode())])
     x_nuc = cov.nucleation_density_draws(rng, n)
@@ -544,11 +630,7 @@ def _tube_release(
     energies: dict[str, np.ndarray] = {}
     lognu: dict[str, np.ndarray] = {}
     for key, e in sorted(estimates.items()):
-        energies[key] = (
-            e.value_eV
-            + tier_offsets.get(e.tier, np.zeros(n))
-            + rng.normal(0.0, e.sigma_independent_eV, n)
-        )
+        energies[key] = _barrier_draws(e, tier_offsets, rng, n, discrepancy_model)
         lognu[key] = rng.normal(np.log10(prior.nu_median_s), prior.nu_log10_sd, n)
     f_g = cov.first_order_release(
         energies[sat.PAIR], lognu[sat.PAIR], settings.T_r_K, settings.tau_r_s
@@ -570,16 +652,35 @@ def _tube_release(
         lognu[sat.PAIR],
         settings.tau_r_s,
     )
-    status, p_ok = classify_release(f_sat, settings.eta_r)
+    return {
+        "edge_fraction": f_edge,
+        "graphane": f_g,
+        "cluster_edge": f_e,
+        "release": f_sat,
+        "T90": T90,
+    }
+
+
+def _tube_release(
+    name: str,
+    estimates: Mapping[str, BarrierEstimate],
+    tier_offsets: Mapping[str, np.ndarray],
+    prior: PriorSettings,
+    settings: RunSettings,
+) -> dict[str, Any]:
+    """Saturated release of one tube through a complete set of its own pathways (summary of
+    ``_tube_release_draws``)."""
+    d = _tube_release_draws(name, estimates, tier_offsets, prior, settings)
+    status, p_ok = classify_release(d["release"], settings.eta_r)
     return {
         "theta": 1.0,
-        "edge_fraction": _q(f_edge),
-        "graphane_release_at_window": _q(f_g),
-        "cluster_edge_release_at_window": _q(f_e),
-        "release_fraction_at_window": _q(f_sat),
+        "edge_fraction": _q(d["edge_fraction"]),
+        "graphane_release_at_window": _q(d["graphane"]),
+        "cluster_edge_release_at_window": _q(d["cluster_edge"]),
+        "release_fraction_at_window": _q(d["release"]),
         "p_release_ge_eta": p_ok,
-        "p_release_above_half": float(np.mean(f_sat > 0.5)),
-        "T90_K": _q(T90),
+        "p_release_above_half": float(np.mean(d["release"] > 0.5)),
+        "T90_K": _q(d["T90"]),
         "admissibility": status,
     }
 
@@ -609,9 +710,239 @@ def tube_saturated_regimes(
     return out
 
 
-LIMIT_TOLERANCE_EV = 0.2
-"""Registered barrier uncertainty of the uncalibrated tiers (manual H2), the tolerance of the
-large-diameter limit check."""
+SADDLE_DIAGNOSTIC_ROOT = paths.processed() / "saddles"
+"""Verified saddles computed as diagnostics (the Tier-1 saddles of the anchor pathways and the
+Tier-2 searches beside them); read for the located-only class offset, never for an estimate."""
+
+
+def located_class_offsets(
+    records: Sequence[Any], estimates: Mapping[str, BarrierEstimate]
+) -> dict[str, Any]:
+    """Diagnostic of the Tier-1 class offset (manual C4): for each class, the mean and spread of
+    the Tier-1 minus Tier-2 differences over the pathways whose saddles both tiers located,
+    beside the offset the estimates apply (every pair, path maxima included). The calibration
+    model has one offset per class for every pathway type, so sticking and recombination pairs
+    are listed but not separated."""
+    best: dict[tuple[str, str, float | None], dict[str, Any]] = {}
+    for r in sorted(records, key=_rank):
+        if r.tier not in ("T1", "T2") or r.product_reached is False:
+            continue
+        d = None if r.diameter_nm is None else round(float(r.diameter_nm), 2)
+        best.setdefault((r.site_class, r.name, d), {}).setdefault(r.tier, r)
+    applied: dict[str, float] = {}
+    for e in estimates.values():
+        if e.offset_applied_eV:
+            applied.setdefault(e.key.split("/")[0], float(e.offset_applied_eV))
+    out: dict[str, Any] = {}
+    for (cls, name, d), tiers in sorted(best.items(), key=lambda kv: str(kv[0])):
+        if "T1" not in tiers or "T2" not in tiers:
+            continue
+        t1, t2 = tiers["T1"], tiers["T2"]
+        entry = out.setdefault(cls, {"pairs": [], "offset_applied_eV": applied.get(cls)})
+        entry["pairs"].append(
+            {
+                "pathway": name if d is None else f"{name}@d={d:.2f}nm",
+                "T1_eV": t1.value_eV,
+                "T1_method": t1.method,
+                "T1_located": t1.saddle_located,
+                "T2_eV": t2.value_eV,
+                "T2_method": t2.method,
+                "T2_located": t2.saddle_located,
+                "difference_eV": t1.value_eV - t2.value_eV,
+            }
+        )
+    for entry in out.values():
+        for label, pairs in (
+            ("all_pairs", entry["pairs"]),
+            ("located_only", [p for p in entry["pairs"] if p["T1_located"] and p["T2_located"]]),
+        ):
+            arr = np.asarray([p["difference_eV"] for p in pairs], dtype=float)
+            entry[label] = {
+                "n_pairs": len(arr),
+                "mean_eV": float(arr.mean()) if len(arr) else None,
+                "sd_eV": float(arr.std(ddof=1)) if len(arr) > 1 else None,
+            }
+    return out
+
+
+DISCREPANCY_SENSITIVITY_STREAM = "discrepancy_shared_by_pathway_type"
+COMPLETE_RELEASE_REFERENCE_K = 900.0
+
+
+def _p_before(a: np.ndarray, b: np.ndarray) -> float | None:
+    """Posterior probability that ``a`` is below ``b`` over the draws where both are defined."""
+    both = np.isfinite(a) & np.isfinite(b)
+    return float(np.mean(a[both] < b[both])) if both.any() else None
+
+
+def _release_summary(d: Mapping[str, np.ndarray], settings: RunSettings) -> dict[str, Any]:
+    status, p_ok = classify_release(d["release"], settings.eta_r)
+    return {
+        "release_fraction_at_window": _q(d["release"]),
+        "p_release_ge_eta": p_ok,
+        "T90_K": _q(d["T90"]),
+        "admissibility": status,
+    }
+
+
+def discrepancy_type_sensitivity(
+    networks: Sequence[Network],
+    estimates: Mapping[str, BarrierEstimate],
+    tier_offsets: Mapping[str, np.ndarray],
+    prior: PriorSettings,
+    settings: RunSettings,
+    results: Mapping[str, Any],
+    draws: pd.DataFrame,
+    tubes: Mapping[str, sat.TubeSaturation],
+    discrepancy: Mapping[str, Mapping[str, Any]],
+) -> dict[str, Any] | None:
+    """B6 and the saturated tube releases under the type-shared discrepancy model (module
+    docstring) beside the registered values. The model draws from a stream of its own, so the
+    registered results are unchanged; a tube's saturated release uses its own stream under both
+    models, so the two are compared draw by draw."""
+    comps = discrepancy_components(discrepancy)
+    if not comps:
+        return None
+    n = settings.n_samples
+    rng = np.random.default_rng(
+        [settings.seed, zlib.crc32(DISCREPANCY_SENSITIVITY_STREAM.encode())]
+    )
+    model = TypeSharedDiscrepancy(comps, rng, n)
+    out: dict[str, Any] = {
+        "model": (
+            "one discrepancy draw per tier and pathway type shared by its barriers and a residual "
+            "per barrier, with the total uncertainty of every barrier of the registered model"
+        ),
+        "components": comps,
+        "used_in_decisions": False,
+    }
+    nets = sorted(
+        (
+            net
+            for net in networks
+            if net.diameter_nm is not None and (results.get(net.name) or {}).get("isotopes")
+        ),
+        key=lambda t: t.diameter_nm or 0.0,
+    )
+    if len(nets) >= 2:
+        small, large = nets[0], nets[-1]
+        in_range = {t.name for t in nets if 1.0 <= (t.diameter_nm or 0.0) <= 2.0} or {large.name}
+        shared_nu = {
+            s.name: 10
+            ** (math.log10(prior.nu_median_s) + prior.nu_log10_sd * rng.normal(0.0, 1.0, n))
+            for s in small.steps
+        }
+        t90: dict[str, np.ndarray] = {}
+        t90_nu: dict[str, np.ndarray] = {}
+        t99: dict[str, np.ndarray] = {}
+        for net in nets:
+            usable, _ = usable_network(net, estimates)
+            d = propagate_network(
+                usable,
+                estimates,
+                tier_offsets,
+                rng,
+                prior,
+                settings,
+                isotope="H",
+                want_ramp=net.name in in_range,
+                discrepancy_model=model,
+            )
+            t90[net.name] = d.T90_K
+            if net.name in in_range:
+                t99[net.name] = d.T99_ramp_K
+            t90_nu[net.name] = propagate_network(
+                usable,
+                estimates,
+                tier_offsets,
+                rng,
+                prior,
+                settings,
+                isotope="H",
+                want_ramp=False,
+                prefactor_draws=shared_nu,
+                discrepancy_model=model,
+            ).T90_K
+
+        def registered(name: str) -> np.ndarray:
+            if draws.empty:
+                return np.full(n, np.nan)
+            sel = draws[(draws["network"] == name) & (draws["isotope"] == "H")]
+            return np.asarray(sel.sort_values("sample")["T90_K"], dtype=float)
+
+        below = COMPLETE_RELEASE_REFERENCE_K
+        out["B6"] = {
+            "networks": [small.name, large.name],
+            "p_ordering": {
+                "registered": _p_before(registered(small.name), registered(large.name)),
+                "shared_by_type": _p_before(t90[small.name], t90[large.name]),
+                "shared_by_type_and_prefactor": _p_before(t90_nu[small.name], t90_nu[large.name]),
+            },
+            "T90_q50_K": {
+                k: {
+                    "registered": results[k]["isotopes"]["H"]["T90_K"]["q50"],
+                    "shared_by_type": float(np.nanmedian(v)),
+                }
+                for k, v in t90.items()
+            },
+            "p_complete_release_below_900K": {
+                k: {
+                    "registered": results[k]["isotopes"]["H"]["p_T99_below_900K"],
+                    "shared_by_type": float(np.mean(np.where(np.isfinite(v), v, np.inf) < below)),
+                }
+                for k, v in t99.items()
+            },
+            "note": (
+                "the type component is common to one pathway on every diameter and cancels in "
+                "the ordering; the release of each network alone is unchanged up to sampling"
+            ),
+        }
+    rows: dict[str, Any] = {}
+    own: dict[str, list[tuple[float, str, dict[str, np.ndarray], dict[str, np.ndarray]]]] = {}
+    for name, ts in sorted(tubes.items(), key=lambda kv: kv[1].diameter_nm):
+        if ts.is_own:
+            est, kind, tier = ts.estimates, "saturated", ts.tier
+        elif ts.reported_tier is not None:
+            est, kind, tier = ts.reported_estimates, "reported", ts.reported_tier
+        else:
+            continue
+        reg = _tube_release_draws(name, est, tier_offsets, prior, settings)
+        alt = _tube_release_draws(name, est, tier_offsets, prior, settings, model)
+        rows[name] = {
+            "set": kind,
+            "tier": tier,
+            "diameter_nm": ts.diameter_nm,
+            "registered": _release_summary(reg, settings),
+            "shared_by_type": _release_summary(alt, settings),
+        }
+        if ts.is_own:
+            own.setdefault(ts.site_class, []).append((ts.diameter_nm, name, reg, alt))
+    ordering = {}
+    for cls, lst in sorted(own.items()):
+        if len(lst) < 2:
+            continue
+        (_, a, ra, aa), (_, b, rb, ab) = lst[0], lst[-1]
+        ordering[cls] = {
+            "networks": [a, b],
+            "p_T90_narrower_below_wider": {
+                "registered": _p_before(ra["T90"], rb["T90"]),
+                "shared_by_type": _p_before(aa["T90"], ab["T90"]),
+            },
+        }
+    out["tube_saturation"] = {"tubes": rows, "diameter_ordering": ordering}
+    return out
+
+
+LIMIT_TOLERANCE_EV = 0.05
+"""Registered tolerance of the graphene limit of the curvature series (manual C2 acceptance (v),
+E2 acceptance, ACCEPTANCE_CRITERIA B4): within 0.05 eV of the flat sheet at d = 2.5 nm."""
+LIMIT_LABEL = (
+    "registered criterion: graphene limit of the curvature series within 0.05 eV at d = 2.5 nm "
+    "(C2 acceptance (v), E2 acceptance, Section 18 physical consistency)"
+)
+EARLIER_LIMIT_TOLERANCE_EV = 0.2
+"""The tolerance under which the check was first reported, mislabelled as a diagnostic added
+after registration; kept on record beside the registered decision."""
 
 
 def _point_release(estimates: Mapping[str, BarrierEstimate], settings: RunSettings) -> float:
@@ -644,15 +975,17 @@ def large_diameter_limit(
     tubes: Mapping[str, sat.TubeSaturation],
     settings: RunSettings,
 ) -> dict[str, Any]:
-    """Large-diameter limit check (diagnostic added after registration, manual C4): at each tier,
-    the saturation pathways and the saturated release of the widest tube computed at that tier
-    against the flat sheet's at the same tier. A tube of 2.4 to 2.5 nm should approach the sheet;
-    the limit is reported as approached when every pathway both computed with a located saddle
-    on a path reaching the product lies within the registered barrier uncertainty (0.2 eV) of the
-    sheet's, and as not approached otherwise."""
+    """Graphene limit of the curvature series for the barriers (the registered criterion of manual
+    C2 acceptance (v) and E2, ``LIMIT_TOLERANCE_EV``): at each tier, the saturation pathways and
+    the saturated release of the widest tube of each chirality, (18,18) at 2.44 nm and (32,0) at
+    2.51 nm, against the flat sheet's at the same tier. The criterion is met when every pathway
+    computed at both with a located saddle on a path reaching the product lies within 0.05 eV of
+    the sheet's, not met otherwise, and not assessable without such a pathway; the outcome under
+    the 0.2 eV tolerance of the first report is kept beside it."""
     out: dict[str, Any] = {
-        "label": "diagnostic added after registration",
+        "label": LIMIT_LABEL,
         "tolerance_eV": LIMIT_TOLERANCE_EV,
+        "earlier_tolerance_eV": EARLIER_LIMIT_TOLERANCE_EV,
         "window": {"T_r_K": settings.T_r_K, "tau_r_s": settings.tau_r_s},
         "tiers": {},
     }
@@ -699,13 +1032,22 @@ def large_diameter_limit(
                     }
                 )
         statuses = [e["status"] for e in entries]
-        if "not approached" in statuses:
-            status = "not approached"
-        elif "approached" in statuses:
-            status = "approached"
+        if "not met" in statuses:
+            status = "not met"
+        elif "met" in statuses:
+            status = "met"
         else:
             status = statuses[0]
-        out["tiers"][tier] = {"status": status, "widest_tubes": entries}
+        earlier = [e.get("status_at_earlier_tolerance") for e in entries]
+        out["tiers"][tier] = {
+            "status": status,
+            "status_at_earlier_tolerance": (
+                "not approached"
+                if "not approached" in earlier
+                else ("approached" if "approached" in earlier else None)
+            ),
+            "widest_tubes": entries,
+        }
     return out
 
 
@@ -783,10 +1125,11 @@ def _limit_entry(
         entry["status"] = (
             "not assessable: no pathway with a located saddle reaching the product at both"
         )
-    elif max(comparable) <= LIMIT_TOLERANCE_EV:
-        entry["status"] = "approached"
     else:
-        entry["status"] = "not approached"
+        entry["status"] = "met" if max(comparable) <= LIMIT_TOLERANCE_EV else "not met"
+        entry["status_at_earlier_tolerance"] = (
+            "approached" if max(comparable) <= EARLIER_LIMIT_TOLERANCE_EV else "not approached"
+        )
     if (
         entry["sheet_release_at_point_values"] is not None
         and entry["tube_release_at_point_values"] is not None
@@ -806,7 +1149,9 @@ def run_kinetics(
     """Execute the forward model over the standard networks and write the outputs."""
     t_start = time.perf_counter()
     settings = settings or RunSettings()
-    prior = prior or PriorSettings()
+    zpe_info: dict[str, Any] = {"source": "given"}
+    if prior is None:
+        prior, zpe_info = zero_point_prior()
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     physi = physisorption_sites()
@@ -1024,6 +1369,24 @@ def run_kinetics(
     tube_regimes = tube_saturated_regimes(tubes_sat, tier_offsets, prior, settings)
     limit_check = large_diameter_limit(records, tubes_sat, settings)
     draws = pd.concat(draw_rows, ignore_index=True) if draw_rows else pd.DataFrame()
+    discrepancy = tier_discrepancy(records)
+    diagnostic_roots = (
+        [*roots, SADDLE_DIAGNOSTIC_ROOT] if SADDLE_DIAGNOSTIC_ROOT.exists() else roots
+    )
+    offsets_located = located_class_offsets(load_barrier_records(diagnostic_roots), estimates)
+    shared_discrepancy = discrepancy_type_sensitivity(
+        networks,
+        estimates,
+        tier_offsets,
+        prior,
+        settings,
+        results,
+        draws,
+        tubes_sat,
+        discrepancy,
+    )
+    if shared_discrepancy is not None:
+        sensitivity[DISCREPANCY_SENSITIVITY_STREAM] = shared_discrepancy
     release_rows = []
     for name, r in results.items():
         for iso, e in (r.get("isotopes") or {}).items():
@@ -1052,6 +1415,7 @@ def run_kinetics(
     report = {
         "package_version": __version__,
         "settings": {**asdict(settings), "prior": asdict(prior), "roots": [str(r) for r in roots]},
+        "zero_point_shift": zpe_info,
         "tier1": {
             "records_present": tier1_present,
             "queue": sorted(queue),
@@ -1064,7 +1428,8 @@ def run_kinetics(
         "coverage_regimes": coverage_regimes,
         "tube_saturation": tube_regimes,
         "paired_tier_spread_T2_T3": sat.paired_tier_spread(records),
-        "tier_discrepancy": tier_discrepancy(records),
+        "tier_discrepancy": discrepancy,
+        "class_offset_located_only": offsets_located,
         "large_diameter_limit": limit_check,
         "sensitivity": sensitivity,
         "tpd_basal": tpd,
@@ -1100,7 +1465,10 @@ __all__ = [
     "PHYSISORPTION_TABLE",
     "PriorSettings",
     "RunSettings",
+    "TypeSharedDiscrepancy",
     "build_estimates",
+    "discrepancy_type_sensitivity",
+    "located_class_offsets",
     "median_ramp",
     "physisorption_sites",
     "propagate_network",

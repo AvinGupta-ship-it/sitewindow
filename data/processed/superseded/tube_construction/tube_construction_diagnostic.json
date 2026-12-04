@@ -1,0 +1,242 @@
+{
+ "single_points": {
+  "pathway": "cnt_armchair/swcnt_18_18_x6/cluster_ortho_recomb",
+  "tier3_barrier_eV": {
+   "constrained_scan": 2.1124302783514395,
+   "ci_neb": 3.993134775701492
+  },
+  "tier2_relative_eV": {
+   "initial": 0.0,
+   "constrained_scan:transition": 1.2911713713147037,
+   "constrained_scan:final": -1.3525541441485984,
+   "ci_neb:transition": 2.840843429494271,
+   "ci_neb:final": -1.3525541441485984
+  }
+ },
+ "registry": {
+  "cnt_armchair_d0.54": {
+   "pair_deg": {
+    "first": 59.354922315532924,
+    "registered": 59.354922315532924
+   },
+   "ortho_deg": {
+    "first": 29.92915864107972,
+    "registered": 29.92915864107972
+   },
+   "para_deg": {
+    "first": 29.71675967727775,
+    "registered": 29.71675967727775
+   }
+  },
+  "cnt_armchair_d0.81": {
+   "pair_deg": {
+    "first": 59.71513360638502,
+    "registered": 59.71513360638502
+   },
+   "ortho_deg": {
+    "first": 29.968512431528943,
+    "registered": 29.968512431528943
+   },
+   "para_deg": {
+    "first": 29.874074032760365,
+    "registered": 29.874074032760365
+   }
+  },
+  "cnt_armchair_d0.95": {
+   "pair_deg": {
+    "first": 0.0,
+    "registered": 59.790995520902364
+   },
+   "ortho_deg": {
+    "first": 29.976865884864136,
+    "registered": 29.976865884864136
+   },
+   "para_deg": {
+    "first": 29.90747661291356,
+    "registered": 29.90747661291356
+   }
+  },
+  "cnt_armchair_d1.22": {
+   "pair_deg": {
+    "first": 0.0,
+    "registered": 59.87375364184812
+   },
+   "ortho_deg": {
+    "first": 29.986005029756104,
+    "registered": 29.986005029756104
+   },
+   "para_deg": {
+    "first": 29.94402488457311,
+    "registered": 29.94402488457311
+   }
+  },
+  "cnt_armchair_d1.36": {
+   "pair_deg": {
+    "first": 59.89778482114061,
+    "registered": 59.89778482114061
+   },
+   "ortho_deg": {
+    "first": 29.98866401321853,
+    "registered": 29.98866401321853
+   },
+   "para_deg": {
+    "first": 29.954659175982666,
+    "registered": 29.954659175982666
+   }
+  },
+  "cnt_armchair_d1.76": {
+   "pair_deg": {
+    "first": 0.0,
+    "registered": 59.93956332010136
+   },
+   "ortho_deg": {
+    "first": 90.0,
+    "registered": 29.993292252847073
+   },
+   "para_deg": {
+    "first": 29.973170102701257,
+    "registered": 29.973170102701257
+   }
+  },
+  "cnt_armchair_d2.03": {
+   "pair_deg": {
+    "first": 0.0,
+    "registered": 59.95461770708532
+   },
+   "ortho_deg": {
+    "first": 29.994961719613578,
+    "registered": 29.994961719613578
+   },
+   "para_deg": {
+    "first": 29.979847493696077,
+    "registered": 29.979847493696077
+   }
+  },
+  "cnt_armchair_d2.44": {
+   "pair_deg": {
+    "first": 59.968492437485835,
+    "registered": 59.968492437485835
+   },
+   "ortho_deg": {
+    "first": 29.996501183312716,
+    "registered": 29.996501183312716
+   },
+   "para_deg": {
+    "first": 29.98600502975605,
+    "registered": 29.98600502975605
+   }
+  },
+  "cnt_zigzag_d0.63": {
+   "pair_deg": {
+    "first": 90.0,
+    "registered": 90.0
+   },
+   "ortho_deg": {
+    "first": 0.0,
+    "registered": 0.0
+   },
+   "para_deg": {
+    "first": 59.35492231553289,
+    "registered": 59.35492231553289
+   }
+  },
+  "cnt_zigzag_d0.78": {
+   "pair_deg": {
+    "first": 90.0,
+    "registered": 90.0
+   },
+   "ortho_deg": {
+    "first": 0.0,
+    "registered": 0.0
+   },
+   "para_deg": {
+    "first": 59.588864089286346,
+    "registered": 59.588864089286346
+   }
+  },
+  "cnt_zigzag_d1.02": {
+   "pair_deg": {
+    "first": 90.0,
+    "registered": 90.0
+   },
+   "ortho_deg": {
+    "first": 0.0,
+    "registered": 0.0
+   },
+   "para_deg": {
+    "first": 59.757458028569,
+    "registered": 59.757458028569
+   }
+  },
+  "cnt_zigzag_d1.17": {
+   "pair_deg": {
+    "first": 89.99999999999987,
+    "registered": 89.99999999999987
+   },
+   "ortho_deg": {
+    "first": 0.0,
+    "registered": 0.0
+   },
+   "para_deg": {
+    "first": 59.81802245020776,
+    "registered": 59.81802245020776
+   }
+  },
+  "cnt_zigzag_d1.41": {
+   "pair_deg": {
+    "first": 89.99999999999987,
+    "registered": 89.99999999999987
+   },
+   "ortho_deg": {
+    "first": 0.0,
+    "registered": 0.0
+   },
+   "para_deg": {
+    "first": 59.87375364184809,
+    "registered": 59.87375364184809
+   }
+  },
+  "cnt_zigzag_d1.72": {
+   "pair_deg": {
+    "first": 29.978921100828895,
+    "registered": 90.0
+   },
+   "ortho_deg": {
+    "first": 59.97891214249803,
+    "registered": 0.0
+   },
+   "para_deg": {
+    "first": 0.0,
+    "registered": 59.91555176822946
+   }
+  },
+  "cnt_zigzag_d2.04": {
+   "pair_deg": {
+    "first": 89.99999999999987,
+    "registered": 89.99999999999987
+   },
+   "ortho_deg": {
+    "first": 0.0,
+    "registered": 0.0
+   },
+   "para_deg": {
+    "first": 59.93956332010137,
+    "registered": 59.93956332010137
+   }
+  },
+  "cnt_zigzag_d2.51": {
+   "pair_deg": {
+    "first": 29.990036702752533,
+    "registered": 90.0
+   },
+   "ortho_deg": {
+    "first": 59.99003470178546,
+    "registered": 0.0
+   },
+   "para_deg": {
+    "first": 0.0,
+    "registered": 59.96011719121007
+   }
+  }
+ }
+}

@@ -654,7 +654,12 @@ def landscape_barriers(
         None, help="Comma-separated pathway names or keys (default: all designated pathways)"
     ),
     method: str = typer.Option(
-        "constrained_scan", help="Comma-separated: constrained_scan, ci_neb"
+        "constrained_scan", help="Comma-separated: constrained_scan, ci_neb, saddle_search"
+    ),
+    saddle_seeds: str = typer.Option(
+        None,
+        help="Comma-separated profile files whose transition structures of the same pathway "
+        "start the saddle search (transplanted when the configuration differs)",
     ),
     config: Path = typer.Option(None, help="Tier configuration file"),
     cache: Path = typer.Option(None, help="Cache directory (default: landscape cache of the tier)"),
@@ -720,6 +725,9 @@ def landscape_barriers(
             tuple(x.strip() for x in seed_pathways.split(",")) if seed_pathways else None
         ),
         seed_label=seed_label,
+        saddle_seed_profiles=tuple(
+            Path(x.strip()) for x in (saddle_seeds or "").split(",") if x.strip()
+        ),
         graphane_supercell=int((cfg.get("barriers") or {}).get("graphane_supercell", 6)),
         tube_saturation=tuple(
             (t.split(":")[0].strip(), float(t.split(":")[1]))
@@ -906,6 +914,16 @@ def tier1_barriers(
     vacuum: float = typer.Option(15.0),
     fmax: float = typer.Option(0.02, help="Force tolerance of the constrained relaxations (eV/A)"),
     grid_step: float = typer.Option(0.1, help="Scan step along the C-H distance (A)"),
+    method: str = typer.Option(
+        "constrained_scan",
+        help="Comma-separated: constrained_scan, saddle_search (the saddle search records the "
+        "zero-point energies of the hydrogen block and the deuterium shift)",
+    ),
+    saddle_seeds: str = typer.Option(
+        None,
+        help="Comma-separated profile files whose transition structures of the same pathway "
+        "start the saddle search (transplanted when the configuration differs)",
+    ),
     cache: Path = typer.Option(None, help="Cache directory (default: the Tier-1 anchor cache)"),
     out: Path = typer.Option(
         None, help="Output directory (default: $SITEWINDOW_DATA/processed/tier1)"
@@ -919,7 +937,7 @@ def tier1_barriers(
     import yaml
 
     from sitewindow.atomistic.workflows.barriers import (
-        CONSTRAINED_SCAN,
+        SADDLE,
         BarrierSpec,
         build_barriers,
     )
@@ -941,9 +959,13 @@ def tier1_barriers(
         tier="full",
         pathways=names or None,
         recipes=recipes,
-        methods=(CONSTRAINED_SCAN,),
+        methods=tuple(m.strip() for m in method.split(",") if m.strip()),
         fmax=fmax,
         steps=settings.relax_steps,
+        saddle_seed_profiles=tuple(
+            Path(x.strip()) for x in (saddle_seeds or "").split(",") if x.strip()
+        ),
+        saddle_zpe=SADDLE in method,
         grid_step_A=grid_step,
         stick_recipes=stick_recipes,
         tube_diameters_nm=diameters,
@@ -971,34 +993,63 @@ def tier1_barriers(
 
 @tier1_app.command("zpe")
 def tier1_zpe(
-    profiles: Path = typer.Option(
+    profiles: str = typer.Option(
         None,
-        help="Barrier profile file of the Tier-1 scans (default: tier1/barrier_profiles_full.json)",
+        help="Barrier profile file(s), comma-separated for the saddle search (default: "
+        "saddles/tier1*/barrier_profiles_*.json, or tier1/barrier_profiles_full.json for the "
+        "scans)",
     ),
     pathways: str = typer.Option(None, help="Comma-separated pathway names (default: all)"),
     vacuum: float = typer.Option(15.0),
     ecut: float = typer.Option(500.0),
     delta: float = typer.Option(0.01, help="Finite-difference displacement (A)"),
+    method: str = typer.Option(
+        "saddle_search",
+        help="saddle_search: collect the hydrogen blocks the saddle search recorded at the "
+        "verified saddles (no calculation); constrained_scan: Hessians at the scan maxima",
+    ),
     cache: Path = typer.Option(None, help="Cache directory (default: the Tier-1 anchor cache)"),
     out: Path = typer.Option(None, help="Output JSON (default: tier1/zpe_corrections.json)"),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Zero-point corrections of the Tier-1 barrier pathways for the deuterium shift (manual C4):
-    finite-difference hydrogen Hessians at the initial and transition structures of the scans
-    with the Tier-1 LCAO calculator."""
+    finite-difference hydrogen Hessians with the Tier-1 LCAO calculator at the initial state and
+    at the verified saddle (recorded by the saddle search), or at the scan maximum."""
     from sitewindow.atomistic.workflows.tier1 import Tier1Settings, _require_gpaw
-    from sitewindow.atomistic.workflows.zpe import barrier_zpe_corrections
+    from sitewindow.atomistic.workflows.zpe import (
+        barrier_zpe_corrections,
+        saddle_zpe_corrections,
+    )
 
     _configure_logging(verbose)
-    profiles = profiles or _data_root() / "processed" / "tier1" / "barrier_profiles_full.json"
-    if not Path(profiles).exists():
-        raise typer.BadParameter(f"{profiles} not found (run tier1 barriers first)")
+    out = out or _data_root() / "processed" / "tier1" / "zpe_corrections.json"
+    if method == "saddle_search":
+        root = _data_root() / "processed" / "saddles"
+        files = (
+            [Path(x.strip()) for x in profiles.split(",") if x.strip()]
+            if profiles
+            else sorted(root.glob("tier1*/barrier_profiles_*.json"))
+        )
+        if not files or not all(f.exists() for f in files):
+            raise typer.BadParameter(f"saddle profiles {files} not found (run the saddle search)")
+        doc0 = saddle_zpe_corrections(files, out)
+        if _is_master():
+            for key, r in doc0["pathways"].items():
+                typer.echo(f"{key}: shift D-H {r['delta_barrier_D_minus_H_eV']:+.3f} eV")
+            typer.echo(json.dumps(doc0["classes"], indent=2))
+        return
+    scan_profiles = (
+        Path(profiles)
+        if profiles
+        else _data_root() / "processed" / "tier1" / "barrier_profiles_full.json"
+    )
+    if not scan_profiles.exists():
+        raise typer.BadParameter(f"{scan_profiles} not found (run tier1 barriers first)")
     _require_gpaw()
     cache = cache or _data_root() / "raw" / "cache_tier1_gpaw"
-    out = out or _data_root() / "processed" / "tier1" / "zpe_corrections.json"
     settings = Tier1Settings(vacuum_A=vacuum, ecut_eV=ecut)
     doc = barrier_zpe_corrections(
-        profiles,
+        scan_profiles,
         settings.lcao(),
         cache,
         out,

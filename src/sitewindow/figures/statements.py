@@ -189,9 +189,14 @@ def h4_results(R: Results) -> str:
     if rep:
         s += f"{len(rep)} tubes have a complete set of pathways at Tier 3 only; their release is reported and does not replace the sheet proxy. "
     lim = h.get("large_diameter_limit_check") or {}
-    off = [t for t, v in sorted(lim.items()) if v == "not approached"]
+    off = [t for t, v in sorted(lim.items()) if v == "not met"]
+    met = [t for t, v in sorted(lim.items()) if v == "met"]
     if off:
-        s += f"In the large-diameter limit check, a diagnostic added after registration, the widest tubes do not approach the flat sheet at {', '.join('Tier ' + t[1] for t in off)}. "
+        s += f"The registered graphene limit of the curvature series (within 0.05 eV at 2.5 nm) is not met by the saturation barriers of the widest tubes at {', '.join('Tier ' + t[1] for t in off)}. "
+    if met:
+        s += f"The registered graphene limit of the curvature series is met by the saturation barriers at {', '.join('Tier ' + t[1] for t in met)}. "
+    if not off and not met and lim:
+        s += "The registered graphene limit of the curvature series is not assessable for the saturation barriers at any tier, no widest tube having a verified saddle comparable with the sheet's. "
     if n_proxy:
         s += f"{n_proxy} of {n_tubes} tube classes rest on the sheet proxy and are not evaluated. "
     return s + f"H4 is {h['status']}."

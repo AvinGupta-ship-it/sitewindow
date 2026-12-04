@@ -443,4 +443,18 @@ def test_workflow_runs_on_the_repository_barriers(tmp_path):
     # The report is JSON-serializable with the barrier flags and the Tier-1 dependence.
     j = json.loads((tmp_path / "kinetics_report.json").read_text())
     assert isinstance(j["tier1"]["pending_pathways"], list)
+    shared = j["sensitivity"].get("discrepancy_shared_by_pathway_type")
+    if shared is not None:
+        assert shared["used_in_decisions"] is False
+        for comp in shared["components"].values():
+            assert comp["residual_sd_eV"] ** 2 + comp["type_sd_eV"] ** 2 == pytest.approx(
+                comp["extra_sd_eV"] ** 2
+            )
+        b6 = shared["B6"]
+        assert b6["networks"] == ["cnt_armchair_d0.68", "cnt_armchair_d1.36"]
+        assert set(b6["p_ordering"]) == {
+            "registered",
+            "shared_by_type",
+            "shared_by_type_and_prefactor",
+        }
     assert any(x.startswith("physisorption_") for x in nets)

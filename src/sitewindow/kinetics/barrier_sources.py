@@ -49,8 +49,8 @@ from __future__ import annotations
 
 import json
 import logging
-from collections.abc import Iterable, Sequence
-from dataclasses import asdict, dataclass, field
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -68,6 +68,15 @@ TIER_PREFERENCE: tuple[str, ...] = ("T1", "T2", "T3")
 TIER_SYSTEMATIC_EV: dict[str, float] = {"T1": 0.10, "T2": 0.20, "T3": 0.20}
 UNLOCATED_SIGMA_EV = 0.30
 REFINED_METHOD = "constrained_scan_refined"
+METHOD_PREFERENCE: tuple[str, ...] = (
+    "saddle_search_refined",
+    "saddle_search",
+    REFINED_METHOD,
+)
+"""Methods ranked ahead of the others at equal tier and saddle status: the verified saddle of the
+saddle search (refined at Tier 1 by plane-wave single points), then the refined Tier-1 scan."""
+SADDLE_SEARCH = "saddle_search"
+"""The verified saddle search of the barrier workflow (manual C2, saddle verification)."""
 DISCREPANCY_MIN_PAIRS = 3
 DISCREPANCY_REFERENCE: dict[str, tuple[str, ...]] = {"T3": ("T2",), "T2": ("T1", "T3")}
 TIER1_QUEUE_REGISTRY = Path("data/registry/tier1_anchors.yaml")
@@ -166,10 +175,27 @@ def _diameter(row: pd.Series) -> float | None:
     return float(1.0 / c)
 
 
+def apply_saddle_verdicts(
+    records: Sequence[BarrierRecord], verdicts: Mapping[tuple[str, str], bool]
+) -> list[BarrierRecord]:
+    """Withdraw the located status of every record of a pathway and tier whose saddle search ran
+    and located no verified first-order saddle (``verdicts[(pathway, tier)]`` False), whichever
+    table the record comes from, as the barrier workflow does within one run (manual C2, saddle
+    verification); a search that located one in any table keeps the others as they are."""
+    return [
+        replace(r, saddle_located=False)
+        if r.saddle_located and verdicts.get((r.pathway, r.tier)) is False
+        else r
+        for r in records
+    ]
+
+
 def load_barrier_records(roots: Sequence[str | Path] = BARRIER_ROOTS) -> list[BarrierRecord]:
     """Every barrier record under ``roots`` (recursively), de-duplicated by pathway, method,
-    engine and settings (the latest record kept)."""
+    engine and settings (the latest record kept), with the verdicts of the saddle searches
+    applied (``apply_saddle_verdicts``)."""
     found: dict[tuple[str, str, str, str], BarrierRecord] = {}
+    verdicts: dict[tuple[str, str], bool] = {}
     for root in roots:
         root = Path(root)
         if not root.exists():
@@ -192,6 +218,10 @@ def load_barrier_records(roots: Sequence[str | Path] = BARRIER_ROOTS) -> list[Ba
                 cls, substrate, name = parts
                 prof = profiles.get(pathway, {})
                 mres = (prof.get("methods") or {}).get(method, {})
+                search = (prof.get("methods") or {}).get(SADDLE_SEARCH)
+                if search is not None and method != f"{SADDLE_SEARCH}_refined":
+                    k_v = (pathway, str(row["tier"]))
+                    verdicts[k_v] = verdicts.get(k_v, False) or bool(search.get("saddle_located"))
                 rec = BarrierRecord(
                     pathway=pathway,
                     site_class=cls,
@@ -214,7 +244,7 @@ def load_barrier_records(roots: Sequence[str | Path] = BARRIER_ROOTS) -> list[Ba
                 k = (pathway, method, rec.engine, str(row.get("settings_hash", "")))
                 if k not in found or rec.created >= found[k].created:
                     found[k] = rec
-    return list(found.values())
+    return apply_saddle_verdicts(list(found.values()), verdicts)
 
 
 def _opt(x: Any) -> float | None:
@@ -250,7 +280,11 @@ def _matches(rec: BarrierRecord, req: BarrierRequest) -> bool:
 def _rank(rec: BarrierRecord) -> tuple[int, int, int, int]:
     product_rank = 1 if rec.product_reached is False else 0
     tier_rank = TIER_PREFERENCE.index(rec.tier) if rec.tier in TIER_PREFERENCE else 9
-    method_rank = 0 if rec.method == REFINED_METHOD else 1
+    method_rank = (
+        METHOD_PREFERENCE.index(rec.method)
+        if rec.method in METHOD_PREFERENCE
+        else len(METHOD_PREFERENCE)
+    )
     return (product_rank, tier_rank, 0 if rec.saddle_located else 1, method_rank)
 
 
@@ -312,6 +346,54 @@ def tier_discrepancy(
                     ),
                 }
                 break
+    return out
+
+
+def pathway_type(label: str) -> str:
+    """The elementary pathway of a barrier key or paired-difference label, independent of site
+    class, substrate and tube diameter: the name after the last '/' and before any '@'."""
+    return label.split(" - ")[0].split("@")[0].rsplit("/", 1)[-1]
+
+
+def discrepancy_components(
+    discrepancy: Mapping[str, Mapping[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Split the propagated inter-tier discrepancy of each tier into a component shared by every
+    barrier of one pathway type (the same elementary pathway on any substrate) and a residual of
+    each barrier (sensitivity model of manual C4). The residual variance is the pooled within-type
+    variance of the paired differences over the pathway types paired on at least two substrates;
+    the type variance is the remainder of the propagated variance, so that the total uncertainty
+    of every barrier is that of the registered model and only the correlation between barriers of
+    one type changes. Without a type paired twice the residual is not estimable and the fully
+    shared limit (zero residual) is taken, the bound of greatest cancellation within a type."""
+    out: dict[str, dict[str, Any]] = {}
+    for tier, d in discrepancy.items():
+        extra = float(d.get("extra_sd_eV", 0.0))
+        groups: dict[str, list[float]] = {}
+        for label, v in (d.get("differences_eV") or {}).items():
+            groups.setdefault(pathway_type(label), []).append(float(v))
+        ss, df = 0.0, 0
+        for vals in groups.values():
+            if len(vals) >= 2:
+                a = np.asarray(vals, dtype=float)
+                ss += float(((a - a.mean()) ** 2).sum())
+                df += len(vals) - 1
+        within = float(np.sqrt(ss / df)) if df else None
+        residual = min(within, extra) if within is not None else 0.0
+        out[tier] = {
+            "against": d.get("against"),
+            "n_pairs": int(d.get("n_pairs", sum(len(v) for v in groups.values()))),
+            "extra_sd_eV": extra,
+            "within_type_sd_eV": within,
+            "df_within": df,
+            "residual_estimable": within is not None,
+            "residual_sd_eV": float(residual),
+            "type_sd_eV": float(np.sqrt(max(extra**2 - residual**2, 0.0))),
+            "types": {
+                k: {"n_pairs": len(v), "mean_eV": float(np.mean(v))}
+                for k, v in sorted(groups.items())
+            },
+        }
     return out
 
 
@@ -416,9 +498,12 @@ __all__ = [
     "BarrierRequest",
     "TIER_SYSTEMATIC_EV",
     "UNLOCATED_SIGMA_EV",
+    "apply_saddle_verdicts",
+    "discrepancy_components",
     "estimate_barriers",
     "load_barrier_records",
     "paired_differences",
+    "pathway_type",
     "tier_discrepancy",
     "tier1_barrier_queue",
     "tier_systematics",
