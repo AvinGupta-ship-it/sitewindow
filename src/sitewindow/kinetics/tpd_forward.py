@@ -6,7 +6,7 @@ constants k_i(T) = nu_i exp(-E_i / k_B T), the rate of step i is r_i = k_i y_{re
 (n_i = 1, or 2 for the pairing of monomers). Under a linear ramp T = T_0 + beta t the populations
 obey dy/dT = (1/beta) sum_i r_i (products - reactants), the H2 release rate per kelvin is
 (1/beta) sum_i h2_i r_i and the H-atom rate (1/beta) sum_i h_i r_i; the integrator is scipy's
-BDF at the manual's tolerance with the analytic Jacobian of the rate law, and every reversible
+Radau at the manual's tolerance with the analytic Jacobian of the rate law, and every reversible
 pair of steps enters the populations as one net flux (``_net_flux_matrix``; manual C4). Reverse steps take
 E_rev = E_fwd - dE with dE the reaction energy of the forward pathway (detailed balance). The release fraction is the released hydrogen (two
 atoms per H2) over the initial hydrogen of the network. T90 is the temperature at which the
@@ -31,7 +31,13 @@ from sitewindow.kinetics.pathways import Network, Step
 
 RTOL = 1e-8
 ATOL = 1e-12
-METHOD = "BDF"
+METHOD = "Radau"
+"""Stiff integrator of the ramp and the isothermal hold (manual C4): the implicit Runge-Kutta method
+of order 5 (Radau IIA), whose error estimate is filtered through the stiff part of the Jacobian.
+BDF, used first, estimates the error without that filter, so that when a hop pair equilibrates at
+up to 10^13 s^-1 a deviation the tolerance of the larger population allows, along the fast
+direction of the pair, counts as an error of the smaller population; its steps then stayed near
+10^-12 s for the rest of the hold (14 of the 2000 basal draws of one run)."""
 
 
 def resolve_step_barriers(
