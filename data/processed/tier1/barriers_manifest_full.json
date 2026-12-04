@@ -65,14 +65,14 @@
     "E_H": -1.045208147853182,
     "H2_bond_A": 0.7776615400000004
   },
-  "n_records": 4,
-  "n_pathways": 2,
+  "n_records": 6,
+  "n_pathways": 3,
   "n_excluded": 0,
   "package_version": "0.1.0",
-  "wall_s": 1.2206157089676708,
+  "wall_s": 0.6829103750642389,
   "files": {
-    "barriers_full.parquet": "911c44d1cee949b601ae1b07c14a970aa9a4232f38e117c5c5d78e7f216d2279",
-    "barrier_profiles_full.json": "2b726588a52d86e3d8ba499ccf70c91df1a39f07822f9dd6ea2a109480b9ed6a",
+    "barriers_full.parquet": "36d291a1535fa2a10e407b05b6fa959bb0dc27f7cf6c4cd8fefcf7b3894a4a20",
+    "barrier_profiles_full.json": "cc1e00cf2f1bc98a720a0ba996f094c23d7eb8d427eaa7f407fab75fbaa9d74d",
     "barriers_full_excluded.csv": "9dcfdf55e8e366ffd2dcc504d24acf6deb74a82b73788fc0dcbeb6f1c4e37e6a"
   }
 }
