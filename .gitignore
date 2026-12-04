@@ -12,3 +12,4 @@ release/
 site/
 .venv/
 data/reproduction/
+.session_state.md

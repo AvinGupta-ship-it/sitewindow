@@ -662,21 +662,21 @@
   ],
   "T90_K": {
    "cnt_armchair_d0.68": {
-    "q05": 220.2211542762628,
-    "q50": 765.2674185635527,
-    "q95": 1333.9150907601597,
+    "q05": 237.2225109148561,
+    "q50": 767.4856547499194,
+    "q95": 1314.0874300895516,
     "p_undefined": 0.0
    },
    "cnt_armchair_d1.36": {
-    "q05": 234.31041982828808,
-    "q50": 865.7055101027756,
-    "q95": 1413.8129912975974,
+    "q05": 261.08514678346415,
+    "q50": 865.2828368002389,
+    "q95": 1389.757616352255,
     "p_undefined": 0.0
    }
   },
-  "p_T90_decreasing_with_curvature": 0.553,
-  "p_ordering_reversed": 0.447,
-  "p_ordering_shared_prefactor_sensitivity": 0.547,
+  "p_T90_decreasing_with_curvature": 0.554,
+  "p_ordering_reversed": 0.446,
+  "p_ordering_shared_prefactor_sensitivity": 0.549,
   "flat_limit_high_temperature_peak_K": {
    "q05": 566.9,
    "q50": 768.0,
@@ -744,9 +744,9 @@
    "regime": "saturated sheet (graphane pair and cluster-edge pathways)",
    "p_f_below_half": 1.0,
    "p_f_above_half": 0.0,
-   "f_q50": 0.04669088237346615,
-   "f_q05": 1.3081589163295585e-10,
-   "f_q95": 0.2506009775908459,
+   "f_q50": 0.046181359836343666,
+   "f_q05": 1.2367518751995353e-10,
+   "f_q95": 0.24841665840655086,
    "dilute_dimers_for_comparison": {
     "p_f_below_half": 0.764,
     "f_q50": 0.021622104007240975
@@ -755,8 +755,8 @@
   "flat_sheet_clause_met": true,
   "curved_and_vacancy_classes": {
    "monovacancy": {
-    "p_f_above_half": 0.2655,
-    "release_q50": 3.958439042409229e-08,
+    "p_f_above_half": 0.2576,
+    "release_q50": 3.8745725685307746e-08,
     "D_dischargeable_q50": 0.0,
     "saturation_source": "not_applicable",
     "saturation_tier": null,
@@ -789,7 +789,20 @@
    },
    "cnt_armchair_d0.54": {
     "p_f_above_half": 0.0,
-    "release_q50": 0.046349884137078357,
+    "release_q50": 0.04537929524254136,
+    "D_dischargeable_q50": 0.0,
+    "saturation_source": "own",
+    "saturation_tier": "T2",
+    "barrier_prior_only": false,
+    "depends_on": [
+     "Tier-1 barrier scan pending",
+     "barrier transferred from another diameter or class",
+     "tube saturation pathways at T2 only"
+    ]
+   },
+   "cnt_zigzag_d0.78": {
+    "p_f_above_half": 0.0001,
+    "release_q50": 0.05130366972935405,
     "D_dischargeable_q50": 0.0,
     "saturation_source": "own",
     "saturation_tier": "T2",
@@ -801,8 +814,8 @@
     ]
    },
    "mixed_vacancy_cnt": {
-    "p_f_above_half": 0.2613,
-    "release_q50": 2.372679294569664e-08,
+    "p_f_above_half": 0.2535,
+    "release_q50": 2.3572813021188865e-08,
     "D_dischargeable_q50": 0.0,
     "saturation_source": "not_applicable",
     "saturation_tier": null,
@@ -833,7 +846,6 @@
    "cnt_armchair_d2.03",
    "cnt_armchair_d2.44",
    "cnt_zigzag_d0.63",
-   "cnt_zigzag_d0.78",
    "cnt_zigzag_d1.02",
    "cnt_zigzag_d1.17",
    "cnt_zigzag_d1.41",
@@ -844,8 +856,8 @@
   "n_tube_classes": 16,
   "best_curved_or_vacancy_class": {
    "class": "monovacancy",
-   "p_f_above_half": 0.2655,
-   "release_q50": 3.958439042409229e-08,
+   "p_f_above_half": 0.2576,
+   "release_q50": 3.8745725685307746e-08,
    "D_dischargeable_q50": 0.0,
    "saturation_source": "not_applicable",
    "saturation_tier": null,
@@ -856,8 +868,8 @@
   },
   "best_class_with_computed_pathway": {
    "class": "monovacancy",
-   "p_f_above_half": 0.2655,
-   "release_q50": 3.958439042409229e-08,
+   "p_f_above_half": 0.2576,
+   "release_q50": 3.8745725685307746e-08,
    "D_dischargeable_q50": 0.0,
    "saturation_source": "not_applicable",
    "saturation_tier": null,
@@ -870,57 +882,57 @@
    "cnt_armchair_d0.81": {
     "tier": "T3",
     "used_in_decisions": false,
-    "p_f_above_half": 0.189,
-    "release_q50": 0.00038961674613068357
+    "p_f_above_half": 0.171,
+    "release_q50": 0.00022028768276806116
    },
    "cnt_armchair_d1.76": {
     "tier": "T3",
     "used_in_decisions": false,
-    "p_f_above_half": 0.13,
-    "release_q50": 0.001980909610218453
+    "p_f_above_half": 0.121,
+    "release_q50": 0.0010840141977688665
    },
    "cnt_armchair_d2.03": {
     "tier": "T3",
     "used_in_decisions": false,
-    "p_f_above_half": 0.143,
-    "release_q50": 0.07882398249952774
+    "p_f_above_half": 0.131,
+    "release_q50": 0.07882398248233155
    },
    "cnt_armchair_d2.44": {
     "tier": "T3",
     "used_in_decisions": false,
-    "p_f_above_half": 0.23,
-    "release_q50": 6.195795899225254e-09
+    "p_f_above_half": 0.221,
+    "release_q50": 5.32531254848385e-09
    },
    "cnt_zigzag_d2.04": {
     "tier": "T3",
     "used_in_decisions": false,
-    "p_f_above_half": 0.2,
-    "release_q50": 0.002493510704301361
+    "p_f_above_half": 0.198,
+    "release_q50": 0.001754802353774055
    },
    "cnt_zigzag_d2.51": {
     "tier": "T3",
     "used_in_decisions": false,
-    "p_f_above_half": 0.22,
-    "release_q50": 0.03075813106049632
+    "p_f_above_half": 0.21,
+    "release_q50": 0.01960061081750966
    }
   },
   "tier_discrepancy_propagated": {
    "T3": {
     "against": "T2",
-    "n_pairs": 10,
-    "rms_eV": 1.0536754788268028,
-    "mean_eV": -0.5027273413822286,
+    "n_pairs": 11,
+    "rms_eV": 1.0123671297831234,
+    "mean_eV": -0.41938375889834456,
     "registered_systematic_eV": 0.2,
-    "extra_sd_eV": 1.0345201857290616,
-    "pairs_against_higher_tier": 10
+    "extra_sd_eV": 0.9924148353714385,
+    "pairs_against_higher_tier": 11
    },
    "T2": {
     "against": "T3",
-    "n_pairs": 10,
-    "rms_eV": 1.0536754788268028,
-    "mean_eV": 0.5027273413822286,
+    "n_pairs": 11,
+    "rms_eV": 1.0123671297831234,
+    "mean_eV": 0.41938375889834456,
     "registered_systematic_eV": 0.2,
-    "extra_sd_eV": 1.0345201857290616,
+    "extra_sd_eV": 0.9924148353714385,
     "pairs_against_higher_tier": 1
    }
   },
@@ -932,7 +944,7 @@
   "status": "undetermined",
   "preliminary": true,
   "depends_on": [
-   "15 of 16 tube classes rest on the sheet proxy and are not evaluated",
+   "14 of 16 tube classes rest on the sheet proxy and are not evaluated",
    "Tier-1 barrier scan pending",
    "barrier transferred from another diameter or class",
    "cluster-edge barrier of the sheet at T2, T3",
@@ -1131,7 +1143,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0003,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": false
    },
    {
@@ -1143,9 +1155,9 @@
     "window": "W2",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0097,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0092,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": false
    },
    {
@@ -1159,7 +1171,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": false
    },
    {
@@ -1171,9 +1183,9 @@
     "window": "W4_358",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.1293,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.125,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": false
    },
    {
@@ -1185,9 +1197,9 @@
     "window": "W4_423",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.1603,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.1546,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": false
    },
    {
@@ -1199,9 +1211,9 @@
     "window": "W4_473",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.1823,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.1774,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": false
    },
    {
@@ -1213,9 +1225,9 @@
     "window": "W4_573",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.2206,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.2173,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": false
    },
    {
@@ -1229,7 +1241,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": true
    },
    {
@@ -1243,7 +1255,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": true
    },
    {
@@ -1257,7 +1269,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": true
    },
    {
@@ -1271,7 +1283,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": true
    },
    {
@@ -1285,7 +1297,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": true
    },
    {
@@ -1299,7 +1311,7 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": true
    },
    {
@@ -1313,11 +1325,11 @@
     "per_site_delivered_best_pure_q50": 0.0,
     "p_mixed_exceeds_best_pure_by_20_percent": 0.0,
     "both_zero": true,
-    "pure_tube_reference_on_sheet_proxy": true,
+    "pure_tube_reference_on_sheet_proxy": false,
     "pending": true
    }
   ],
-  "max_p_mixed_exceeds_best_pure": 0.2206,
+  "max_p_mixed_exceeds_best_pure": 0.2173,
   "dD_dIDIG_graphene_100keV_W4_473_wt_per_unit": 0.0,
   "clauses": {
    "mixture_bound": {
@@ -1342,8 +1354,7 @@
   "n_mixed_tests_with_a_nonzero_median": 0,
   "depends_on": [
    "Tier-1 barrier scans pending",
-   "no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors)",
-   "the pure tube of the mixed-class comparison rests on the sheet proxy under W4"
+   "no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors)"
   ],
   "note": "the mixture functional is linear in the class densities apart from the mass denominator, so the bound holds by construction for the knock-on populations; the content of the test is the explicit comparison of the mixed configuration classes with the pure classes per site"
  },
@@ -1373,7 +1384,7 @@
    "status": "undetermined",
    "preliminary": true,
    "depends_on": [
-    "15 of 16 tube classes rest on the sheet proxy and are not evaluated",
+    "14 of 16 tube classes rest on the sheet proxy and are not evaluated",
     "Tier-1 barrier scan pending",
     "barrier transferred from another diameter or class",
     "cluster-edge barrier of the sheet at T2, T3",
@@ -1392,8 +1403,7 @@
    "preliminary": true,
    "depends_on": [
     "Tier-1 barrier scans pending",
-    "no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors)",
-    "the pure tube of the mixed-class comparison rests on the sheet proxy under W4"
+    "no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors)"
    ]
   }
  }

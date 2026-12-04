@@ -707,32 +707,32 @@
       "id": "B6",
       "passed": false,
       "predicted": {
-        "p_ordering": 0.553,
-        "p_ordering_shared_prefactor": 0.547,
+        "p_ordering": 0.554,
+        "p_ordering_shared_prefactor": 0.549,
         "T90_K": {
           "cnt_armchair_d0.68": {
-            "q05": 220.2211542762628,
-            "q50": 765.2674185635527,
-            "q95": 1333.9150907601597,
+            "q05": 237.2225109148561,
+            "q50": 767.4856547499194,
+            "q95": 1314.0874300895516,
             "p_undefined": 0.0
           },
           "cnt_armchair_d1.36": {
-            "q05": 234.31041982828808,
-            "q50": 865.7055101027756,
-            "q95": 1413.8129912975974,
+            "q05": 261.08514678346415,
+            "q50": 865.2828368002389,
+            "q95": 1389.757616352255,
             "p_undefined": 0.0
           }
         },
         "T99_ramp_K": {
           "cnt_armchair_d1.36": {
-            "q05": 301.98,
-            "q50": 843.9896823161644,
-            "q95": 1169.6562024920925,
-            "p_undefined": 0.266
+            "q05": 301.9800026631189,
+            "q50": 856.8499461234275,
+            "q95": 1165.8172301107882,
+            "p_undefined": 0.258
           }
         },
         "p_complete_release_below_reference": {
-          "cnt_armchair_d1.36": 0.415
+          "cnt_armchair_d1.36": 0.411
         },
         "diameters_nm": {
           "cnt_armchair_d0.68": 0.68,
@@ -780,7 +780,7 @@
         "ordering": "smaller d releases at lower T"
       },
       "metric": "P(T90 smaller d < T90 larger d) > 0.9 and P(complete release below 900 K) > 0.9 for d of 1 to 2 nm",
-      "summary": "T90 765 K at d = 0.68 nm vs 866 K at 1.36 nm, P(ordering) 0.55; complete release 844 K [302, 1170] at d = 1.36 nm, P(< 900 K) 0.41; P(ordering) 0.55 with one prefactor shared across diameters (sensitivity); depends on the pending Tier-1 barrier scans"
+      "summary": "T90 767 K at d = 0.68 nm vs 865 K at 1.36 nm, P(ordering) 0.55; complete release 857 K [302, 1166] at d = 1.36 nm, P(< 900 K) 0.41; P(ordering) 0.55 with one prefactor shared across diameters (sensitivity); depends on the pending Tier-1 barrier scans"
     },
     {
       "id": "B7",

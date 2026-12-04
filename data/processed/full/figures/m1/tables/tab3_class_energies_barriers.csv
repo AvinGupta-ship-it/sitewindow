@@ -20,14 +20,17 @@ basal,,,meta recomb,"2.77 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pai
 basal,,,meta to ortho hop,"1.15 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
 basal,,,para to meta hop,"1.78 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
 basal,,,monomer hop,"1.30 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
-cnt armchair,,,ortho exterior recomb@d=0.68nm,"2.46 ± 1.04 eV (T2, saddle)",t2_uncalibrated; t2_discrepancy_against_t3_propagated; tier1
-cnt armchair,,,ortho exterior recomb@d=1.36nm,"2.62 ± 1.04 eV (T2, saddle)",t2_uncalibrated; t2_discrepancy_against_t3_propagated; tier1
-monovacancy,,,dangling pair recomb,"2.22 ± 1.08 eV (T2, path maximum)",path_maximum_not_a_saddle; product_not_reached; t2_uncalibra
+cnt armchair,,,ortho exterior recomb@d=0.68nm,"2.46 ± 0.99 eV (T2, saddle)",t2_uncalibrated; t2_discrepancy_against_t3_propagated; tier1
+cnt armchair,,,ortho exterior recomb@d=1.36nm,"2.62 ± 0.99 eV (T2, saddle)",t2_uncalibrated; t2_discrepancy_against_t3_propagated; tier1
+monovacancy,,,dangling pair recomb,"2.22 ± 1.04 eV (T2, path maximum)",path_maximum_not_a_saddle; product_not_reached; t2_uncalibra
 basal,,,graphane pair recomb,"4.96 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pair(s); tier1_pending
-basal,,,cluster para recomb,"2.79 ± 1.04 eV (T3, saddle)",t3_uncalibrated; t3_discrepancy_against_t2_propagated
+basal,,,cluster para recomb,"2.79 ± 0.99 eV (T3, saddle)",t3_uncalibrated; t3_discrepancy_against_t2_propagated
 basal,,,cluster ortho recomb,"1.44 ± 0.59 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_from_3_tier1_pair(s)
 basal,,,monomer stick,"0.14 ± 0.05 eV (T1, saddle)",tier1_anchor
 basal,,,monomer atom desorption,"1.00 ± 0.13 eV (T1, saddle)",composite_binding_plus_sticking; tier1_anchor
-cnt armchair d0.54,,,cluster ortho recomb,"1.81 ± 1.04 eV (T2, saddle)",own saturation pathway
-cnt armchair d0.54,,,cluster para recomb,"1.91 ± 1.04 eV (T2, saddle)",own saturation pathway
-cnt armchair d0.54,,,graphane pair recomb,"5.16 ± 1.04 eV (T2, saddle)",own saturation pathway
+cnt armchair d0.54,,,cluster ortho recomb,"1.81 ± 0.99 eV (T2, saddle)",own saturation pathway
+cnt armchair d0.54,,,cluster para recomb,"1.91 ± 0.99 eV (T2, saddle)",own saturation pathway
+cnt armchair d0.54,,,graphane pair recomb,"5.16 ± 0.99 eV (T2, saddle)",own saturation pathway
+cnt zigzag d0.78,,,cluster ortho recomb,"1.74 ± 0.99 eV (T2, saddle)",own saturation pathway
+cnt zigzag d0.78,,,cluster para recomb,"1.82 ± 0.99 eV (T2, saddle)",own saturation pathway
+cnt zigzag d0.78,,,graphane pair recomb,"5.10 ± 0.99 eV (T2, saddle)",own saturation pathway
