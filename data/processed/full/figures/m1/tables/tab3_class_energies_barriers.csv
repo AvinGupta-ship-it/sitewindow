@@ -1,35 +1,33 @@
 Class,eps median (eV per H),90 % interval,Records,Tier-1 anchors,Calibration
-basal,0.94,"[-0.19, 1.52]",9,2,offset calibrated
-carbonyl pair,1.72,"[1.41, 2.09]",1,1,offset calibrated
-carboxyl,0.35,"[0.07, 0.69]",1,1,offset calibrated
-cnt armchair,0.73,"[-0.06, 1.92]",40,1,offset calibrated
-cnt zigzag,0.96,"[0.18, 1.92]",40,1,offset calibrated
-divacancy 555777,0.11,"[-0.47, 0.78]",5,1,offset calibrated
-divacancy 585,-0.05,"[-1.17, 0.55]",4,1,offset calibrated
-edge armchair,-1.18,"[-2.94, 1.20]",2,1,offset calibrated
-edge zigzag,-0.53,"[-2.99, 1.96]",2,2,offset calibrated
-epoxide,0.77,"[0.49, 1.11]",1,1,offset calibrated
-hydroxyl,0.25,"[-0.03, 0.58]",1,1,offset calibrated
-mixed sw cnt,0.12,"[-0.48, 0.68]",4,1,offset calibrated
-mixed vacancy cnt,-1.53,"[-2.95, -0.03]",4,1,offset calibrated
-monovacancy,-0.84,"[-1.69, -0.05]",6,1,offset calibrated
-stone wales,0.26,"[-0.36, 0.96]",5,1,offset calibrated
-basal,,,para recomb,"1.34 ± 0.05 eV (T2, saddle)",t2_uncalibrated; tier1_pending
-basal,,,ortho recomb,"1.63 ± 0.30 eV (T2, path maximum)",path_maximum_not_a_saddle; t2_uncalibrated; tier1_pending
-basal,,,meta recomb,"2.42 ± 0.05 eV (T2, saddle)",t2_uncalibrated
-basal,,,meta to ortho hop,"0.80 ± 0.05 eV (T2, saddle)",t2_uncalibrated
-basal,,,para to meta hop,"1.43 ± 0.05 eV (T2, saddle)",t2_uncalibrated
-basal,,,monomer hop,"0.95 ± 0.05 eV (T2, saddle)",t2_uncalibrated
-cnt armchair,,,ortho exterior recomb@d=0.68nm,"2.46 ± 0.05 eV (T2, saddle)",t2_uncalibrated; tier1_pending
-cnt armchair,,,ortho exterior recomb@d=1.36nm,"2.62 ± 0.05 eV (T2, saddle)",t2_uncalibrated; tier1_pending
-monovacancy,,,dangling pair recomb,"2.22 ± 0.30 eV (T2, path maximum)",path_maximum_not_a_saddle; product_not_reached; t2_uncalibra
-basal,,,graphane pair recomb,"4.61 ± 0.05 eV (T2, saddle)",t2_uncalibrated; tier1_pending
-basal,,,cluster para recomb,"2.79 ± 0.05 eV (T3, saddle)",t3_uncalibrated
-basal,,,cluster ortho recomb,"1.09 ± 0.30 eV (T2, path maximum)",path_maximum_not_a_saddle; t2_uncalibrated
-basal,,,monomer stick,"0.25 ± 0.05 eV (T2, saddle)",t2_uncalibrated; tier1_pending
-basal,,,monomer atom desorption,"1.08 ± 0.19 eV (T2, saddle)",composite_binding_plus_sticking; t2_uncalibrated; tier1_pend
-cnt armchair d0.54,,,cluster ortho recomb,"1.81 ± 0.05 eV (T2, saddle)",own saturation pathway
-cnt armchair d0.54,,,cluster para recomb,"1.91 ± 0.05 eV (T2, saddle)",own saturation pathway
-cnt armchair d0.54,,,graphane pair recomb,"5.16 ± 0.05 eV (T2, saddle)",own saturation pathway
-cnt armchair d2.44,,,cluster ortho recomb,"3.99 ± 0.05 eV (T3, saddle)",own saturation pathway
-cnt armchair d2.44,,,graphane pair recomb,"2.33 ± 0.05 eV (T3, saddle)",own saturation pathway
+basal,0.98,"[-0.09, 1.42]",9,2,offset calibrated
+carbonyl pair,1.73,"[1.52, 1.98]",1,1,offset calibrated
+carboxyl,0.36,"[0.19, 0.56]",1,1,offset calibrated
+cnt armchair,0.77,"[0.14, 1.93]",40,1,offset calibrated
+cnt zigzag,1.03,"[0.40, 1.96]",40,2,offset calibrated
+divacancy 555777,0.07,"[-0.36, 0.69]",5,1,offset calibrated
+divacancy 585,0.03,"[-0.98, 0.38]",4,1,offset calibrated
+edge armchair,-0.95,"[-2.86, 0.95]",2,1,offset calibrated
+edge zigzag,-0.49,"[-2.92, 1.88]",2,2,offset calibrated
+epoxide,0.78,"[0.61, 0.98]",1,1,offset calibrated
+hydroxyl,0.26,"[0.09, 0.46]",1,1,offset calibrated
+mixed sw cnt,0.19,"[-0.20, 0.57]",4,1,offset calibrated
+mixed vacancy cnt,-1.48,"[-2.85, -0.09]",4,1,offset calibrated
+monovacancy,-0.85,"[-1.62, -0.29]",6,1,offset calibrated
+stone wales,0.14,"[-0.28, 0.67]",5,1,offset calibrated
+basal,,,para recomb,"1.61 ± 0.30 eV (T1, path maximum)",path_maximum_not_a_saddle; tier1_anchor
+basal,,,ortho recomb,"2.53 ± 0.30 eV (T1, path maximum)",path_maximum_not_a_saddle; tier1_anchor
+basal,,,meta recomb,"2.77 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
+basal,,,meta to ortho hop,"1.15 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
+basal,,,para to meta hop,"1.78 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
+basal,,,monomer hop,"1.30 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
+cnt armchair,,,ortho exterior recomb@d=0.68nm,"2.46 ± 1.04 eV (T2, saddle)",t2_uncalibrated; t2_discrepancy_against_t3_propagated; tier1
+cnt armchair,,,ortho exterior recomb@d=1.36nm,"2.62 ± 1.04 eV (T2, saddle)",t2_uncalibrated; t2_discrepancy_against_t3_propagated; tier1
+monovacancy,,,dangling pair recomb,"2.22 ± 1.08 eV (T2, path maximum)",path_maximum_not_a_saddle; product_not_reached; t2_uncalibra
+basal,,,graphane pair recomb,"4.96 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pair(s); tier1_pending
+basal,,,cluster para recomb,"2.79 ± 1.04 eV (T3, saddle)",t3_uncalibrated; t3_discrepancy_against_t2_propagated
+basal,,,cluster ortho recomb,"1.44 ± 0.59 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_from_3_tier1_pair(s)
+basal,,,monomer stick,"0.14 ± 0.05 eV (T1, saddle)",tier1_anchor
+basal,,,monomer atom desorption,"1.00 ± 0.13 eV (T1, saddle)",composite_binding_plus_sticking; tier1_anchor
+cnt armchair d0.54,,,cluster ortho recomb,"1.81 ± 1.04 eV (T2, saddle)",own saturation pathway
+cnt armchair d0.54,,,cluster para recomb,"1.91 ± 1.04 eV (T2, saddle)",own saturation pathway
+cnt armchair d0.54,,,graphane pair recomb,"5.16 ± 1.04 eV (T2, saddle)",own saturation pathway

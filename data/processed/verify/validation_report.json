@@ -231,16 +231,20 @@
     },
     {
       "id": "B2",
-      "passed": null,
+      "passed": false,
       "predicted": {
         "T2:constrained_scan:graphene_10x10": 0.2523570965331601,
         "T3:constrained_scan:graphene_10x10": 0.23788860284662405,
-        "T2:constrained_scan:graphene_11x11": 0.24425869170590886
+        "T2:constrained_scan:graphene_11x11": 0.24425869170590886,
+        "T1:constrained_scan:graphene_5x5": 0.1422077455496833,
+        "T1:constrained_scan_refined:graphene_5x5": 0.13981802738015858
       },
       "saddle_located": {
         "T2:constrained_scan:graphene_10x10": true,
         "T3:constrained_scan:graphene_10x10": true,
-        "T2:constrained_scan:graphene_11x11": true
+        "T2:constrained_scan:graphene_11x11": true,
+        "T1:constrained_scan:graphene_5x5": true,
+        "T1:constrained_scan_refined:graphene_5x5": true
       },
       "reference": {
         "value_eV": 0.2,
@@ -249,10 +253,12 @@
       "checks": {
         "T2:constrained_scan:graphene_10x10": false,
         "T3:constrained_scan:graphene_10x10": true,
-        "T2:constrained_scan:graphene_11x11": true
+        "T2:constrained_scan:graphene_11x11": true,
+        "T1:constrained_scan:graphene_5x5": false,
+        "T1:constrained_scan_refined:graphene_5x5": false
       },
       "metric": "absolute difference of the sticking barrier (tier T1)",
-      "summary": "H sticking barrier on the basal plane, eV from H atom + substrate: T2:constrained_scan:graphene_10x10 +0.252; T3:constrained_scan:graphene_10x10 +0.238; T2:constrained_scan:graphene_11x11 +0.244 vs 0.2 eV (no Tier-1 saddle value; reported as calibration input)"
+      "summary": "H sticking barrier on the basal plane, eV from H atom + substrate: T2:constrained_scan:graphene_10x10 +0.252; T3:constrained_scan:graphene_10x10 +0.238; T2:constrained_scan:graphene_11x11 +0.244; T1:constrained_scan:graphene_5x5 +0.142; T1:constrained_scan_refined:graphene_5x5 +0.140 vs 0.2 eV"
     },
     {
       "id": "B3",
@@ -584,14 +590,14 @@
               560.0
             ],
             "peak_median_K": [
-              476.0,
-              530.0
+              580.0,
+              768.0
             ],
             "p_within_tolerance": [
-              0.448,
-              0.329
+              0.191,
+              0.054
             ],
-            "p_two_or_more_peaks": 0.688
+            "p_two_or_more_peaks": 0.73
           },
           "D": {
             "reference_K": [
@@ -599,86 +605,84 @@
               580.0
             ],
             "peak_median_K": [
-              488.0,
-              542.0
+              591.0,
+              776.0
             ],
             "p_within_tolerance": [
-              0.451,
-              0.291
+              0.25,
+              0.055
             ],
-            "p_two_or_more_peaks": 0.695
+            "p_two_or_more_peaks": 0.746
           }
         },
-        "p_D_above_H": 0.6253807106598985,
+        "p_D_above_H": 0.5215646940822467,
         "ramp_rate_K_s": 1.0,
-        "pending_tier1": true,
+        "pending_tier1": false,
         "barriers": {
           "basal/para_recomb": {
-            "value_eV": 1.3351578306010197,
-            "tier": "T2",
-            "saddle_located": true,
-            "calibrated": false,
+            "value_eV": 1.6148377820095448,
+            "tier": "T1",
+            "saddle_located": false,
+            "calibrated": true,
             "flags": [
-              "t2_uncalibrated",
-              "tier1_pending"
+              "path_maximum_not_a_saddle",
+              "tier1_anchor"
             ]
           },
           "basal/ortho_recomb": {
-            "value_eV": 1.6347449141267134,
-            "tier": "T2",
+            "value_eV": 2.525726965164722,
+            "tier": "T1",
             "saddle_located": false,
-            "calibrated": false,
+            "calibrated": true,
             "flags": [
               "path_maximum_not_a_saddle",
-              "t2_uncalibrated",
-              "tier1_pending"
+              "tier1_anchor"
             ]
           },
           "basal/meta_recomb": {
-            "value_eV": 2.4174890752256033,
-            "tier": "T2",
-            "saddle_located": true,
-            "calibrated": false,
-            "flags": [
-              "t2_uncalibrated"
-            ]
-          },
-          "basal/meta_to_ortho_hop": {
-            "value_eV": 0.7981662081911054,
-            "tier": "T2",
-            "saddle_located": true,
-            "calibrated": false,
-            "flags": [
-              "t2_uncalibrated"
-            ]
-          },
-          "basal/para_to_meta_hop": {
-            "value_eV": 1.4290220302991656,
-            "tier": "T2",
-            "saddle_located": true,
-            "calibrated": false,
-            "flags": [
-              "t2_uncalibrated"
-            ]
-          },
-          "basal/monomer_atom_desorption": {
-            "value_eV": 1.083642797097736,
+            "value_eV": 2.7701967196567807,
             "tier": "T2",
             "saddle_located": true,
             "calibrated": true,
             "flags": [
+              "class_offset_from_3_tier1_pair(s)"
+            ]
+          },
+          "basal/meta_to_ortho_hop": {
+            "value_eV": 1.1508738526222828,
+            "tier": "T2",
+            "saddle_located": true,
+            "calibrated": true,
+            "flags": [
+              "class_offset_from_3_tier1_pair(s)"
+            ]
+          },
+          "basal/para_to_meta_hop": {
+            "value_eV": 1.781729674730343,
+            "tier": "T2",
+            "saddle_located": true,
+            "calibrated": true,
+            "flags": [
+              "class_offset_from_3_tier1_pair(s)"
+            ]
+          },
+          "basal/monomer_atom_desorption": {
+            "value_eV": 0.9986233336570908,
+            "tier": "T1",
+            "saddle_located": true,
+            "calibrated": true,
+            "flags": [
               "composite_binding_plus_sticking",
-              "t2_uncalibrated",
-              "tier1_pending"
+              "tier1_anchor"
             ]
           },
           "basal/monomer_hop": {
-            "value_eV": 0.9511168978770002,
+            "value_eV": 1.3038245423081776,
             "tier": "T2",
             "saddle_located": true,
-            "calibrated": false,
+            "calibrated": true,
             "flags": [
-              "t2_uncalibrated"
+              "class_offset_from_3_tier1_pair(s)"
             ]
           }
         },
@@ -697,38 +701,38 @@
         "ramp_rate_K_s": 1.0
       },
       "metric": "two lowest H2/D2 peak temperatures within +/-50 K at 90% posterior, two peaks, D above H",
-      "summary": "H2: peaks 476/530 K vs 445/560 K (P within 50 K 0.45/0.33; two peaks 0.69); D2: peaks 488/542 K vs 490/580 K (P within 50 K 0.45/0.29; two peaks 0.69); P(D peak above H peak) 0.63; depends on the pending Tier-1 barrier scans"
+      "summary": "H2: peaks 580/768 K vs 445/560 K (P within 50 K 0.19/0.05; two peaks 0.73); D2: peaks 591/776 K vs 490/580 K (P within 50 K 0.25/0.06; two peaks 0.75); P(D peak above H peak) 0.52"
     },
     {
       "id": "B6",
       "passed": false,
       "predicted": {
-        "p_ordering": 0.862,
-        "p_ordering_shared_prefactor": 0.983,
+        "p_ordering": 0.553,
+        "p_ordering_shared_prefactor": 0.547,
         "T90_K": {
           "cnt_armchair_d0.68": {
-            "q05": 669.7818773797104,
-            "q50": 790.9995641272658,
-            "q95": 917.8356876124667,
+            "q05": 220.2211542762628,
+            "q50": 765.2674185635527,
+            "q95": 1333.9150907601597,
             "p_undefined": 0.0
           },
           "cnt_armchair_d1.36": {
-            "q05": 726.638510022278,
-            "q50": 845.8431010211302,
-            "q95": 968.9653511790746,
+            "q05": 234.31041982828808,
+            "q50": 865.7055101027756,
+            "q95": 1413.8129912975974,
             "p_undefined": 0.0
           }
         },
         "T99_ramp_K": {
           "cnt_armchair_d1.36": {
-            "q05": 825.7029478835107,
-            "q50": 958.7700949538639,
-            "q95": 1096.5761336906578,
-            "p_undefined": 0.0020000000000000018
+            "q05": 301.98,
+            "q50": 843.9896823161644,
+            "q95": 1169.6562024920925,
+            "p_undefined": 0.266
           }
         },
         "p_complete_release_below_reference": {
-          "cnt_armchair_d1.36": 0.251
+          "cnt_armchair_d1.36": 0.415
         },
         "diameters_nm": {
           "cnt_armchair_d0.68": 0.68,
@@ -745,6 +749,7 @@
                 "calibrated": false,
                 "flags": [
                   "t2_uncalibrated",
+                  "t2_discrepancy_against_t3_propagated",
                   "tier1_pending"
                 ]
               }
@@ -761,6 +766,7 @@
                 "calibrated": false,
                 "flags": [
                   "t2_uncalibrated",
+                  "t2_discrepancy_against_t3_propagated",
                   "tier1_pending"
                 ]
               }
@@ -774,7 +780,7 @@
         "ordering": "smaller d releases at lower T"
       },
       "metric": "P(T90 smaller d < T90 larger d) > 0.9 and P(complete release below 900 K) > 0.9 for d of 1 to 2 nm",
-      "summary": "T90 791 K at d = 0.68 nm vs 846 K at 1.36 nm, P(ordering) 0.86; complete release 959 K [826, 1097] at d = 1.36 nm, P(< 900 K) 0.25; P(ordering) 0.98 with one prefactor shared across diameters (sensitivity) (ramp to the anneal temperature; Tier-2 barriers); depends on the pending Tier-1 barrier scans"
+      "summary": "T90 765 K at d = 0.68 nm vs 866 K at 1.36 nm, P(ordering) 0.55; complete release 844 K [302, 1170] at d = 1.36 nm, P(< 900 K) 0.41; P(ordering) 0.55 with one prefactor shared across diameters (sensitivity); depends on the pending Tier-1 barrier scans"
     },
     {
       "id": "B7",
@@ -828,15 +834,15 @@
       "predicted": {
         "p_release_gt": 0.0,
         "release_fraction": {
-          "q05": 1.9515205653829866e-17,
-          "q50": 5.2448770501903875e-15,
-          "q95": 2.968674199670876e-12,
+          "q05": 2.5054644686998285e-23,
+          "q50": 1.7720165100835682e-17,
+          "q95": 5.705521484754763e-11,
           "p_undefined": 0.0
         },
         "T90_K": {
-          "q05": 1342.0868911642854,
-          "q50": 1486.827284885453,
-          "q95": 1632.035406982696,
+          "q05": 1303.5984052077777,
+          "q50": 1609.6963929787676,
+          "q95": 1892.8021250080708,
           "p_undefined": 0.0
         },
         "hold": {
@@ -846,12 +852,12 @@
         "pending_tier1": true,
         "barriers": {
           "basal/graphane_pair_recomb": {
-            "value_eV": 4.610213279212985,
+            "value_eV": 4.9629209236441625,
             "tier": "T2",
             "saddle_located": true,
-            "calibrated": false,
+            "calibrated": true,
             "flags": [
-              "t2_uncalibrated",
+              "class_offset_from_3_tier1_pair(s)",
               "tier1_pending"
             ]
           }
@@ -862,7 +868,7 @@
         "release_fraction_gt": 0.9
       },
       "metric": "P(release fraction > 0.9 at 723 K over 8.6e4 s) > 0.9",
-      "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1487 K; representative pair pathway at Tier 2, uncalibrated"
+      "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1610 K"
     }
   ]
 }

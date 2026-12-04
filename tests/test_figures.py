@@ -169,3 +169,93 @@ def test_status_flags_are_statements():
         assert isinstance(v, str) and len(v) > 10, k
     if Path("data/processed/full/kinetics_report.json").exists():
         assert "tier1_barriers" in flags or "cluster_edge" in flags
+
+
+def _statement_inputs(theta_opt, mixture_outcome, mixed_outcome, b5_passed, peaks):
+    """A stand-in for ``figures.data.Results`` holding only what the generated statements read."""
+    from types import SimpleNamespace
+
+    import pandas as pd
+
+    pop = pd.DataFrame(
+        {
+            "window": ["W4_573", "W4_573", "W1"],
+            "p_admissible": [1.0, 1.0, 1.0],
+            "p_mixture_bound_holds": [1.0, 1.0, 1.0],
+            "D_mixture_q50": [0.002, 0.0, 0.0],
+            "D_best_single_class_q50": [0.03, 0.01, 0.0],
+        }
+    )
+    rel = {"q05": 1e-9, "q50": 0.36, "q95": 1.96}
+    opt = {
+        "theta_optimum": theta_opt,
+        "D_dischargeable_at_optimum": {"q05": 0.0, "q50": 0.19 if theta_opt else 0.0, "q95": 0.21},
+        "theta_optimum_released": 1.0 if theta_opt is None else 0.25,
+        "D_released_at_optimum": rel,
+    }
+    h6 = {
+        "status": "supported" if mixture_outcome == "holds" else "not tested",
+        "clauses": {
+            "mixture_bound": {
+                "outcome": mixture_outcome,
+                "n_conditions": 3,
+                "n_conditions_both_medians_zero": 1 if mixture_outcome == "holds" else 3,
+            },
+            "mixed_class": {"outcome": mixed_outcome},
+        },
+    }
+    return SimpleNamespace(
+        hypotheses={"H6": h6},
+        population_capacity=pop,
+        coverage_optimum={"classes": {"basal": {"W4_473": opt}}},
+        kinetics_report={
+            "coverage_regimes": {
+                "basal": {
+                    "dilute": {"release_fraction_at_window": {"q50": 0.022}},
+                    "saturated": {"release_fraction_at_window": {"q50": 0.047}},
+                }
+            }
+        },
+        validation={
+            "benchmarks": [
+                {
+                    "id": "B5",
+                    "passed": b5_passed,
+                    "predicted": {
+                        "isotopes": {
+                            "H": {
+                                "peak_median_K": peaks,
+                                "reference_K": [445.0, 560.0],
+                                "p_within_tolerance": [0.19, 0.05],
+                            }
+                        }
+                    },
+                }
+            ]
+        },
+    )
+
+
+def test_generated_statements_follow_the_results():
+    """The coverage, H6 and B5 sentences state an undefined optimum, an informative or vacuous
+    clause and a peak outside the tolerance as such (manual C7 and Section 14)."""
+    from sitewindow.figures.statements import STATEMENTS
+
+    R = _statement_inputs(None, "holds", "not tested", False, [580.0, 768.0])
+    assert "no optimum" in STATEMENTS["BasalCoverageStatement"](R)
+    assert "largest at saturation" in STATEMENTS["BasalCoverageDiscussion"](R)
+    mix = STATEMENTS["HsixMixtureStatement"](R)
+    assert "In 1 of the 3" in mix and "in the other 2, all in W4 at 573 K" in mix and "holds" in mix
+    assert "mixture-bound clause alone" in STATEMENTS["HsixSynergyStatement"](R)
+    assert "lie outside" in STATEMENTS["BfiveStatement"](R) and STATEMENTS["BfiveStatement"](
+        R
+    ).endswith("fails")
+
+    R = _statement_inputs(0.025, "not tested", "not tested", None, [476.0, 530.0])
+    assert "peaks at θ = 0.025" in STATEMENTS["BasalCoverageStatement"](R)
+    assert "peaks at low coverage" in STATEMENTS["BasalCoverageDiscussion"](R)
+    assert STATEMENTS["HsixMixtureStatement"](R).endswith("is therefore not tested")
+    assert STATEMENTS["HsixSynergyStatement"](R).endswith("(H6 not tested)")
+    assert "lie within" in STATEMENTS["BfiveStatement"](R) and "undecided" in STATEMENTS[
+        "BfiveStatement"
+    ](R)

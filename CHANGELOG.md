@@ -183,6 +183,11 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Manuscript sentences on the coverage optimum of the basal plane, the mixture-bound and
+  mixed-class clauses of H6 and benchmark B5 are generated from the result files
+  (`BasalCoverageStatement`, `BasalCoverageDiscussion`, `HsixMixtureStatement`,
+  `HsixSynergyStatement`, `BfiveStatement`), so that an undefined optimum, an informative clause
+  or a peak outside the tolerance is stated as such.
 - Integration of the rate equations: each reversible pair of steps enters the populations as one
   net flux, first-order rates are linear through zero, the ramp is integrated in the temperature
   rise, the analytic Jacobian is supplied and the solver is Radau IIA instead of BDF, whose

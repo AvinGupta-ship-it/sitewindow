@@ -236,13 +236,159 @@ def h6_abstract(R: Results) -> str:
     h = R.hypotheses["H6"]
     cl = h.get("clauses") or {}
     mb = cl.get("mixture_bound") or {}
+    mc = cl.get("mixed_class") or {}
     if mb.get("outcome") == "not tested":
         return (
             "Irradiation populations and their best single classes both deliver zero median capacity in"
             f" every simulated condition, so neither clause of H6 is tested and H6 is {h['status']}"
         )
+    if mc.get("outcome") == "not tested":
+        return (
+            "Irradiation populations deliver no more than their best single class wherever they deliver"
+            f" capacity (H6 {h['status']} on its mixture-bound clause; the mixed configurations compare"
+            " zero with zero and are not tested)"
+        )
     return (
         f"Irradiation populations deliver no more than their best single class (H6 {h['status']})"
+    )
+
+
+def _wt(x: Any) -> str:
+    """A capacity in wt% as prose: two decimals, three below 0.01, and a bound below 0.001."""
+    v = float(x)
+    if v == 0.0:
+        return "0"
+    if v < 1.0e-3:
+        return "below 0.001"
+    return f"{v:.3f}" if v < 0.01 else f"{v:.2f}"
+
+
+def _window_label(w: str) -> str:
+    name, _, temp = str(w).partition("_")
+    return f"{name} at {temp} K" if temp else name
+
+
+def h6_mixture(R: Results) -> str:
+    """Results sentence on the mixture-bound clause of H6: how many conditions compare zero with
+    zero, and where the others lie (the selection of ``evaluate.hypotheses.h6_statement``)."""
+    h = R.hypotheses["H6"]
+    mb = (h.get("clauses") or {}).get("mixture_bound") or {}
+    n = int(mb.get("n_conditions", 0))
+    n_zero = int(mb.get("n_conditions_both_medians_zero", 0))
+    head = (
+        f"In {n_zero} of the {n} simulated population conditions the median capacity of the"
+        " population and that of its best single class are both zero"
+    )
+    bound = (
+        "the mixture bound, which follows from the linearity of the capacity in the class"
+        " densities wherever capacity is delivered,"
+    )
+    if mb.get("outcome") == "not tested":
+        return f"{head}, and {bound} is therefore not tested"
+    mix = R.population_capacity
+    adm = mix[(mix["p_admissible"] >= 0.5) & mix["p_mixture_bound_holds"].notna()]
+    tested = adm[~((adm["D_mixture_q50"] == 0.0) & (adm["D_best_single_class_q50"] == 0.0))]
+    windows = sorted(str(w) for w in tested["window"].unique())
+    where = (
+        "all in " + " and ".join(_window_label(w) for w in windows)
+        if len(windows) <= 2
+        else f"in {len(windows)} windows"
+    )
+    verb = "holds" if mb.get("outcome") == "holds" else "does not hold"
+    return (
+        f"{head}; in the other {len(tested)}, {where}, the population delivers a median of at most"
+        f" {_wt(tested['D_mixture_q50'].max())} wt% and its best single class at most"
+        f" {_wt(tested['D_best_single_class_q50'].max())} wt%, and {bound} {verb} with posterior"
+        f" probability of at least {float(tested['p_mixture_bound_holds'].min()):.2f} in each"
+    )
+
+
+def h6_synergy(R: Results) -> str:
+    """Discussion sentence on whether irradiation creates a synergy, by the clauses of H6."""
+    h = R.hypotheses["H6"]
+    cl = h.get("clauses") or {}
+    mb = (cl.get("mixture_bound") or {}).get("outcome")
+    mc = (cl.get("mixed_class") or {}).get("outcome")
+    if mc == "not tested" and mb == "holds":
+        return (
+            "Whether irradiation creates a synergy is not tested by these results: H6 is"
+            f" {h['status']} at its registered criterion through its mixture-bound clause alone,"
+            " while its mixed-class clause compares zero with zero"
+        )
+    if mc == "not tested":
+        return f"Whether irradiation creates a synergy is not tested by these results (H6 {h['status']})"
+    return f"The mixed configurations test whether irradiation creates a synergy (H6 {h['status']})"
+
+
+def basal_coverage(R: Results) -> str:
+    """Results sentence on the basal plane charged below saturation (W4 at 473 K); it states
+    whether the registered dischargeable capacity has a defined optimum."""
+    v = R.coverage_optimum["classes"]["basal"]["W4_473"]
+    rel = v["D_released_at_optimum"]
+    gate = "released hydrogen counted only when the release fraction reaches 0.9"
+    released = (
+        "the released hydrogen without the admissibility gate is largest at"
+        f" θ = {float(v['theta_optimum_released']):.2f} with {_wt(rel['q50'])} wt% (90 % interval"
+        f" {_wt(rel['q05'])} to {_wt(rel['q95'])})"
+    )
+    if v.get("theta_optimum") is None:
+        return (
+            "Charged to a coverage θ instead of to saturation, the registered dischargeable capacity"
+            f" of the basal plane ({gate}) has a zero median at every coverage of the grid at 473 K,"
+            f" so it has no optimum, and {released}"
+        )
+    d = v["D_dischargeable_at_optimum"]
+    return (
+        "Charged to a coverage θ instead of to saturation, the registered dischargeable capacity of"
+        f" the basal plane ({gate}) peaks at θ = {float(v['theta_optimum']):.3g} with {_wt(d['q50'])}"
+        f" wt% (90 % interval {_wt(d['q05'])} to {_wt(d['q95'])}) at 473 K, and {released}"
+    )
+
+
+def basal_coverage_discussion(R: Results) -> str:
+    """Discussion clause on what charging below saturation changes for the basal plane."""
+    v = R.coverage_optimum["classes"]["basal"]["W4_473"]
+    reg = R.kinetics_report["coverage_regimes"]["basal"]
+    dilute = float(reg["dilute"]["release_fraction_at_window"]["q50"])
+    sat = float(reg["saturated"]["release_fraction_at_window"]["q50"])
+    theta_rel = float(v["theta_optimum_released"])
+    if theta_rel < 1.0:
+        s = (
+            "the released hydrogen of the basal plane peaks at an intermediate coverage, where isolated"
+            " dimers and domain edges coexist"
+        )
+    else:
+        s = (
+            f"the isolated dimers release a median fraction of {dilute:.2g} at 473 K against"
+            f" {sat:.2g} for the saturated sheet, so the released hydrogen of the basal plane is"
+            " largest at saturation"
+        )
+    if v.get("theta_optimum") is None:
+        return s + ", and the registered dischargeable capacity has a zero median at every coverage"
+    return (
+        s
+        + ", and the registered dischargeable capacity peaks at low coverage where only the dimers exist"
+    )
+
+
+def b5_statement(R: Results) -> str:
+    """Results clause on benchmark B5 from the validation report."""
+    b = next(x for x in R.validation["benchmarks"] if x.get("id") == "B5")
+    iso = (b.get("predicted") or {}).get("isotopes") or {}
+    central = all(
+        abs(m - r) <= 50.0
+        for d in iso.values()
+        for m, r in zip(d["peak_median_K"], d["reference_K"], strict=False)
+    )
+    p_max = max((p for d in iso.values() for p in d["p_within_tolerance"]), default=float("nan"))
+    where = "lie within" if central else "lie outside"
+    verdict = (
+        "passes" if b.get("passed") else ("fails" if b.get("passed") is False else "is undecided")
+    )
+    return (
+        f"the central positions {where} the 50 K tolerance and the posterior probability of each"
+        f" peak lying within it is at most {p_max:.2f}, against the registered 0.9, so benchmark B5"
+        f" {verdict}"
     )
 
 
@@ -320,6 +466,11 @@ STATEMENTS = {
     "HfourDiscussion": h4_discussion,
     "HsixTubeStatement": h6_tube,
     "HsixAbstract": h6_abstract,
+    "HsixMixtureStatement": h6_mixture,
+    "HsixSynergyStatement": h6_synergy,
+    "BasalCoverageStatement": basal_coverage,
+    "BasalCoverageDiscussion": basal_coverage_discussion,
+    "BfiveStatement": b5_statement,
     "RamanSlopeStatement": raman_slope,
     "VacancyRoleStatement": vacancy_role,
     "LandscapePositionStatement": landscape_position,
