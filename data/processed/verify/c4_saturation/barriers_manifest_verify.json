@@ -1,0 +1,67 @@
+{
+  "tier": "verify",
+  "calculator": {
+    "name": "tblite",
+    "tier": "T2",
+    "settings": {
+      "method": "GFN2-xTB",
+      "accuracy": 1.0,
+      "electronic_temperature": 3000.0,
+      "max_iterations": 300,
+      "spin_polarized": true
+    },
+    "settings_hash": "1db062cf2e92d31d"
+  },
+  "stick_calculator_settings": {
+    "electronic_temperature": 300.0
+  },
+  "stick_recipes": {
+    "basal": {
+      "supercell": 10
+    }
+  },
+  "stick_settings_hash": "1ad38283192827fb",
+  "methods": [
+    "constrained_scan",
+    "ci_neb",
+    "saddle_search"
+  ],
+  "primary_method": {
+    "stick": "constrained_scan",
+    "recomb": "ci_neb",
+    "migration": "ci_neb"
+  },
+  "verified_saddle_first": true,
+  "saddle_seed_profiles": [
+    "data/processed/verify/tier3/c4_cluster/barrier_profiles_verify.json",
+    "data/processed/verify/tier3/c4_recomb/barrier_profiles_verify.json"
+  ],
+  "saddle_steps": 150,
+  "saddle_attempts": 3,
+  "saddle_relax_steps": 100,
+  "graphane_supercell": 6,
+  "grid_step_A": 0.1,
+  "refine_step_A": 0.02,
+  "fmax_eV_A": 0.05,
+  "tube_radius_optimization": {},
+  "neb_images": 7,
+  "neb_spring_eV_A": 0.1,
+  "refinement": null,
+  "seed_profiles": null,
+  "seed_pathways": null,
+  "reference_energies_eV": {
+    "E_H2": -26.740252835707306,
+    "E_H": -11.681719145327678,
+    "H2_bond_A": 0.7766856000000004
+  },
+  "n_records": 3,
+  "n_pathways": 3,
+  "n_excluded": 0,
+  "package_version": "0.1.0",
+  "wall_s": 19196.60492529208,
+  "files": {
+    "barriers_verify.parquet": "d6a2a1bddf799b25764c73213d5d950483cb79b7cfca59b75bf4bbda5a9f1c5c",
+    "barrier_profiles_verify.json": "1cbef245d5e6844a20cc79eb6764883f4b7b0b4452932297e77c62cbf3387415",
+    "barriers_verify_excluded.csv": "9dcfdf55e8e366ffd2dcc504d24acf6deb74a82b73788fc0dcbeb6f1c4e37e6a"
+  }
+}

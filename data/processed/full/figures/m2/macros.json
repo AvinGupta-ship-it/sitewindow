@@ -401,7 +401,7 @@
    "flag_text": []
   },
   "BasalSatRelease": {
-   "value": "0.04",
+   "value": "0.05",
    "source": "kinetics_report.json",
    "flags": [
     "cluster_edge",
@@ -413,7 +413,7 @@
    ]
   },
   "BasalSatReleaseHi": {
-   "value": "0.24",
+   "value": "0.25",
    "source": "kinetics_report.json",
    "flags": [
     "cluster_edge",
@@ -425,7 +425,7 @@
    ]
   },
   "BasalSatTNineZero": {
-   "value": "1577",
+   "value": "1576",
    "source": "kinetics_report.json",
    "flags": [
     "cluster_edge",
@@ -479,7 +479,7 @@
    ]
   },
   "ClusterEdgeBarrier": {
-   "value": "1.40",
+   "value": "1.37",
    "source": "kinetics_report.json",
    "flags": [
     "cluster_edge"
@@ -615,55 +615,55 @@
    "flag_text": []
   },
   "TubeTninetySmall": {
-   "value": "777",
+   "value": "780",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetySmallLo": {
-   "value": "437",
+   "value": "485",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetySmallHi": {
-   "value": "1118",
+   "value": "1082",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetynineSmall": {
-   "value": "862",
+   "value": "872",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetyLarge": {
-   "value": "856",
+   "value": "851",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetyLargeLo": {
-   "value": "473",
+   "value": "527",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetyLargeHi": {
-   "value": "1190",
+   "value": "1131",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetynineLarge": {
-   "value": "935",
+   "value": "944",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeOrderingP": {
-   "value": "0.57",
+   "value": "0.59",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
@@ -693,13 +693,13 @@
    "flag_text": []
   },
   "GraphaneReleaseHold": {
-   "value": "$1.8 \\times 10^{-17}$",
+   "value": "$1.7 \\times 10^{-17}$",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "GraphaneTNineZero": {
-   "value": "1610",
+   "value": "1611",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
@@ -729,7 +729,7 @@
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending)"
    ]
   },
   "HtwoPeakLo": {
@@ -739,7 +739,7 @@
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending)"
    ]
   },
   "HtwoPeakHi": {
@@ -749,7 +749,7 @@
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending)"
    ]
   },
   "HtwoPWithin": {
@@ -759,7 +759,7 @@
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending)"
    ]
   },
   "HtwoPMiss": {
@@ -769,27 +769,27 @@
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending)"
    ]
   },
   "HtwoPCurvature": {
-   "value": "0.58",
+   "value": "0.59",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending)"
    ]
   },
   "HtwoPCurvatureShared": {
-   "value": "0.57",
+   "value": "0.59",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending)"
    ]
   },
   "HtwoStatus": {
@@ -799,7 +799,7 @@
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending)"
    ]
   },
   "HthreePWone": {
@@ -863,7 +863,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
    ]
   },
   "HfourFlatRegime": {
@@ -873,27 +873,27 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
    ]
   },
   "HfourFlatQfifty": {
-   "value": "0.043",
+   "value": "0.046",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
    ]
   },
   "HfourFlatQninetyfive": {
-   "value": "0.239",
+   "value": "0.248",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
    ]
   },
   "HfourDilutePBelowHalf": {
@@ -903,7 +903,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
    ]
   },
   "HfourBestClass": {
@@ -913,7 +913,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
    ]
   },
   "HfourBestP": {
@@ -923,7 +923,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
    ]
   },
   "HfourStatus": {
@@ -933,7 +933,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
    ]
   },
   "HfiveFraction": {
@@ -965,7 +965,7 @@
    ]
   },
   "HsixMaxExceed": {
-   "value": "0.19",
+   "value": "0.18",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H6"
@@ -1303,7 +1303,7 @@
    ]
   },
   "CovOptBasalThetaRelFourSevenThree": {
-   "value": "0.25",
+   "value": "1.00",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1315,7 +1315,7 @@
    ]
   },
   "CovOptBasalRelFourSevenThree": {
-   "value": "0.32",
+   "value": "0.35",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1327,7 +1327,7 @@
    ]
   },
   "CovOptBasalRelloFourSevenThree": {
-   "value": "$4.1 \\times 10^{-5}$",
+   "value": "$5.1 \\times 10^{-9}$",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1339,7 +1339,7 @@
    ]
   },
   "CovOptBasalRelhiFourSevenThree": {
-   "value": "0.88",
+   "value": "1.95",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1399,7 +1399,7 @@
    ]
   },
   "CovOptBasalThetaRelFiveSevenThree": {
-   "value": "0.30",
+   "value": "1.00",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1411,7 +1411,7 @@
    ]
   },
   "CovOptBasalRelFiveSevenThree": {
-   "value": "0.55",
+   "value": "0.57",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1423,7 +1423,7 @@
    ]
   },
   "CovOptBasalRelloFiveSevenThree": {
-   "value": "0.10",
+   "value": "$8.2 \\times 10^{-5}$",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1435,7 +1435,7 @@
    ]
   },
   "CovOptBasalRelhiFiveSevenThree": {
-   "value": "1.25",
+   "value": "2.06",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1759,14 +1759,14 @@
    "sentence": true
   },
   "HfourResults": {
-   "value": "The flat-sheet clause of H4 is met, with a posterior probability of 1.00 that the saturated sheet releases less than half of its hydrogen at 473 K. Of the 5 curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is 0.17, for the divacancy 585 class on its barrier prior. Every Tier-2 and Tier-3 barrier enters the release with the measured inter-tier discrepancy of its tier (root mean square of the paired differences: Tier 2 against Tier 3, 0.64 eV over 6 pathways; Tier 3 against Tier 2, 0.64 eV over 6 pathways). The registered graphene limit of the curvature series is not assessable for the saturation barriers at any tier, no widest tube having a verified saddle comparable with the sheet's. 16 of 16 tube classes rest on the sheet proxy and are not evaluated. H4 is undetermined.",
+   "value": "The flat-sheet clause of H4 is met, with a posterior probability of 1.00 that the saturated sheet releases less than half of its hydrogen at 473 K. Of the 5 curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is 0.17, for the divacancy 585 class on its barrier prior. Every Tier-2 and Tier-3 barrier enters the release with the measured inter-tier discrepancy of its tier (root mean square of the paired differences: Tier 2 against Tier 1, 0.54 eV over 3 pathways; Tier 3 against Tier 2, 0.88 eV over 13 pathways). The registered graphene limit of the curvature series is not assessable for the saturation barriers at any tier, no widest tube having a verified saddle comparable with the sheet's. 16 of 16 tube classes rest on the sheet proxy and are not evaluated. H4 is undetermined.",
    "source": "evaluation_report.json",
    "flags": [
     "hypothesis_H4",
     "tube_proxy"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)",
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))",
     "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
    ],
    "sentence": true
@@ -1779,7 +1779,7 @@
     "tube_proxy"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)",
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))",
     "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
    ],
    "sentence": true
@@ -1792,7 +1792,7 @@
     "tube_proxy"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)",
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))",
     "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
    ],
    "sentence": true
@@ -1816,7 +1816,7 @@
    "sentence": true
   },
   "HsixMixtureStatement": {
-   "value": "In 798 of the 931 simulated population conditions the median capacity of the population and that of its best single class are both zero; in the other 133, all in W4 at 573 K, the population delivers a median of at most 0.001 wt% and its best single class at most 0.03 wt%, and the mixture bound, which follows from the linearity of the capacity in the class densities wherever capacity is delivered, holds with posterior probability of at least 1.00 in each",
+   "value": "In 798 of the 931 simulated population conditions the median capacity of the population and that of its best single class are both zero; in the other 133, all in W4 at 573 K, the population delivers a median of at most below 0.001 wt% and its best single class at most 0.03 wt%, and the mixture bound, which follows from the linearity of the capacity in the class densities wherever capacity is delivered, holds with posterior probability of at least 1.00 in each",
    "source": "evaluation_report.json",
    "flags": [],
    "flag_text": [],
@@ -1830,14 +1830,14 @@
    "sentence": true
   },
   "BasalCoverageStatement": {
-   "value": "Charged to a coverage \u03b8 instead of to saturation, the registered dischargeable capacity of the basal plane (released hydrogen counted only when the release fraction reaches 0.9) has a zero median at every coverage of the grid at 473 K, so it has no optimum, and the released hydrogen without the admissibility gate is largest at \u03b8 = 0.25 with 0.32 wt% (90 % interval below 0.001 to 0.88)",
+   "value": "Charged to a coverage \u03b8 instead of to saturation, the registered dischargeable capacity of the basal plane (released hydrogen counted only when the release fraction reaches 0.9) has a zero median at every coverage of the grid at 473 K, so it has no optimum, and the released hydrogen without the admissibility gate is largest at \u03b8 = 1.00 with 0.35 wt% (90 % interval below 0.001 to 1.95)",
    "source": "evaluation_report.json",
    "flags": [],
    "flag_text": [],
    "sentence": true
   },
   "BasalCoverageDiscussion": {
-   "value": "the released hydrogen of the basal plane peaks at an intermediate coverage, where isolated dimers and domain edges coexist, and the registered dischargeable capacity has a zero median at every coverage",
+   "value": "the isolated dimers release a median fraction of 0.022 at 473 K against 0.046 for the saturated sheet, so the released hydrogen of the basal plane is largest at saturation, and the registered dischargeable capacity has a zero median at every coverage",
    "source": "evaluation_report.json",
    "flags": [],
    "flag_text": [],
@@ -2006,8 +2006,12 @@
   "BenchBfive": {
    "value": "fails",
    "source": "validation_report.json",
-   "flags": [],
-   "flag_text": []
+   "flags": [
+    "benchmark_B5"
+   ],
+   "flag_text": [
+    "benchmark B5 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending"
+   ]
   },
   "BenchBsix": {
    "value": "fails",
@@ -2016,7 +2020,7 @@
     "benchmark_B6"
    ],
    "flag_text": [
-    "benchmark B6 decided on Tier-2 barriers and rerun when the Tier-1 scans land"
+    "benchmark B6 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending; 16 tube saturation regimes on the sheet proxy"
    ]
   },
   "BenchBseven": {
@@ -2058,20 +2062,27 @@
   "BenchBtwelve": {
    "value": "fails",
    "source": "validation_report.json",
-   "flags": [],
-   "flag_text": []
+   "flags": [
+    "benchmark_B12"
+   ],
+   "flag_text": [
+    "benchmark B12 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending"
+   ]
   }
  },
  "flags": {
   "anchors": "Tier-1 anchors: 18 of 49 computed; the calibration is rerun as they land",
   "cluster_edge": "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
   "barrier_prior": "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, stone_wales",
-  "hypothesis_H2": "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak)",
-  "hypothesis_H4": "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)",
+  "hypothesis_H2": "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending)",
+  "hypothesis_H4": "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barrier transferred from another diameter or class; cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))",
   "hypothesis_H6": "H6 preliminary (Tier-1 barrier scans pending; no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4)",
-  "benchmark_B6": "benchmark B6 decided on Tier-2 barriers and rerun when the Tier-1 scans land",
+  "benchmark_B5": "benchmark B5 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending",
+  "benchmark_B6": "benchmark B6 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending; 16 tube saturation regimes on the sheet proxy",
+  "benchmark_B12": "benchmark B12 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending",
+  "zero_point": "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
   "coverage_model": "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
   "tube_proxy": "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
  },
- "n_flagged": 79
+ "n_flagged": 81
 }

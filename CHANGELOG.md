@@ -205,6 +205,13 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- The class offsets and the measured inter-tier discrepancy follow one rule, the registered one
+  (every pathway computed at both tiers); Tier 2 now carries its discrepancy against Tier 1 (three
+  pairs, 0.505 eV beyond the systematic) and Tier 3 against Tier 2 (thirteen pairs, 0.854 eV).
+  Kinetics, populations, evaluation, validation report, figures and manuscript macros regenerated
+  on it: B5, B6 and B12 fail and are marked provisional (B6 ordering probability 0.59), the
+  saturated sheet's 473 K release 0.35 wt%, no hypothesis status changes; the located-only rule
+  is reported beside them as a sensitivity analysis and changes no decision.
 - The tube pathways of the first construction are set aside at Tiers 2 and 3
   (`data/processed/superseded/tube_construction`): a climbing-image band accepted across a scan
   discontinuity without a Hessian or basin test, and a pair registry that changed with the diameter.

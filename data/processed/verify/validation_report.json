@@ -701,66 +701,78 @@
         "ramp_rate_K_s": 1.0
       },
       "metric": "two lowest H2/D2 peak temperatures within +/-50 K at 90% posterior, two peaks, D above H",
-      "summary": "H2: peaks 580/768 K vs 445/560 K (P within 50 K 0.19/0.05; two peaks 0.73); D2: peaks 591/776 K vs 490/580 K (P within 50 K 0.25/0.06; two peaks 0.75); P(D peak above H peak) 0.52"
+      "summary": "H2: peaks 580/768 K vs 445/560 K (P within 50 K 0.19/0.05; two peaks 0.73); D2: peaks 591/776 K vs 490/580 K (P within 50 K 0.25/0.06; two peaks 0.75); P(D peak above H peak) 0.52; provisional: zero-point corrections of the barriers pending, Tier-1 verified saddles pending; located-only pairing (sensitivity): fail",
+      "provisional": true,
+      "provisional_reasons": [
+        "zero-point corrections of the barriers pending",
+        "Tier-1 verified saddles pending"
+      ],
+      "sensitivity_located_pairing": {
+        "rule": "located_at_both_tiers",
+        "registered_rule": "computed_at_both_tiers",
+        "passed": false,
+        "summary": "H2: peaks 594/572 K vs 445/560 K (P within 50 K 0.17/0.12; two peaks 0.25); D2: peaks 606/584 K vs 490/580 K (P within 50 K 0.22/0.14; two peaks 0.27); P(D peak above H peak) 0.52",
+        "label": "sensitivity analysis; the located-only pairing rule was introduced after registration and changes no registered decision"
+      }
     },
     {
       "id": "B6",
       "passed": false,
       "predicted": {
-        "p_ordering": 0.579,
-        "p_ordering_shared_prefactor": 0.574,
+        "p_ordering": 0.592,
+        "p_ordering_shared_prefactor": 0.592,
         "discrepancy_shared_by_pathway_type": {
           "networks": [
             "cnt_armchair_d0.68",
             "cnt_armchair_d1.36"
           ],
           "p_ordering": {
-            "registered": 0.579,
-            "shared_by_type": 0.858,
+            "registered": 0.592,
+            "shared_by_type": 0.86,
             "shared_by_type_and_prefactor": 0.991
           },
           "T90_q50_K": {
             "cnt_armchair_d0.68": {
-              "registered": 777.4421088625031,
-              "shared_by_type": 783.945797450277
+              "registered": 779.6690125881406,
+              "shared_by_type": 788.5125731514211
             },
             "cnt_armchair_d1.36": {
-              "registered": 856.0719662697268,
-              "shared_by_type": 841.3575462468991
+              "registered": 850.7500370418882,
+              "shared_by_type": 839.9791410049554
             }
           },
           "p_complete_release_below_900K": {
             "cnt_armchair_d1.36": {
-              "registered": 0.377,
-              "shared_by_type": 0.416
+              "registered": 0.369,
+              "shared_by_type": 0.398
             }
           },
           "note": "the type component is common to one pathway on every diameter and cancels in the ordering; the release of each network alone is unchanged up to sampling"
         },
         "T90_K": {
           "cnt_armchair_d0.68": {
-            "q05": 437.364916376146,
-            "q50": 777.4421088625031,
-            "q95": 1118.395131348917,
+            "q05": 485.22821498720225,
+            "q50": 779.6690125881406,
+            "q95": 1081.9615454097684,
             "p_undefined": 0.0
           },
           "cnt_armchair_d1.36": {
-            "q05": 472.57329347978754,
-            "q50": 856.0719662697268,
-            "q95": 1190.0132083775595,
+            "q05": 526.8178618180226,
+            "q50": 850.7500370418882,
+            "q95": 1131.030804539279,
             "p_undefined": 0.0
           }
         },
         "T99_ramp_K": {
           "cnt_armchair_d1.36": {
-            "q05": 535.1070759094384,
-            "q50": 934.8194999860746,
-            "q95": 1170.4634783968854,
-            "p_undefined": 0.137
+            "q05": 596.2850108039437,
+            "q50": 943.8360924587361,
+            "q95": 1157.8189117748063,
+            "p_undefined": 0.10499999999999998
           }
         },
         "p_complete_release_below_reference": {
-          "cnt_armchair_d1.36": 0.377
+          "cnt_armchair_d1.36": 0.369
         },
         "diameters_nm": {
           "cnt_armchair_d0.68": 0.68,
@@ -777,7 +789,7 @@
                 "calibrated": false,
                 "flags": [
                   "t2_uncalibrated",
-                  "t2_discrepancy_against_t3_propagated",
+                  "t2_discrepancy_against_t1_propagated",
                   "tier1_pending"
                 ]
               }
@@ -794,7 +806,7 @@
                 "calibrated": false,
                 "flags": [
                   "t2_uncalibrated",
-                  "t2_discrepancy_against_t3_propagated",
+                  "t2_discrepancy_against_t1_propagated",
                   "tier1_pending"
                 ]
               }
@@ -808,7 +820,20 @@
         "ordering": "smaller d releases at lower T"
       },
       "metric": "P(T90 smaller d < T90 larger d) > 0.9 and P(complete release below 900 K) > 0.9 for d of 1 to 2 nm",
-      "summary": "T90 777 K at d = 0.68 nm vs 856 K at 1.36 nm, P(ordering) 0.58; complete release 935 K [535, 1170] at d = 1.36 nm, P(< 900 K) 0.38; P(ordering) 0.57 with one prefactor shared across diameters (sensitivity); P(ordering) 0.86 with the inter-tier discrepancy shared by pathway type (sensitivity); depends on the pending Tier-1 barrier scans"
+      "summary": "T90 780 K at d = 0.68 nm vs 851 K at 1.36 nm, P(ordering) 0.59; complete release 944 K [596, 1158] at d = 1.36 nm, P(< 900 K) 0.37; P(ordering) 0.59 with one prefactor shared across diameters (sensitivity); P(ordering) 0.86 with the inter-tier discrepancy shared by pathway type (sensitivity); depends on the pending Tier-1 barrier scans; provisional: zero-point corrections of the barriers pending, Tier-1 verified saddles pending, 16 tube saturation regimes on the sheet proxy; located-only pairing (sensitivity): fail",
+      "provisional": true,
+      "provisional_reasons": [
+        "zero-point corrections of the barriers pending",
+        "Tier-1 verified saddles pending",
+        "16 tube saturation regimes on the sheet proxy"
+      ],
+      "sensitivity_located_pairing": {
+        "rule": "located_at_both_tiers",
+        "registered_rule": "computed_at_both_tiers",
+        "passed": false,
+        "summary": "T90 1002 K at d = 0.68 nm vs 855 K at 1.36 nm, P(ordering) 0.24; complete release 938 K [564, 1161] at d = 1.36 nm, P(< 900 K) 0.38; P(ordering) 0.22 with one prefactor shared across diameters (sensitivity); P(ordering) 0.24 with the inter-tier discrepancy shared by pathway type (sensitivity); depends on the pending Tier-1 barrier scans",
+        "label": "sensitivity analysis; the located-only pairing rule was introduced after registration and changes no registered decision"
+      }
     },
     {
       "id": "B7",
@@ -862,15 +887,15 @@
       "predicted": {
         "p_release_gt": 0.0,
         "release_fraction": {
-          "q05": 2.5054644686998285e-23,
-          "q50": 1.7720165100835682e-17,
-          "q95": 5.705521484754763e-11,
+          "q05": 2.5499791479960792e-24,
+          "q50": 1.714325015007532e-17,
+          "q95": 3.320215215882377e-10,
           "p_undefined": 0.0
         },
         "T90_K": {
-          "q05": 1303.5984052077777,
-          "q50": 1609.6963929787676,
-          "q95": 1892.8021250080708,
+          "q05": 1265.2508780297567,
+          "q50": 1611.0994291287086,
+          "q95": 1926.8455902845412,
           "p_undefined": 0.0
         },
         "hold": {
@@ -882,9 +907,10 @@
           "basal/graphane_pair_recomb": {
             "value_eV": 4.9629209236441625,
             "tier": "T2",
-            "saddle_located": true,
+            "saddle_located": false,
             "calibrated": true,
             "flags": [
+              "path_maximum_not_a_saddle",
               "class_offset_from_3_tier1_pair(s)",
               "tier1_pending"
             ]
@@ -896,7 +922,19 @@
         "release_fraction_gt": 0.9
       },
       "metric": "P(release fraction > 0.9 at 723 K over 8.6e4 s) > 0.9",
-      "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1610 K"
+      "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1611 K; provisional: zero-point corrections of the barriers pending, Tier-1 verified saddles pending; located-only pairing (sensitivity): fail",
+      "provisional": true,
+      "provisional_reasons": [
+        "zero-point corrections of the barriers pending",
+        "Tier-1 verified saddles pending"
+      ],
+      "sensitivity_located_pairing": {
+        "rule": "located_at_both_tiers",
+        "registered_rule": "computed_at_both_tiers",
+        "passed": false,
+        "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1455 K",
+        "label": "sensitivity analysis; the located-only pairing rule was introduced after registration and changes no registered decision"
+      }
     },
     {
       "id": "C2(v)",
@@ -956,6 +994,295 @@
           "T1": "not assessable: no tube saturation pathway at this tier",
           "T2": "not assessable: no tube saturation pathway at this tier",
           "T3": "not assessable: no tube saturation pathway at this tier"
+        },
+        "limit_fit_diagnostic": {
+          "T2": {
+            "cnt_armchair/exterior_top": {
+              "1/d": {
+                "E_inf_eV": -0.8237845238237018,
+                "se_eV": 0.020608389943005668,
+                "difference_from_sheet_eV": -0.004613189859241418,
+                "difference_in_se": -0.2238500859115925,
+                "t95": 2.446911851144979,
+                "sheet_within_95": true,
+                "rms_residual_eV": 0.022430256670263406,
+                "dof": 6
+              },
+              "1/d^2": {
+                "E_inf_eV": -1.0343105811907352,
+                "se_eV": 0.010959433370112577,
+                "difference_from_sheet_eV": -0.21513924722627475,
+                "difference_in_se": -19.630508253554428,
+                "t95": 2.446911851144979,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.019064733539639667,
+                "dof": 6
+              },
+              "1/d+1/d^2": {
+                "E_inf_eV": -0.9346445226665963,
+                "se_eV": 0.006264396853471763,
+                "difference_from_sheet_eV": -0.11547318870213585,
+                "difference_in_se": -18.433249266150817,
+                "t95": 2.5705818356363146,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.002565296614796138,
+                "dof": 5
+              }
+            },
+            "cnt_armchair/interior_top": {
+              "1/d": {
+                "E_inf_eV": -0.8923868581707195,
+                "se_eV": 0.008744144996275448,
+                "difference_from_sheet_eV": -0.0732155242062591,
+                "difference_in_se": -8.373091278500654,
+                "t95": 2.446911851144979,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.009517163503353835,
+                "dof": 6
+              },
+              "1/d^2": {
+                "E_inf_eV": -0.6467604239435697,
+                "se_eV": 0.03173515993134785,
+                "difference_from_sheet_eV": 0.1724109100208907,
+                "difference_in_se": 5.43280419553153,
+                "t95": 2.446911851144979,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.055205624916608374,
+                "dof": 6
+              },
+              "1/d+1/d^2": {
+                "E_inf_eV": -0.9376359079637979,
+                "se_eV": 0.00684392939141943,
+                "difference_from_sheet_eV": -0.11846457399933752,
+                "difference_in_se": -17.30943836852881,
+                "t95": 2.5705818356363146,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.0028026176039568813,
+                "dof": 5
+              }
+            },
+            "cnt_zigzag/exterior_top": {
+              "1/d": {
+                "E_inf_eV": -0.8216393432109466,
+                "se_eV": 0.014902911487125761,
+                "difference_from_sheet_eV": -0.002468009246486158,
+                "difference_in_se": -0.16560584477859963,
+                "t95": 2.446911851144979,
+                "sheet_within_95": true,
+                "rms_residual_eV": 0.014874996771678924,
+                "dof": 6
+              },
+              "1/d^2": {
+                "E_inf_eV": -1.0226280380781319,
+                "se_eV": 0.01134863675723326,
+                "difference_from_sheet_eV": -0.20345670411367145,
+                "difference_in_se": -17.927854108467667,
+                "t95": 2.446911851144979,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.018202179810490916,
+                "dof": 6
+              },
+              "1/d+1/d^2": {
+                "E_inf_eV": -0.9092450943784525,
+                "se_eV": 0.009114847181985693,
+                "difference_from_sheet_eV": -0.09007376041399207,
+                "difference_in_se": -9.88209221894703,
+                "t95": 2.5705818356363146,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.003133062720752227,
+                "dof": 5
+              }
+            },
+            "cnt_zigzag/interior_top": {
+              "1/d": {
+                "E_inf_eV": -0.8394897185823212,
+                "se_eV": 0.012481117486262273,
+                "difference_from_sheet_eV": -0.02031838461786084,
+                "difference_in_se": -1.6279299221584043,
+                "t95": 2.446911851144979,
+                "sheet_within_95": true,
+                "rms_residual_eV": 0.012457739044849096,
+                "dof": 6
+              },
+              "1/d^2": {
+                "E_inf_eV": -0.6538216196418178,
+                "se_eV": 0.025366082168867897,
+                "difference_from_sheet_eV": 0.16534971432264256,
+                "difference_in_se": 6.518535784196832,
+                "t95": 2.446911851144979,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.04068488564770888,
+                "dof": 6
+              },
+              "1/d+1/d^2": {
+                "E_inf_eV": -0.9095285883062271,
+                "se_eV": 0.013024896660371056,
+                "difference_from_sheet_eV": -0.09035725434176667,
+                "difference_in_se": -6.937272263870119,
+                "t95": 2.5705818356363146,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.0044770710197873705,
+                "dof": 5
+              }
+            }
+          },
+          "T3": {
+            "cnt_armchair/exterior_top": {
+              "1/d": {
+                "E_inf_eV": -1.777626443412996,
+                "se_eV": 0.015426301534696618,
+                "difference_from_sheet_eV": 0.06712997601617787,
+                "difference_in_se": 4.351657191789625,
+                "t95": 2.446911851144979,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.01679005025880533,
+                "dof": 6
+              },
+              "1/d^2": {
+                "E_inf_eV": -1.9846105431238985,
+                "se_eV": 0.013498264000884197,
+                "difference_from_sheet_eV": -0.1398541236947246,
+                "difference_in_se": -10.360897052062661,
+                "t95": 2.446911851144979,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.023481214560449867,
+                "dof": 6
+              },
+              "1/d+1/d^2": {
+                "E_inf_eV": -1.8609143281632217,
+                "se_eV": 0.003130768532947349,
+                "difference_from_sheet_eV": -0.016157908734047766,
+                "difference_in_se": -5.161003940088949,
+                "t95": 2.5705818356363146,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.0012820627599333986,
+                "dof": 5
+              }
+            },
+            "cnt_armchair/interior_top": {
+              "1/d": {
+                "E_inf_eV": -1.8538033681171515,
+                "se_eV": 0.004953844717242734,
+                "difference_from_sheet_eV": -0.009046948687977618,
+                "difference_in_se": -1.8262479355657055,
+                "t95": 2.446911851144979,
+                "sheet_within_95": true,
+                "rms_residual_eV": 0.0053917850360791966,
+                "dof": 6
+              },
+              "1/d^2": {
+                "E_inf_eV": -1.6780807859542182,
+                "se_eV": 0.021438827762925966,
+                "difference_from_sheet_eV": 0.16667563347495573,
+                "difference_in_se": 7.774475140062783,
+                "t95": 2.446911851144979,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.037294404272491526,
+                "dof": 6
+              },
+              "1/d+1/d^2": {
+                "E_inf_eV": -1.8739367768010626,
+                "se_eV": 0.008700539953651738,
+                "difference_from_sheet_eV": -0.029180357371888732,
+                "difference_in_se": -3.3538559132345953,
+                "t95": 2.5705818356363146,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.003562907365556156,
+                "dof": 5
+              }
+            },
+            "cnt_zigzag/exterior_top": {
+              "1/d": {
+                "E_inf_eV": -1.810541632714789,
+                "se_eV": 0.011465033724971862,
+                "difference_from_sheet_eV": 0.03421478671438494,
+                "difference_in_se": 2.984272662003784,
+                "t95": 2.446911851144979,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.011443558514956861,
+                "dof": 6
+              },
+              "1/d^2": {
+                "E_inf_eV": -1.9842297950553411,
+                "se_eV": 0.010401747706358721,
+                "difference_from_sheet_eV": -0.13947337562616724,
+                "difference_in_se": -13.40864819677422,
+                "t95": 2.446911851144979,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.01668345600839036,
+                "dof": 6
+              },
+              "1/d+1/d^2": {
+                "E_inf_eV": -1.8790470796648322,
+                "se_eV": 0.0037450415767524246,
+                "difference_from_sheet_eV": -0.0342906602356583,
+                "difference_in_se": -9.156282923137537,
+                "t95": 2.5705818356363146,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.00128728983794482,
+                "dof": 5
+              }
+            },
+            "cnt_zigzag/interior_top": {
+              "1/d": {
+                "E_inf_eV": -1.873433946540147,
+                "se_eV": 0.0021194405590096456,
+                "difference_from_sheet_eV": -0.028677527110973156,
+                "difference_in_se": -13.530706010633933,
+                "t95": 2.446911851144979,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.002115470624667463,
+                "dof": 6
+              },
+              "1/d^2": {
+                "E_inf_eV": -1.7066193168043586,
+                "se_eV": 0.016038360863791595,
+                "difference_from_sheet_eV": 0.13813710262481527,
+                "difference_in_se": 8.612918975820984,
+                "t95": 2.446911851144979,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.025724070172763805,
+                "dof": 6
+              },
+              "1/d+1/d^2": {
+                "E_inf_eV": -1.8688063101729901,
+                "se_eV": 0.005734390919083262,
+                "difference_from_sheet_eV": -0.02404989074381625,
+                "difference_in_se": -4.19397475393272,
+                "t95": 2.5705818356363146,
+                "sheet_within_95": false,
+                "rms_residual_eV": 0.001971092444677266,
+                "dof": 5
+              }
+            }
+          }
+        },
+        "matched_cell_diagnostic": {
+          "source": "data/processed/full/diagnostics/tube_sheet_matched_cell.json",
+          "tubes": {
+            "swcnt_18_18_x6": {
+              "sheet_matched_eV": -0.8803329656463585,
+              "sheet_12x12_eV": -0.8191713339644604,
+              "cell_shift_eV": -0.06116163168189814,
+              "difference_from_matched_sheet_eV": {
+                "exterior_top": -0.1579137807166262,
+                "interior_top": 0.195740010793088
+              },
+              "mean_exterior_interior_eV": 0.0189131150382309,
+              "within_tolerance": false
+            },
+            "swcnt_32_0_x4": {
+              "sheet_matched_eV": -0.8690542809442388,
+              "sheet_12x12_eV": -0.8191713339644604,
+              "cell_shift_eV": -0.04988294697977835,
+              "difference_from_matched_sheet_eV": {
+                "exterior_top": -0.16198894893022953,
+                "interior_top": 0.18978582955605816
+              },
+              "mean_exterior_interior_eV": 0.013898440312914317,
+              "within_tolerance": false
+            }
+          }
         }
       },
       "reference": {
@@ -963,7 +1290,258 @@
         "diameter_nm": 2.5
       },
       "metric": "difference from the flat sheet at the tube of each chirality nearest 2.5 nm (registered criterion, C2 acceptance (v) and E2)",
-      "summary": "Graphene limit of the curvature series: T2 binding swcnt_18_18_x6 (2.44 nm): exterior_top -0.219, interior_top +0.135 eV; T2 binding swcnt_32_0_x4 (2.51 nm): exterior_top -0.212, interior_top +0.140 eV; T3 binding swcnt_18_18_x6 (2.44 nm): exterior_top -0.138, interior_top +0.145 eV; T3 binding swcnt_32_0_x4 (2.51 nm): exterior_top -0.146, interior_top +0.127 eV; T1 saturation barriers: not assessable: no tube saturation pathway at this tier; T2 saturation barriers: not assessable: no tube saturation pathway at this tier; T3 saturation barriers: not assessable: no tube saturation pathway at this tier; tolerance 0.05 eV"
+      "summary": "Graphene limit of the curvature series: T2 binding swcnt_18_18_x6 (2.44 nm): exterior_top -0.219, interior_top +0.135 eV; T2 binding swcnt_32_0_x4 (2.51 nm): exterior_top -0.212, interior_top +0.140 eV; T3 binding swcnt_18_18_x6 (2.44 nm): exterior_top -0.138, interior_top +0.145 eV; T3 binding swcnt_32_0_x4 (2.51 nm): exterior_top -0.146, interior_top +0.127 eV; T1 saturation barriers: not assessable: no tube saturation pathway at this tier; T2 saturation barriers: not assessable: no tube saturation pathway at this tier; T3 saturation barriers: not assessable: no tube saturation pathway at this tier; tolerance 0.05 eV; 1/d extrapolation of the Tier-2 series (diagnostic): the sheet lies within the 95 % interval for 3 of 4 series (not cnt_armchair/interior_top); flat sheet in the unrolled tube cell (diagnostic; the 12x12 sheet -0.819 eV): swcnt_18_18_x6 cell -0.880 eV, tube exterior_top -0.158, interior_top +0.196; swcnt_32_0_x4 cell -0.869 eV, tube exterior_top -0.162, interior_top +0.190 eV"
+    },
+    {
+      "id": "C2 limiting case",
+      "passed": true,
+      "predicted": {
+        "T1": {
+          "sheet_monomer_eV": -0.8203430978185071,
+          "series": {
+            "cnt_armchair/exterior_top": {
+              "diameters_nm": [
+                0.6781
+              ],
+              "difference_from_sheet_eV": [
+                -0.7600712047917568
+              ],
+              "status": "not assessable (fewer than two diameters)"
+            },
+            "cnt_zigzag/exterior_top": {
+              "diameters_nm": [
+                0.6264,
+                0.783
+              ],
+              "difference_from_sheet_eV": [
+                -0.7944578982156827,
+                -0.5933644302341463
+              ],
+              "strictly_monotone": true,
+              "one_side_of_sheet": true,
+              "status": "met"
+            }
+          },
+          "status": "met"
+        },
+        "T2": {
+          "sheet_monomer_eV": -0.8191713339644604,
+          "series": {
+            "cnt_armchair/exterior_top": {
+              "diameters_nm": [
+                0.5425,
+                0.8138,
+                0.9494,
+                1.2206,
+                1.3563,
+                1.7631,
+                2.0344,
+                2.4413
+              ],
+              "difference_from_sheet_eV": [
+                -0.8943119314844807,
+                -0.5447906721819891,
+                -0.4661018667411554,
+                -0.369088151914184,
+                -0.33885025675044744,
+                -0.2749723964188888,
+                -0.2483780291331641,
+                -0.21907541239852435
+              ],
+              "strictly_monotone": true,
+              "one_side_of_sheet": true,
+              "status": "met"
+            },
+            "cnt_armchair/interior_top": {
+              "diameters_nm": [
+                0.5425,
+                0.8138,
+                0.9494,
+                1.2206,
+                1.3563,
+                1.7631,
+                2.0344,
+                2.4413
+              ],
+              "difference_from_sheet_eV": [
+                0.8840151614367642,
+                0.5852921418900223,
+                0.4899910864605772,
+                0.36733817858839757,
+                0.3233513408449653,
+                0.21823724056957872,
+                0.17708678976487136,
+                0.13457837911118986
+              ],
+              "strictly_monotone": true,
+              "one_side_of_sheet": true,
+              "status": "met"
+            },
+            "cnt_zigzag/exterior_top": {
+              "diameters_nm": [
+                0.6264,
+                0.783,
+                1.018,
+                1.1746,
+                1.4095,
+                1.7227,
+                2.0359,
+                2.5057
+              ],
+              "difference_from_sheet_eV": [
+                -0.7950124722519831,
+                -0.6005871639645193,
+                -0.45887288712037844,
+                -0.3993334390797827,
+                -0.3341032753705804,
+                -0.2818832287848636,
+                -0.2479896306831506,
+                -0.21187189591000788
+              ],
+              "strictly_monotone": true,
+              "one_side_of_sheet": true,
+              "status": "met"
+            },
+            "cnt_zigzag/interior_top": {
+              "diameters_nm": [
+                0.6264,
+                0.783,
+                1.018,
+                1.1746,
+                1.4095,
+                1.7227,
+                2.0359,
+                2.5057
+              ],
+              "difference_from_sheet_eV": [
+                0.6471949251872502,
+                0.548334644163333,
+                0.41608782656112453,
+                0.35570641295089445,
+                0.29305953478979063,
+                0.22792757971183164,
+                0.18483932079470833,
+                0.1399028825762798
+              ],
+              "strictly_monotone": true,
+              "one_side_of_sheet": true,
+              "status": "met"
+            }
+          },
+          "status": "met"
+        },
+        "T3": {
+          "sheet_monomer_eV": -1.844756419429174,
+          "series": {
+            "cnt_armchair/exterior_top": {
+              "diameters_nm": [
+                0.5425,
+                0.8138,
+                0.9494,
+                1.2206,
+                1.3563,
+                1.7631,
+                2.0344,
+                2.4413
+              ],
+              "difference_from_sheet_eV": [
+                -0.7953469469554193,
+                -0.46946931579395823,
+                -0.39053633807588994,
+                -0.2928698708003594,
+                -0.2605038944611806,
+                -0.19567040544734482,
+                -0.16774190229034502,
+                -0.13799011344917744
+              ],
+              "strictly_monotone": true,
+              "one_side_of_sheet": true,
+              "status": "met"
+            },
+            "cnt_armchair/interior_top": {
+              "diameters_nm": [
+                0.5425,
+                0.8138,
+                0.9494,
+                1.2206,
+                1.3563,
+                1.7631,
+                2.0344,
+                2.4413
+              ],
+              "difference_from_sheet_eV": [
+                0.6797185544289732,
+                0.4660853642214988,
+                0.3948848873380939,
+                0.2990523924383979,
+                0.26768329041169636,
+                0.20224307894477533,
+                0.1745118930866738,
+                0.1448427579039162
+              ],
+              "strictly_monotone": true,
+              "one_side_of_sheet": true,
+              "status": "met"
+            },
+            "cnt_zigzag/exterior_top": {
+              "diameters_nm": [
+                0.6264,
+                0.783,
+                1.018,
+                1.1746,
+                1.4095,
+                1.7227,
+                2.0359,
+                2.5057
+              ],
+              "difference_from_sheet_eV": [
+                -0.6453689182587823,
+                -0.4886668606704916,
+                -0.36007866325780924,
+                -0.3070475696695212,
+                -0.2521211746438894,
+                -0.20415016669858232,
+                -0.17884402298977875,
+                -0.14641370154640754
+              ],
+              "strictly_monotone": true,
+              "one_side_of_sheet": true,
+              "status": "met"
+            },
+            "cnt_zigzag/interior_top": {
+              "diameters_nm": [
+                0.6264,
+                0.783,
+                1.018,
+                1.1746,
+                1.4095,
+                1.7227,
+                2.0359,
+                2.5057
+              ],
+              "difference_from_sheet_eV": [
+                0.6010160398482185,
+                0.47374348730545535,
+                0.35457976086513554,
+                0.3047958820288841,
+                0.25075594621102937,
+                0.2039791956976842,
+                0.16498220933181074,
+                0.12687018553060625
+              ],
+              "strictly_monotone": true,
+              "one_side_of_sheet": true,
+              "status": "met"
+            }
+          },
+          "status": "met"
+        }
+      },
+      "reference": {
+        "criterion": "large-diameter tube to graphene values, monotone convergence"
+      },
+      "metric": "binding energies of each tube site series strictly monotone in the diameter, toward and on one side of the flat sheet (registered limiting case, C2)",
+      "summary": "Monotone convergence of the curvature series to the flat sheet: T1: met over 1 series (cnt_armchair/exterior_top not assessable); T2: met over 4 series; T3: met over 4 series"
     }
   ]
 }
