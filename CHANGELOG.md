@@ -196,6 +196,10 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`data/processed/superseded/tube_construction`): a climbing-image band accepted across a scan
   discontinuity without a Hessian or basin test, and a pair registry that changed with the diameter.
   Every tube returns to the sheet proxy until its pathways are recomputed with verified saddles.
+- Kinetics, populations, evaluation, validation report, figures and manuscript macros regenerated
+  on the sheet's verified Tier-3 saddles and with every tube on the sheet proxy: B6 ordering
+  probability 0.58, the saturated sheet's 473 K release 0.32 wt%, the largest P(f > 0.5) of an
+  evaluated class 0.17; no benchmark decision or hypothesis status changes.
 - Manuscript sentences on the coverage optimum of the basal plane, the mixture-bound and
   mixed-class clauses of H6 and benchmark B5 are generated from the result files
   (`BasalCoverageStatement`, `BasalCoverageDiscussion`, `HsixMixtureStatement`,

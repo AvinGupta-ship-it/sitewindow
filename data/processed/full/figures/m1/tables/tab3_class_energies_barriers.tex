@@ -1,6 +1,6 @@
 {\scriptsize
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.1532\textwidth}>{\raggedright\arraybackslash}p{0.0893\textwidth}>{\raggedright\arraybackslash}p{0.1182\textwidth}>{\raggedright\arraybackslash}p{0.1473\textwidth}>{\raggedright\arraybackslash}p{0.1390\textwidth}>{\raggedright\arraybackslash}p{0.2022\textwidth}}
-\caption{Calibrated class energies on the Tier-1 scale (per H relative to $\tfrac{1}{2}$H$_{2}$; pooled over the class's records) and the release barriers entering the forward model with their tier, saddle status and flags. Results: full tier; inputs (sha256, first eight digits): landscape\_\allowbreak{}calibrated.\allowbreak{}parquet f1c9744f; kinetics\_\allowbreak{}report.\allowbreak{}json 6c0d2e25. Preliminary inputs: Tier-1 anchors: 18 of 49 computed; the calibration is rerun as they land; cluster-edge barriers of the sheet at T2, T3; every other tier is pending; 14 of 16 tube classes at or near saturation (armchair 0.81 nm, armchair 0.95 nm, armchair 1.22 nm, armchair 1.36 nm, armchair 1.76 nm, armchair 2.03 nm, armchair 2.44 nm, zigzag 0.63 nm, zigzag 1.02 nm, zigzag 1.17 nm, zigzag 1.41 nm, zigzag 1.72 nm, zigzag 2.04 nm and zigzag 2.51 nm) rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature; tube saturation pathways at T2 for armchair 0.54 nm and zigzag 0.78 nm.}\label{tab:energies}\\
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1507\textwidth}>{\raggedright\arraybackslash}p{0.0905\textwidth}>{\raggedright\arraybackslash}p{0.1211\textwidth}>{\raggedright\arraybackslash}p{0.1446\textwidth}>{\raggedright\arraybackslash}p{0.1368\textwidth}>{\raggedright\arraybackslash}p{0.2054\textwidth}}
+\caption{Calibrated class energies on the Tier-1 scale (per H relative to $\tfrac{1}{2}$H$_{2}$; pooled over the class's records) and the release barriers entering the forward model with their tier, saddle status and flags. Results: full tier; inputs (sha256, first eight digits): landscape\_\allowbreak{}calibrated.\allowbreak{}parquet f1c9744f; kinetics\_\allowbreak{}report.\allowbreak{}json 15b6e8cc. Preliminary inputs: Tier-1 anchors: 18 of 49 computed; the calibration is rerun as they land; cluster-edge barriers of the sheet at T2, T3; every other tier is pending; all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature.}\label{tab:energies}\\
 \toprule
 Class & eps median (eV per H) & 90 \% interval & Records & Tier-1 anchors & Calibration \\
 \midrule
@@ -32,19 +32,13 @@ basal &  &  & meta recomb & 2.77 $\pm$ 0.51 eV (T2, saddle) & class\_\allowbreak
 basal &  &  & meta to ortho hop & 1.15 $\pm$ 0.51 eV (T2, saddle) & class\_\allowbreak{}offset\_\allowbreak{}from\_\allowbreak{}3\_\allowbreak{}tier1\_\allowbreak{}pair(s) \\
 basal &  &  & para to meta hop & 1.78 $\pm$ 0.51 eV (T2, saddle) & class\_\allowbreak{}offset\_\allowbreak{}from\_\allowbreak{}3\_\allowbreak{}tier1\_\allowbreak{}pair(s) \\
 basal &  &  & monomer hop & 1.30 $\pm$ 0.51 eV (T2, saddle) & class\_\allowbreak{}offset\_\allowbreak{}from\_\allowbreak{}3\_\allowbreak{}tier1\_\allowbreak{}pair(s) \\
-cnt armchair &  &  & ortho exterior recomb@\allowbreak{}d=\allowbreak{}0.\allowbreak{}68nm & 2.46 $\pm$ 0.99 eV (T2, saddle) & t2\_\allowbreak{}uncalibrated; t2\_\allowbreak{}discrepancy\_\allowbreak{}against\_\allowbreak{}t3\_\allowbreak{}propagated; tier1 \\
-cnt armchair &  &  & ortho exterior recomb@\allowbreak{}d=\allowbreak{}1.\allowbreak{}36nm & 2.62 $\pm$ 0.99 eV (T2, saddle) & t2\_\allowbreak{}uncalibrated; t2\_\allowbreak{}discrepancy\_\allowbreak{}against\_\allowbreak{}t3\_\allowbreak{}propagated; tier1 \\
-monovacancy &  &  & dangling pair recomb & 2.22 $\pm$ 1.04 eV (T2, path maximum) & path\_\allowbreak{}maximum\_\allowbreak{}not\_\allowbreak{}a\_\allowbreak{}saddle; product\_\allowbreak{}not\_\allowbreak{}reached; t2\_uncalibra \\
+cnt armchair &  &  & ortho exterior recomb@\allowbreak{}d=\allowbreak{}0.\allowbreak{}68nm & 2.46 $\pm$ 0.61 eV (T2, saddle) & t2\_\allowbreak{}uncalibrated; t2\_\allowbreak{}discrepancy\_\allowbreak{}against\_\allowbreak{}t3\_\allowbreak{}propagated; tier1 \\
+cnt armchair &  &  & ortho exterior recomb@\allowbreak{}d=\allowbreak{}1.\allowbreak{}36nm & 2.62 $\pm$ 0.61 eV (T2, saddle) & t2\_\allowbreak{}uncalibrated; t2\_\allowbreak{}discrepancy\_\allowbreak{}against\_\allowbreak{}t3\_\allowbreak{}propagated; tier1 \\
+monovacancy &  &  & dangling pair recomb & 2.22 $\pm$ 0.68 eV (T2, path maximum) & path\_\allowbreak{}maximum\_\allowbreak{}not\_\allowbreak{}a\_\allowbreak{}saddle; product\_\allowbreak{}not\_\allowbreak{}reached; t2\_uncalibra \\
 basal &  &  & graphane pair recomb & 4.96 $\pm$ 0.51 eV (T2, saddle) & class\_\allowbreak{}offset\_\allowbreak{}from\_\allowbreak{}3\_\allowbreak{}tier1\_\allowbreak{}pair(s); tier1\_\allowbreak{}pending \\
-basal &  &  & cluster para recomb & 2.79 $\pm$ 0.99 eV (T3, saddle) & t3\_\allowbreak{}uncalibrated; t3\_\allowbreak{}discrepancy\_\allowbreak{}against\_\allowbreak{}t2\_\allowbreak{}propagated \\
+basal &  &  & cluster para recomb & 2.79 $\pm$ 0.68 eV (T3, path maximum) & path\_\allowbreak{}maximum\_\allowbreak{}not\_\allowbreak{}a\_\allowbreak{}saddle; t3\_\allowbreak{}uncalibrated; t3\_\allowbreak{}discrepancy\_a \\
 basal &  &  & cluster ortho recomb & 1.44 $\pm$ 0.59 eV (T2, path maximum) & path\_\allowbreak{}maximum\_\allowbreak{}not\_\allowbreak{}a\_\allowbreak{}saddle; class\_\allowbreak{}offset\_\allowbreak{}from\_\allowbreak{}3\_\allowbreak{}tier1\_\allowbreak{}pair(s) \\
 basal &  &  & monomer stick & 0.14 $\pm$ 0.05 eV (T1, saddle) & tier1\_anchor \\
 basal &  &  & monomer atom desorption & 1.00 $\pm$ 0.13 eV (T1, saddle) & composite\_\allowbreak{}binding\_\allowbreak{}plus\_\allowbreak{}sticking; tier1\_anchor \\
-cnt armchair d0.54 &  &  & cluster ortho recomb & 1.81 $\pm$ 0.99 eV (T2, saddle) & own saturation pathway \\
-cnt armchair d0.54 &  &  & cluster para recomb & 1.91 $\pm$ 0.99 eV (T2, saddle) & own saturation pathway \\
-cnt armchair d0.54 &  &  & graphane pair recomb & 5.16 $\pm$ 0.99 eV (T2, saddle) & own saturation pathway \\
-cnt zigzag d0.78 &  &  & cluster ortho recomb & 1.74 $\pm$ 0.99 eV (T2, saddle) & own saturation pathway \\
-cnt zigzag d0.78 &  &  & cluster para recomb & 1.82 $\pm$ 0.99 eV (T2, saddle) & own saturation pathway \\
-cnt zigzag d0.78 &  &  & graphane pair recomb & 5.10 $\pm$ 0.99 eV (T2, saddle) & own saturation pathway \\
 \end{longtable}
 }

@@ -707,32 +707,60 @@
       "id": "B6",
       "passed": false,
       "predicted": {
-        "p_ordering": 0.554,
-        "p_ordering_shared_prefactor": 0.549,
+        "p_ordering": 0.579,
+        "p_ordering_shared_prefactor": 0.574,
+        "discrepancy_shared_by_pathway_type": {
+          "networks": [
+            "cnt_armchair_d0.68",
+            "cnt_armchair_d1.36"
+          ],
+          "p_ordering": {
+            "registered": 0.579,
+            "shared_by_type": 0.858,
+            "shared_by_type_and_prefactor": 0.991
+          },
+          "T90_q50_K": {
+            "cnt_armchair_d0.68": {
+              "registered": 777.4421088625031,
+              "shared_by_type": 783.945797450277
+            },
+            "cnt_armchair_d1.36": {
+              "registered": 856.0719662697268,
+              "shared_by_type": 841.3575462468991
+            }
+          },
+          "p_complete_release_below_900K": {
+            "cnt_armchair_d1.36": {
+              "registered": 0.377,
+              "shared_by_type": 0.416
+            }
+          },
+          "note": "the type component is common to one pathway on every diameter and cancels in the ordering; the release of each network alone is unchanged up to sampling"
+        },
         "T90_K": {
           "cnt_armchair_d0.68": {
-            "q05": 237.2225109148561,
-            "q50": 767.4856547499194,
-            "q95": 1314.0874300895516,
+            "q05": 437.364916376146,
+            "q50": 777.4421088625031,
+            "q95": 1118.395131348917,
             "p_undefined": 0.0
           },
           "cnt_armchair_d1.36": {
-            "q05": 261.08514678346415,
-            "q50": 865.2828368002389,
-            "q95": 1389.757616352255,
+            "q05": 472.57329347978754,
+            "q50": 856.0719662697268,
+            "q95": 1190.0132083775595,
             "p_undefined": 0.0
           }
         },
         "T99_ramp_K": {
           "cnt_armchair_d1.36": {
-            "q05": 301.9800026631189,
-            "q50": 856.8499461234275,
-            "q95": 1165.8172301107882,
-            "p_undefined": 0.258
+            "q05": 535.1070759094384,
+            "q50": 934.8194999860746,
+            "q95": 1170.4634783968854,
+            "p_undefined": 0.137
           }
         },
         "p_complete_release_below_reference": {
-          "cnt_armchair_d1.36": 0.411
+          "cnt_armchair_d1.36": 0.377
         },
         "diameters_nm": {
           "cnt_armchair_d0.68": 0.68,
@@ -780,7 +808,7 @@
         "ordering": "smaller d releases at lower T"
       },
       "metric": "P(T90 smaller d < T90 larger d) > 0.9 and P(complete release below 900 K) > 0.9 for d of 1 to 2 nm",
-      "summary": "T90 767 K at d = 0.68 nm vs 865 K at 1.36 nm, P(ordering) 0.55; complete release 857 K [302, 1166] at d = 1.36 nm, P(< 900 K) 0.41; P(ordering) 0.55 with one prefactor shared across diameters (sensitivity); depends on the pending Tier-1 barrier scans"
+      "summary": "T90 777 K at d = 0.68 nm vs 856 K at 1.36 nm, P(ordering) 0.58; complete release 935 K [535, 1170] at d = 1.36 nm, P(< 900 K) 0.38; P(ordering) 0.57 with one prefactor shared across diameters (sensitivity); P(ordering) 0.86 with the inter-tier discrepancy shared by pathway type (sensitivity); depends on the pending Tier-1 barrier scans"
     },
     {
       "id": "B7",
@@ -869,6 +897,73 @@
       },
       "metric": "P(release fraction > 0.9 at 723 K over 8.6e4 s) > 0.9",
       "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1610 K"
+    },
+    {
+      "id": "C2(v)",
+      "passed": false,
+      "predicted": {
+        "binding_energies": {
+          "T2": {
+            "sheet_monomer_eV": -0.8191713339644604,
+            "tubes": {
+              "swcnt_18_18_x6": {
+                "diameter_nm": 2.4412843489276956,
+                "difference_eV": {
+                  "exterior_top": -0.21907541239852435,
+                  "interior_top": 0.13457837911118986
+                },
+                "mean_exterior_interior_difference_eV": -0.042248516643667244,
+                "met": false
+              },
+              "swcnt_32_0_x4": {
+                "diameter_nm": 2.5057354240388,
+                "difference_eV": {
+                  "exterior_top": -0.21187189591000788,
+                  "interior_top": 0.1399028825762798
+                },
+                "mean_exterior_interior_difference_eV": -0.035984506666864036,
+                "met": false
+              }
+            },
+            "status": "not met"
+          },
+          "T3": {
+            "sheet_monomer_eV": -1.844756419429174,
+            "tubes": {
+              "swcnt_18_18_x6": {
+                "diameter_nm": 2.4412843489276956,
+                "difference_eV": {
+                  "exterior_top": -0.13799011344917744,
+                  "interior_top": 0.1448427579039162
+                },
+                "mean_exterior_interior_difference_eV": 0.0034263222273693827,
+                "met": false
+              },
+              "swcnt_32_0_x4": {
+                "diameter_nm": 2.5057354240388,
+                "difference_eV": {
+                  "exterior_top": -0.14641370154640754,
+                  "interior_top": 0.12687018553060625
+                },
+                "mean_exterior_interior_difference_eV": -0.009771758007900644,
+                "met": false
+              }
+            },
+            "status": "not met"
+          }
+        },
+        "barriers": {
+          "T1": "not assessable: no tube saturation pathway at this tier",
+          "T2": "not assessable: no tube saturation pathway at this tier",
+          "T3": "not assessable: no tube saturation pathway at this tier"
+        }
+      },
+      "reference": {
+        "tolerance_eV": 0.05,
+        "diameter_nm": 2.5
+      },
+      "metric": "difference from the flat sheet at the tube of each chirality nearest 2.5 nm (registered criterion, C2 acceptance (v) and E2)",
+      "summary": "Graphene limit of the curvature series: T2 binding swcnt_18_18_x6 (2.44 nm): exterior_top -0.219, interior_top +0.135 eV; T2 binding swcnt_32_0_x4 (2.51 nm): exterior_top -0.212, interior_top +0.140 eV; T3 binding swcnt_18_18_x6 (2.44 nm): exterior_top -0.138, interior_top +0.145 eV; T3 binding swcnt_32_0_x4 (2.51 nm): exterior_top -0.146, interior_top +0.127 eV; T1 saturation barriers: not assessable: no tube saturation pathway at this tier; T2 saturation barriers: not assessable: no tube saturation pathway at this tier; T3 saturation barriers: not assessable: no tube saturation pathway at this tier; tolerance 0.05 eV"
     }
   ]
 }
