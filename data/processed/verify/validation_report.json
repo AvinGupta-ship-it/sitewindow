@@ -719,60 +719,60 @@
       "id": "B6",
       "passed": false,
       "predicted": {
-        "p_ordering": 0.592,
-        "p_ordering_shared_prefactor": 0.592,
+        "p_ordering": 0.659,
+        "p_ordering_shared_prefactor": 0.667,
         "discrepancy_shared_by_pathway_type": {
           "networks": [
             "cnt_armchair_d0.68",
             "cnt_armchair_d1.36"
           ],
           "p_ordering": {
-            "registered": 0.592,
-            "shared_by_type": 0.86,
-            "shared_by_type_and_prefactor": 0.991
+            "registered": 0.659,
+            "shared_by_type": 0.649,
+            "shared_by_type_and_prefactor": 0.626
           },
           "T90_q50_K": {
             "cnt_armchair_d0.68": {
-              "registered": 779.6690125881406,
-              "shared_by_type": 788.5125731514211
+              "registered": 1002.009327332531,
+              "shared_by_type": 1003.6032289572707
             },
             "cnt_armchair_d1.36": {
-              "registered": 850.7500370418882,
-              "shared_by_type": 839.9791410049554
+              "registered": 1063.3712274656914,
+              "shared_by_type": 1060.447725739078
             }
           },
           "p_complete_release_below_900K": {
             "cnt_armchair_d1.36": {
-              "registered": 0.369,
-              "shared_by_type": 0.398
+              "registered": 0.002,
+              "shared_by_type": 0.0
             }
           },
           "note": "the type component is common to one pathway on every diameter and cancels in the ordering; the release of each network alone is unchanged up to sampling"
         },
         "T90_K": {
           "cnt_armchair_d0.68": {
-            "q05": 485.22821498720225,
-            "q50": 779.6690125881406,
-            "q95": 1081.9615454097684,
+            "q05": 820.0123037845984,
+            "q50": 1002.009327332531,
+            "q95": 1181.7763689379242,
             "p_undefined": 0.0
           },
           "cnt_armchair_d1.36": {
-            "q05": 526.8178618180226,
-            "q50": 850.7500370418882,
-            "q95": 1131.030804539279,
+            "q05": 924.1998840876414,
+            "q50": 1063.3712274656914,
+            "q95": 1199.9308052643999,
             "p_undefined": 0.0
           }
         },
         "T99_ramp_K": {
           "cnt_armchair_d1.36": {
-            "q05": 596.2850108039437,
-            "q50": 943.8360924587361,
-            "q95": 1157.8189117748063,
-            "p_undefined": 0.10499999999999998
+            "q05": 1005.4896367340478,
+            "q50": 1131.9919418312054,
+            "q95": 1192.229862871537,
+            "p_undefined": 0.496
           }
         },
         "p_complete_release_below_reference": {
-          "cnt_armchair_d1.36": 0.369
+          "cnt_armchair_d1.36": 0.002
         },
         "diameters_nm": {
           "cnt_armchair_d0.68": 0.68,
@@ -780,17 +780,16 @@
         },
         "dependence": {
           "cnt_armchair_d0.68": {
-            "pending_tier1": true,
+            "pending_tier1": false,
             "barriers": {
               "cnt_armchair/ortho_exterior_recomb@d=0.68nm": {
-                "value_eV": 2.456477640356752,
-                "tier": "T2",
-                "saddle_located": true,
-                "calibrated": false,
+                "value_eV": 3.1301277337490774,
+                "tier": "T1",
+                "saddle_located": false,
+                "calibrated": true,
                 "flags": [
-                  "t2_uncalibrated",
-                  "t2_discrepancy_against_t1_propagated",
-                  "tier1_pending"
+                  "path_maximum_not_a_saddle",
+                  "tier1_anchor"
                 ]
               }
             },
@@ -800,13 +799,12 @@
             "pending_tier1": true,
             "barriers": {
               "cnt_armchair/ortho_exterior_recomb@d=1.36nm": {
-                "value_eV": 2.6150978169789596,
+                "value_eV": 3.288747910371285,
                 "tier": "T2",
                 "saddle_located": true,
-                "calibrated": false,
+                "calibrated": true,
                 "flags": [
-                  "t2_uncalibrated",
-                  "t2_discrepancy_against_t1_propagated",
+                  "class_offset_from_1_tier1_pair(s)",
                   "tier1_pending"
                 ]
               }
@@ -820,7 +818,7 @@
         "ordering": "smaller d releases at lower T"
       },
       "metric": "P(T90 smaller d < T90 larger d) > 0.9 and P(complete release below 900 K) > 0.9 for d of 1 to 2 nm",
-      "summary": "T90 780 K at d = 0.68 nm vs 851 K at 1.36 nm, P(ordering) 0.59; complete release 944 K [596, 1158] at d = 1.36 nm, P(< 900 K) 0.37; P(ordering) 0.59 with one prefactor shared across diameters (sensitivity); P(ordering) 0.86 with the inter-tier discrepancy shared by pathway type (sensitivity); depends on the pending Tier-1 barrier scans; provisional: zero-point corrections of the barriers pending, Tier-1 verified saddles pending, 16 tube saturation regimes on the sheet proxy; located-only pairing (sensitivity): fail",
+      "summary": "T90 1002 K at d = 0.68 nm vs 1063 K at 1.36 nm, P(ordering) 0.66; complete release 1132 K [1005, 1192] at d = 1.36 nm, P(< 900 K) 0.00; P(ordering) 0.67 with one prefactor shared across diameters (sensitivity); P(ordering) 0.65 with the inter-tier discrepancy shared by pathway type (sensitivity); depends on the pending Tier-1 barrier scans; provisional: zero-point corrections of the barriers pending, Tier-1 verified saddles pending, 16 tube saturation regimes on the sheet proxy; located-only pairing (sensitivity): fail",
       "provisional": true,
       "provisional_reasons": [
         "zero-point corrections of the barriers pending",

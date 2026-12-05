@@ -662,21 +662,21 @@
   ],
   "T90_K": {
    "cnt_armchair_d0.68": {
-    "q05": 485.22821498720225,
-    "q50": 779.6690125881406,
-    "q95": 1081.9615454097684,
+    "q05": 820.0123037845984,
+    "q50": 1002.009327332531,
+    "q95": 1181.7763689379242,
     "p_undefined": 0.0
    },
    "cnt_armchair_d1.36": {
-    "q05": 526.8178618180226,
-    "q50": 850.7500370418882,
-    "q95": 1131.030804539279,
+    "q05": 924.1998840876414,
+    "q50": 1063.3712274656914,
+    "q95": 1199.9308052643999,
     "p_undefined": 0.0
    }
   },
-  "p_T90_decreasing_with_curvature": 0.592,
-  "p_ordering_reversed": 0.408,
-  "p_ordering_shared_prefactor_sensitivity": 0.592,
+  "p_T90_decreasing_with_curvature": 0.659,
+  "p_ordering_reversed": 0.341,
+  "p_ordering_shared_prefactor_sensitivity": 0.667,
   "flat_limit_high_temperature_peak_K": {
    "q05": 566.9,
    "q50": 768.0,
@@ -881,12 +881,12 @@
    },
    "T2": {
     "against": "T1",
-    "n_pairs": 3,
-    "rms_eV": 0.5430576803549803,
-    "mean_eV": -0.3527076444311774,
+    "n_pairs": 4,
+    "rms_eV": 0.5784763134530844,
+    "mean_eV": -0.4329432566714644,
     "registered_systematic_eV": 0.2,
-    "extra_sd_eV": 0.5048877540528507,
-    "pairs_against_higher_tier": 3,
+    "extra_sd_eV": 0.5428027682559027,
+    "pairs_against_higher_tier": 4,
     "pairing_rule": "computed_at_both_tiers"
    }
   },

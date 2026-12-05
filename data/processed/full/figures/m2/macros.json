@@ -591,19 +591,19 @@
    "flag_text": []
   },
   "BarrierTubeSmall": {
-   "value": "2.46",
+   "value": "3.13",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "BarrierTubeSmallTier": {
-   "value": "T2",
+   "value": "T1",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "BarrierTubeLarge": {
-   "value": "2.62",
+   "value": "3.29",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
@@ -615,55 +615,55 @@
    "flag_text": []
   },
   "TubeTninetySmall": {
-   "value": "780",
+   "value": "1002",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetySmallLo": {
-   "value": "485",
+   "value": "820",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetySmallHi": {
-   "value": "1082",
+   "value": "1182",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetynineSmall": {
-   "value": "872",
+   "value": "1090",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetyLarge": {
-   "value": "851",
+   "value": "1063",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetyLargeLo": {
-   "value": "527",
+   "value": "924",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetyLargeHi": {
-   "value": "1131",
+   "value": "1200",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeTninetynineLarge": {
-   "value": "944",
+   "value": "1132",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "TubeOrderingP": {
-   "value": "0.59",
+   "value": "0.67",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
@@ -773,7 +773,7 @@
    ]
   },
   "HtwoPCurvature": {
-   "value": "0.59",
+   "value": "0.66",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -783,7 +783,7 @@
    ]
   },
   "HtwoPCurvatureShared": {
-   "value": "0.59",
+   "value": "0.67",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -1759,7 +1759,7 @@
    "sentence": true
   },
   "HfourResults": {
-   "value": "The flat-sheet clause of H4 is met, with a posterior probability of 1.00 that the saturated sheet releases less than half of its hydrogen at 473 K. Of the 5 curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is 0.17, for the divacancy 585 class on its barrier prior. Every Tier-2 and Tier-3 barrier enters the release with the measured inter-tier discrepancy of its tier (root mean square of the paired differences: Tier 2 against Tier 1, 0.54 eV over 3 pathways; Tier 3 against Tier 2, 0.88 eV over 13 pathways). The registered graphene limit of the curvature series is not assessable for the saturation barriers at any tier, no widest tube having a verified saddle comparable with the sheet's. 16 of 16 tube classes rest on the sheet proxy and are not evaluated. H4 is undetermined.",
+   "value": "The flat-sheet clause of H4 is met, with a posterior probability of 1.00 that the saturated sheet releases less than half of its hydrogen at 473 K. Of the 5 curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is 0.17, for the divacancy 585 class on its barrier prior. Every Tier-2 and Tier-3 barrier enters the release with the measured inter-tier discrepancy of its tier (root mean square of the paired differences: Tier 2 against Tier 1, 0.58 eV over 4 pathways; Tier 3 against Tier 2, 0.88 eV over 13 pathways). The registered graphene limit of the curvature series is not assessable for the saturation barriers at any tier, no widest tube having a verified saddle comparable with the sheet's. 16 of 16 tube classes rest on the sheet proxy and are not evaluated. H4 is undetermined.",
    "source": "evaluation_report.json",
    "flags": [
     "hypothesis_H4",
