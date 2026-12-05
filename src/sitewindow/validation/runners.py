@@ -1588,8 +1588,45 @@ def run_graphene_limit(tier: str = "verify") -> dict:
             + (f" (not {', '.join(misses)})" if misses else "")
         )
     if MATCHED_CELL.exists():
-        result["predicted"]["matched_cell_diagnostic"] = json.loads(MATCHED_CELL.read_text())
+        mc = json.loads(MATCHED_CELL.read_text())
+        result["predicted"]["matched_cell_diagnostic"] = matched_cell_comparison(
+            mc, (result["predicted"]["binding_energies"].get("T2") or {}).get("tubes") or {}
+        )
+        parts = [
+            f"{name} cell {r['sheet_matched_eV']:.3f} eV, tube {', '.join(f'{k} {v:+.3f}' for k, v in r['difference_from_matched_sheet_eV'].items())}"
+            for name, r in result["predicted"]["matched_cell_diagnostic"]["tubes"].items()
+        ]
+        if parts:
+            result["summary"] += (
+                "; flat sheet in the unrolled tube cell (diagnostic; the 12x12 sheet "
+                f"{mc['sheet_12x12']['E_bind_H_atom_eV']:.3f} eV): " + "; ".join(parts) + " eV"
+            )
     return result
+
+
+def matched_cell_comparison(matched: dict, tubes: dict) -> dict:
+    """The Tier-2 tubes nearest 2.5 nm against the flat sheet in their own unrolled cell (the
+    diagnostic of the graphene limit, manual C2): the sheet's binding energy in the matched cell,
+    its difference from the 12x12 sheet, and the tube sites' differences from it."""
+    out: dict = {"source": str(MATCHED_CELL), "tubes": {}}
+    e12 = (matched.get("sheet_12x12") or {}).get("E_bind_H_atom_eV")
+    for name, row in tubes.items():
+        sheet = matched.get(f"sheet_matched_{name}")
+        if sheet is None or e12 is None:
+            continue
+        e = float(sheet["E_bind_H_atom_eV"])
+        diffs = {site: float(d) + float(e12) - e for site, d in row["difference_eV"].items()}
+        out["tubes"][name] = {
+            "sheet_matched_eV": e,
+            "sheet_12x12_eV": float(e12),
+            "cell_shift_eV": e - float(e12),
+            "difference_from_matched_sheet_eV": diffs,
+            "mean_exterior_interior_eV": float(np.mean(list(diffs.values()))),
+            "within_tolerance": bool(
+                all(abs(v) <= GRAPHENE_LIMIT_TOLERANCE_EV for v in diffs.values())
+            ),
+        }
+    return out
 
 
 def run_monotone_convergence(tier: str = "verify") -> dict:
@@ -1637,6 +1674,7 @@ def run_all(tier: str = "verify") -> dict:
 __all__ = [
     "curvature_series",
     "evaluate_monotone_convergence",
+    "matched_cell_comparison",
     "limit_fit",
     "monotone_convergence",
     "provisional_reasons",

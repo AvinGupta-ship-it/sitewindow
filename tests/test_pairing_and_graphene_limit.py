@@ -117,3 +117,17 @@ def test_kinetics_benchmarks_are_marked_provisional():
     # a benchmark without a decision is not marked
     n = runners._with_provisional({"id": "B5", "passed": None, "summary": "s"}, report)
     assert not n["provisional"]
+
+
+def test_matched_cell_comparison_moves_the_reference_sheet():
+    matched = {
+        "sheet_12x12": {"E_bind_H_atom_eV": -0.82},
+        "sheet_matched_swcnt_18_18_x6": {"E_bind_H_atom_eV": -0.88},
+    }
+    tubes = {"swcnt_18_18_x6": {"difference_eV": {"exterior_top": -0.22, "interior_top": 0.14}}}
+    r = runners.matched_cell_comparison(matched, tubes)["tubes"]["swcnt_18_18_x6"]
+    assert r["cell_shift_eV"] == pytest.approx(-0.06)
+    assert r["difference_from_matched_sheet_eV"]["exterior_top"] == pytest.approx(-0.16)
+    assert r["difference_from_matched_sheet_eV"]["interior_top"] == pytest.approx(0.20)
+    assert r["mean_exterior_interior_eV"] == pytest.approx(0.02) and not r["within_tolerance"]
+    assert runners.matched_cell_comparison({}, tubes)["tubes"] == {}
