@@ -6,6 +6,19 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Zero-point corrections as registered: the C-H stretch of every Tier-1 anchor against one half
+  H2 (`zpe.anchor_stretch_zpe`, `tier1.anchor_zero_point`, run by `tier1 anchors`) applied to the
+  site energies per class, and the class-level H correction and D-H shift of the verified Tier-1
+  saddles applied to the barriers of both isotopes; while either is pending, the dependent
+  hypotheses list it and B5, B6 and B12 are marked provisional.
+- One pairing rule for the class offset and the measured tier discrepancy (every pathway computed
+  at both tiers), with the located-only rule as a sensitivity analysis (`kinetics run --pairing`,
+  `pairing_sensitivity` in the kinetics report, `sensitivity_located_pairing` in the validation
+  report).
+- Monotone convergence of the curvature series to the flat sheet decided at Tiers 1, 2 and 3 (the
+  C2 limiting case), and the extrapolation of each series in 1/d, 1/d^2 and both as a diagnostic of
+  the graphene-limit miss; the flat sheet in the unrolled cells of the widest tubes
+  (`scripts/tube_sheet_matched_cell.py`).
 - Verified first-order saddles of the barrier pathways (`saddle_search`: partitioned
   rational-function optimization on a partial Hessian, one imaginary mode, relaxation into both
   basins), a fixed pair registry of the tube pathways per chirality, and the verdict of a saddle

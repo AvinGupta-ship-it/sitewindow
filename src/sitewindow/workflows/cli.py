@@ -856,12 +856,19 @@ def tier1_anchors(
     retry_failed: bool = typer.Option(
         False, "--retry-failed", help="Run anchors recorded as failed again"
     ),
+    zero_point: bool = typer.Option(
+        True,
+        "--zero-point/--no-zero-point",
+        help="C-H stretch zero-point corrections of the completed anchors (registered C2 "
+        "assumption), first for those that lack them and after every anchor",
+    ),
     cache: Path = typer.Option(None),
     out: Path = typer.Option(None),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Tier-1 anchor set (PBE-D3(BJ) at the converged protocol) over the registry, checkpointed
-    per structure and per anchor; rebuilds anchors_tier1.parquet after every anchor (C2, C3)."""
+    per structure and per anchor; rebuilds anchors_tier1.parquet after every anchor (C2, C3),
+    and the C-H stretch zero-point corrections of the anchors (tier1/zpe_anchors.json)."""
     from sitewindow.atomistic.workflows.tier1 import Tier1Settings, run_anchor_set
 
     _configure_logging(verbose)
@@ -882,6 +889,7 @@ def tier1_anchors(
         log_dir=cache / "logs",
         dry_run=dry_run,
         retry_failed=retry_failed,
+        zero_point=zero_point,
     )
     if not _is_master():
         return
@@ -1012,7 +1020,7 @@ def tier1_zpe(
     out: Path = typer.Option(None, help="Output JSON (default: tier1/zpe_corrections.json)"),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
-    """Zero-point corrections of the Tier-1 barrier pathways for the deuterium shift (manual C4):
+    """Zero-point corrections of the Tier-1 barrier pathways for H and D (manual C2, C4):
     finite-difference hydrogen Hessians with the Tier-1 LCAO calculator at the initial state and
     at the verified saddle (recorded by the saddle search), or at the scan maximum."""
     from sitewindow.atomistic.workflows.tier1 import Tier1Settings, _require_gpaw
@@ -1035,7 +1043,11 @@ def tier1_zpe(
         doc0 = saddle_zpe_corrections(files, out)
         if _is_master():
             for key, r in doc0["pathways"].items():
-                typer.echo(f"{key}: shift D-H {r['delta_barrier_D_minus_H_eV']:+.3f} eV")
+                typer.echo(
+                    f"{key}: correction H {r['H']['zpe_barrier_correction_eV']:+.3f} eV, "
+                    f"D {r['D']['zpe_barrier_correction_eV']:+.3f} eV, "
+                    f"shift D-H {r['delta_barrier_D_minus_H_eV']:+.3f} eV"
+                )
             typer.echo(json.dumps(doc0["classes"], indent=2))
         return
     scan_profiles = (
@@ -1403,6 +1415,11 @@ def kinetics_run(
     ortho_fraction: float = typer.Option(0.5, help="Ortho share of the initial basal dimers"),
     tau_r: float = typer.Option(1.0e3, help="Release time of the admissibility condition (s)"),
     t_r: float = typer.Option(473.0, help="Release temperature of the admissibility condition (K)"),
+    pairing: str = typer.Option(
+        "computed_at_both_tiers",
+        help="Pairing rule of the class offsets and the measured tier discrepancy: "
+        "computed_at_both_tiers (registered) or located_at_both_tiers (sensitivity)",
+    ),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Forward desorption model over the standard networks: barrier estimates from every
@@ -1410,7 +1427,11 @@ def kinetics_run(
     propagation, release fractions and T90 per class, admissibility, TPD spectra; writes
     kinetics_report.json, kinetics_draws.parquet, kinetics_release.parquet and
     kinetics_tpd.parquet."""
+    from sitewindow.kinetics.barrier_sources import PAIRING_RULES
     from sitewindow.kinetics.workflow import RunSettings, run_kinetics
+
+    if pairing not in PAIRING_RULES:
+        raise typer.BadParameter(f"pairing must be one of {PAIRING_RULES}")
 
     _configure_logging(verbose)
     out = out or _results()
@@ -1422,7 +1443,7 @@ def kinetics_run(
         tau_r_s=tau_r,
         T_r_K=t_r,
     )
-    report = run_kinetics(out, settings)
+    report = run_kinetics(out, settings, pairing=pairing)
     rows = []
     for name, r in report["networks"].items():
         for iso, e in (r.get("isotopes") or {}).items():

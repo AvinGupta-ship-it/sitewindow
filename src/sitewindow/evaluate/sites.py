@@ -6,7 +6,10 @@ Chemisorption (atomic channel). For every class the monomer binding energy of ea
 (``E_bind_H_atom``, one hydrogen) on the Tier-1 scale of the C3 calibration gives the site
 energy per hydrogen relative to one half H2 through the Tier-1 offset
 ``HALF_H2_OFFSET_EV`` (the difference of the two references in the Tier-1 anchor records,
-2.260 eV with PBE-D3(BJ)); the posterior of the calibrated mean (its standard deviation
+2.260 eV with PBE-D3(BJ)), plus the class-level zero-point correction of the binding energy
+from the C-H stretch of the Tier-1 anchors (manual C2, registered; the pooled correction for a
+class without an anchor, none while the stretches are pending, which marks the class's
+statements preliminary); the posterior of the calibrated mean (its standard deviation
 includes the between-class variance of the transfer) is propagated by sampling. Sites carry the
 multiplicity and the lattice mass change of the catalogue, so that a class at defect density
 x_c holds x_c g_s sites per carbon; sheet classes run from zero to the amorphization bound,
@@ -52,6 +55,7 @@ HALF_H2_OFFSET_EV = 2.2602
 LANDSCAPE_CALIBRATED = paths.results() / "landscape_calibrated.parquet"
 PHYSISORPTION_TABLE = paths.results() / f"physisorption_{paths.result_tier()}.parquet"
 KINETICS_REPORT = paths.results() / "kinetics_report.json"
+TIER1_ANCHOR_ZPE = paths.processed() / "tier1" / "zpe_anchors.json"
 CHEMISORPTION_CLASSES: tuple[str, ...] = (
     "basal",
     "monovacancy",
@@ -114,6 +118,12 @@ class ClassLandscape:
     barrier_prior: tuple[float, float] | None = None
     saturation: TubeSaturation | None = None
     """Tubes: whether the saturated regime uses the tube's own pathways or the sheet proxy."""
+    zero_point_binding_eV: float = 0.0
+    """Class-level zero-point correction added to the site energies (per H against 1/2 H2)."""
+    zero_point_status: str = ""
+    """``applied`` or ``pending`` for the binding energies."""
+    barrier_zero_point_status: str = ""
+    """``applied`` or ``pending`` for the release barriers (the kinetics report)."""
 
     @property
     def on_sheet_proxy(self) -> bool:
@@ -144,6 +154,9 @@ class ClassLandscape:
             "saturation_source": self.saturation_source,
             "saturation_tier": None if self.saturation is None else self.saturation.tier,
             "saturation_detail": None if self.saturation is None else self.saturation.detail,
+            "zero_point_binding_eV": self.zero_point_binding_eV,
+            "zero_point_status": self.zero_point_status,
+            "barrier_zero_point_status": self.barrier_zero_point_status,
         }
 
 
@@ -155,12 +168,39 @@ def _tube_diameter(supercell: str, curvature: float) -> float | None:
     )
 
 
+def anchor_zero_point(path: Path | str = TIER1_ANCHOR_ZPE) -> dict[str, Any]:
+    """The class-level zero-point corrections of the binding energies per H against one half H2
+    from the C-H stretch of the Tier-1 anchors (manual C2, registered): the class means and the
+    pooled mean, with ``status`` ``applied``, or ``pending`` (no correction) before the
+    stretches are computed."""
+    path = Path(path)
+    doc = json.loads(path.read_text()) if path.exists() else {}
+    pooled = (doc.get("pooled") or {}).get("mean_eV")
+    if pooled is None:
+        return {"status": "pending", "classes": {}, "pooled_eV": None, "source": None}
+    return {
+        "status": "applied",
+        "classes": {c: float(v["mean_eV"]) for c, v in (doc.get("classes") or {}).items()},
+        "pooled_eV": float(pooled),
+        "source": str(path),
+    }
+
+
+def barrier_zero_point_status(kinetics_report: dict[str, Any]) -> str:
+    """``applied`` when the kinetics carried the Tier-1 class-level corrections of the barriers,
+    else ``pending`` (H barriers uncorrected, D barriers on the DERIVATIONS 4.8 baseline)."""
+    z = kinetics_report.get("zero_point_shift") or {}
+    return "applied" if z.get("status") == "applied" else "pending"
+
+
 def chemisorption_landscapes(
     calibrated: Path | str = LANDSCAPE_CALIBRATED,
     kinetics_report: Path | str = KINETICS_REPORT,
     tubes: dict[str, TubeSaturation] | None = None,
+    zero_point: dict[str, Any] | None = None,
 ) -> dict[str, ClassLandscape]:
     """One landscape per sheet class, and one per tube diameter for the two tube classes."""
+    zero_point = anchor_zero_point() if zero_point is None else zero_point
     t = pd.read_parquet(calibrated)
     t = t[(t["quantity"] == "E_bind_H_atom") & (t["n_H"] == 1) & (t["tier"] == "T2")]
     cat = catalogue()
@@ -180,10 +220,11 @@ def chemisorption_landscapes(
             if cls not in ("cnt_armchair", "cnt_zigzag")
             else list(rows.groupby("supercell"))
         )
+        zp = float(zero_point["classes"].get(cls, zero_point["pooled_eV"] or 0.0))
         for sup, g in groups:
             sites = []
             for _, r in g.iterrows():
-                eps = float(r["calibrated_mean_T1_eV"]) + HALF_H2_OFFSET_EV
+                eps = float(r["calibrated_mean_T1_eV"]) + HALF_H2_OFFSET_EV + zp
                 sites.append(
                     SiteEnergy(
                         str(r["site_id"]),
@@ -222,6 +263,9 @@ def chemisorption_landscapes(
                 anchor_status=str(g["calibration_status"].iloc[0]),
                 barrier_prior=prior,
                 saturation=saturation,
+                zero_point_binding_eV=zp,
+                zero_point_status=str(zero_point["status"]),
+                barrier_zero_point_status=barrier_zero_point_status(kin),
             )
     return out
 
@@ -327,6 +371,9 @@ __all__ = [
     "CURVED_OR_VACANCY_CLASSES",
     "ClassLandscape",
     "HALF_H2_OFFSET_EV",
+    "TIER1_ANCHOR_ZPE",
+    "anchor_zero_point",
+    "barrier_zero_point_status",
     "PHYSISORPTION_SETS",
     "PhysisorptionSite",
     "SiteEnergy",

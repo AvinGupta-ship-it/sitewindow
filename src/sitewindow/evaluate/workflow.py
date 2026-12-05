@@ -220,6 +220,17 @@ def run_evaluation(
             "classes_without_computed_release_pathway": sorted(
                 {k for k, v in landscapes.items() if "barrier_prior_no_pathway" in v.barrier_flags}
             ),
+            "zero_point_binding_energies": sorted(
+                {k for k, v in landscapes.items() if v.zero_point_status == "pending"}
+            ),
+            "zero_point_barriers": sorted(
+                {
+                    k
+                    for k, v in landscapes.items()
+                    if v.network is not None and v.barrier_zero_point_status == "pending"
+                }
+            ),
+            "tubes_on_sheet_proxy": sorted(k for k, v in landscapes.items() if v.on_sheet_proxy),
         },
         "wall_s": time.perf_counter() - t0,
     }

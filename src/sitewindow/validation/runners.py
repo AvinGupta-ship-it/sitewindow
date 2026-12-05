@@ -1046,6 +1046,71 @@ def _not_executed(bid: str, metric: str) -> dict:
     }
 
 
+PAIRING_SENSITIVITY_DIR = paths.results() / "sensitivity" / "pairing_located"
+"""Kinetics outputs under the located-only pairing rule (manual C4, pairing rule): a sensitivity
+analysis beside the registered rule, written by ``sitewindow kinetics run --pairing
+located_at_both_tiers``."""
+
+
+def provisional_reasons(report: dict, tubes: bool = False) -> list[str]:
+    """The pending inputs that make a kinetics benchmark provisional (manual C4 and C8): the
+    zero-point corrections of the barriers, the Tier-1 verified saddles of the designated
+    pathways and, for the tube benchmarks, the tubes whose saturated regime rests on the sheet
+    proxy."""
+    prov = report.get("provisional_inputs") or {}
+    zp = prov.get("zero_point_barriers") or (report.get("zero_point_shift") or {}).get("status")
+    reasons = []
+    if zp != "applied":
+        reasons.append("zero-point corrections of the barriers pending")
+    pending = prov.get("tier1_verified_saddles_pending") or (report.get("tier1") or {}).get(
+        "pending_pathways"
+    )
+    if pending:
+        reasons.append("Tier-1 verified saddles pending")
+    proxy = prov.get("tubes_on_sheet_proxy") or []
+    if tubes and proxy:
+        reasons.append(f"{len(proxy)} tube saturation regimes on the sheet proxy")
+    return reasons
+
+
+def _with_provisional(result: dict, report: dict, tubes: bool = False) -> dict:
+    reasons = provisional_reasons(report, tubes)
+    if result.get("passed") is None or not reasons:
+        return {**result, "provisional": False, "provisional_reasons": []}
+    return {
+        **result,
+        "provisional": True,
+        "provisional_reasons": reasons,
+        "summary": f"{result['summary']}; provisional: {', '.join(reasons)}",
+    }
+
+
+def _with_pairing_sensitivity(result: dict, evaluate, reg: dict, used: str | None) -> dict:
+    """The benchmark under the located-only pairing rule (sensitivity, rule added after
+    registration), when its kinetics outputs exist; the registered decision is unchanged."""
+    report, draws = kinetics_outputs(
+        PAIRING_SENSITIVITY_DIR / "kinetics_report.json",
+        PAIRING_SENSITIVITY_DIR / "kinetics_draws.parquet",
+    )
+    if report is None or result.get("passed") is None:
+        return result
+    alt = evaluate(draws, report, reg)
+    if alt.get("passed") is None:
+        return result
+    word = "pass" if alt["passed"] else "fail"
+    return {
+        **result,
+        "sensitivity_located_pairing": {
+            "rule": report.get("pairing_rule"),
+            "registered_rule": used,
+            "passed": alt["passed"],
+            "summary": alt["summary"],
+            "label": "sensitivity analysis; the located-only pairing rule was introduced after registration and changes no registered decision",
+        },
+        "summary": f"{result['summary']}; located-only pairing (sensitivity): {word}",
+    }
+
+
 def _dependence(report: dict, network: str) -> dict:
     net = (report.get("networks") or {}).get(network) or {}
     keys = list((net.get("barrier_keys") or {}).values())
@@ -1269,19 +1334,23 @@ def evaluate_B12(draws, report: dict, reg: dict) -> dict:
     }
 
 
-def run_B5(reg: dict) -> dict:
+def _run_kinetics_benchmark(evaluate, reg: dict, tubes: bool = False) -> dict:
     report, draws = kinetics_outputs()
-    return evaluate_B5(draws, report or {}, reg)
+    report = report or {}
+    result = _with_provisional(evaluate(draws, report, reg), report, tubes)
+    return _with_pairing_sensitivity(result, evaluate, reg, report.get("pairing_rule"))
+
+
+def run_B5(reg: dict) -> dict:
+    return _run_kinetics_benchmark(evaluate_B5, reg)
 
 
 def run_B6(reg: dict) -> dict:
-    report, draws = kinetics_outputs()
-    return evaluate_B6(draws, report or {}, reg)
+    return _run_kinetics_benchmark(evaluate_B6, reg, tubes=True)
 
 
 def run_B12(reg: dict) -> dict:
-    report, draws = kinetics_outputs()
-    return evaluate_B12(draws, report or {}, reg)
+    return _run_kinetics_benchmark(evaluate_B12, reg)
 
 
 GRAPHENE_LIMIT_TOLERANCE_EV = 0.05
@@ -1354,6 +1423,141 @@ def evaluate_graphene_limit(frames: dict[str, pd.DataFrame], barrier_limit: dict
     }
 
 
+TIER1_ENGINE = "gpaw:PBE-D3(BJ)"
+MATCHED_CELL = paths.results("full") / "diagnostics" / "tube_sheet_matched_cell.json"
+
+
+def curvature_series(
+    frame: pd.DataFrame, sheet_supercell: str | None = "graphene_12x12"
+) -> tuple[float | None, dict[str, list[tuple[float, float]]]]:
+    """The monomer binding energy of the flat sheet and, per tube class and site, the series of
+    (diameter, binding energy) of a landscape or anchor table (``E_bind_H_atom``, one hydrogen;
+    a Tier-1 anchor table at the production engine)."""
+    mono = frame[(frame["quantity"] == "E_bind_H_atom") & (frame["n_H"] == 1)]
+    if "engine" in mono.columns and (mono["engine"] == TIER1_ENGINE).any():
+        mono = mono[mono["engine"] == TIER1_ENGINE]
+    sheet = mono[mono["site_class"] == "basal"]
+    if sheet_supercell is not None:
+        sheet = sheet[sheet["supercell"] == sheet_supercell]
+    e_sheet = None if sheet.empty else float(sheet["value_eV"].iloc[0])
+    series: dict[str, list[tuple[float, float]]] = {}
+    tubes = mono[mono["site_class"].isin(["cnt_armchair", "cnt_zigzag"])]
+    tubes = tubes[tubes["curvature_inv_nm"].astype(float) > 0]
+    for (cls, site), g in tubes.groupby(["site_class", "site_id"]):
+        pts = sorted(
+            {
+                round(1.0 / float(c), 4): float(v)
+                for c, v in zip(g["curvature_inv_nm"], g["value_eV"], strict=True)
+            }.items()
+        )
+        series[f"{cls}/{site}"] = pts
+    return e_sheet, series
+
+
+def monotone_convergence(series: list[tuple[float, float]], e_sheet: float) -> dict:
+    """The registered limiting case of the curvature series (manual C2, limiting cases): the
+    binding energies, ordered by diameter, converge monotonically to the flat sheet, that is,
+    they change strictly monotonically with the diameter, toward the sheet value, and stay on
+    one side of it. A series of fewer than two diameters is not assessable."""
+    pts = sorted(series)
+    out: dict = {
+        "diameters_nm": [d for d, _ in pts],
+        "difference_from_sheet_eV": [e - e_sheet for _, e in pts],
+    }
+    if len(pts) < 2:
+        return {**out, "status": "not assessable (fewer than two diameters)"}
+    v = np.asarray([e for _, e in pts], dtype=float)
+    step = np.diff(v)
+    side = np.sign(v - e_sheet)
+    monotone = bool(np.all(step > 0) or np.all(step < 0))
+    one_side = bool(side[0] != 0 and np.all(side == side[0]))
+    toward = bool(monotone and one_side and np.sign(step[0]) == -side[0])
+    return {
+        **out,
+        "strictly_monotone": monotone,
+        "one_side_of_sheet": one_side,
+        "status": "met" if toward else "not met",
+    }
+
+
+LIMIT_FIT_MODELS: dict[str, tuple[int, ...]] = {"1/d": (1,), "1/d^2": (2,), "1/d+1/d^2": (1, 2)}
+"""Diagnostic extrapolations of the curvature series to the flat sheet (manual C2, graphene
+limit): E(d) = E_inf + a/d (primary), E_inf + b/d^2 (alternative), E_inf + a/d + b/d^2."""
+
+
+def limit_fit(series: list[tuple[float, float]], e_sheet: float) -> dict:
+    """Least-squares extrapolation of one curvature series to infinite diameter under each model
+    of ``LIMIT_FIT_MODELS``: the intercept, its standard error, the difference from the sheet in
+    standard errors, and whether the sheet lies within the 95 % interval of the intercept
+    (Student t with the residual degrees of freedom)."""
+    from scipy import stats
+
+    x = np.asarray([1.0 / d for d, _ in series], dtype=float)
+    y = np.asarray([e for _, e in series], dtype=float)
+    out = {}
+    for name, powers in LIMIT_FIT_MODELS.items():
+        X = np.column_stack([np.ones_like(x)] + [x**k for k in powers])
+        dof = len(y) - X.shape[1]
+        if dof < 1:
+            continue
+        beta = np.linalg.lstsq(X, y, rcond=None)[0]
+        r = y - X @ beta
+        s2 = float(r @ r) / dof
+        se = float(np.sqrt(s2 * np.linalg.inv(X.T @ X)[0, 0]))
+        t95 = float(stats.t.ppf(0.975, dof))
+        diff = float(beta[0]) - e_sheet
+        out[name] = {
+            "E_inf_eV": float(beta[0]),
+            "se_eV": se,
+            "difference_from_sheet_eV": diff,
+            "difference_in_se": diff / se if se > 0 else None,
+            "t95": t95,
+            "sheet_within_95": bool(abs(diff) <= t95 * se),
+            "rms_residual_eV": float(np.sqrt(np.mean(r**2))),
+            "dof": dof,
+        }
+    return out
+
+
+def evaluate_monotone_convergence(frames: dict[str, pd.DataFrame]) -> dict:
+    """The registered limiting case of C2 (large-diameter tube to graphene values, monotone
+    convergence required) at every tier where a curvature series of at least two diameters
+    exists: Tier 2 and Tier 3 against the 12x12 sheet of the landscape table, Tier 1 against the
+    5x5 sheet of the anchors."""
+    tiers: dict[str, dict] = {}
+    for tier, f in frames.items():
+        e_sheet, series = curvature_series(f, "graphene_5x5" if tier == "T1" else "graphene_12x12")
+        if e_sheet is None or not series:
+            continue
+        rows = {k: monotone_convergence(v, e_sheet) for k, v in series.items()}
+        decided = [r["status"] for r in rows.values() if r["status"] in ("met", "not met")]
+        tiers[tier] = {
+            "sheet_monomer_eV": e_sheet,
+            "series": rows,
+            "status": "not assessable"
+            if not decided
+            else ("met" if all(v == "met" for v in decided) else "not met"),
+        }
+    decided = [t["status"] for t in tiers.values() if t["status"] != "not assessable"]
+    parts = []
+    for tier, t in tiers.items():
+        n = sum(r["status"] in ("met", "not met") for r in t["series"].values())
+        na = [k for k, r in t["series"].items() if r["status"] not in ("met", "not met")]
+        parts.append(
+            f"{tier}: {t['status']} over {n} series"
+            + (f" ({', '.join(na)} not assessable)" if na else "")
+        )
+    return {
+        "id": "C2 limiting case",
+        "passed": None if not decided else all(v == "met" for v in decided),
+        "predicted": tiers,
+        "reference": {"criterion": "large-diameter tube to graphene values, monotone convergence"},
+        "metric": "binding energies of each tube site series strictly monotone in the diameter, toward and on one side of the flat sheet (registered limiting case, C2)",
+        "summary": "Monotone convergence of the curvature series to the flat sheet: "
+        + ("; ".join(parts) if parts else "no series"),
+    }
+
+
 def run_graphene_limit(tier: str = "verify") -> dict:
     """The registered graphene limit from the Tier-2 and Tier-3 landscape tables and the kinetics
     report (``evaluate_graphene_limit``)."""
@@ -1365,7 +1569,42 @@ def run_graphene_limit(tier: str = "verify") -> dict:
         if found is not None:
             frames[label] = pd.read_parquet(found[0])
     report, _ = kinetics_outputs()
-    return evaluate_graphene_limit(frames, (report or {}).get("large_diameter_limit"))
+    result = evaluate_graphene_limit(frames, (report or {}).get("large_diameter_limit"))
+    # Diagnostics of the binding-energy miss (not part of the registered decision): the
+    # extrapolation of each Tier-2 and Tier-3 series to the flat sheet, and the flat sheet in the
+    # unrolled cell of the widest tube of each chirality under the landscape protocol.
+    fits = {}
+    for t, f in frames.items():
+        e_sheet, series = curvature_series(f)
+        if e_sheet is not None:
+            fits[t] = {k: limit_fit(v, e_sheet) for k, v in series.items()}
+    result["predicted"]["limit_fit_diagnostic"] = fits
+    t2 = fits.get("T2") or {}
+    misses = [k for k, v in t2.items() if "1/d" in v and not v["1/d"]["sheet_within_95"]]
+    if t2:
+        result["summary"] += (
+            f"; 1/d extrapolation of the Tier-2 series (diagnostic): the sheet lies within the 95 % "
+            f"interval for {len(t2) - len(misses)} of {len(t2)} series"
+            + (f" (not {', '.join(misses)})" if misses else "")
+        )
+    if MATCHED_CELL.exists():
+        result["predicted"]["matched_cell_diagnostic"] = json.loads(MATCHED_CELL.read_text())
+    return result
+
+
+def run_monotone_convergence(tier: str = "verify") -> dict:
+    """The C2 limiting case at Tiers 1, 2 and 3 (``evaluate_monotone_convergence``)."""
+    import pandas as pd
+
+    frames = {}
+    anchors = paths.processed() / "tier1" / "anchors_tier1.parquet"
+    if anchors.exists():
+        frames["T1"] = pd.read_parquet(anchors)
+    for label, sub in (("T2", ""), ("T3", "tier3")):
+        found = _landscape_table(tier, sub)
+        if found is not None:
+            frames[label] = pd.read_parquet(found[0])
+    return evaluate_monotone_convergence(frames)
 
 
 def run_all(tier: str = "verify") -> dict:
@@ -1390,11 +1629,18 @@ def run_all(tier: str = "verify") -> dict:
         run_B11(reg, tier),
         run_B12(reg),
         run_graphene_limit(tier),
+        run_monotone_convergence(tier),
     ]
     return {"tier": tier, "benchmarks": [r for r in results if r is not None]}
 
 
 __all__ = [
+    "curvature_series",
+    "evaluate_monotone_convergence",
+    "limit_fit",
+    "monotone_convergence",
+    "provisional_reasons",
+    "run_monotone_convergence",
     "run_all",
     "run_B8",
     "run_B9_endpoints",

@@ -40,6 +40,7 @@ from typing import Any, Protocol
 import numpy as np
 import yaml
 from ase import Atoms
+from ase.io import read as ase_read
 from ase.io import write as ase_write
 
 from sitewindow import __version__
@@ -932,6 +933,51 @@ def collect_anchor_table(out_dir: Path) -> dict[str, Any]:
     return {"records": frame, "manifest": manifest}
 
 
+ANCHOR_ZPE_FILE = "zpe_anchors.json"
+"""Class-level zero-point corrections of the anchors' binding energies (``zpe.anchor_stretch_zpe``)."""
+
+
+def anchor_zero_point(
+    settings: Tier1Settings, cache_dir: Path, out_dir: Path, engine: Tier1Engine
+) -> dict[str, Any] | None:
+    """C-H stretch zero-point corrections of every completed anchor and the H2 stretch at the
+    Tier-1 LCAO level of the relaxations (registered C2 assumption); resumable, so that each run
+    of the anchor set computes the anchors that landed since the last."""
+    from sitewindow.atomistic.workflows.zpe import anchor_stretch_zpe
+
+    anchors = []
+    for p in sorted((Path(out_dir) / "anchors").glob("*.json")):
+        r = json.loads(p.read_text())
+        if not r.get("structure") or not int(r.get("n_H") or 0):
+            continue
+        anchors.append(
+            {
+                "key": r["key"],
+                "site_class": r["site_class"],
+                "n_H": int(r["n_H"]),
+                "atoms": ase_read(io.StringIO(r["structure"]), format="extxyz"),
+            }
+        )
+    if not anchors:
+        return None
+    h2 = hydrogen_molecule(settings.box_A, pbc=True)
+    set_unpaired_electrons(h2, 0)
+    lcao_mol = _molecule_lcao(engine, None)
+    h2_relaxed, _ = relax(h2, lcao_mol, cache_dir, fmax=0.01, steps=100)
+    return anchor_stretch_zpe(
+        anchors, engine.lcao(None), h2_relaxed, lcao_mol, cache_dir, Path(out_dir) / ANCHOR_ZPE_FILE
+    )
+
+
+def _anchor_zero_point_logged(
+    settings: Tier1Settings, cache_dir: Path, out_dir: Path, engine: Tier1Engine
+) -> None:
+    try:
+        anchor_zero_point(settings, cache_dir, out_dir, engine)
+    except (ConvergenceError, RuntimeError) as exc:
+        log.error("anchor zero-point corrections failed: %s", str(exc).splitlines()[0])
+
+
 def run_anchor_set(
     settings: Tier1Settings,
     cache_dir: Path,
@@ -943,13 +989,16 @@ def run_anchor_set(
     engine: Tier1Engine | None = None,
     dry_run: bool = False,
     retry_failed: bool = False,
+    zero_point: bool = False,
 ) -> dict[str, Any]:
     """Run the anchor registry in order, skipping anchors whose record exists, rebuilding the
     anchor table after each one; returns the plan with the status of every anchor.
 
     An anchor whose self-consistent field or relaxation fails is recorded under
     ``anchors_failed/`` with the reason and the set continues; failed anchors are skipped on
-    later runs unless ``retry_failed`` is set.
+    later runs unless ``retry_failed`` is set. With ``zero_point`` the C-H stretch zero-point
+    corrections (``anchor_zero_point``) are computed first for every completed anchor that lacks
+    them and then after each anchor that completes.
     """
     cache_dir, out_dir = Path(cache_dir), Path(out_dir)
     plan: list[dict[str, Any]] = []
@@ -973,6 +1022,8 @@ def run_anchor_set(
     if engine is None:
         _require_gpaw()
         engine = GPAWEngine(settings)
+    if zero_point:
+        _anchor_zero_point_logged(settings, cache_dir, out_dir, engine)
     for item, (_, cfg) in zip(plan, resolve_anchors(load_anchor_registry(registry_path))):
         if not item["selected"] or item["status"] == "done":
             continue
@@ -1001,10 +1052,14 @@ def run_anchor_set(
         item["wall_s"] = res["wall_s"]
         item["E_bind_H_atom_PBE_D3"] = res["binding_eV"]["E_bind_H_atom_PBE_D3"]
         collect_anchor_table(out_dir)
+        if zero_point:
+            _anchor_zero_point_logged(settings, cache_dir, out_dir, engine)
     return {"plan": plan, **collect_anchor_table(out_dir)}
 
 
 __all__ = [
+    "ANCHOR_ZPE_FILE",
+    "anchor_zero_point",
     "Tier1Settings",
     "Tier1Engine",
     "GPAWEngine",

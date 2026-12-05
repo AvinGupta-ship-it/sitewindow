@@ -1,20 +1,30 @@
-"""Zero-point corrections of the Tier-1 barrier pathways for the hydrogen-deuterium shift
-(manual C2, Assumptions; C4, isotope rules).
+"""Zero-point corrections of the Tier-1 barrier pathways and of the Tier-1 anchors (manual C2,
+Assumptions, as registered: zero-point corrections estimated from finite-difference C-H stretch
+frequencies for Tier-1 anchors and applied as class-level corrections; C4, isotope rules).
 
-For every pathway of a Tier-1 barrier profile the hydrogen block of the Hessian is computed by
-central finite differences of the forces (six evaluations per hydrogen, displacements of
-``DELTA_A``) at the relaxed initial state and at the transition structure of the constrained
-scan, with the Tier-1 LCAO calculator. The block is diagonalized with the hydrogen mass and with
-the deuterium mass (the carbon framework held, which is the usual partial-Hessian treatment of
-the light adsorbate); the zero-point energy is half the sum of the real modes, and at the
-transition structure the lowest mode (the reaction coordinate of the scan maximum) is
-dropped. The deuterium shift of the barrier is
+Barriers. For every pathway of a Tier-1 barrier profile the hydrogen block of the Hessian is
+computed by central finite differences of the forces (six evaluations per hydrogen, displacements
+of ``DELTA_A``) at the relaxed initial state and at the transition structure, with the Tier-1 LCAO
+calculator. The block is diagonalized with the hydrogen mass and with the deuterium mass (the
+carbon framework held, which is the usual partial-Hessian treatment of the light adsorbate); the
+zero-point energy is half the sum of the real modes, and at the transition structure the lowest
+mode (the reaction coordinate) is dropped. The corrections of the barrier are
 
-    delta_D = [ZPE_TS(D) - ZPE_init(D)] - [ZPE_TS(H) - ZPE_init(H)],
+    c_H = ZPE_TS(H) - ZPE_init(H),   c_D = ZPE_TS(D) - ZPE_init(D),
 
-which the forward model adds to the deuterium barriers of the class in place of the C-H
-stretch baseline (DERIVATIONS 4.8). The C-H stretch frequencies of the initial states are
-recorded beside the shifts.
+and the deuterium shift delta_D = c_D - c_H (DERIVATIONS 4.8). Both corrections are recorded for
+every pathway and summarized per class over the pathways that break a C-H bond (recombination,
+transformation, desorption); a sticking pathway, whose initial state is the free atom, is
+summarized apart and not applied to the release steps.
+
+Anchors (binding energies). For every Tier-1 anchor the C-H stretch frequency of each of its
+hydrogens is the second derivative of the energy along the C-H bond, from the forces at two
+displacements of ``DELTA_A`` of the hydrogen along the bond with its carbon held (two evaluations
+per hydrogen; the hydrogen mass, as for the barriers), and the H2 stretch from two displacements
+of one atom of the relaxed molecule (reduced mass m_H/2). The correction of the binding energy
+per hydrogen against one half H2 is (1/2) h c nu_CH - (1/4) h c nu_HH; against the free atom it is
+(1/2) h c nu_CH. A class-level correction is the mean over the class's anchors. The registered
+estimate is the stretch; the two bending modes of the bound hydrogen are outside it.
 """
 
 from __future__ import annotations
@@ -241,20 +251,63 @@ def saddle_zpe_corrections(
     return doc
 
 
+def is_sticking(name: str) -> bool:
+    """A sticking pathway starts from the free atom; its correction is not that of a release."""
+    return name.endswith("_stick")
+
+
+def _summary(values: list[float]) -> dict[str, Any]:
+    return {
+        "mean_eV": float(np.mean(values)),
+        "sd_eV": float(np.std(values, ddof=1)) if len(values) > 1 else None,
+        "n": len(values),
+    }
+
+
+def class_corrections(results: dict[str, Any]) -> dict[str, Any]:
+    """Per class: the D-H shift over every pathway (the earlier summary), and the H and D
+    corrections and the D-H shift over the pathways that break a C-H bond, with the sticking
+    pathways apart."""
+    by_class: dict[str, dict[str, list[float]]] = {}
+    for r in results.values():
+        c = by_class.setdefault(
+            r["site_class"],
+            {"all": [], "H": [], "D": [], "shift": [], "stick_H": [], "stick_D": []},
+        )
+        c["all"].append(float(r["delta_barrier_D_minus_H_eV"]))
+        h = float(r["H"]["zpe_barrier_correction_eV"])
+        d = float(r["D"]["zpe_barrier_correction_eV"])
+        if is_sticking(str(r.get("name", ""))):
+            c["stick_H"].append(h)
+            c["stick_D"].append(d)
+        else:
+            c["H"].append(h)
+            c["D"].append(d)
+            c["shift"].append(d - h)
+    out: dict[str, Any] = {}
+    for cls, v in by_class.items():
+        out[cls] = {
+            "delta_barrier_D_minus_H_eV": float(np.mean(v["all"])),
+            "sd_eV": float(np.std(v["all"], ddof=1)) if len(v["all"]) > 1 else None,
+            "n_pathways": len(v["all"]),
+            "bond_breaking": None
+            if not v["H"]
+            else {
+                "H": _summary(v["H"]),
+                "D": _summary(v["D"]),
+                "D_minus_H": _summary(v["shift"]),
+            },
+            "sticking": None
+            if not v["stick_H"]
+            else {"H": _summary(v["stick_H"]), "D": _summary(v["stick_D"])},
+        }
+    return out
+
+
 def _write(
     out_path: Path, results: dict[str, Any], t_start: float, source: str = "constrained_scan"
 ) -> dict[str, Any]:
-    by_class: dict[str, list[float]] = {}
-    for r in results.values():
-        by_class.setdefault(r["site_class"], []).append(float(r["delta_barrier_D_minus_H_eV"]))
-    classes = {
-        c: {
-            "delta_barrier_D_minus_H_eV": float(np.mean(v)),
-            "sd_eV": float(np.std(v, ddof=1)) if len(v) > 1 else None,
-            "n_pathways": len(v),
-        }
-        for c, v in by_class.items()
-    }
+    classes = class_corrections(results)
     doc = {
         "package_version": __version__,
         "method": "finite-difference hydrogen Hessian block, lowest transition mode dropped",
@@ -269,9 +322,152 @@ def _write(
     return doc
 
 
+def _projected_force(
+    atoms: Atoms,
+    calc: Calculator,
+    i: int,
+    unit: np.ndarray,
+    delta: float,
+    cache_dir: Path | None,
+) -> float:
+    """Force on atom ``i`` along ``unit`` with that atom displaced by ``delta`` along it."""
+    a = atoms.copy()
+    a.positions[i] += delta * unit
+    p = None
+    if cache_dir is not None:
+        settings = json.dumps(calc.settings(), sort_keys=True, default=str)
+        key = hashlib.sha256(
+            f"stretch:{i}:{structure_hash(a)}:{calc.name}:{settings}".encode()
+        ).hexdigest()[:20]
+        p = Path(cache_dir) / "zpe" / f"stretch_{key}.json"
+        if p.exists():
+            f = np.asarray(json.loads(p.read_text())["forces_eV_A"], dtype=float)
+            return float(f @ unit)
+    calc.attach(a)
+    f = np.asarray(a.get_forces())[i]
+    a.calc = None
+    if p is not None and is_master():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"forces_eV_A": f.tolist()}))
+    return float(f @ unit)
+
+
+def stretch_frequency_cm1(
+    atoms: Atoms,
+    calc: Calculator,
+    moving: int,
+    fixed: int,
+    reduced_mass_amu: float,
+    delta_A: float = DELTA_A,
+    cache_dir: Path | None = None,
+) -> float:
+    """Harmonic stretch frequency (cm^-1) of the bond ``fixed``-``moving`` from the forces on the
+    moving atom displaced by +-``delta_A`` along the bond; negative for a negative curvature."""
+    v = atoms.positions[moving] - atoms.positions[fixed]
+    if any(atoms.pbc):
+        v = atoms.get_distance(fixed, moving, mic=True, vector=True)
+    unit = np.asarray(v, dtype=float) / float(np.linalg.norm(v))
+    fp = _projected_force(atoms, calc, moving, unit, +delta_A, cache_dir)
+    fm = _projected_force(atoms, calc, moving, unit, -delta_A, cache_dir)
+    k = -(fp - fm) / (2.0 * delta_A)  # eV A^-2
+    omega = np.sqrt(abs(k) * EV_J / 1.0e-20 / (reduced_mass_amu * AMU_KG))
+    return float(np.sign(k) * omega / (2.0 * np.pi * C_LIGHT * 100.0))
+
+
+def nearest_carbon(atoms: Atoms, h: int) -> int:
+    carbons = [k for k in range(len(atoms)) if atoms.numbers[k] == 6]
+    d = atoms.get_distances(h, carbons, mic=True)
+    return int(carbons[int(np.argmin(d))])
+
+
+def half_hnu_eV(freq_cm1: float) -> float:
+    return float(0.5 * H_PLANCK * C_LIGHT * 100.0 * max(freq_cm1, 0.0) / EV_J)
+
+
+def anchor_stretch_zpe(
+    anchors: list[dict[str, Any]],
+    calc: Calculator,
+    h2: Atoms,
+    molecule_calc: Calculator,
+    cache_dir: Path,
+    out_path: Path,
+    delta_A: float = DELTA_A,
+) -> dict[str, Any]:
+    """Class-level zero-point corrections of the binding energies from the C-H stretch of the
+    Tier-1 anchors (module docstring); resumable. Each anchor is a dict with ``key``,
+    ``site_class``, ``n_H`` and the relaxed ``atoms``, whose last ``n_H`` hydrogens are the
+    anchor's own; ``h2`` is the relaxed molecule."""
+    t_start = time.perf_counter()
+    doc: dict[str, Any] = json.loads(Path(out_path).read_text()) if Path(out_path).exists() else {}
+    results: dict[str, Any] = doc.get("anchors", {})
+    ref = doc.get("H2")
+    if ref is None:
+        nu_hh = stretch_frequency_cm1(h2, molecule_calc, 1, 0, M_H_AMU / 2.0, delta_A, cache_dir)
+        ref = {"stretch_cm1": nu_hh, "zpe_eV": half_hnu_eV(nu_hh)}
+        log.info("H2 stretch %.0f cm^-1, zero-point energy %.3f eV", nu_hh, ref["zpe_eV"])
+    for a in anchors:
+        if a["key"] in results:
+            continue
+        atoms: Atoms = a["atoms"]
+        hs = [k for k in range(len(atoms)) if atoms.numbers[k] == 1][-int(a["n_H"]) :]
+        rows = []
+        for h in hs:
+            c = nearest_carbon(atoms, h)
+            nu = stretch_frequency_cm1(atoms, calc, h, c, M_H_AMU, delta_A, cache_dir)
+            rows.append(
+                {"hydrogen": h, "carbon": c, "stretch_cm1": nu, "zpe_stretch_eV": half_hnu_eV(nu)}
+            )
+        z = float(np.mean([r["zpe_stretch_eV"] for r in rows]))
+        results[a["key"]] = {
+            "site_class": a["site_class"],
+            "hydrogens": rows,
+            "correction_H_atom_eV": z,
+            "correction_half_H2_eV": z - 0.5 * ref["zpe_eV"],
+        }
+        log.info(
+            "%s: C-H stretch %s cm^-1, correction against 1/2 H2 %+.3f eV",
+            a["key"],
+            ", ".join(f"{r['stretch_cm1']:.0f}" for r in rows),
+            results[a["key"]]["correction_half_H2_eV"],
+        )
+        _write_anchor_doc(out_path, results, ref, t_start)
+    return _write_anchor_doc(out_path, results, ref, t_start)
+
+
+def _write_anchor_doc(
+    out_path: Path, results: dict[str, Any], ref: dict[str, Any], t_start: float
+) -> dict[str, Any]:
+    by_class: dict[str, list[float]] = {}
+    for r in results.values():
+        by_class.setdefault(r["site_class"], []).append(float(r["correction_half_H2_eV"]))
+    allv = [v for vs in by_class.values() for v in vs]
+    doc = {
+        "package_version": __version__,
+        "method": "finite-difference C-H stretch of each anchor hydrogen (carbon held) and H2 "
+        "stretch; correction per H against 1/2 H2 = (1/2) h c nu_CH - (1/4) h c nu_HH",
+        "registered_protocol": "manual C2 Assumptions (registered): zero-point energy corrections "
+        "estimated from finite-difference C-H stretch frequencies for Tier-1 anchors and applied "
+        "as class-level corrections",
+        "H2": ref,
+        "anchors": results,
+        "classes": {c: _summary(v) for c, v in by_class.items()},
+        "pooled": None if not allv else _summary(allv),
+        "wall_s": time.perf_counter() - t_start,
+    }
+    if is_master():
+        Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+        Path(out_path).write_text(json.dumps(doc, indent=1, default=float))
+    return doc
+
+
 __all__ = [
     "DELTA_A",
     "M_D_AMU",
+    "anchor_stretch_zpe",
+    "class_corrections",
+    "is_sticking",
+    "nearest_carbon",
+    "stretch_frequency_cm1",
     "barrier_zpe_corrections",
     "frequencies_cm1",
     "hydrogen_hessian_block",

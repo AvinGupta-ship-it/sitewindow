@@ -18,6 +18,7 @@ $PY/sitewindow landscape calibrate --tier full --cores $CORES -v
 $PY/sitewindow kinetics run -v
 $PY/sitewindow defects populations -v
 $PY/sitewindow evaluate run -v
+$PY/sitewindow kinetics run --pairing located_at_both_tiers --out data/processed/full/sensitivity/pairing_located -v
 $PY/sitewindow validate --tier verify --markdown docs/validation.md
 $PY/sitewindow figures --manuscript 1
 $PY/sitewindow figures --manuscript 2

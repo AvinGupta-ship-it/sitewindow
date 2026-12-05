@@ -20,6 +20,23 @@ KINETICS_DRAWS = paths.results() / "kinetics_draws.parquet"
 KINETICS_REPORT = paths.results() / "kinetics_report.json"
 
 
+ZERO_POINT_BINDING_PENDING = (
+    "zero-point correction of the binding energies pending (Tier-1 anchor stretches)"
+)
+ZERO_POINT_BARRIER_PENDING = "zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline)"
+
+
+def _kinetics_dependencies(kinetics_report: dict[str, Any]) -> list[str]:
+    """Pending inputs of every kinetics statement: the zero-point corrections of the barriers
+    and the Tier-1 verified saddles."""
+    deps = []
+    if (kinetics_report.get("zero_point_shift") or {}).get("status") != "applied":
+        deps.append(ZERO_POINT_BARRIER_PENDING)
+    if (kinetics_report.get("tier1") or {}).get("pending_pathways"):
+        deps.append("Tier-1 verified saddles pending")
+    return deps
+
+
 def _dependencies(cl: ClassLandscape) -> list[str]:
     deps = []
     if cl.anchor_status == "awaiting_anchors":
@@ -41,6 +58,10 @@ def _dependencies(cl: ClassLandscape) -> list[str]:
         deps.append(
             "cluster-edge recombination barrier bracketed between the para dimer and the graphane pair (pathways queued at Tiers 2 and 3)"
         )
+    if cl.zero_point_status == "pending":
+        deps.append(ZERO_POINT_BINDING_PENDING)
+    if cl.network is not None and cl.barrier_zero_point_status == "pending":
+        deps.append(ZERO_POINT_BARRIER_PENDING)
     if cl.on_sheet_proxy:
         deps.append("saturation pathways of the sheet applied to the tube")
     elif cl.saturation is not None and cl.saturation.tier != "T1":
@@ -178,6 +199,7 @@ def h2_statement(
                 "Tier-1 barrier scans pending (recombination barriers at Tier 2)",
                 "only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed",
                 "the flat limit uses the second TPD peak of the basal network as the high-temperature peak",
+                *_kinetics_dependencies(kinetics_report),
             ],
         }
     )
@@ -309,6 +331,9 @@ def h4_statement(
     else:
         status = "falsified at the registered criterion"
     depends = {d for v in evaluated.values() for d in v["depends_on"]}
+    depends.update(_kinetics_dependencies(report))
+    if any(cl.zero_point_status == "pending" for cl in landscapes.values()):
+        depends.add(ZERO_POINT_BINDING_PENDING)
     if not (report.get("tier1") or {}).get("records_present", False):
         depends.add("Tier-1 barrier scans pending")
     source = (

@@ -31,13 +31,23 @@ uncalibrated tiers, the barrier uncertainty the manual states for H2; 0.1 eV for
 shared offset cancels in orderings and differences between pathways of one tier and enters
 absolute release temperatures in full.
 
+Pairing rule (manual C4). The pairs of two tiers are the pathways computed at both tiers, each
+with its best-ranked record of each tier, path maxima included (``PAIRING_REGISTERED``): the rule
+recorded with the class offset before any Tier-1 barrier existed, which governs the class offset
+and the measured discrepancy alike. The narrower rule that admits a pair only when both tiers
+located its saddle on a path to the pathway's product (``PAIRING_LOCATED``) was introduced with
+the discrepancy after the Tier-3 release of the (18,18) tube was seen, and the withdrawal of the
+located status of a pathway whose saddle search found no verified saddle
+(``apply_saddle_verdicts``) after that; both are reported as a sensitivity analysis and change
+no registered decision.
+
 Measured inter-tier discrepancy (decision recorded in manual C4, added after the Tier-3 release
 of the (18,18) tube was seen). Beyond the registered tier systematic, every estimate of tier T2
 or T3 carries an independent term for the disagreement measured between its tier and the next
-higher tier (``tier_discrepancy``): the root mean square of the paired differences over the
-pathways whose saddle both tiers located (Tier 3 against Tier 2; Tier 2 against Tier 1, and
-against Tier 3 while fewer than ``DISCREPANCY_MIN_PAIRS`` Tier-1 pairs exist, that being the only
-measured disagreement involving Tier 2). The term's standard deviation is the part of the
+higher tier (``tier_discrepancy``): the root mean square of the paired differences under the
+pairing rule (Tier 3 against Tier 2; Tier 2 against Tier 1, and against Tier 3 while fewer than
+``DISCREPANCY_MIN_PAIRS`` Tier-1 pairs exist, that being the only measured disagreement
+involving Tier 2). The term's standard deviation is the part of the
 measured root mean square that the registered systematic does not already carry,
 sqrt(max(rms^2 - systematic^2, 0)), so that a barrier's total tier uncertainty equals the measured
 disagreement whenever that exceeds the registered value. A Tier-2 estimate shifted by its class's
@@ -78,6 +88,9 @@ saddle search (refined at Tier 1 by plane-wave single points), then the refined 
 SADDLE_SEARCH = "saddle_search"
 """The verified saddle search of the barrier workflow (manual C2, saddle verification)."""
 DISCREPANCY_MIN_PAIRS = 3
+PAIRING_REGISTERED = "computed_at_both_tiers"
+PAIRING_LOCATED = "located_at_both_tiers"
+PAIRING_RULES: tuple[str, ...] = (PAIRING_REGISTERED, PAIRING_LOCATED)
 DISCREPANCY_REFERENCE: dict[str, tuple[str, ...]] = {"T3": ("T2",), "T2": ("T1", "T3")}
 TIER1_QUEUE_REGISTRY = Path("data/registry/tier1_anchors.yaml")
 
@@ -190,10 +203,12 @@ def apply_saddle_verdicts(
     ]
 
 
-def load_barrier_records(roots: Sequence[str | Path] = BARRIER_ROOTS) -> list[BarrierRecord]:
+def load_barrier_records(
+    roots: Sequence[str | Path] = BARRIER_ROOTS, verdicts_applied: bool = True
+) -> list[BarrierRecord]:
     """Every barrier record under ``roots`` (recursively), de-duplicated by pathway, method,
     engine and settings (the latest record kept), with the verdicts of the saddle searches
-    applied (``apply_saddle_verdicts``)."""
+    applied (``apply_saddle_verdicts``) unless ``verdicts_applied`` is False."""
     found: dict[tuple[str, str, str, str], BarrierRecord] = {}
     verdicts: dict[tuple[str, str], bool] = {}
     for root in roots:
@@ -244,7 +259,8 @@ def load_barrier_records(roots: Sequence[str | Path] = BARRIER_ROOTS) -> list[Ba
                 k = (pathway, method, rec.engine, str(row.get("settings_hash", "")))
                 if k not in found or rec.created >= found[k].created:
                     found[k] = rec
-    return apply_saddle_verdicts(list(found.values()), verdicts)
+    records = list(found.values())
+    return apply_saddle_verdicts(records, verdicts) if verdicts_applied else records
 
 
 def _opt(x: Any) -> float | None:
@@ -288,13 +304,24 @@ def _rank(rec: BarrierRecord) -> tuple[int, int, int, int]:
     return (product_rank, tier_rank, 0 if rec.saddle_located else 1, method_rank)
 
 
-def paired_differences(records: Sequence[BarrierRecord], a: str, b: str) -> dict[str, float]:
-    """Tier ``a`` minus tier ``b`` barrier of every pathway whose saddle both tiers located on a
-    path that reaches the pathway's product: the same substrate where both tiers computed it,
-    otherwise the same class, pathway and tube diameter in different cells."""
+def pairable(rec: BarrierRecord, rule: str = PAIRING_REGISTERED) -> bool:
+    """Whether a record may enter a pair under the pairing rule (module docstring)."""
+    if rule == PAIRING_REGISTERED:
+        return True
+    if rule == PAIRING_LOCATED:
+        return rec.saddle_located and rec.product_reached is not False
+    raise ValueError(f"unknown pairing rule {rule!r}; expected one of {PAIRING_RULES}")
+
+
+def paired_differences(
+    records: Sequence[BarrierRecord], a: str, b: str, rule: str = PAIRING_REGISTERED
+) -> dict[str, float]:
+    """Tier ``a`` minus tier ``b`` barrier of every pathway paired under ``rule`` (the best-ranked
+    record of each tier): the same substrate where both tiers computed it, otherwise the same
+    class, pathway and tube diameter in different cells."""
     best: dict[tuple[str, str], BarrierRecord] = {}
     for r in sorted(records, key=_rank):
-        if r.saddle_located and r.product_reached is not False and r.tier in (a, b):
+        if r.tier in (a, b) and pairable(r, rule):
             best.setdefault((r.pathway, r.tier), r)
     diffs: dict[str, float] = {}
     paired: set[tuple[str, str]] = set()
@@ -322,14 +349,15 @@ def tier_discrepancy(
     records: Sequence[BarrierRecord],
     tier_systematic: dict[str, float] | None = None,
     min_pairs: int = DISCREPANCY_MIN_PAIRS,
+    rule: str = PAIRING_REGISTERED,
 ) -> dict[str, dict[str, Any]]:
-    """Measured inter-tier discrepancy of Tier 2 and Tier 3 and the independent standard
-    deviation it adds to their estimates (module docstring)."""
+    """Measured inter-tier discrepancy of Tier 2 and Tier 3 under the pairing rule and the
+    independent standard deviation it adds to their estimates (module docstring)."""
     reg = tier_systematics(tier_systematic)
     out: dict[str, dict[str, Any]] = {}
     for tier, references in DISCREPANCY_REFERENCE.items():
         for ref in references:
-            diffs = paired_differences(records, tier, ref)
+            diffs = paired_differences(records, tier, ref, rule)
             if len(diffs) >= min_pairs:
                 arr = np.asarray(list(diffs.values()), dtype=float)
                 rms = float(np.sqrt(np.mean(arr**2)))
@@ -342,8 +370,9 @@ def tier_discrepancy(
                     "extra_sd_eV": float(np.sqrt(max(rms**2 - reg.get(tier, 0.0) ** 2, 0.0))),
                     "differences_eV": diffs,
                     "pairs_against_higher_tier": len(
-                        paired_differences(records, tier, references[0])
+                        paired_differences(records, tier, references[0], rule)
                     ),
+                    "pairing_rule": rule,
                 }
                 break
     return out
@@ -397,16 +426,46 @@ def discrepancy_components(
     return out
 
 
+def class_offsets(
+    records: Sequence[BarrierRecord],
+    requests: Iterable[BarrierRequest],
+    rule: str = PAIRING_REGISTERED,
+) -> dict[str, dict[str, Any]]:
+    """Per class, the mean Tier-1 minus Tier-2 difference over the requested pathways paired
+    under ``rule`` (best-ranked record of each tier), its spread (0.1 eV for a single pair) and
+    the differences (the class-offset calibration of C3 applied to barriers)."""
+    by_cls: dict[str, dict[str, float]] = {}
+    for req in {r.key: r for r in requests}.values():
+        cands = [r for r in records if _matches(r, req)]
+        t1 = sorted((r for r in cands if r.tier == "T1" and pairable(r, rule)), key=_rank)
+        t2 = sorted((r for r in cands if r.tier == "T2" and pairable(r, rule)), key=_rank)
+        if t1 and t2:
+            by_cls.setdefault(req.site_class, {})[req.key] = t1[0].value_eV - t2[0].value_eV
+    out: dict[str, dict[str, Any]] = {}
+    for cls, d in sorted(by_cls.items()):
+        arr = np.asarray(list(d.values()), dtype=float)
+        out[cls] = {
+            "mean_eV": float(arr.mean()),
+            "spread_eV": float(arr.std(ddof=1)) if len(arr) > 1 else 0.1,
+            "n_pairs": len(arr),
+            "differences_eV": d,
+            "pairing_rule": rule,
+        }
+    return out
+
+
 def estimate_barriers(
     records: Sequence[BarrierRecord],
     requests: Iterable[BarrierRequest],
     tier1_queue: set[str] | None = None,
     tier_systematic: dict[str, float] | None = None,
     discrepancy: dict[str, dict[str, Any]] | None = None,
+    rule: str = PAIRING_REGISTERED,
 ) -> dict[str, BarrierEstimate]:
     """The barrier estimate of every request that has a record (see the module docstring).
     ``discrepancy`` (from ``tier_discrepancy`` over every record) adds the measured inter-tier
-    discrepancy of the estimate's tier."""
+    discrepancy of the estimate's tier; ``rule`` selects the Tier-1 / Tier-2 pairs of the class
+    offset."""
     tier1_queue = set(tier1_queue or ())
     requests = list(requests)
     chosen: dict[str, tuple[BarrierRequest, BarrierRecord, list[BarrierRecord]]] = {}
@@ -417,20 +476,10 @@ def estimate_barriers(
         best = sorted(cands, key=_rank)[0]
         chosen[req.key] = (req, best, cands)
     # Class offsets from the Tier-1 / Tier-2 pairs of the chosen set.
-    offsets: dict[str, tuple[float, float, int]] = {}
-    for cls in {req.site_class for req in requests}:
-        diffs = []
-        for req, _best, cands in chosen.values():
-            if req.site_class != cls:
-                continue
-            t1 = [r for r in cands if r.tier == "T1"]
-            t2 = [r for r in cands if r.tier == "T2"]
-            if t1 and t2:
-                diffs.append(sorted(t1, key=_rank)[0].value_eV - sorted(t2, key=_rank)[0].value_eV)
-        if diffs:
-            arr = np.asarray(diffs)
-            spread = float(arr.std(ddof=1)) if len(arr) > 1 else 0.1
-            offsets[cls] = (float(arr.mean()), spread, len(arr))
+    offsets = {
+        cls: (v["mean_eV"], v["spread_eV"], v["n_pairs"])
+        for cls, v in class_offsets(records, [c[0] for c in chosen.values()], rule).items()
+    }
     out: dict[str, BarrierEstimate] = {}
     for key, (req, best, cands) in chosen.items():
         flags: list[str] = []
@@ -493,15 +542,20 @@ def tier_systematics(tier_systematic: dict[str, float] | None = None) -> dict[st
 
 __all__ = [
     "BARRIER_ROOTS",
+    "PAIRING_LOCATED",
+    "PAIRING_REGISTERED",
+    "PAIRING_RULES",
     "BarrierEstimate",
     "BarrierRecord",
     "BarrierRequest",
     "TIER_SYSTEMATIC_EV",
     "UNLOCATED_SIGMA_EV",
     "apply_saddle_verdicts",
+    "class_offsets",
     "discrepancy_components",
     "estimate_barriers",
     "load_barrier_records",
+    "pairable",
     "paired_differences",
     "pathway_type",
     "tier_discrepancy",

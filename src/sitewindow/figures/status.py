@@ -76,10 +76,20 @@ def preliminary_flags() -> dict[str, str]:
             flags[f"hypothesis_{h}"] = f"{h} preliminary ({'; '.join(v.get('depends_on') or [])})"
     val = _load(paths.results("verify") / "validation_report.json")
     for b in val.get("benchmarks", []):
-        if "pending" in str(b.get("summary", "")).lower():
+        if b.get("provisional"):
+            flags[f"benchmark_{b['id']}"] = f"benchmark {b['id']} provisional: " + "; ".join(
+                b.get("provisional_reasons") or []
+            )
+        elif "pending" in str(b.get("summary", "")).lower():
             flags[f"benchmark_{b['id']}"] = (
                 f"benchmark {b['id']} decided on Tier-2 barriers and rerun when the Tier-1 scans land"
             )
+    zp = (kin.get("provisional_inputs") or {}).get("zero_point_barriers")
+    if kin and zp != "applied":
+        flags["zero_point"] = (
+            "zero-point corrections pending: the H barriers are electronic and the D barriers carry "
+            "the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied"
+        )
     if (
         hyp.get("H4", {})
         .get("flat_sheet_release_473K", {})

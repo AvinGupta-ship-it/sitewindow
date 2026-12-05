@@ -25,7 +25,8 @@ def render_markdown(report: dict[str, Any], not_listed: str | None = None) -> st
     ]
     for r in report["benchmarks"]:
         summary = str(r.get("summary", "")).replace("|", "/")
-        lines.append(f"| {r['id']} | {_status(r.get('passed'))} | {summary} |")
+        status = _status(r.get("passed")) + (" (provisional)" if r.get("provisional") else "")
+        lines.append(f"| {r['id']} | {status} | {summary} |")
     if not_listed:
         lines += ["", not_listed]
     return "\n".join(lines) + "\n"

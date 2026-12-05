@@ -49,10 +49,13 @@ from sitewindow.kinetics import saturation as sat
 from sitewindow.kinetics.admissibility import classify_release
 from sitewindow.kinetics.barrier_sources import (
     BARRIER_ROOTS,
+    PAIRING_LOCATED,
+    PAIRING_REGISTERED,
     TIER_SYSTEMATIC_EV,
     BarrierEstimate,
     BarrierRequest,
     _rank,
+    class_offsets,
     discrepancy_components,
     estimate_barriers,
     load_barrier_records,
@@ -97,6 +100,13 @@ class PriorSettings:
     """Standard deviation of log10(nu): the 90 % interval spans one decade on each side."""
     zpe_shift_D_mean_eV: float = ZPE_SHIFT_D_MEAN_EV
     zpe_shift_D_sd_eV: float = ZPE_SHIFT_D_SD_EV
+    zpe_H_mean_eV: float = 0.0
+    """Pooled zero-point correction of the H barriers (zero until the Tier-1 corrections at the
+    verified saddles exist; manual C4, zero-point rule)."""
+    zpe_H_sd_eV: float = 0.0
+    zpe_class_eV: tuple[tuple[str, float, float, float, float], ...] = ()
+    """Per site class: (class, H correction mean, sd, D-H shift mean, sd) over the class's
+    bond-breaking pathways with a verified Tier-1 saddle; other classes take the pooled values."""
     mass_ratio_D_H: float = MASS_RATIO_D_H
     tier_systematic_eV: tuple[tuple[str, float], ...] = tuple(TIER_SYSTEMATIC_EV.items())
 
@@ -104,38 +114,112 @@ class PriorSettings:
     def tier_systematics(self) -> dict[str, float]:
         return dict(self.tier_systematic_eV)
 
+    def zero_point(self, barrier_key: str, isotope: str) -> tuple[float, float]:
+        """Mean and standard deviation of the zero-point correction of one barrier for one
+        isotope: the class-level H correction, plus the D-H shift for deuterium. Physisorption
+        barriers break no C-H bond and take the D-H shift only, as before the H corrections."""
+        cls = barrier_key.split("/")[0]
+        if cls == "physisorption":
+            h_m, h_s = 0.0, 0.0
+            s_m, s_s = self.zpe_shift_D_mean_eV, self.zpe_shift_D_sd_eV
+        else:
+            h_m, h_s, s_m, s_s = next(
+                ((hm, hs, sm, ss) for c, hm, hs, sm, ss in self.zpe_class_eV if c == cls),
+                (
+                    self.zpe_H_mean_eV,
+                    self.zpe_H_sd_eV,
+                    self.zpe_shift_D_mean_eV,
+                    self.zpe_shift_D_sd_eV,
+                ),
+            )
+        if isotope == "D":
+            return h_m + s_m, math.hypot(h_s, s_s)
+        return h_m, h_s
+
+    @property
+    def has_h_zero_point(self) -> bool:
+        return self.zpe_H_mean_eV != 0.0 or bool(self.zpe_class_eV)
+
 
 TIER1_ZPE = paths.processed() / "tier1" / "zpe_corrections.json"
 
 
 def zero_point_prior(path: Path | str = TIER1_ZPE) -> tuple[PriorSettings, dict[str, Any]]:
-    """The prior with the deuterium zero-point shift of the Tier-1 verified saddles (manual C4:
-    the 0.040 +- 0.015 eV baseline of DERIVATIONS 4.8 holds until the Tier-1 zero-point
-    corrections are computed). The shift is the mean D-H barrier shift over the located saddles of
-    the file, with their standard deviation, or the baseline's when fewer than two; corrections
-    computed at scan maxima, which are not stationary points, are not used."""
+    """The prior with the zero-point corrections of the Tier-1 verified saddles (manual C2 and
+    C4: zero-point corrections to barriers, class-level, for both isotopes). For every class with
+    a bond-breaking pathway at a verified saddle the H correction and the D-H shift are the means
+    over those pathways; the pooled values over every such pathway apply to the other classes.
+    The standard deviation is that of the pathways, or the 0.015 eV of DERIVATIONS 4.8 when a
+    class or the pool has a single pathway. Until such a correction exists the H barriers carry
+    none and the D barriers the 0.040 +- 0.015 eV baseline shift of DERIVATIONS 4.8; ``status``
+    records that the correction is pending. Corrections computed at scan maxima, which are not
+    stationary points, and the sticking pathways, whose initial state is the free atom, are not
+    used."""
     path = Path(path)
-    info: dict[str, Any] = {"source": "baseline", "mean_eV": ZPE_SHIFT_D_MEAN_EV}
+    pending = {
+        "source": "baseline",
+        "status": "pending",
+        "mean_eV": ZPE_SHIFT_D_MEAN_EV,
+        "applied": "D barriers: the DERIVATIONS 4.8 baseline shift; H barriers: none",
+        "note": "the class-level H and D corrections at the Tier-1 verified saddles are pending",
+    }
     if not path.exists():
-        return PriorSettings(), info
+        return PriorSettings(), pending
     doc = json.loads(path.read_text())
-    shifts = [
-        float(r["delta_barrier_D_minus_H_eV"])
-        for r in (doc.get("pathways") or {}).values()
-        if doc.get("source") == "saddle_search" and r.get("saddle_located")
+    rows = [
+        (
+            str(r.get("site_class") or key.split("/")[0]),
+            float(r["H"]["zpe_barrier_correction_eV"]),
+            float(r["delta_barrier_D_minus_H_eV"]),
+            key,
+        )
+        for key, r in (doc.get("pathways") or {}).items()
+        if doc.get("source") == "saddle_search"
+        and r.get("saddle_located")
+        and not str(r.get("name") or key.split("/")[-1]).endswith("_stick")
     ]
-    if not shifts:
-        info["note"] = "no Tier-1 zero-point correction at a verified saddle"
-        return PriorSettings(), info
-    sd = float(np.std(shifts, ddof=1)) if len(shifts) > 1 else ZPE_SHIFT_D_SD_EV
+    if not rows:
+        return PriorSettings(), {**pending, "source": str(path)}
+
+    def stats(values: list[float]) -> tuple[float, float]:
+        sd = float(np.std(values, ddof=1)) if len(values) > 1 else ZPE_SHIFT_D_SD_EV
+        return float(np.mean(values)), sd
+
+    h_m, h_s = stats([r[1] for r in rows])
+    s_m, s_s = stats([r[2] for r in rows])
+    classes = []
+    for cls in sorted({r[0] for r in rows}):
+        ch_m, ch_s = stats([r[1] for r in rows if r[0] == cls])
+        cs_m, cs_s = stats([r[2] for r in rows if r[0] == cls])
+        classes.append((cls, ch_m, ch_s, cs_m, cs_s))
     info = {
         "source": str(path),
-        "mean_eV": float(np.mean(shifts)),
-        "sd_eV": sd,
-        "n_pathways": len(shifts),
-        "pathways": sorted(doc["pathways"]),
+        "status": "applied",
+        "applied": "H and D barriers: class-level corrections at the Tier-1 verified saddles",
+        "mean_eV": s_m,
+        "sd_eV": s_s,
+        "H_mean_eV": h_m,
+        "H_sd_eV": h_s,
+        "n_pathways": len(rows),
+        "pathways": sorted(r[3] for r in rows),
+        "classes": {
+            c[0]: {
+                "H_mean_eV": c[1],
+                "H_sd_eV": c[2],
+                "D_minus_H_mean_eV": c[3],
+                "D_minus_H_sd_eV": c[4],
+            }
+            for c in classes
+        },
     }
-    return PriorSettings(zpe_shift_D_mean_eV=float(np.mean(shifts)), zpe_shift_D_sd_eV=sd), info
+    prior = PriorSettings(
+        zpe_shift_D_mean_eV=s_m,
+        zpe_shift_D_sd_eV=s_s,
+        zpe_H_mean_eV=h_m,
+        zpe_H_sd_eV=h_s,
+        zpe_class_eV=tuple(classes),
+    )
+    return prior, info
 
 
 @dataclass(frozen=True)
@@ -193,17 +277,8 @@ def physisorption_sites(path: Path = PHYSISORPTION_TABLE) -> list[tuple[str, str
     return out
 
 
-def build_estimates(
-    networks: Sequence[Network],
-    roots: Sequence[str | Path] = BARRIER_ROOTS,
-    landscape: Path = LANDSCAPE_CALIBRATED,
-    physisorption: Sequence[tuple[str, str, float, float]] = (),
-    tier1_queue: set[str] | None = None,
-) -> tuple[dict[str, BarrierEstimate], list[Any]]:
-    """Barrier estimates for every key the networks use: computed pathways from the barrier
-    tables, the composite monomer desorption barrier, and the physisorption well depths."""
-    records = load_barrier_records(roots)
-    discrepancy = tier_discrepancy(records)
+def barrier_requests(networks: Sequence[Network]) -> dict[str, BarrierRequest]:
+    """The computed pathways the networks address, by estimate key."""
     requests: list[BarrierRequest] = []
     for net in networks:
         for key in net.barrier_keys:
@@ -213,8 +288,26 @@ def build_estimates(
             requests.append(BarrierRequest(cls, name, net.diameter_nm))
     if any(MONOMER_DESORPTION_KEY in net.barrier_keys for net in networks):
         requests.append(BarrierRequest("basal", "monomer_stick"))
-    uniq = {r.key: r for r in requests}
-    est = estimate_barriers(records, uniq.values(), tier1_queue, discrepancy=discrepancy)
+    return {r.key: r for r in requests}
+
+
+def build_estimates(
+    networks: Sequence[Network],
+    roots: Sequence[str | Path] = BARRIER_ROOTS,
+    landscape: Path = LANDSCAPE_CALIBRATED,
+    physisorption: Sequence[tuple[str, str, float, float]] = (),
+    tier1_queue: set[str] | None = None,
+    pairing: str = PAIRING_REGISTERED,
+) -> tuple[dict[str, BarrierEstimate], list[Any]]:
+    """Barrier estimates for every key the networks use: computed pathways from the barrier
+    tables, the composite monomer desorption barrier, and the physisorption well depths. The
+    class offsets and the measured discrepancy follow the pairing rule ``pairing``."""
+    records = load_barrier_records(roots)
+    discrepancy = tier_discrepancy(records, rule=pairing)
+    uniq = barrier_requests(networks)
+    est = estimate_barriers(
+        records, uniq.values(), tier1_queue, discrepancy=discrepancy, rule=pairing
+    )
     out: dict[str, BarrierEstimate] = {}
     for req in uniq.values():
         if req.key in est:
@@ -397,9 +490,21 @@ def propagate_network(
         )
         for s in net.steps
     }
-    zpe = np.zeros(n)
+    # Zero-point corrections (manual C4): before the Tier-1 H corrections exist the D barriers
+    # share one draw of the D-H shift and the H barriers carry none (the earlier propagation,
+    # draw for draw); with them, each class's correction is one draw shared by its barriers.
+    zpe = {key: np.zeros(n) for key in keys}
+    if prior.has_h_zero_point:
+        z_unit = rng.normal(0.0, 1.0, n)
+        for key, ekey in keys.items():
+            m, sd = prior.zero_point(ekey, isotope)
+            zpe[key] = m + sd * z_unit
+    elif isotope == "D":
+        shift = np.clip(
+            rng.normal(prior.zpe_shift_D_mean_eV, prior.zpe_shift_D_sd_eV, n), 0.0, None
+        )
+        zpe = {key: shift for key in keys}
     if isotope == "D":
-        zpe = np.clip(rng.normal(prior.zpe_shift_D_mean_eV, prior.zpe_shift_D_sd_eV, n), 0.0, None)
         nus = {k: v / math.sqrt(prior.mass_ratio_D_H) for k, v in nus.items()}
     T90 = np.full(n, np.nan)
     frac = np.full(n, np.nan)
@@ -411,7 +516,7 @@ def propagate_network(
     T_grid = None
     hold_T, hold_tau = (settings.T_r_K, settings.tau_r_s) if hold is None else hold
     for k in range(n):
-        bar = {key: float(values[key][k] + zpe[k]) for key in keys}
+        bar = {key: float(values[key][k] + zpe[key][k]) for key in keys}
         steps = resolve_step_barriers(net, bar, reaction)
         pre = {name: float(arr[k]) for name, arr in nus.items()}
         if want_t90:
@@ -463,8 +568,12 @@ def median_ramp(
 ) -> RampResult:
     """The ramp at the central barriers and prefactors (sensitivity and model-form variants)."""
     bar = {s.barrier_key: estimates[_network_key(net, s.barrier_key)].value_eV for s in net.steps}
-    if isotope == "D":
-        bar = {k: v + prior.zpe_shift_D_mean_eV for k, v in bar.items()}
+    if prior.has_h_zero_point or isotope == "D":
+        bar = {
+            s.barrier_key: bar[s.barrier_key]
+            + prior.zero_point(_network_key(net, s.barrier_key), isotope)[0]
+            for s in net.steps
+        }
     reaction = {
         s.barrier_key: estimates[_network_key(net, s.barrier_key)].reaction_energy_eV
         for s in net.steps
@@ -1140,13 +1249,38 @@ def _limit_entry(
     return entry
 
 
+def pairing_sensitivity(
+    networks: Sequence[Network], roots: Sequence[str | Path], used: str
+) -> dict[str, Any]:
+    """The class offsets and the measured inter-tier discrepancy under each pairing rule, and
+    under the located rule with the saddle verdicts not applied (manual C4, pairing rule): the
+    rule ``used`` is the one the estimates carry, the others are a sensitivity analysis."""
+    requests = list(barrier_requests(networks).values())
+    out: dict[str, Any] = {"used": used}
+    for label, rule, verdicts in (
+        (PAIRING_REGISTERED, PAIRING_REGISTERED, True),
+        (PAIRING_LOCATED, PAIRING_LOCATED, True),
+        (f"{PAIRING_LOCATED}_verdicts_not_applied", PAIRING_LOCATED, False),
+    ):
+        records = load_barrier_records(roots, verdicts_applied=verdicts)
+        out[label] = {
+            "rule": rule,
+            "saddle_verdicts_applied": verdicts,
+            "class_offsets": class_offsets(records, requests, rule),
+            "tier_discrepancy": tier_discrepancy(records, rule=rule),
+        }
+    return out
+
+
 def run_kinetics(
     out_dir: Path | str = paths.results(),
     settings: RunSettings | None = None,
     prior: PriorSettings | None = None,
     roots: Sequence[str | Path] = BARRIER_ROOTS,
+    pairing: str = PAIRING_REGISTERED,
 ) -> dict[str, Any]:
-    """Execute the forward model over the standard networks and write the outputs."""
+    """Execute the forward model over the standard networks and write the outputs; ``pairing``
+    is the pairing rule of the class offsets and the measured discrepancy (manual C4)."""
     t_start = time.perf_counter()
     settings = settings or RunSettings()
     zpe_info: dict[str, Any] = {"source": "given"}
@@ -1157,7 +1291,9 @@ def run_kinetics(
     physi = physisorption_sites()
     networks = standard_networks(settings, physi)
     queue = tier1_barrier_queue()
-    estimates, records = build_estimates(networks, roots, physisorption=physi, tier1_queue=queue)
+    estimates, records = build_estimates(
+        networks, roots, physisorption=physi, tier1_queue=queue, pairing=pairing
+    )
     rng = np.random.default_rng(settings.seed)
     n = settings.n_samples
     tier_offsets = {tier: rng.normal(0.0, sd, n) for tier, sd in prior.tier_systematics.items()}
@@ -1369,7 +1505,7 @@ def run_kinetics(
     tube_regimes = tube_saturated_regimes(tubes_sat, tier_offsets, prior, settings)
     limit_check = large_diameter_limit(records, tubes_sat, settings)
     draws = pd.concat(draw_rows, ignore_index=True) if draw_rows else pd.DataFrame()
-    discrepancy = tier_discrepancy(records)
+    discrepancy = tier_discrepancy(records, rule=pairing)
     diagnostic_roots = (
         [*roots, SADDLE_DIAGNOSTIC_ROOT] if SADDLE_DIAGNOSTIC_ROOT.exists() else roots
     )
@@ -1416,6 +1552,7 @@ def run_kinetics(
         "package_version": __version__,
         "settings": {**asdict(settings), "prior": asdict(prior), "roots": [str(r) for r in roots]},
         "zero_point_shift": zpe_info,
+        "provisional_inputs": provisional_inputs(zpe_info, estimates, tubes_sat),
         "tier1": {
             "records_present": tier1_present,
             "queue": sorted(queue),
@@ -1429,6 +1566,8 @@ def run_kinetics(
         "tube_saturation": tube_regimes,
         "paired_tier_spread_T2_T3": sat.paired_tier_spread(records),
         "tier_discrepancy": discrepancy,
+        "pairing_rule": pairing,
+        "pairing_sensitivity": pairing_sensitivity(networks, roots, pairing),
         "class_offset_located_only": offsets_located,
         "large_diameter_limit": limit_check,
         "sensitivity": sensitivity,
@@ -1447,6 +1586,25 @@ def run_kinetics(
             out_dir / "kinetics_tpd.parquet", index=False
         )
     return report
+
+
+def provisional_inputs(
+    zpe_info: Mapping[str, Any],
+    estimates: Mapping[str, BarrierEstimate],
+    tubes_sat: Mapping[str, Any],
+) -> dict[str, Any]:
+    """The inputs whose pending state marks the kinetics statements provisional (manual C4):
+    the zero-point corrections of the barriers, the Tier-1 verified saddles of the designated
+    pathways, and the tubes whose saturated regime rests on the sheet proxy."""
+    proxy = sorted(k for k, v in tubes_sat.items() if not getattr(v, "is_own", True))
+    pending = sorted({e.key for e in estimates.values() if e.tier1_pending})
+    out = {
+        "zero_point_barriers": zpe_info.get("status", "pending"),
+        "tier1_verified_saddles_pending": pending,
+        "tubes_on_sheet_proxy": proxy,
+    }
+    out["provisional"] = bool(out["zero_point_barriers"] != "applied" or pending or proxy)
+    return out
 
 
 def _json_default(o: Any) -> Any:
