@@ -738,20 +738,20 @@
   ],
   "T90_K": {
    "cnt_armchair_d0.68": {
-    "q05": 485.22821498720225,
-    "q50": 779.6690125881406,
-    "q95": 1081.9615454097684,
+    "q05": 495.3269932750413,
+    "q50": 901.5994657691612,
+    "q95": 1302.5266451257835,
     "p_undefined": 0.0
    },
    "cnt_armchair_d1.36": {
-    "q05": 526.8178618180226,
-    "q50": 850.7500370418882,
-    "q95": 1131.030804539279,
+    "q05": 571.5068704199908,
+    "q50": 959.6247704785806,
+    "q95": 1334.9322334864914,
     "p_undefined": 0.0
    }
   },
-  "p_T90_decreasing_with_curvature": 0.592,
-  "p_ordering_reversed": 0.408,
+  "p_T90_decreasing_with_curvature": 0.597,
+  "p_ordering_reversed": 0.403,
   "p_ordering_shared_prefactor_sensitivity": 0.592,
   "flat_limit_high_temperature_peak_K": {
    "q05": 566.9,
@@ -768,7 +768,8 @@
    "only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed",
    "the flat limit uses the second TPD peak of the basal network as the high-temperature peak",
    "zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline)",
-   "Tier-1 verified saddles pending"
+   "Tier-1 verified saddles pending",
+   "barriers from the verification-tier configuration (full-tier barrier runs pending)"
   ]
  },
  "H3": {
@@ -822,9 +823,9 @@
    "regime": "saturated sheet (graphane pair and cluster-edge pathways)",
    "p_f_below_half": 1.0,
    "p_f_above_half": 0.0,
-   "f_q50": 0.046160952750260525,
-   "f_q05": 1.4829236454501017e-09,
-   "f_q95": 0.24841665837592064,
+   "f_q50": 0.04538567793392613,
+   "f_q05": 1.2253254920935583e-09,
+   "f_q95": 0.24513011254236494,
    "dilute_dimers_for_comparison": {
     "p_f_below_half": 0.764,
     "f_q50": 0.021622104007240975
@@ -833,13 +834,14 @@
   "flat_sheet_clause_met": true,
   "curved_and_vacancy_classes": {
    "monovacancy": {
-    "p_f_above_half": 0.1305,
-    "release_q50": 2.974270690177275e-08,
+    "p_f_above_half": 0.0924,
+    "release_q50": 3.658606095416417e-12,
     "D_dischargeable_q50": 0.0,
     "saturation_source": "not_applicable",
     "saturation_tier": null,
     "barrier_prior_only": false,
     "depends_on": [
+     "barriers from the verification-tier configuration (full-tier barrier runs pending)",
      "release barrier is a path maximum",
      "zero-point correction of the binding energies pending (Tier-1 anchor stretches)",
      "zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline)"
@@ -870,14 +872,15 @@
     ]
    },
    "mixed_vacancy_cnt": {
-    "p_f_above_half": 0.133,
-    "release_q50": 2.1652937926944062e-08,
+    "p_f_above_half": 0.0988,
+    "release_q50": 3.8552397817570715e-12,
     "D_dischargeable_q50": 0.0,
     "saturation_source": "not_applicable",
     "saturation_tier": null,
     "barrier_prior_only": false,
     "depends_on": [
      "barrier transferred from another diameter or class",
+     "barriers from the verification-tier configuration (full-tier barrier runs pending)",
      "release barrier is a path maximum",
      "zero-point correction of the binding energies pending (Tier-1 anchor stretches)",
      "zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline)"
@@ -930,14 +933,15 @@
   },
   "best_class_with_computed_pathway": {
    "class": "mixed_vacancy_cnt",
-   "p_f_above_half": 0.133,
-   "release_q50": 2.1652937926944062e-08,
+   "p_f_above_half": 0.0988,
+   "release_q50": 3.8552397817570715e-12,
    "D_dischargeable_q50": 0.0,
    "saturation_source": "not_applicable",
    "saturation_tier": null,
    "barrier_prior_only": false,
    "depends_on": [
     "barrier transferred from another diameter or class",
+    "barriers from the verification-tier configuration (full-tier barrier runs pending)",
     "release barrier is a path maximum",
     "zero-point correction of the binding energies pending (Tier-1 anchor stretches)",
     "zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline)"
@@ -977,6 +981,7 @@
    "16 of 16 tube classes rest on the sheet proxy and are not evaluated",
    "Tier-1 verified saddles pending",
    "barrier transferred from another diameter or class",
+   "barriers from the verification-tier configuration (full-tier barrier runs pending)",
    "cluster-edge barrier of the sheet at T2, T3",
    "no computed release pathway (barrier prior)",
    "release barrier is a path maximum",
@@ -1186,7 +1191,7 @@
     "window": "W2",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0027,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0028,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1214,7 +1219,7 @@
     "window": "W4_358",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0351,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0311,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1228,7 +1233,7 @@
     "window": "W4_423",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0655,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0478,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1242,7 +1247,7 @@
     "window": "W4_473",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0975,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0633,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1256,7 +1261,7 @@
     "window": "W4_573",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.174,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.1025,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1360,15 +1365,15 @@
     "pending": true
    }
   ],
-  "max_p_mixed_exceeds_best_pure": 0.174,
+  "max_p_mixed_exceeds_best_pure": 0.1025,
   "dD_dIDIG_graphene_100keV_W4_473_wt_per_unit": 0.0,
   "clauses": {
    "mixture_bound": {
-    "outcome": "holds",
+    "outcome": "not tested",
     "n_conditions": 931,
-    "n_conditions_both_medians_zero": 811,
-    "n_conditions_with_nonzero_upper_tail": 328,
-    "why": ""
+    "n_conditions_both_medians_zero": 931,
+    "n_conditions_with_nonzero_upper_tail": 327,
+    "why": "the population and its best single class both have zero median capacity in every simulated condition, and where capacity is delivered the bound follows from the linearity of the capacity in the class densities"
    },
    "mixed_class": {
     "outcome": "not tested",
@@ -1379,13 +1384,14 @@
   },
   "vacuity_rule": "a comparison whose two posterior medians are both zero is vacuous; a clause whose comparisons are all vacuous is reported as not tested and counts neither as support nor against (rule added after the result was seen)",
   "status_as_first_reported": "supported",
-  "status": "supported",
+  "status": "not tested",
   "preliminary": true,
   "n_mixed_tests": 14,
   "n_mixed_tests_with_a_nonzero_median": 0,
   "depends_on": [
    "Tier-1 barrier scans pending",
    "Tier-1 verified saddles pending",
+   "barriers from the verification-tier configuration (full-tier barrier runs pending)",
    "no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors)",
    "the pure tube of the mixed-class comparison rests on the sheet proxy under W4",
    "zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline)",
@@ -1407,7 +1413,8 @@
     "only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed",
     "the flat limit uses the second TPD peak of the basal network as the high-temperature peak",
     "zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline)",
-    "Tier-1 verified saddles pending"
+    "Tier-1 verified saddles pending",
+    "barriers from the verification-tier configuration (full-tier barrier runs pending)"
    ]
   },
   "H3": {
@@ -1424,6 +1431,7 @@
     "16 of 16 tube classes rest on the sheet proxy and are not evaluated",
     "Tier-1 verified saddles pending",
     "barrier transferred from another diameter or class",
+    "barriers from the verification-tier configuration (full-tier barrier runs pending)",
     "cluster-edge barrier of the sheet at T2, T3",
     "no computed release pathway (barrier prior)",
     "release barrier is a path maximum",
@@ -1437,11 +1445,12 @@
    "depends_on": []
   },
   "H6": {
-   "status": "supported",
+   "status": "not tested",
    "preliminary": true,
    "depends_on": [
     "Tier-1 barrier scans pending",
     "Tier-1 verified saddles pending",
+    "barriers from the verification-tier configuration (full-tier barrier runs pending)",
     "no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors)",
     "the pure tube of the mixed-class comparison rests on the sheet proxy under W4",
     "zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline)",
