@@ -23,7 +23,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "monovacancy": {
     "windows": {
@@ -45,7 +46,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "amorphization bound (L_D,min = 1 nm)"
+    "x_c": "amorphization bound (L_D,min = 1 nm)",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "divacancy_585": {
     "windows": {
@@ -67,7 +69,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "amorphization bound (L_D,min = 1 nm)"
+    "x_c": "amorphization bound (L_D,min = 1 nm)",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "divacancy_555777": {
     "windows": {
@@ -89,7 +92,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "amorphization bound (L_D,min = 1 nm)"
+    "x_c": "amorphization bound (L_D,min = 1 nm)",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "stone_wales": {
     "windows": {
@@ -111,7 +115,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "amorphization bound (L_D,min = 1 nm)"
+    "x_c": "amorphization bound (L_D,min = 1 nm)",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "edge_zigzag": {
     "windows": {
@@ -133,7 +138,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "amorphization bound (L_D,min = 1 nm)"
+    "x_c": "amorphization bound (L_D,min = 1 nm)",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "edge_armchair": {
     "windows": {
@@ -155,7 +161,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "amorphization bound (L_D,min = 1 nm)"
+    "x_c": "amorphization bound (L_D,min = 1 nm)",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_armchair_d1.36": {
     "windows": {
@@ -177,7 +184,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_armchair_d1.76": {
     "windows": {
@@ -199,7 +207,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_armchair_d2.03": {
     "windows": {
@@ -221,7 +230,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_armchair_d2.44": {
     "windows": {
@@ -243,7 +253,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_armchair_d0.54": {
     "windows": {
@@ -265,7 +276,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_armchair_d0.81": {
     "windows": {
@@ -287,7 +299,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_armchair_d0.95": {
     "windows": {
@@ -309,7 +322,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_armchair_d1.22": {
     "windows": {
@@ -331,7 +345,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_zigzag_d0.78": {
     "windows": {
@@ -353,7 +368,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_zigzag_d1.02": {
     "windows": {
@@ -375,7 +391,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_zigzag_d1.17": {
     "windows": {
@@ -397,7 +414,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_zigzag_d1.41": {
     "windows": {
@@ -419,7 +437,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_zigzag_d1.72": {
     "windows": {
@@ -441,7 +460,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_zigzag_d2.04": {
     "windows": {
@@ -463,7 +483,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_zigzag_d2.51": {
     "windows": {
@@ -485,7 +506,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "cnt_zigzag_d0.63": {
     "windows": {
@@ -507,7 +529,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "whole material"
+    "x_c": "whole material",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "epoxide": {
     "windows": {
@@ -529,7 +552,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "amorphization bound (L_D,min = 1 nm)"
+    "x_c": "amorphization bound (L_D,min = 1 nm)",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "hydroxyl": {
     "windows": {
@@ -551,7 +575,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "amorphization bound (L_D,min = 1 nm)"
+    "x_c": "amorphization bound (L_D,min = 1 nm)",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "carbonyl_pair": {
     "windows": {
@@ -573,7 +598,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "amorphization bound (L_D,min = 1 nm)"
+    "x_c": "amorphization bound (L_D,min = 1 nm)",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "carboxyl": {
     "windows": {
@@ -595,7 +621,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "amorphization bound (L_D,min = 1 nm)"
+    "x_c": "amorphization bound (L_D,min = 1 nm)",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "mixed_vacancy_cnt": {
     "windows": {
@@ -617,7 +644,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "amorphization bound (L_D,min = 1 nm)"
+    "x_c": "amorphization bound (L_D,min = 1 nm)",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    },
    "mixed_sw_cnt": {
     "windows": {
@@ -639,7 +667,8 @@
     "status": "supported",
     "preliminary": false,
     "depends_on": [],
-    "x_c": "amorphization bound (L_D,min = 1 nm)"
+    "x_c": "amorphization bound (L_D,min = 1 nm)",
+    "zero_point_binding": "pending; status unchanged over the bound -0.02 to +0.08 eV per H"
    }
   },
   "n_classes": 29,
@@ -651,6 +680,53 @@
   "preliminary": false,
   "depends_on": [],
   "preliminary_classes": [],
+  "zero_point_binding_bound": {
+   "status": "pending",
+   "bound_eV": [
+    -0.02,
+    0.08
+   ],
+   "grid_eV": [
+    -0.02,
+    0.0,
+    0.02,
+    0.04,
+    0.06,
+    0.08
+   ],
+   "unchanged": [
+    "basal",
+    "carbonyl_pair",
+    "carboxyl",
+    "cnt_armchair_d0.54",
+    "cnt_armchair_d0.81",
+    "cnt_armchair_d0.95",
+    "cnt_armchair_d1.22",
+    "cnt_armchair_d1.36",
+    "cnt_armchair_d1.76",
+    "cnt_armchair_d2.03",
+    "cnt_armchair_d2.44",
+    "cnt_zigzag_d0.63",
+    "cnt_zigzag_d0.78",
+    "cnt_zigzag_d1.02",
+    "cnt_zigzag_d1.17",
+    "cnt_zigzag_d1.41",
+    "cnt_zigzag_d1.72",
+    "cnt_zigzag_d2.04",
+    "cnt_zigzag_d2.51",
+    "divacancy_555777",
+    "divacancy_585",
+    "edge_armchair",
+    "edge_zigzag",
+    "epoxide",
+    "hydroxyl",
+    "mixed_sw_cnt",
+    "mixed_vacancy_cnt",
+    "monovacancy",
+    "stone_wales"
+   ],
+   "changed": []
+  },
   "note": "the capacity with the H2 dissociative charging taken as admissible bounds the deliverable capacity from above, so a class supported here is supported whatever its charging and release kinetics; the landscape does not contain the H2 dissociation barrier, which the manual labels non-cyclable on the basal plane"
  },
  "H2": {
@@ -662,21 +738,21 @@
   ],
   "T90_K": {
    "cnt_armchair_d0.68": {
-    "q05": 820.0123037845984,
-    "q50": 1002.009327332531,
-    "q95": 1181.7763689379242,
+    "q05": 485.22821498720225,
+    "q50": 779.6690125881406,
+    "q95": 1081.9615454097684,
     "p_undefined": 0.0
    },
    "cnt_armchair_d1.36": {
-    "q05": 924.1998840876414,
-    "q50": 1063.3712274656914,
-    "q95": 1199.9308052643999,
+    "q05": 526.8178618180226,
+    "q50": 850.7500370418882,
+    "q95": 1131.030804539279,
     "p_undefined": 0.0
    }
   },
-  "p_T90_decreasing_with_curvature": 0.659,
-  "p_ordering_reversed": 0.341,
-  "p_ordering_shared_prefactor_sensitivity": 0.667,
+  "p_T90_decreasing_with_curvature": 0.592,
+  "p_ordering_reversed": 0.408,
+  "p_ordering_shared_prefactor_sensitivity": 0.592,
   "flat_limit_high_temperature_peak_K": {
    "q05": 566.9,
    "q50": 768.0,
@@ -757,8 +833,8 @@
   "flat_sheet_clause_met": true,
   "curved_and_vacancy_classes": {
    "monovacancy": {
-    "p_f_above_half": 0.1427,
-    "release_q50": 2.993613852123383e-08,
+    "p_f_above_half": 0.1305,
+    "release_q50": 2.974270690177275e-08,
     "D_dischargeable_q50": 0.0,
     "saturation_source": "not_applicable",
     "saturation_tier": null,
@@ -794,8 +870,8 @@
     ]
    },
    "mixed_vacancy_cnt": {
-    "p_f_above_half": 0.1453,
-    "release_q50": 2.2862768665063264e-08,
+    "p_f_above_half": 0.133,
+    "release_q50": 2.1652937926944062e-08,
     "D_dischargeable_q50": 0.0,
     "saturation_source": "not_applicable",
     "saturation_tier": null,
@@ -854,8 +930,8 @@
   },
   "best_class_with_computed_pathway": {
    "class": "mixed_vacancy_cnt",
-   "p_f_above_half": 0.1453,
-   "release_q50": 2.2862768665063264e-08,
+   "p_f_above_half": 0.133,
+   "release_q50": 2.1652937926944062e-08,
    "D_dischargeable_q50": 0.0,
    "saturation_source": "not_applicable",
    "saturation_tier": null,
@@ -881,12 +957,12 @@
    },
    "T2": {
     "against": "T1",
-    "n_pairs": 4,
-    "rms_eV": 0.5784763134530844,
-    "mean_eV": -0.4329432566714644,
+    "n_pairs": 3,
+    "rms_eV": 0.5430576803549803,
+    "mean_eV": -0.3527076444311774,
     "registered_systematic_eV": 0.2,
-    "extra_sd_eV": 0.5428027682559027,
-    "pairs_against_higher_tier": 4,
+    "extra_sd_eV": 0.5048877540528507,
+    "pairs_against_higher_tier": 3,
     "pairing_rule": "computed_at_both_tiers"
    }
   },
@@ -1110,7 +1186,7 @@
     "window": "W2",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.003,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0027,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1138,7 +1214,7 @@
     "window": "W4_358",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0414,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0351,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1152,7 +1228,7 @@
     "window": "W4_423",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0759,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0655,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1166,7 +1242,7 @@
     "window": "W4_473",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.1079,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0975,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1180,7 +1256,7 @@
     "window": "W4_573",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.1781,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.174,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1284,13 +1360,13 @@
     "pending": true
    }
   ],
-  "max_p_mixed_exceeds_best_pure": 0.1781,
+  "max_p_mixed_exceeds_best_pure": 0.174,
   "dD_dIDIG_graphene_100keV_W4_473_wt_per_unit": 0.0,
   "clauses": {
    "mixture_bound": {
     "outcome": "holds",
     "n_conditions": 931,
-    "n_conditions_both_medians_zero": 798,
+    "n_conditions_both_medians_zero": 811,
     "n_conditions_with_nonzero_upper_tail": 328,
     "why": ""
    },
@@ -1310,7 +1386,8 @@
   "depends_on": [
    "Tier-1 barrier scans pending",
    "no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors)",
-   "the pure tube of the mixed-class comparison rests on the sheet proxy under W4"
+   "the pure tube of the mixed-class comparison rests on the sheet proxy under W4",
+   "zero-point correction of the binding energies pending (Tier-1 anchor stretches)"
   ],
   "note": "the mixture functional is linear in the class densities apart from the mass denominator, so the bound holds by construction for the knock-on populations; the content of the test is the explicit comparison of the mixed configuration classes with the pure classes per site"
  },
@@ -1363,7 +1440,8 @@
    "depends_on": [
     "Tier-1 barrier scans pending",
     "no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors)",
-    "the pure tube of the mixed-class comparison rests on the sheet proxy under W4"
+    "the pure tube of the mixed-class comparison rests on the sheet proxy under W4",
+    "zero-point correction of the binding energies pending (Tier-1 anchor stretches)"
    ]
   }
  }

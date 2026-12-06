@@ -6,6 +6,17 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- The barrier value of the registered decisions (manual C2): a verified saddle wherever the saddle
+  search finds one, the flagged path maximum only where the search ran and found none; the
+  saddle-search tables are barrier roots, and the designated Tier-1 pathways still awaiting their
+  search are listed by name (`provisional_inputs.tier1_verified_saddles_pending`) in the kinetics
+  and validation reports.
+- The zero-point convention of B1, B2, B5, B6 and B12 in the validation report.
+- A bound on the pending zero-point correction of the binding energies (-0.02 to +0.08 eV per H,
+  `evaluate.zero_point`) across which H1 is evaluated class by class; manuscript flags for the
+  pending Tier-1 saddles and the zero-point corrections of the barriers and binding energies.
+- `scripts/set_aside_barrier_pathway.py`, which moves one pathway's records out of a barrier table
+  with the reason and file hashes.
 - Zero-point corrections as registered: the C-H stretch of every Tier-1 anchor against one half
   H2 (`zpe.anchor_stretch_zpe`, `tier1.anchor_zero_point`, run by `tier1 anchors`) applied to the
   site energies per class, and the class-level H correction and D-H shift of the verified Tier-1
@@ -205,6 +216,14 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- The tube exterior ortho pathway is built at the registered armchair registry (30 degrees to the
+  axis). The first Tier-1 (5,5) record, computed for a pair at 90 degrees whose scan did not reach
+  the product, is set aside in `data/processed/superseded/tube_construction/tier1` with the armchair
+  class offset it set; B6 fails as before that record landed (tube T90 780 against 851 K, ordering
+  probability 0.59, complete release of the 1.36 nm tube at 944 K with probability 0.37 below
+  900 K).
+- H6 depends on the pending zero-point corrections of the barriers and the pending Tier-1 verified
+  saddles; H1 is shown not to depend on the pending zero-point correction of the binding energies.
 - The class offsets and the measured inter-tier discrepancy follow one rule, the registered one
   (every pathway computed at both tiers); Tier 2 now carries its discrepancy against Tier 1 (four
   pairs with the Tier-1 (5,5) tube exterior barrier, 0.543 eV beyond the systematic) and Tier 3

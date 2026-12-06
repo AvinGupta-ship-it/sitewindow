@@ -20,9 +20,9 @@ basal,,,meta recomb,"2.77 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pai
 basal,,,meta to ortho hop,"1.15 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
 basal,,,para to meta hop,"1.78 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
 basal,,,monomer hop,"1.30 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
-cnt armchair,,,ortho exterior recomb@d=0.68nm,"3.13 ± 0.30 eV (T1, path maximum)",path_maximum_not_a_saddle; tier1_anchor
-cnt armchair,,,ortho exterior recomb@d=1.36nm,"3.29 ± 0.11 eV (T2, saddle)",class_offset_from_1_tier1_pair(s); tier1_pending
-monovacancy,,,dangling pair recomb,"2.22 ± 0.62 eV (T2, path maximum)",path_maximum_not_a_saddle; product_not_reached; t2_uncalibra
+cnt armchair,,,ortho exterior recomb@d=0.68nm,"2.46 ± 0.51 eV (T2, saddle)",t2_uncalibrated; t2_discrepancy_against_t1_propagated; tier1
+cnt armchair,,,ortho exterior recomb@d=1.36nm,"2.62 ± 0.51 eV (T2, saddle)",t2_uncalibrated; t2_discrepancy_against_t1_propagated; tier1
+monovacancy,,,dangling pair recomb,"2.22 ± 0.59 eV (T2, path maximum)",path_maximum_not_a_saddle; product_not_reached; t2_uncalibra
 basal,,,graphane pair recomb,"4.96 ± 0.59 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_from_3_tier1_pair(s)
 basal,,,cluster para recomb,"2.79 ± 0.90 eV (T3, path maximum)",path_maximum_not_a_saddle; t3_uncalibrated; t3_discrepancy_a
 basal,,,cluster ortho recomb,"1.44 ± 0.51 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)

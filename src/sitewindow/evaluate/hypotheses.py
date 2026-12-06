@@ -461,6 +461,7 @@ def h6_statement(
     level: float = 0.9,
     tolerance: float = 0.2,
     landscapes: dict[str, ClassLandscape] | None = None,
+    kinetics_report: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     adm = (
         mix[(mix["p_admissible"] >= 0.5) & mix["p_mixture_bound_holds"].notna()]
@@ -532,6 +533,10 @@ def h6_statement(
             deps.add("Tier-1 barrier scans pending")
         if any(v.zero_point_status == "pending" for v in landscapes.values()):
             deps.add(ZERO_POINT_BINDING_PENDING)
+    if kinetics_report is not None:
+        # the W4 capacities compared here release through the barriers, so the pending zero-point
+        # corrections of the barriers and the pending Tier-1 verified saddles bear on both clauses
+        deps.update(_kinetics_dependencies(kinetics_report))
     if any(t.get("pure_tube_reference_on_sheet_proxy") for t in mixed_tests):
         deps.add("the pure tube of the mixed-class comparison rests on the sheet proxy under W4")
     slope = None
@@ -607,7 +612,9 @@ def hypotheses(
             table, landscapes, kinetics_draws, kinetics_report=kinetics_report, sampler=sampler
         ),
         "H5": h5_statement(aed_report),
-        "H6": h6_statement(mix, mixed_tests, landscapes=landscapes),
+        "H6": h6_statement(
+            mix, mixed_tests, landscapes=landscapes, kinetics_report=kinetics_report
+        ),
     }
     out["summary"] = {
         k: {

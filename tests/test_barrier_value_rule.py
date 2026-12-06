@@ -223,3 +223,23 @@ def test_barrier_results_carry_the_pending_saddles_and_zero_point_flags():
     for name in ("WfourBasalDhi", "BestWoneD", "CovOptBasalThetaFourSevenThree", "WoneUpperMax"):
         assert name.startswith(BINDING_MACRO_PREFIXES)
     assert not "PeakOneH".startswith(BINDING_MACRO_PREFIXES)
+
+
+def test_h6_depends_on_the_pending_barrier_inputs():
+    from sitewindow.evaluate.hypotheses import ZERO_POINT_BARRIER_PENDING, h6_statement
+
+    mix = pd.DataFrame(
+        [
+            {"window": "W4_473", "material": "graphene", "E_keV": 100.0, "ID_IG_q50": 1.0,
+             "p_admissible": 1.0, "D_mixture_q50": 0.0, "D_mixture_q95": 0.0,
+             "D_best_single_class_q50": 0.0, "p_mixture_bound_holds": 1.0}
+        ]
+    )  # fmt: skip
+    kin = {
+        "zero_point_shift": {"status": "pending"},
+        "provisional_inputs": {"tier1_verified_saddles_pending": ["basal/ortho_recomb"]},
+    }
+    deps = h6_statement(mix, [], kinetics_report=kin)["depends_on"]
+    assert ZERO_POINT_BARRIER_PENDING in deps and "Tier-1 verified saddles pending" in deps
+    applied = {"zero_point_shift": {"status": "applied"}, "provisional_inputs": {}}
+    assert h6_statement(mix, [], kinetics_report=applied)["depends_on"] == []
