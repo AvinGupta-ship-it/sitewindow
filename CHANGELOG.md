@@ -234,6 +234,17 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- B6, H2, H4 and H6 under the registered calibration footing of the barriers: tube T90 902 K at
+  0.68 nm against 960 K at 1.36 nm with ordering probability 0.60, complete release of the 1.36 nm
+  tube at 975 K with probability 0.23 below 900 K, so B6 fails as before and stays provisional;
+  H2 stays undetermined, H4 stays undetermined (largest probability of release above one half on
+  a computed pathway 0.10, from 0.13), and H6 changes from supported to not tested, both of its
+  clauses comparing zero with zero in every condition. The values on the uncalibrated tube
+  barriers stay on record in the manual.
+- The Tier-2 tube exterior, graphane-pair and monomer sticking pathways and the Tier-2
+  saturated-regime set of the (4,4) tube are rerun in the full-tier configuration against the
+  cache of the verification-tier runs (no energy evaluated, identical values); the barrier sources
+  read the full-tier records.
 - The tube exterior ortho pathway is built at the registered armchair registry (30 degrees to the
   axis). The first Tier-1 (5,5) record, computed for a pair at 90 degrees whose scan did not reach
   the product, is set aside in `data/processed/superseded/tube_construction/tier1` with the armchair
