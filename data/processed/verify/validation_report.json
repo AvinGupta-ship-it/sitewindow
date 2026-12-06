@@ -1001,7 +1001,7 @@
         "barriers": {
           "T1": "not assessable: no tube saturation pathway at this tier",
           "T2": "not assessable: no tube saturation pathway at this tier",
-          "T3": "not assessable: no tube saturation pathway at this tier"
+          "T3": "not assessable: no pathway with a located saddle reaching the product at both"
         },
         "limit_fit_diagnostic": {
           "T2": {
@@ -1298,7 +1298,7 @@
         "diameter_nm": 2.5
       },
       "metric": "difference from the flat sheet at the tube of each chirality nearest 2.5 nm (registered criterion, C2 acceptance (v) and E2)",
-      "summary": "Graphene limit of the curvature series: T2 binding swcnt_18_18_x6 (2.44 nm): exterior_top -0.219, interior_top +0.135 eV; T2 binding swcnt_32_0_x4 (2.51 nm): exterior_top -0.212, interior_top +0.140 eV; T3 binding swcnt_18_18_x6 (2.44 nm): exterior_top -0.138, interior_top +0.145 eV; T3 binding swcnt_32_0_x4 (2.51 nm): exterior_top -0.146, interior_top +0.127 eV; T1 saturation barriers: not assessable: no tube saturation pathway at this tier; T2 saturation barriers: not assessable: no tube saturation pathway at this tier; T3 saturation barriers: not assessable: no tube saturation pathway at this tier; tolerance 0.05 eV; 1/d extrapolation of the Tier-2 series (diagnostic): the sheet lies within the 95 % interval for 3 of 4 series (not cnt_armchair/interior_top); flat sheet in the unrolled tube cell (diagnostic; the 12x12 sheet -0.819 eV): swcnt_18_18_x6 cell -0.880 eV, tube exterior_top -0.158, interior_top +0.196; swcnt_32_0_x4 cell -0.869 eV, tube exterior_top -0.162, interior_top +0.190 eV"
+      "summary": "Graphene limit of the curvature series: T2 binding swcnt_18_18_x6 (2.44 nm): exterior_top -0.219, interior_top +0.135 eV; T2 binding swcnt_32_0_x4 (2.51 nm): exterior_top -0.212, interior_top +0.140 eV; T3 binding swcnt_18_18_x6 (2.44 nm): exterior_top -0.138, interior_top +0.145 eV; T3 binding swcnt_32_0_x4 (2.51 nm): exterior_top -0.146, interior_top +0.127 eV; T1 saturation barriers: not assessable: no tube saturation pathway at this tier; T2 saturation barriers: not assessable: no tube saturation pathway at this tier; T3 saturation barriers: not assessable: no pathway with a located saddle reaching the product at both; tolerance 0.05 eV; 1/d extrapolation of the Tier-2 series (diagnostic): the sheet lies within the 95 % interval for 3 of 4 series (not cnt_armchair/interior_top); flat sheet in the unrolled tube cell (diagnostic; the 12x12 sheet -0.819 eV): swcnt_18_18_x6 cell -0.880 eV, tube exterior_top -0.158, interior_top +0.196; swcnt_32_0_x4 cell -0.869 eV, tube exterior_top -0.162, interior_top +0.190 eV"
     },
     {
       "id": "C2 limiting case",

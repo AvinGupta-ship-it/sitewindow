@@ -491,7 +491,7 @@
    "barrier_prior_eV": null,
    "saturation_source": "sheet_proxy",
    "saturation_tier": null,
-   "saturation_detail": "no pathway computed",
+   "saturation_detail": "T3: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
    "zero_point_binding_eV": 0.0,
    "zero_point_status": "pending",
    "barrier_zero_point_status": "pending"
@@ -1290,7 +1290,7 @@
    "diameter_nm": 2.4412843489276956,
    "source": "sheet_proxy",
    "tier": null,
-   "detail": "no pathway computed",
+   "detail": "T3: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
    "barriers": {},
    "excluded": {},
    "flags": [
@@ -2484,8 +2484,10 @@
    "preliminary": true,
    "depends_on": [
     "Tier-1 barrier scans pending",
+    "Tier-1 verified saddles pending",
     "no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors)",
     "the pure tube of the mixed-class comparison rests on the sheet proxy under W4",
+    "zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline)",
     "zero-point correction of the binding energies pending (Tier-1 anchor stretches)"
    ]
   }
@@ -2644,5 +2646,5 @@
    "cnt_zigzag_d2.51"
   ]
  },
- "wall_s": 5907.826681833016
+ "wall_s": 6433.720038624946
 }

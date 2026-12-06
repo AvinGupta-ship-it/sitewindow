@@ -969,7 +969,7 @@
   "large_diameter_limit_check": {
    "T1": "not assessable: no tube saturation pathway at this tier",
    "T2": "not assessable: no tube saturation pathway at this tier",
-   "T3": "not assessable: no tube saturation pathway at this tier"
+   "T3": "not assessable: no pathway with a located saddle reaching the product at both"
   },
   "status": "undetermined",
   "preliminary": true,
@@ -1385,8 +1385,10 @@
   "n_mixed_tests_with_a_nonzero_median": 0,
   "depends_on": [
    "Tier-1 barrier scans pending",
+   "Tier-1 verified saddles pending",
    "no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors)",
    "the pure tube of the mixed-class comparison rests on the sheet proxy under W4",
+   "zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline)",
    "zero-point correction of the binding energies pending (Tier-1 anchor stretches)"
   ],
   "note": "the mixture functional is linear in the class densities apart from the mass denominator, so the bound holds by construction for the knock-on populations; the content of the test is the explicit comparison of the mixed configuration classes with the pure classes per site"
@@ -1439,8 +1441,10 @@
    "preliminary": true,
    "depends_on": [
     "Tier-1 barrier scans pending",
+    "Tier-1 verified saddles pending",
     "no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors)",
     "the pure tube of the mixed-class comparison rests on the sheet proxy under W4",
+    "zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline)",
     "zero-point correction of the binding energies pending (Tier-1 anchor stretches)"
    ]
   }
