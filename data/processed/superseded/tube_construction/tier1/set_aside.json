@@ -1,0 +1,17 @@
+{
+ "pathway": "cnt_armchair/swcnt_5_5_x3/ortho_exterior_recomb",
+ "source_table": "data/processed/tier1/barriers_full.parquet",
+ "records": [
+  "cnt_armchair/swcnt_5_5_x3/ortho_exterior_recomb@constrained_scan",
+  "cnt_armchair/swcnt_5_5_x3/ortho_exterior_recomb@constrained_scan_refined"
+ ],
+ "values_eV": [
+  3.215640688170879,
+  3.1301277337490774
+ ],
+ "reason": "Tier-1 (5,5) exterior ortho pathway of the first construction: the hydrogen pair lay at 90 degrees to the tube axis against the registered armchair ortho registry of 30 degrees (manual C2), and the constrained scan did not reach the product; superseded by the search at the registered registry (manual C4, revision on the barrier value).",
+ "files": {
+  "barriers_full.parquet": "339c62004039af0403eae74e038174decbfdb9a20a904591e2559d87a55fd671",
+  "barrier_profiles_full.json": "8caba14acda31590eb9e7cab72a25a9047ac86478193eeb38e02837881040843"
+ }
+}

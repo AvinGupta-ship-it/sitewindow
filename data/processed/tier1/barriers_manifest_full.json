@@ -76,14 +76,21 @@
     "E_H": -1.045208147853182,
     "H2_bond_A": 0.7776615400000004
   },
-  "n_records": 8,
-  "n_pathways": 4,
+  "n_records": 6,
+  "n_pathways": 3,
   "n_excluded": 0,
   "package_version": "0.1.0",
   "wall_s": 1.120693042059429,
   "files": {
-    "barriers_full.parquet": "cbeac5f00fa44c4d735e6dc0ae9437ffc1ce2609a8c39deb69368a13d73193ca",
-    "barrier_profiles_full.json": "dee6851a88f739b6abb69fa998306f1cedefdcdc24c57e6cc9c997e2eb666703",
+    "barriers_full.parquet": "68a0f5999dd362f872cbcbc6eae98e5ec9d3774c78f318c92a3ee1f302c6f7e9",
+    "barrier_profiles_full.json": "5ddc000699f7997f0de8c5a98e1616384604bcd7cd3216b14d7da13f96d03118",
     "barriers_full_excluded.csv": "9dcfdf55e8e366ffd2dcc504d24acf6deb74a82b73788fc0dcbeb6f1c4e37e6a"
-  }
+  },
+  "set_aside": [
+    {
+      "pathway": "cnt_armchair/swcnt_5_5_x3/ortho_exterior_recomb",
+      "to": "data/processed/superseded/tube_construction/tier1",
+      "reason": "Tier-1 (5,5) exterior ortho pathway of the first construction: the hydrogen pair lay at 90 degrees to the tube axis against the registered armchair ortho registry of 30 degrees (manual C2), and the constrained scan did not reach the product; superseded by the search at the registered registry (manual C4, revision on the barrier value)."
+    }
+  ]
 }
