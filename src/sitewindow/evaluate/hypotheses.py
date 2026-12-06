@@ -28,11 +28,16 @@ ZERO_POINT_BARRIER_PENDING = "zero-point correction of the barriers pending (H u
 
 def _kinetics_dependencies(kinetics_report: dict[str, Any]) -> list[str]:
     """Pending inputs of every kinetics statement: the zero-point corrections of the barriers
-    and the Tier-1 verified saddles."""
+    and the designated Tier-1 pathways whose registered value awaits its saddle search (manual
+    C2, barrier value of the registered decisions)."""
     deps = []
     if (kinetics_report.get("zero_point_shift") or {}).get("status") != "applied":
         deps.append(ZERO_POINT_BARRIER_PENDING)
-    if (kinetics_report.get("tier1") or {}).get("pending_pathways"):
+    prov = kinetics_report.get("provisional_inputs") or {}
+    pending = prov.get("tier1_verified_saddles_pending")
+    if pending is None:
+        pending = (kinetics_report.get("tier1") or {}).get("pending_pathways")
+    if pending:
         deps.append("Tier-1 verified saddles pending")
     return deps
 
@@ -74,10 +79,16 @@ def h1_statement(
     landscapes: dict[str, ClassLandscape],
     threshold: float = 1.0,
     level: float = 0.95,
+    zero_point_bound: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """H1: for every class, P(D_class(W1) < 1 wt%) and P(D_class(W2) < 1 wt%) at the maximum
     stable defect density (the 1 nm bound; whole-material classes at x = 1), with the charging
-    taken as admissible (the upper bound of the H2-gas windows)."""
+    taken as admissible (the upper bound of the H2-gas windows). While the zero-point correction
+    of the binding energies is pending, a class whose status is the same over the whole bound of
+    that correction (``zero_point.zero_point_binding_bound``) does not depend on it; any other
+    class depends on it and is preliminary."""
+    unchanged = set((zero_point_bound or {}).get("unchanged") or ())
+    bound = (zero_point_bound or {}).get("bound_eV")
     per_class = {}
     for name, cl in landscapes.items():
         rows = table[
@@ -105,6 +116,15 @@ def h1_statement(
         deps = ["anchor pending"] if cl.anchor_status == "awaiting_anchors" else []
         if falsified or not supported:
             deps += [d for d in _dependencies(cl) if d != "anchor pending"]
+        zero_point = None
+        if cl.zero_point_status == "pending":
+            if name in unchanged and bound:
+                zero_point = (
+                    f"pending; status unchanged over the bound {bound[0]:+.2f} to "
+                    f"{bound[1]:+.2f} eV per H"
+                )
+            elif ZERO_POINT_BINDING_PENDING not in deps:
+                deps.append(ZERO_POINT_BINDING_PENDING)
         per_class[name] = {
             "windows": p,
             "status": "supported" if supported else ("falsified" if falsified else "undetermined"),
@@ -113,6 +133,7 @@ def h1_statement(
             "x_c": "whole material"
             if cl.whole_material
             else "amorphization bound (L_D,min = 1 nm)",
+            "zero_point_binding": zero_point,
         }
     n = len(per_class)
     return {
@@ -138,6 +159,12 @@ def h1_statement(
         "preliminary": any(v["preliminary"] for v in per_class.values()),
         "depends_on": sorted({d for v in per_class.values() for d in v["depends_on"]}),
         "preliminary_classes": [k for k, v in per_class.items() if v["preliminary"]],
+        "zero_point_binding_bound": None
+        if zero_point_bound is None
+        else {
+            k: zero_point_bound.get(k)
+            for k in ("status", "bound_eV", "grid_eV", "unchanged", "changed")
+        },
         "note": "the capacity with the H2 dissociative charging taken as admissible bounds the deliverable capacity from above, so a class supported here is supported whatever its charging and release kinetics; the landscape does not contain the H2 dissociation barrier, which the manual labels non-cyclable on the basal plane",
     }
 
@@ -503,6 +530,8 @@ def h6_statement(
             deps.add("no computed release pathway (" + ", ".join(prior) + ": barrier priors)")
         if any(v.pending_tier1 for v in landscapes.values()):
             deps.add("Tier-1 barrier scans pending")
+        if any(v.zero_point_status == "pending" for v in landscapes.values()):
+            deps.add(ZERO_POINT_BINDING_PENDING)
     if any(t.get("pure_tube_reference_on_sheet_proxy") for t in mixed_tests):
         deps.add("the pure tube of the mixed-class comparison rests on the sheet proxy under W4")
     slope = None
@@ -562,6 +591,7 @@ def hypotheses(
     kinetics_draws: pd.DataFrame | None = None,
     aed_report: dict[str, Any] | None = None,
     sampler: Any | None = None,
+    zero_point_bound: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     kinetics_report = kinetics_report or (
         json.loads(KINETICS_REPORT.read_text()) if KINETICS_REPORT.exists() else {}
@@ -570,7 +600,7 @@ def hypotheses(
         kinetics_draws = pd.read_parquet(KINETICS_DRAWS)
     aed_report = aed_report or (json.loads(AED_REPORT.read_text()) if AED_REPORT.exists() else {})
     out = {
-        "H1": h1_statement(table, landscapes),
+        "H1": h1_statement(table, landscapes, zero_point_bound=zero_point_bound),
         "H2": h2_statement(kinetics_report, kinetics_draws),
         "H3": h3_statement(het),
         "H4": h4_statement(

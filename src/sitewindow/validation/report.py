@@ -27,6 +27,14 @@ def render_markdown(report: dict[str, Any], not_listed: str | None = None) -> st
         summary = str(r.get("summary", "")).replace("|", "/")
         status = _status(r.get("passed")) + (" (provisional)" if r.get("provisional") else "")
         lines.append(f"| {r['id']} | {status} | {summary} |")
+    conventions = report.get("zero_point_convention") or {}
+    if conventions:
+        lines += [
+            "",
+            "Zero-point convention: a zero-point correction is applied to a computed value only where the benchmark's reference includes zero-point energy.",
+            "",
+        ]
+        lines += [f"- {k}: {v}." for k, v in conventions.items()]
     if not_listed:
         lines += ["", not_listed]
     return "\n".join(lines) + "\n"

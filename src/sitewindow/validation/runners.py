@@ -541,6 +541,10 @@ def run_B2(reg: dict, tier: str = "verify") -> dict:
                 frames.append(pd.read_parquet(p))
     for p in sorted((paths.processed() / "tier1").glob("barriers*.parquet")):
         frames.append(pd.read_parquet(p))
+    # The verified saddles of the Tier-1 saddle searches (manual C2, barrier value of the
+    # registered decisions).
+    for p in sorted((paths.processed() / "saddles").glob("tier1*/barriers*.parquet")):
+        frames.append(pd.read_parquet(p))
     if not frames:
         return {
             "id": "B2",
@@ -1066,7 +1070,7 @@ def provisional_reasons(report: dict, tubes: bool = False) -> list[str]:
         "pending_pathways"
     )
     if pending:
-        reasons.append("Tier-1 verified saddles pending")
+        reasons.append(f"Tier-1 verified saddles pending ({', '.join(pending)})")
     proxy = prov.get("tubes_on_sheet_proxy") or []
     if tubes and proxy:
         reasons.append(f"{len(proxy)} tube saturation regimes on the sheet proxy")
@@ -1644,6 +1648,18 @@ def run_monotone_convergence(tier: str = "verify") -> dict:
     return evaluate_monotone_convergence(frames)
 
 
+ZERO_POINT_CONVENTION: dict[str, str] = {
+    "B1": "electronic: the reference is a 0 K electronic binding energy without zero-point energy (DMC and PBE, registry conditions), so the computed binding energy is compared without the C-H stretch correction",
+    "B2": "electronic: the reference is the PBE sticking barrier of the cited calculations, an electronic barrier, so the computed barrier is compared without a zero-point correction",
+    "B5": "zero-point included: measured desorption peaks include zero-point energy, so the H and D barriers carry the class-level zero-point corrections at the Tier-1 verified saddles (pending: H uncorrected, D on the DERIVATIONS 4.8 baseline)",
+    "B6": "zero-point included: measured release temperatures include zero-point energy, so the H barriers carry the class-level zero-point correction (pending: H uncorrected)",
+    "B12": "zero-point included: the measured dehydrogenation includes zero-point energy, so the H barriers carry the class-level zero-point correction (pending: H uncorrected)",
+}
+"""Zero-point convention of each benchmark that compares an energy or a barrier-controlled
+temperature (manual C8): a zero-point correction is applied to the computed value only where the
+benchmark's reference includes zero-point energy."""
+
+
 def run_all(tier: str = "verify") -> dict:
     reg = _registry()
     results = [
@@ -1668,10 +1684,18 @@ def run_all(tier: str = "verify") -> dict:
         run_graphene_limit(tier),
         run_monotone_convergence(tier),
     ]
-    return {"tier": tier, "benchmarks": [r for r in results if r is not None]}
+    out = [
+        {**r, "zero_point_convention": ZERO_POINT_CONVENTION[r["id"]]}
+        if r.get("id") in ZERO_POINT_CONVENTION
+        else r
+        for r in results
+        if r is not None
+    ]
+    return {"tier": tier, "benchmarks": out, "zero_point_convention": dict(ZERO_POINT_CONVENTION)}
 
 
 __all__ = [
+    "ZERO_POINT_CONVENTION",
     "curvature_series",
     "evaluate_monotone_convergence",
     "matched_cell_comparison",

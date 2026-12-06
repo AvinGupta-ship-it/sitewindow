@@ -35,7 +35,7 @@ import logging
 import math
 import time
 import zlib
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -61,6 +61,7 @@ from sitewindow.kinetics.barrier_sources import (
     load_barrier_records,
     pathway_type,
     tier1_barrier_queue,
+    tier1_saddles_pending,
     tier_discrepancy,
 )
 from sitewindow.kinetics.pathways import (
@@ -820,8 +821,10 @@ def tube_saturated_regimes(
 
 
 SADDLE_DIAGNOSTIC_ROOT = paths.processed() / "saddles"
-"""Verified saddles computed as diagnostics (the Tier-1 saddles of the anchor pathways and the
-Tier-2 searches beside them); read for the located-only class offset, never for an estimate."""
+"""The saddle searches (the Tier-1 saddles of the anchor pathways and the Tier-2 searches beside
+them). Under the barrier-value rule of manual C2 a verified saddle is the barrier wherever one
+exists, so this directory is one of the barrier roots (``BARRIER_ROOTS``) and enters the
+estimates; the name is kept for the located-only class offset, which reads the same records."""
 
 
 def located_class_offsets(
@@ -1506,10 +1509,7 @@ def run_kinetics(
     limit_check = large_diameter_limit(records, tubes_sat, settings)
     draws = pd.concat(draw_rows, ignore_index=True) if draw_rows else pd.DataFrame()
     discrepancy = tier_discrepancy(records, rule=pairing)
-    diagnostic_roots = (
-        [*roots, SADDLE_DIAGNOSTIC_ROOT] if SADDLE_DIAGNOSTIC_ROOT.exists() else roots
-    )
-    offsets_located = located_class_offsets(load_barrier_records(diagnostic_roots), estimates)
+    offsets_located = located_class_offsets(records, estimates)
     shared_discrepancy = discrepancy_type_sensitivity(
         networks,
         estimates,
@@ -1552,7 +1552,7 @@ def run_kinetics(
         "package_version": __version__,
         "settings": {**asdict(settings), "prior": asdict(prior), "roots": [str(r) for r in roots]},
         "zero_point_shift": zpe_info,
-        "provisional_inputs": provisional_inputs(zpe_info, estimates, tubes_sat),
+        "provisional_inputs": provisional_inputs(zpe_info, estimates, tubes_sat, queue),
         "tier1": {
             "records_present": tier1_present,
             "queue": sorted(queue),
@@ -1592,12 +1592,19 @@ def provisional_inputs(
     zpe_info: Mapping[str, Any],
     estimates: Mapping[str, BarrierEstimate],
     tubes_sat: Mapping[str, Any],
+    tier1_queue: Iterable[str] | None = None,
 ) -> dict[str, Any]:
     """The inputs whose pending state marks the kinetics statements provisional (manual C4):
-    the zero-point corrections of the barriers, the Tier-1 verified saddles of the designated
-    pathways, and the tubes whose saturated regime rests on the sheet proxy."""
+    the zero-point corrections of the barriers, the designated Tier-1 pathways whose registered
+    value awaits its saddle search (``tier1_saddles_pending``: no Tier-1 record, or a Tier-1 path
+    maximum on which the search has not run; manual C2, barrier value of the registered
+    decisions), and the tubes whose saturated regime rests on the sheet proxy. Without a queue
+    the pathways flagged ``tier1_pending`` (no Tier-1 record) are listed."""
     proxy = sorted(k for k, v in tubes_sat.items() if not getattr(v, "is_own", True))
-    pending = sorted({e.key for e in estimates.values() if e.tier1_pending})
+    if tier1_queue is None:
+        pending = sorted({e.key for e in estimates.values() if e.tier1_pending})
+    else:
+        pending = tier1_saddles_pending(estimates, tier1_queue)
     out = {
         "zero_point_barriers": zpe_info.get("status", "pending"),
         "tier1_verified_saddles_pending": pending,

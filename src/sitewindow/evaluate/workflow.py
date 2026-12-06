@@ -37,6 +37,7 @@ from sitewindow.evaluate.maps import run_maps
 from sitewindow.evaluate.pareto import write_pareto
 from sitewindow.evaluate.sites import chemisorption_landscapes
 from sitewindow.evaluate.sobol import run_sobol
+from sitewindow.evaluate.zero_point import zero_point_binding_bound
 from sitewindow.theory.deliverable import bound_wt_percent
 from sitewindow.theory.entropy import ConstantEntropy
 from sitewindow.theory.selection import load_selection, model_set_selected_first, selected_entropy
@@ -65,6 +66,11 @@ def run_evaluation(
     sampler = ReleaseSampler(landscapes, settings)
     table, at_bounds = evaluate_classes(landscapes, windows, settings, sampler)
     table.to_parquet(out_dir / "class_capacity.parquet", index=False)
+    log.info("bound on the pending zero-point correction of the binding energies (H1)")
+    zp_bound = zero_point_binding_bound(landscapes, windows, settings, sampler)
+    (out_dir / "zero_point_binding_bound.json").write_text(
+        json.dumps(zp_bound, indent=1, default=float)
+    )
     pareto = write_pareto(table, out_dir)
     log.info("W4 capacity versus charging coverage")
     cov_table, cov_opt = coverage_map(landscapes, windows, settings, sampler)
@@ -106,7 +112,9 @@ def run_evaluation(
     if sob is not None:
         (out_dir / "sobol.json").write_text(json.dumps(sob, indent=1, default=float))
     log.info("hypotheses")
-    hyp = hypotheses(table, landscapes, het, mix, mixed_tests, sampler=sampler)
+    hyp = hypotheses(
+        table, landscapes, het, mix, mixed_tests, sampler=sampler, zero_point_bound=zp_bound
+    )
     (out_dir / "hypotheses.json").write_text(json.dumps(hyp, indent=1, default=float))
     # Bound check over every computed value (acceptance G3) and the best class per window.
     bound_atomic = 100.0 * M_H_AMU / (M_C_AMU + M_H_AMU)
@@ -212,6 +220,10 @@ def run_evaluation(
         else {k: v["G2_top_three_ci_width_below_0.1"] for k, v in sob.items()},
         "bound_never_violated_G3": g3,
         "hypotheses": hyp["summary"],
+        "zero_point_binding_bound": {
+            k: zp_bound.get(k)
+            for k in ("status", "bound_eV", "grid_eV", "windows", "unchanged", "changed")
+        },
         "pending_inputs": {
             "anchors": sorted(
                 {k for k, v in landscapes.items() if v.anchor_status == "awaiting_anchors"}

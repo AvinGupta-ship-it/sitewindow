@@ -127,8 +127,10 @@ from sitewindow.atomistic.workflows.saddles import (
 from sitewindow.errors import ConvergenceError
 from sitewindow.io import sha256_file, write_table
 from sitewindow.landscape.classes import (
+    TUBE_REGISTRY_DEG,
     Configuration,
     catalogue,
+    registered_ring,
     tube_saturation_configurations,
 )
 from sitewindow.schema import (
@@ -442,8 +444,31 @@ def pathways(spec: BarrierSpec) -> list[Pathway]:
             spec.tier, {**cnt_recipe, "diameters_nm": [d]}
         ):
             if cfg.name == "ortho_exterior":
-                add("ortho_exterior_recomb", RECOMB, cfg)
+                add("ortho_exterior_recomb", RECOMB, registered_ortho(cfg, "armchair"))
     return _ordered(out, spec)
+
+
+def registered_ortho(cfg: Configuration, chirality: str) -> Configuration:
+    """The exterior ortho pair of a tube at the registered angle of the pair to the tube axis
+    (``TUBE_REGISTRY_DEG``, manual C2 and C4: one registry per chirality for every diameter and
+    cell, so that the curvature series compares one site type). The landscape configuration is
+    kept when its pair lies within the registry tolerance; otherwise the second hydrogen moves to
+    the neighbour of the first carbon at the registered angle. On the three-cell (5,5) tube the
+    hexagon order of the builder puts the pair on the circumferential bond (90 degrees), where the
+    six-cell tubes of Tiers 2 and 3 have it at 32 to 34 degrees."""
+    c0 = int(cfg.placements[0][0])
+    ring = registered_ring(
+        cfg.substrate,
+        c0,
+        {"ortho": (0, 1)},
+        {"ortho": TUBE_REGISTRY_DEG[chirality]["ortho"]},
+        first_ok=lambda k: int(k) == c0,
+    )
+    if int(ring[1]) == int(cfg.placements[1][0]):
+        return cfg
+    return replace(
+        cfg, placements=((c0, cfg.placements[0][1]), (int(ring[1]), cfg.placements[1][1]))
+    )
 
 
 def _ordered(out: list[Pathway], spec: BarrierSpec) -> list[Pathway]:
@@ -2007,6 +2032,7 @@ __all__ = [
     "primary_method",
     "product_distance",
     "profile_seed",
+    "registered_ortho",
     "saddle_seeds",
     "resample_path",
     "saddle_caveat",

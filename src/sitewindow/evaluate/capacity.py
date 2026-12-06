@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import math
 import zlib
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -387,9 +388,11 @@ def evaluate_classes(
     windows: list[OperatingWindow],
     settings: EvalSettings,
     sampler: ReleaseSampler,
+    x_labels: Sequence[str] | None = None,
 ) -> tuple[pd.DataFrame, dict[str, dict[str, dict[str, ClassDraws]]]]:
     """Table of capacities per class, window and defect density, and the draws at the bounds
-    (keyed by class, window and bound name) for the hypothesis statements."""
+    (keyed by class, window and bound name) for the hypothesis statements; ``x_labels`` keeps only
+    the named defect densities (the posterior draws are the same whichever are kept)."""
     rng = np.random.default_rng(settings.seed)
     n = settings.n_samples
     bound_atomic = 100.0 * M_H_AMU / (M_C_AMU + M_H_AMU)
@@ -411,6 +414,8 @@ def evaluate_classes(
                 **x_am,
             }
         )
+        if x_labels is not None:
+            grid = {k: v for k, v in grid.items() if k in x_labels}
         for w in windows:
             rel = sampler.release_fraction(
                 cl, w.T_r, w.tau_r, theta=1.0 if w.charging_mode == "atomic_H_source" else 0.0

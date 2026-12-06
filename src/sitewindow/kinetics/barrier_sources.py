@@ -8,11 +8,21 @@ the maximum of a path that stopped early or ended in the wrong product), the num
 and, from the profile, the reaction energy of the pathway (final minus initial state), which
 gives the reverse barrier of a transformation step by detailed balance.
 
+Barrier value (manual C2, barrier value of the registered decisions). The barrier of a pathway
+at a tier is the energy of its verified first-order saddle wherever the saddle search finds one;
+the path maximum enters, flagged, only where the search ran and found none (the registered
+fallback, "NEB non-convergence -> constrained-relaxation barrier with flagged method"), and a
+path maximum on which the search has not yet run is a provisional value (``tier1_saddles_pending``
+for the designated Tier-1 pathways). The saddle searches write to ``processed/saddles``, which is
+one of the barrier roots, so a verified saddle enters the estimates as soon as its table lands.
+
 Selection (``estimate_barriers``). A pathway is requested by site class and name, and by
 diameter for tube pathways. Tiers are preferred in the order T1 (the plane-wave refinement of
-the Tier-1 scan where present, else the Tier-1 scan), T2, T3: Tier 2 is the calibration input
-of the landscape and Tier 3 is used only after validation (manual C2). A located saddle is
-preferred to a path maximum within a tier. A path known to end in another product than the
+the Tier-1 saddle or scan where present, else the Tier-1 value itself), T2, T3: Tier 2 is the
+calibration input of the landscape and Tier 3 is used only after validation (manual C2). A
+located saddle is preferred to a path maximum within a tier, the verified saddle of the saddle
+search first. A refined record carries the product status of the path whose structures it
+refines. A path known to end in another product than the
 pathway's own (``product_reached`` false in the profile) is the maximum of a different reaction: it
 ranks behind every record of the pathway that reaches the product, whatever the tier, and is
 flagged ``product_not_reached`` where nothing else exists. When a class holds Tier-1 records for some of its
@@ -72,8 +82,11 @@ from sitewindow import paths
 log = logging.getLogger(__name__)
 
 BARRIER_ROOTS: tuple[str, ...] = tuple(
-    str(paths.processed() / d) for d in ("tier1", "verify", "full")
+    str(paths.processed() / d) for d in ("tier1", "verify", "full", "saddles")
 )
+"""The processed directories whose barrier tables enter the estimates: the Tier-1 scans, the
+verify and full tiers, and the saddle searches (manual C2, barrier value of the registered
+decisions). ``processed/superseded`` is not among them."""
 TIER_PREFERENCE: tuple[str, ...] = ("T1", "T2", "T3")
 TIER_SYSTEMATIC_EV: dict[str, float] = {"T1": 0.10, "T2": 0.20, "T3": 0.20}
 UNLOCATED_SIGMA_EV = 0.30
@@ -117,6 +130,9 @@ class BarrierRecord:
     source_file: str
     product_reached: bool | None = None
     """Whether the path ends in the pathway's own product; None when the profile does not say."""
+    saddle_search: bool | None = None
+    """Verdict of the saddle search on this pathway and tier, in any table: True when it located a
+    verified saddle, False when it ran and found none, None when no search has run."""
 
     @property
     def key(self) -> str:
@@ -156,6 +172,8 @@ class BarrierEstimate:
     alternatives: dict[str, float] = field(default_factory=dict)
     sigma_discrepancy_eV: float = 0.0
     """Part of ``sigma_independent_eV`` that propagates the measured inter-tier discrepancy."""
+    saddle_search: bool | None = None
+    """Verdict of the saddle search at the estimate's tier (``BarrierRecord.saddle_search``)."""
 
     @property
     def tier1_pending(self) -> bool:
@@ -194,13 +212,21 @@ def apply_saddle_verdicts(
     """Withdraw the located status of every record of a pathway and tier whose saddle search ran
     and located no verified first-order saddle (``verdicts[(pathway, tier)]`` False), whichever
     table the record comes from, as the barrier workflow does within one run (manual C2, saddle
-    verification); a search that located one in any table keeps the others as they are."""
-    return [
-        replace(r, saddle_located=False)
-        if r.saddle_located and verdicts.get((r.pathway, r.tier)) is False
-        else r
-        for r in records
-    ]
+    verification); a search that located one in any table keeps the others as they are. Every
+    record carries the verdict of its pathway and tier (``saddle_search``)."""
+    out = []
+    for r in records:
+        v = verdicts.get((r.pathway, r.tier))
+        located = r.saddle_located and v is not False
+        out.append(replace(r, saddle_located=located, saddle_search=v))
+    return out
+
+
+def _with_search_verdicts(
+    records: Sequence[BarrierRecord], verdicts: Mapping[tuple[str, str], bool]
+) -> list[BarrierRecord]:
+    """The verdicts attached without withdrawing any located status."""
+    return [replace(r, saddle_search=verdicts.get((r.pathway, r.tier))) for r in records]
 
 
 def load_barrier_records(
@@ -233,6 +259,11 @@ def load_barrier_records(
                 cls, substrate, name = parts
                 prof = profiles.get(pathway, {})
                 mres = (prof.get("methods") or {}).get(method, {})
+                product = mres.get("product_reached")
+                if product is None and mres.get("structures_from"):
+                    product = ((prof.get("methods") or {}).get(mres["structures_from"]) or {}).get(
+                        "product_reached"
+                    )
                 search = (prof.get("methods") or {}).get(SADDLE_SEARCH)
                 if search is not None and method != f"{SADDLE_SEARCH}_refined":
                     k_v = (pathway, str(row["tier"]))
@@ -254,13 +285,15 @@ def load_barrier_records(
                     diameter_nm=_diameter(row),
                     created=str(row.get("created", "")),
                     source_file=str(table),
-                    product_reached=mres.get("product_reached"),
+                    product_reached=product,
                 )
                 k = (pathway, method, rec.engine, str(row.get("settings_hash", "")))
                 if k not in found or rec.created >= found[k].created:
                     found[k] = rec
     records = list(found.values())
-    return apply_saddle_verdicts(records, verdicts) if verdicts_applied else records
+    if verdicts_applied:
+        return apply_saddle_verdicts(records, verdicts)
+    return _with_search_verdicts(records, verdicts)
 
 
 def _opt(x: Any) -> float | None:
@@ -532,8 +565,28 @@ def estimate_barriers(
             flags=tuple(flags),
             alternatives=alternatives,
             sigma_discrepancy_eV=extra,
+            saddle_search=best.saddle_search,
         )
     return out
+
+
+def tier1_saddles_pending(
+    estimates: Mapping[str, BarrierEstimate], tier1_queue: Iterable[str]
+) -> list[str]:
+    """The estimates of the designated Tier-1 pathways (``tier1_queue``) whose registered value is
+    not yet settled (manual C2, barrier value of the registered decisions): those without a
+    Tier-1 record, and those whose Tier-1 value is a path maximum on which the Tier-1 saddle search
+    has not run. A verified saddle settles a pathway, and so does a search that found none, the
+    flagged path maximum then being the registered fallback."""
+    queue = set(tier1_queue)
+    out = []
+    for key, e in estimates.items():
+        name = key.split("/", 1)[1].split("@", 1)[0] if "/" in key else key
+        if name not in queue:
+            continue
+        if e.tier != "T1" or (not e.saddle_located and e.saddle_search is None):
+            out.append(key)
+    return sorted(out)
 
 
 def tier_systematics(tier_systematic: dict[str, float] | None = None) -> dict[str, float]:
@@ -560,5 +613,6 @@ __all__ = [
     "pathway_type",
     "tier_discrepancy",
     "tier1_barrier_queue",
+    "tier1_saddles_pending",
     "tier_systematics",
 ]
