@@ -14,6 +14,7 @@ import pandas as pd
 
 from sitewindow import paths
 from sitewindow.evaluate.sites import CURVED_OR_VACANCY_CLASSES, ClassLandscape
+from sitewindow.kinetics.barrier_sources import VERIFICATION_CONFIGURATION_FLAG
 
 AED_REPORT = paths.results() / "aed_report.json"
 KINETICS_DRAWS = paths.results() / "kinetics_draws.parquet"
@@ -23,13 +24,17 @@ KINETICS_REPORT = paths.results() / "kinetics_report.json"
 ZERO_POINT_BINDING_PENDING = (
     "zero-point correction of the binding energies pending (Tier-1 anchor stretches)"
 )
+VERIFICATION_CONFIGURATION_PENDING = (
+    "barriers from the verification-tier configuration (full-tier barrier runs pending)"
+)
 ZERO_POINT_BARRIER_PENDING = "zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline)"
 
 
 def _kinetics_dependencies(kinetics_report: dict[str, Any]) -> list[str]:
-    """Pending inputs of every kinetics statement: the zero-point corrections of the barriers
-    and the designated Tier-1 pathways whose registered value awaits its saddle search (manual
-    C2, barrier value of the registered decisions)."""
+    """Pending inputs of every kinetics statement: the zero-point corrections of the barriers,
+    the designated Tier-1 pathways whose registered value awaits its saddle search (manual C2,
+    barrier value of the registered decisions) and the barriers from runs in the
+    verification-tier configuration (manual Section 16)."""
     deps = []
     if (kinetics_report.get("zero_point_shift") or {}).get("status") != "applied":
         deps.append(ZERO_POINT_BARRIER_PENDING)
@@ -39,6 +44,8 @@ def _kinetics_dependencies(kinetics_report: dict[str, Any]) -> list[str]:
         pending = (kinetics_report.get("tier1") or {}).get("pending_pathways")
     if pending:
         deps.append("Tier-1 verified saddles pending")
+    if prov.get("barriers_from_verification_configuration"):
+        deps.append(VERIFICATION_CONFIGURATION_PENDING)
     return deps
 
 
@@ -57,6 +64,8 @@ def _dependencies(cl: ClassLandscape) -> list[str]:
         for f in cl.barrier_flags
     ):
         deps.append("barrier transferred from another diameter or class")
+    if VERIFICATION_CONFIGURATION_FLAG in cl.barrier_flags:
+        deps.append(VERIFICATION_CONFIGURATION_PENDING)
     if "path_maximum_not_a_saddle" in cl.barrier_flags:
         deps.append("release barrier is a path maximum")
     if "cluster_edge_barrier_bracket" in cl.barrier_flags:

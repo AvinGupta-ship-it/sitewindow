@@ -29,9 +29,24 @@ flagged ``product_not_reached`` where nothing else exists. When a class holds Ti
 pathways, the Tier-2 values of its other pathways are shifted by the mean Tier-1 minus Tier-2
 difference over the paired pathways of that class (the class-offset calibration of C3 applied
 to barriers), with the residual spread of the pairs carried as an extra uncertainty; a pathway
-with its own Tier-1 record takes that value. Until the Tier-1 barrier scans land every barrier
+with its own Tier-1 record takes that value. Tier-3 values are calibrated in the same way by the
+Tier-1 minus Tier-3 pairs. Until the Tier-1 barrier scans land every barrier
 is an uncalibrated Tier-2 (or Tier-3) value and is flagged so, and the pathways queued as
 Tier-1 barrier anchors are flagged ``tier1_pending``.
+
+Classes without a Tier-1 pair (manual C3 and C4, calibration footing of the barriers). The
+registered calibration assigns a calibrated predictive distribution to every non-anchor Tier-2
+and Tier-3 configuration with its parameters partially pooled across classes, so that a class
+without an anchor receives the pooled transfer with the between-class uncertainty
+(``landscape.calibration``, status ``awaiting_anchors``). A barrier of a class with no pair at its
+tier is therefore shifted by the pooled offset of that tier, the mean Tier-1 minus tier-t
+difference over every pair of every class (``pooled_offset``); it carries the pooled
+within-class spread of the pairs independently, and the between-class standard deviation of the
+class offset as a term common to every barrier of its class and tier
+(``sigma_class_shared_eV``), estimated by the method of moments over the class means once two
+classes are paired and equal to the prior scale of the class offset (``CLASS_OFFSET_PRIOR_SD_EV``,
+the binding-energy calibration's ``PRIOR_OFFSET_SD_EV``) while one class is paired. Tube and sheet
+barriers thus enter every comparison on the Tier-1 scale.
 
 Uncertainty model. Each barrier estimate carries an independent numerical sigma (the table's
 value, 0.05 eV; inflated to ``UNLOCATED_SIGMA_EV`` when the saddle was not located, since a
@@ -101,6 +116,22 @@ saddle search (refined at Tier 1 by plane-wave single points), then the refined 
 SADDLE_SEARCH = "saddle_search"
 """The verified saddle search of the barrier workflow (manual C2, saddle verification)."""
 DISCREPANCY_MIN_PAIRS = 3
+CONFIGURATION_TIERS = ("verify", "full")
+"""Configuration tiers of the barrier runs (``configs/tiers``; manual Section 16)."""
+VERIFICATION_CONFIGURATION_FLAG = "verification_tier_configuration"
+"""Flag of a barrier whose value comes from a run in the verification-tier configuration (9 x 9
+sheets and the reduced class set of ``configs/tiers/verify.yaml``), or whose class offset rests on
+a pair with such a member: such a value cannot settle a full-tier decision (manual Section 16), so
+every statement resting on it is provisional until the pathway, and the pairs that calibrate it,
+are computed in the full-tier configuration."""
+CALIBRATED_TIERS: tuple[str, ...] = ("T2", "T3")
+"""Tiers calibrated onto the Tier-1 scale by class offsets (manual C3: every tier t in {2, 3})."""
+CLASS_OFFSET_PRIOR_SD_EV = 0.5
+"""Between-class standard deviation of the class offset while fewer than two classes are paired:
+the prior scale of a class offset before any anchor of its class is seen, the value of the
+binding-energy calibration (``landscape.calibration.PRIOR_OFFSET_SD_EV``)."""
+SINGLE_PAIR_SPREAD_EV = 0.1
+"""Spread carried by a class offset resting on a single pair (the earlier convention)."""
 PAIRING_REGISTERED = "computed_at_both_tiers"
 PAIRING_LOCATED = "located_at_both_tiers"
 PAIRING_RULES: tuple[str, ...] = (PAIRING_REGISTERED, PAIRING_LOCATED)
@@ -138,6 +169,15 @@ class BarrierRecord:
     def key(self) -> str:
         return f"{self.site_class}/{self.name}"
 
+    @property
+    def configuration_tier(self) -> str:
+        """Configuration tier of the run that wrote the record, from the name of its table
+        (``barriers_verify.parquet`` or ``barriers_full.parquet``, manual Section 16); empty when
+        the table name does not say."""
+        stem = Path(self.source_file).stem
+        tier = stem.split("_", 1)[1] if stem.startswith("barriers_") else ""
+        return tier if tier in CONFIGURATION_TIERS else ""
+
 
 @dataclass(frozen=True)
 class BarrierRequest:
@@ -174,6 +214,21 @@ class BarrierEstimate:
     """Part of ``sigma_independent_eV`` that propagates the measured inter-tier discrepancy."""
     saddle_search: bool | None = None
     """Verdict of the saddle search at the estimate's tier (``BarrierRecord.saddle_search``)."""
+    sigma_class_shared_eV: float = 0.0
+    """Standard deviation of the class offset common to every barrier of the estimate's class and
+    tier (a class calibrated by the pooled offset); drawn once per class, tier and sample."""
+    configuration_tier: str = ""
+    """Configuration tier of the record the value comes from (``BarrierRecord.configuration_tier``);
+    a value from the verification tier is flagged ``VERIFICATION_CONFIGURATION_FLAG``."""
+
+    @property
+    def site_class(self) -> str:
+        return self.key.split("/", 1)[0]
+
+    @property
+    def class_shared_key(self) -> str:
+        """Key of the class-shared draw of this estimate (``sigma_class_shared_eV``)."""
+        return f"class:{self.site_class}:{self.tier}"
 
     @property
     def tier1_pending(self) -> bool:
@@ -463,27 +518,86 @@ def class_offsets(
     records: Sequence[BarrierRecord],
     requests: Iterable[BarrierRequest],
     rule: str = PAIRING_REGISTERED,
+    tier: str = "T2",
 ) -> dict[str, dict[str, Any]]:
-    """Per class, the mean Tier-1 minus Tier-2 difference over the requested pathways paired
+    """Per class, the mean Tier-1 minus ``tier`` difference over the requested pathways paired
     under ``rule`` (best-ranked record of each tier), its spread (0.1 eV for a single pair) and
-    the differences (the class-offset calibration of C3 applied to barriers)."""
+    the differences (the class-offset calibration of C3 applied to barriers), with the
+    pathways whose ``tier`` member comes from a run in the verification-tier configuration
+    (``verification_configuration_pairs``)."""
     by_cls: dict[str, dict[str, float]] = {}
+    verify_pairs: dict[str, list[str]] = {}
     for req in {r.key: r for r in requests}.values():
         cands = [r for r in records if _matches(r, req)]
         t1 = sorted((r for r in cands if r.tier == "T1" and pairable(r, rule)), key=_rank)
-        t2 = sorted((r for r in cands if r.tier == "T2" and pairable(r, rule)), key=_rank)
-        if t1 and t2:
-            by_cls.setdefault(req.site_class, {})[req.key] = t1[0].value_eV - t2[0].value_eV
+        tt = sorted((r for r in cands if r.tier == tier and pairable(r, rule)), key=_rank)
+        if t1 and tt:
+            by_cls.setdefault(req.site_class, {})[req.key] = t1[0].value_eV - tt[0].value_eV
+            if "verify" in (t1[0].configuration_tier, tt[0].configuration_tier):
+                verify_pairs.setdefault(req.site_class, []).append(req.key)
     out: dict[str, dict[str, Any]] = {}
     for cls, d in sorted(by_cls.items()):
         arr = np.asarray(list(d.values()), dtype=float)
         out[cls] = {
             "mean_eV": float(arr.mean()),
-            "spread_eV": float(arr.std(ddof=1)) if len(arr) > 1 else 0.1,
+            "spread_eV": float(arr.std(ddof=1)) if len(arr) > 1 else SINGLE_PAIR_SPREAD_EV,
             "n_pairs": len(arr),
             "differences_eV": d,
             "pairing_rule": rule,
+            "tier": tier,
+            "verification_configuration_pairs": sorted(verify_pairs.get(cls, [])),
         }
+    return out
+
+
+def pooled_offset(offsets: Mapping[str, Mapping[str, Any]]) -> dict[str, Any] | None:
+    """The calibration of a class without a pair at a tier from the class offsets of that tier
+    (module docstring, classes without a Tier-1 pair): the mean over every pair of every class,
+    the pooled within-class spread of the pairs (``SINGLE_PAIR_SPREAD_EV`` when no class has two),
+    and the between-class standard deviation of the class offset, by the method of moments over
+    the class means once two classes are paired (floored as in the binding-energy calibration)
+    and ``CLASS_OFFSET_PRIOR_SD_EV`` while one class is."""
+    if not offsets:
+        return None
+    diffs = [float(v) for o in offsets.values() for v in o["differences_eV"].values()]
+    ss, df = 0.0, 0
+    for o in offsets.values():
+        a = np.asarray(list(o["differences_eV"].values()), dtype=float)
+        ss += float(((a - a.mean()) ** 2).sum())
+        df += len(a) - 1
+    within = float(np.sqrt(ss / df)) if df else SINGLE_PAIR_SPREAD_EV
+    if len(offsets) >= 2:
+        means = np.asarray([o["mean_eV"] for o in offsets.values()], dtype=float)
+        counts = np.asarray([o["n_pairs"] for o in offsets.values()], dtype=float)
+        tau2 = max(float(np.var(means, ddof=1)) - float(np.mean(within**2 / counts)), 1e-6)
+        between, source = float(np.sqrt(tau2)), "method of moments over the class means"
+    else:
+        between, source = CLASS_OFFSET_PRIOR_SD_EV, "prior scale of the class offset (one class)"
+    return {
+        "mean_eV": float(np.mean(diffs)),
+        "within_class_sd_eV": within,
+        "between_class_sd_eV": between,
+        "between_class_sd_source": source,
+        "n_pairs": len(diffs),
+        "classes": sorted(offsets),
+        "verification_configuration_pairs": sorted(
+            k for o in offsets.values() for k in o.get("verification_configuration_pairs", [])
+        ),
+    }
+
+
+def barrier_calibration(
+    records: Sequence[BarrierRecord],
+    requests: Iterable[BarrierRequest],
+    rule: str = PAIRING_REGISTERED,
+) -> dict[str, dict[str, Any]]:
+    """Per calibrated tier, the class offsets of the classes paired with Tier 1 and the pooled
+    offset of the classes that are not (module docstring)."""
+    requests = list(requests)
+    out: dict[str, dict[str, Any]] = {}
+    for tier in CALIBRATED_TIERS:
+        offs = class_offsets(records, requests, rule, tier)
+        out[tier] = {"classes": offs, "pooled": pooled_offset(offs)}
     return out
 
 
@@ -494,11 +608,13 @@ def estimate_barriers(
     tier_systematic: dict[str, float] | None = None,
     discrepancy: dict[str, dict[str, Any]] | None = None,
     rule: str = PAIRING_REGISTERED,
+    calibration: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> dict[str, BarrierEstimate]:
     """The barrier estimate of every request that has a record (see the module docstring).
     ``discrepancy`` (from ``tier_discrepancy`` over every record) adds the measured inter-tier
-    discrepancy of the estimate's tier; ``rule`` selects the Tier-1 / Tier-2 pairs of the class
-    offset."""
+    discrepancy of the estimate's tier where no calibration applies; ``rule`` selects the pairs
+    of the class offsets; ``calibration`` (``barrier_calibration``) is computed from ``records``
+    and the requests that have a record when not given."""
     tier1_queue = set(tier1_queue or ())
     requests = list(requests)
     chosen: dict[str, tuple[BarrierRequest, BarrierRecord, list[BarrierRecord]]] = {}
@@ -508,11 +624,10 @@ def estimate_barriers(
             continue
         best = sorted(cands, key=_rank)[0]
         chosen[req.key] = (req, best, cands)
-    # Class offsets from the Tier-1 / Tier-2 pairs of the chosen set.
-    offsets = {
-        cls: (v["mean_eV"], v["spread_eV"], v["n_pairs"])
-        for cls, v in class_offsets(records, [c[0] for c in chosen.values()], rule).items()
-    }
+    # Class offsets of each calibrated tier from its pairs with Tier 1 over the chosen set, and
+    # the pooled offset of the classes without a pair.
+    if calibration is None:
+        calibration = barrier_calibration(records, [c[0] for c in chosen.values()], rule)
     out: dict[str, BarrierEstimate] = {}
     for key, (req, best, cands) in chosen.items():
         flags: list[str] = []
@@ -524,20 +639,30 @@ def estimate_barriers(
             flags.append("path_maximum_not_a_saddle")
         if best.product_reached is False:
             flags.append("product_not_reached")
+        cal = calibration.get(best.tier) or {}
+        own = (cal.get("classes") or {}).get(req.site_class)
+        pooled = cal.get("pooled")
+        class_shared = 0.0
         if best.tier == "T1":
             flags.append("tier1_anchor")
-        elif best.tier == "T2" and req.site_class in offsets:
-            mean, spread, n = offsets[req.site_class]
-            value = best.value_eV + mean
-            offset = mean
-            sigma = float(np.hypot(sigma, spread))
+        elif own is not None:
+            value = best.value_eV + own["mean_eV"]
+            offset = own["mean_eV"]
+            sigma = float(np.hypot(sigma, own["spread_eV"]))
             calibrated = True
-            flags.append(f"class_offset_from_{n}_tier1_pair(s)")
+            flags.append(f"class_offset_from_{own['n_pairs']}_tier1_pair(s)")
+        elif pooled is not None:
+            value = best.value_eV + pooled["mean_eV"]
+            offset = pooled["mean_eV"]
+            sigma = float(np.hypot(sigma, pooled["within_class_sd_eV"]))
+            class_shared = float(pooled["between_class_sd_eV"])
+            calibrated = True
+            flags.append(f"class_offset_pooled_from_{pooled['n_pairs']}_tier1_pair(s)")
         else:
             flags.append(f"{best.tier.lower()}_uncalibrated")
         extra = 0.0
         disc = (discrepancy or {}).get(best.tier)
-        if disc and offset == 0.0 and disc.get("extra_sd_eV", 0.0) > 0.0:
+        if disc and not calibrated and disc.get("extra_sd_eV", 0.0) > 0.0:
             extra = float(disc["extra_sd_eV"])
             sigma = float(np.hypot(sigma, extra))
             flags.append(
@@ -545,6 +670,12 @@ def estimate_barriers(
             )
         if req.name in tier1_queue and best.tier != "T1":
             flags.append("tier1_pending")
+        # a value from, or calibrated by pairs from, the verification-tier configuration
+        applied = None if best.tier == "T1" else own if own is not None else pooled
+        if best.configuration_tier == "verify" or (
+            applied is not None and applied.get("verification_configuration_pairs")
+        ):
+            flags.append(VERIFICATION_CONFIGURATION_FLAG)
         alternatives: dict[str, float] = {}
         for r in sorted(cands, key=_rank):
             label = f"{r.tier}:{r.method}:{r.engine}"
@@ -566,6 +697,8 @@ def estimate_barriers(
             alternatives=alternatives,
             sigma_discrepancy_eV=extra,
             saddle_search=best.saddle_search,
+            sigma_class_shared_eV=class_shared,
+            configuration_tier=best.configuration_tier,
         )
     return out
 
@@ -595,15 +728,20 @@ def tier_systematics(tier_systematic: dict[str, float] | None = None) -> dict[st
 
 __all__ = [
     "BARRIER_ROOTS",
-    "PAIRING_LOCATED",
-    "PAIRING_REGISTERED",
-    "PAIRING_RULES",
     "BarrierEstimate",
     "BarrierRecord",
     "BarrierRequest",
+    "CALIBRATED_TIERS",
+    "CLASS_OFFSET_PRIOR_SD_EV",
+    "CONFIGURATION_TIERS",
+    "PAIRING_LOCATED",
+    "PAIRING_REGISTERED",
+    "PAIRING_RULES",
     "TIER_SYSTEMATIC_EV",
     "UNLOCATED_SIGMA_EV",
+    "VERIFICATION_CONFIGURATION_FLAG",
     "apply_saddle_verdicts",
+    "barrier_calibration",
     "class_offsets",
     "discrepancy_components",
     "estimate_barriers",
@@ -611,8 +749,9 @@ __all__ = [
     "pairable",
     "paired_differences",
     "pathway_type",
-    "tier_discrepancy",
+    "pooled_offset",
     "tier1_barrier_queue",
     "tier1_saddles_pending",
+    "tier_discrepancy",
     "tier_systematics",
 ]

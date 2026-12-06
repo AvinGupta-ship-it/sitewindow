@@ -349,10 +349,6 @@ class NEBResult:
 # --------------------------------------------------------------------------- pathway catalogue
 
 
-def _nearest(values: Sequence[float], target: float) -> float:
-    return min(values, key=lambda v: abs(float(v) - target))
-
-
 def pathways(spec: BarrierSpec) -> list[Pathway]:
     """The designated pathways of the manual for ``spec.tier``, built from the catalogue."""
     if spec.tube_saturation:
@@ -437,8 +433,12 @@ def pathways(spec: BarrierSpec) -> list[Pathway]:
             pair_carbons=(hs[0], hs[1]),
         )
     add("dangling_pair_recomb", RECOMB, find("monovacancy", "seq2"))
+    # The tube pathways sit on the tubes of ``spec.tube_diameters_nm`` at every tier: the full
+    # tier lists nominal diameters (0.6 nm, 0.8 nm, ...) whose nearest entry would replace the
+    # registered (5,5) tube by the (4,4) tube, so the registered diameters are passed to the
+    # catalogue, which takes the chirality nearest to each.
     cnt_recipe = cat["cnt_armchair"].recipe(spec.tier, spec.recipes.get("cnt_armchair"))
-    diameters = sorted({_nearest(cnt_recipe["diameters_nm"], d) for d in spec.tube_diameters_nm})
+    diameters = sorted({float(d) for d in spec.tube_diameters_nm})
     for d in diameters:
         for cfg in cat["cnt_armchair"].configurations(
             spec.tier, {**cnt_recipe, "diameters_nm": [d]}

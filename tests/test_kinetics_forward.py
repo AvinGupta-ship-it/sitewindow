@@ -273,8 +273,13 @@ def test_estimate_barriers_prefers_tiers_and_applies_class_offsets():
     assert para.alternatives["T3:ci_neb:engine_T3"] == 2.2
     small = est["cnt_armchair/ortho_exterior_recomb@d=0.68nm"]
     large = est["cnt_armchair/ortho_exterior_recomb@d=1.36nm"]
-    assert small.value_eV == 2.46 and large.value_eV == 2.62
-    assert "t2_uncalibrated" in small.flags and not small.calibrated
+    # The tube class has no Tier-1 pair: it takes the pooled offset of the paired classes (manual
+    # C3 and C4), the between-class spread at its prior with a single paired class.
+    assert small.value_eV == pytest.approx(2.76) and large.value_eV == pytest.approx(2.92)
+    assert small.calibrated and small.offset_applied_eV == pytest.approx(0.3)
+    assert "class_offset_pooled_from_1_tier1_pair(s)" in small.flags
+    assert small.sigma_class_shared_eV == pytest.approx(bs.CLASS_OFFSET_PRIOR_SD_EV)
+    assert small.class_shared_key == large.class_shared_key == "class:cnt_armchair:T2"
     # Without Tier-1 records the Tier-2 value stands, flagged uncalibrated and pending.
     est2 = bs.estimate_barriers(recs[:1] + recs[2:3], reqs[:2], tier1_queue={"para_recomb"})
     assert est2["basal/para_recomb"].value_eV == 1.3 and est2["basal/para_recomb"].tier1_pending

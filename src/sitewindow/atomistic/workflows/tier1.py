@@ -990,6 +990,7 @@ def run_anchor_set(
     dry_run: bool = False,
     retry_failed: bool = False,
     zero_point: bool = False,
+    zero_point_only: bool = False,
 ) -> dict[str, Any]:
     """Run the anchor registry in order, skipping anchors whose record exists, rebuilding the
     anchor table after each one; returns the plan with the status of every anchor.
@@ -998,7 +999,9 @@ def run_anchor_set(
     ``anchors_failed/`` with the reason and the set continues; failed anchors are skipped on
     later runs unless ``retry_failed`` is set. With ``zero_point`` the C-H stretch zero-point
     corrections (``anchor_zero_point``) are computed first for every completed anchor that lacks
-    them and then after each anchor that completes.
+    them and then after each anchor that completes. With ``zero_point_only`` the run stops after
+    the corrections of the completed anchors, before any further anchor (manual C4, queue order of
+    the zero-point corrections).
     """
     cache_dir, out_dir = Path(cache_dir), Path(out_dir)
     plan: list[dict[str, Any]] = []
@@ -1022,8 +1025,10 @@ def run_anchor_set(
     if engine is None:
         _require_gpaw()
         engine = GPAWEngine(settings)
-    if zero_point:
+    if zero_point or zero_point_only:
         _anchor_zero_point_logged(settings, cache_dir, out_dir, engine)
+    if zero_point_only:
+        return {"plan": plan}
     for item, (_, cfg) in zip(plan, resolve_anchors(load_anchor_registry(registry_path))):
         if not item["selected"] or item["status"] == "done":
             continue

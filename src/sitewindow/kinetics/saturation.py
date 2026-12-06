@@ -16,7 +16,9 @@ Tube evidence rule (manual C4, revision after the (18,18) Tier-3 release was see
 Tier 2 differ by about 1 eV root mean square over the pathways both computed, so a Tier-3 tube
 set does not replace the proxy. A tube complete at Tier 3 only stays on the proxy; its Tier-3 set
 is kept as ``reported_estimates`` and its release is reported beside the decision, never used in
-it. Every barrier also carries its measured inter-tier discrepancy (``barrier_sources``).
+it. Every barrier is calibrated onto the Tier-1 scale as the other barriers are: a tube class
+without a Tier-1 pair takes the pooled offset of its tier (``barrier_sources``, classes without a
+Tier-1 pair), from the calibration of every record, which the caller passes.
 
 Every figure, table and statement about a tube at or near saturation reads this status.
 """
@@ -26,7 +28,7 @@ from __future__ import annotations
 import json
 import logging
 import math
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -39,6 +41,7 @@ from sitewindow.kinetics.barrier_sources import (
     BarrierEstimate,
     BarrierRecord,
     BarrierRequest,
+    barrier_calibration,
     estimate_barriers,
     load_barrier_records,
     tier_discrepancy,
@@ -166,6 +169,7 @@ def resolve(
     tier1_queue: set[str] | None = None,
     discrepancy: dict[str, dict[str, Any]] | None = None,
     deciding_tiers: Sequence[str] = DECIDING_TIERS,
+    calibration: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> TubeSaturation:
     """The saturation pathways of one tube (module docstring)."""
     mine = [
@@ -203,6 +207,7 @@ def resolve(
                 [BarrierRequest(site_class, n) for n in sorted(have)],
                 tier1_queue,
                 discrepancy=discrepancy,
+                calibration=calibration,
             )
             named = {k.split("/", 1)[1]: e for k, e in est.items()}
             if tier in deciding_tiers:
@@ -236,15 +241,28 @@ def resolve(
 
 
 def tube_saturation(
-    roots: Sequence[str | Path] = BARRIER_ROOTS, tier1_queue: set[str] | None = None
+    roots: Sequence[str | Path] = BARRIER_ROOTS,
+    tier1_queue: set[str] | None = None,
+    calibration: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> dict[str, TubeSaturation]:
-    """Saturation pathways of every catalogue tube, by class name."""
+    """Saturation pathways of every catalogue tube, by class name; ``calibration``
+    (``barrier_sources.barrier_calibration``) calibrates their barriers, by default from every
+    pathway computed at Tier 1 and at the calibrated tier under the registered pairing rule."""
     records = load_barrier_records(roots)
     exclusions = load_exclusions(roots)
     discrepancy = tier_discrepancy(records)
+    if calibration is None:
+        requests = {
+            BarrierRequest(r.site_class, r.name, r.diameter_nm).key: BarrierRequest(
+                r.site_class, r.name, r.diameter_nm
+            )
+            for r in records
+            if r.tier == "T1"
+        }
+        calibration = barrier_calibration(records, requests.values())
     out = {}
     for cls, d in tube_classes():
-        ts = resolve(cls, d, records, exclusions, tier1_queue, discrepancy)
+        ts = resolve(cls, d, records, exclusions, tier1_queue, discrepancy, calibration=calibration)
         out[ts.name] = ts
     return out
 

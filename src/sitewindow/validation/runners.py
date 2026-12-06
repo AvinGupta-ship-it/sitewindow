@@ -1059,8 +1059,8 @@ located_at_both_tiers``."""
 def provisional_reasons(report: dict, tubes: bool = False) -> list[str]:
     """The pending inputs that make a kinetics benchmark provisional (manual C4 and C8): the
     zero-point corrections of the barriers, the Tier-1 verified saddles of the designated
-    pathways and, for the tube benchmarks, the tubes whose saturated regime rests on the sheet
-    proxy."""
+    pathways, the barriers from runs in the verification-tier configuration (manual Section 16)
+    and, for the tube benchmarks, the tubes whose saturated regime rests on the sheet proxy."""
     prov = report.get("provisional_inputs") or {}
     zp = prov.get("zero_point_barriers") or (report.get("zero_point_shift") or {}).get("status")
     reasons = []
@@ -1071,6 +1071,12 @@ def provisional_reasons(report: dict, tubes: bool = False) -> list[str]:
     )
     if pending:
         reasons.append(f"Tier-1 verified saddles pending ({', '.join(pending)})")
+    verify_cfg = prov.get("barriers_from_verification_configuration") or []
+    if verify_cfg:
+        reasons.append(
+            f"{len(verify_cfg)} barriers from the verification-tier configuration "
+            "(full-tier barrier runs pending)"
+        )
     proxy = prov.get("tubes_on_sheet_proxy") or []
     if tubes and proxy:
         reasons.append(f"{len(proxy)} tube saturation regimes on the sheet proxy")

@@ -39,7 +39,9 @@ from sitewindow.kinetics.workflow import (
     PriorSettings,
     RunSettings,
     build_estimates,
+    class_shared_draws,
     propagate_network,
+    shared_offsets,
     usable_network,
 )
 from sitewindow.theory.entropy import gas_rotational_entropy_h2, gas_translational_entropy
@@ -125,6 +127,8 @@ class ReleaseSampler:
         self._cluster_edge = cluster_edge_network()
         nets = [*nets, self._graphane, self._cluster_edge]
         self.estimates, _ = build_estimates(nets) if nets else ({}, [])
+        # the class offset common to the barriers of a class calibrated by a pooled offset
+        self.tier_offsets.update(class_shared_draws(self.estimates.values(), settings.seed, n))
         self._cache: dict[tuple[str, float, float, float], np.ndarray] = {}
         self._prior_barrier = self.rng.uniform(0.0, 1.0, n)
         self._prior_lognu = self.rng.normal(0.0, 1.0, n)
@@ -184,7 +188,7 @@ class ReleaseSampler:
             E = (
                 min(lo, hi)
                 + abs(hi - lo) * self._bracket_u
-                + (self.tier_offsets.get(e_g.tier, np.zeros(n)) if e_g is not None else 0.0)
+                + (shared_offsets(e_g, self.tier_offsets, n) if e_g is not None else 0.0)
             )
             f_e = cov.first_order_release(
                 E, 13.0 + self.prior.nu_log10_sd * self._prior_lognu, T_r, tau
@@ -199,13 +203,16 @@ class ReleaseSampler:
         """Release of the interior and of the edges of hydrogenated domains on a tube through the
         tube's own pathways (the chair pair; the cluster-edge pairs in parallel), with the tier
         offset shared with every other barrier of that tier. ``extra_sd_eV`` adds a further offset
-        shared by the tube's pathways (the sensitivity to the size of the tier systematic)."""
+        shared by the tube's pathways (the sensitivity to the size of the tier systematic).
+        A tube class calibrated by the pooled offset adds its class offset, common to the class."""
         n = self.settings.n_samples
         rng = self._generator("tube_saturation", ts.name)
-        offset = self.tier_offsets.get(ts.tier or "", np.zeros(n))
+        for k, v in class_shared_draws(ts.estimates.values(), self.settings.seed, n).items():
+            self.tier_offsets.setdefault(k, v)
         shared = rng.normal(0.0, 1.0, n) * extra_sd_eV
         released: dict[str, np.ndarray] = {}
         for key, e in sorted(ts.estimates.items()):
+            offset = shared_offsets(e, self.tier_offsets, n)
             E = e.value_eV + offset + shared + rng.normal(0.0, e.sigma_independent_eV, n)
             lognu = 13.0 + self.prior.nu_log10_sd * rng.normal(0.0, 1.0, n)
             released[key] = cov.first_order_release(E, lognu, T_r, tau)

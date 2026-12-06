@@ -20,6 +20,14 @@ release fraction at the window condition, the complete-release temperature of th
 TPD peak temperatures, per network and isotope), ``kinetics_release.parquet`` (the per-network
 summary table) and ``kinetics_tpd.parquet`` (posterior bands of the basal spectra).
 
+Class offsets (manual C3 and C4, calibration footing of the barriers). Every Tier-2 and Tier-3
+barrier enters on the Tier-1 scale: shifted by the offset of its class where the class is paired
+with Tier 1 at that tier, and by the pooled offset of the tier otherwise
+(``barrier_sources.barrier_calibration``). The between-class standard deviation of a pooled class
+offset is common to every barrier of that class and tier, so it is drawn once per sample for the
+class (``class_shared_draws``, from a stream of its own per class and tier, which leaves every
+other draw unchanged) and cancels in orderings within the class.
+
 Sensitivity of the discrepancy model (manual C4). The registered propagation draws the measured
 inter-tier discrepancy independently for every barrier. The sensitivity study replaces it by one
 draw shared by every barrier of one tier and pathway type and a residual of each barrier
@@ -52,9 +60,11 @@ from sitewindow.kinetics.barrier_sources import (
     PAIRING_LOCATED,
     PAIRING_REGISTERED,
     TIER_SYSTEMATIC_EV,
+    VERIFICATION_CONFIGURATION_FLAG,
     BarrierEstimate,
     BarrierRequest,
     _rank,
+    barrier_calibration,
     class_offsets,
     discrepancy_components,
     estimate_barriers,
@@ -439,16 +449,48 @@ def _barrier_draws(
     n: int,
     discrepancy_model: TypeSharedDiscrepancy | None = None,
 ) -> np.ndarray:
-    """Posterior draws of one barrier: the estimate, its tier's shared offset and its independent
-    deviation (under ``discrepancy_model``, the type-shared discrepancy and the residual)."""
-    off = tier_offsets.get(e.tier)
+    """Posterior draws of one barrier: the estimate, its tier's shared offset (and its class's,
+    ``shared_offsets``) and its independent deviation (under ``discrepancy_model``, the
+    type-shared discrepancy and the residual)."""
+    off = shared_offsets(e, tier_offsets, n)
     shared, sigma = (
         (0.0, e.sigma_independent_eV) if discrepancy_model is None else discrepancy_model.split(e)
     )
-    return np.asarray(
-        e.value_eV + (off if off is not None else 0.0) + shared + rng.normal(0.0, sigma, n),
-        dtype=float,
-    )
+    return np.asarray(e.value_eV + off + shared + rng.normal(0.0, sigma, n), dtype=float)
+
+
+CLASS_OFFSET_STREAM = "class_offset"
+
+
+def class_shared_draws(
+    estimates: Iterable[BarrierEstimate], seed: int, n: int
+) -> dict[str, np.ndarray]:
+    """One draw per sample of the class offset common to the barriers of each class calibrated
+    by a pooled offset (module docstring), keyed by ``BarrierEstimate.class_shared_key``; each
+    from a stream of its own, so that adding a class leaves every other draw unchanged."""
+    out: dict[str, np.ndarray] = {}
+    for e in estimates:
+        if e.sigma_class_shared_eV > 0.0 and e.class_shared_key not in out:
+            rng = np.random.default_rng(
+                [seed, zlib.crc32(f"{CLASS_OFFSET_STREAM}:{e.class_shared_key}".encode())]
+            )
+            out[e.class_shared_key] = rng.normal(0.0, e.sigma_class_shared_eV, n)
+    return out
+
+
+def shared_offsets(
+    e: BarrierEstimate, tier_offsets: Mapping[str, np.ndarray], n: int
+) -> np.ndarray:
+    """The draws shared with other barriers: the systematic offset of the estimate's tier and,
+    for a class calibrated by a pooled offset, the class offset common to that class and tier."""
+    off = tier_offsets.get(e.tier)
+    total = np.zeros(n) if off is None else np.asarray(off, dtype=float)
+    if e.sigma_class_shared_eV > 0.0:
+        c = tier_offsets.get(e.class_shared_key)
+        if c is None:
+            raise KeyError(f"no class-shared draws for {e.class_shared_key} ({e.key})")
+        total = total + c
+    return total
 
 
 def propagate_network(
@@ -623,7 +665,7 @@ def saturated_regime(
     n = settings.n_samples
     key_g = _network_key(gra, "basal/graphane_pair_recomb")
     e_g = estimates[key_g]
-    off_g = tier_offsets.get(e_g.tier, np.zeros(n))
+    off_g = shared_offsets(e_g, tier_offsets, n)
     E_g = (
         e_g.value_eV
         + e_g.offset_applied_eV * 0.0
@@ -647,7 +689,7 @@ def saturated_regime(
             e = estimates[k]
             draws_e.append(
                 e.value_eV
-                + tier_offsets.get(e.tier, np.zeros(n))
+                + shared_offsets(e, tier_offsets, n)
                 + rng.normal(0.0, e.sigma_independent_eV, n)
             )
         E_e = np.min(np.column_stack(draws_e), axis=1)
@@ -1300,6 +1342,8 @@ def run_kinetics(
     rng = np.random.default_rng(settings.seed)
     n = settings.n_samples
     tier_offsets = {tier: rng.normal(0.0, sd, n) for tier, sd in prior.tier_systematics.items()}
+    tier_offsets.update(class_shared_draws(estimates.values(), settings.seed, n))
+    calibration = barrier_calibration(records, barrier_requests(networks).values(), pairing)
     tier1_present = any(r.tier == "T1" for r in records)
     results: dict[str, Any] = {}
     omitted: dict[str, list[str]] = {}
@@ -1504,7 +1548,11 @@ def run_kinetics(
     )
     if coverage_regimes is not None:
         draw_rows.append(coverage_regimes.pop("draws"))
-    tubes_sat = sat.tube_saturation(roots, queue)
+    tubes_sat = sat.tube_saturation(roots, queue, calibration=calibration)
+    for ts in tubes_sat.values():
+        for est in (ts.estimates, ts.reported_estimates):
+            for k, v in class_shared_draws((est or {}).values(), settings.seed, n).items():
+                tier_offsets.setdefault(k, v)
     tube_regimes = tube_saturated_regimes(tubes_sat, tier_offsets, prior, settings)
     limit_check = large_diameter_limit(records, tubes_sat, settings)
     draws = pd.concat(draw_rows, ignore_index=True) if draw_rows else pd.DataFrame()
@@ -1566,6 +1614,7 @@ def run_kinetics(
         "tube_saturation": tube_regimes,
         "paired_tier_spread_T2_T3": sat.paired_tier_spread(records),
         "tier_discrepancy": discrepancy,
+        "barrier_calibration": calibration,
         "pairing_rule": pairing,
         "pairing_sensitivity": pairing_sensitivity(networks, roots, pairing),
         "class_offset_located_only": offsets_located,
@@ -1598,19 +1647,31 @@ def provisional_inputs(
     the zero-point corrections of the barriers, the designated Tier-1 pathways whose registered
     value awaits its saddle search (``tier1_saddles_pending``: no Tier-1 record, or a Tier-1 path
     maximum on which the search has not run; manual C2, barrier value of the registered
-    decisions), and the tubes whose saturated regime rests on the sheet proxy. Without a queue
-    the pathways flagged ``tier1_pending`` (no Tier-1 record) are listed."""
+    decisions), the tubes whose saturated regime rests on the sheet proxy, and the barriers whose
+    value comes from a run in the verification-tier configuration or whose class offset rests on a
+    pair with such a member (manual Section 16: such a value cannot settle a full-tier decision),
+    the tube saturation pathways included. Without a
+    queue the pathways flagged ``tier1_pending`` (no Tier-1 record) are listed."""
     proxy = sorted(k for k, v in tubes_sat.items() if not getattr(v, "is_own", True))
     if tier1_queue is None:
         pending = sorted({e.key for e in estimates.values() if e.tier1_pending})
     else:
         pending = tier1_saddles_pending(estimates, tier1_queue)
+    verify_cfg = {e.key for e in estimates.values() if VERIFICATION_CONFIGURATION_FLAG in e.flags}
+    for name, ts in tubes_sat.items():
+        if getattr(ts, "is_own", False):
+            for key, e in (getattr(ts, "estimates", None) or {}).items():
+                if VERIFICATION_CONFIGURATION_FLAG in getattr(e, "flags", ()):
+                    verify_cfg.add(f"{name}:{key}")
     out = {
         "zero_point_barriers": zpe_info.get("status", "pending"),
         "tier1_verified_saddles_pending": pending,
         "tubes_on_sheet_proxy": proxy,
+        "barriers_from_verification_configuration": sorted(verify_cfg),
     }
-    out["provisional"] = bool(out["zero_point_barriers"] != "applied" or pending or proxy)
+    out["provisional"] = bool(
+        out["zero_point_barriers"] != "applied" or pending or proxy or verify_cfg
+    )
     return out
 
 
@@ -1633,7 +1694,9 @@ __all__ = [
     "TypeSharedDiscrepancy",
     "build_estimates",
     "discrepancy_type_sensitivity",
+    "class_shared_draws",
     "located_class_offsets",
+    "shared_offsets",
     "median_ramp",
     "physisorption_sites",
     "propagate_network",

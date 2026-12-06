@@ -196,6 +196,26 @@ def test_pathways_follow_the_catalogue_configurations():
     assert [p.name for p in only] == ["monomer_stick"]
 
 
+def test_tube_pathways_sit_on_the_registered_tubes_at_every_tier():
+    """The exterior ortho pathways sit on the (5,5) and (10,10) tubes at both tiers: the full
+    tier's nominal diameters (0.6 nm nearest to 0.68 nm) must not replace the (5,5) tube by the
+    (4,4) tube."""
+    for tier, diameters in (
+        ("verify", [0.68, 1.09, 1.36]),
+        ("full", [0.6, 0.8, 1.0, 1.2, 1.4, 1.7, 2.0, 2.5]),
+    ):
+        recipes = {"cnt_armchair": {"diameters_nm": diameters, "length": 6}}
+        tubes = [
+            p
+            for p in pathways(BarrierSpec(tier=tier, recipes=recipes))
+            if p.name == "ortho_exterior_recomb"
+        ]
+        assert sorted(p.config.substrate_name for p in tubes) == [
+            "swcnt_10_10_x6",
+            "swcnt_5_5_x6",
+        ], tier
+
+
 def test_h2_above_places_the_molecule_over_the_pair():
     from sitewindow.atomistic.structures.builders import add_hydrogens, graphene_supercell
 

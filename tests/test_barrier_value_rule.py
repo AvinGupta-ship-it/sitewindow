@@ -217,6 +217,7 @@ def test_barrier_results_carry_the_pending_saddles_and_zero_point_flags():
         "tier1_barriers",
         "tier1_saddles",
         "zero_point",
+        "verification_configuration",
         "cluster_edge",
     ]
     assert expand_flag_keys(("anchors",)) == ["anchors"]
@@ -268,3 +269,159 @@ def test_saddle_search_budget_is_the_recorded_one():
     i_scan = src.index('("maximum of the constrained scan", scan_top)')
     assert i_band < i_seed < i_scan
     assert "candidates[: spec.saddle_attempts]" in src
+
+
+def _rec(cls, name, tier, value, d=None, located=True):
+    return bs.BarrierRecord(
+        pathway=f"{cls}/{'swcnt' if d else 'sheet'}/{name}", site_class=cls, name=name,
+        substrate="swcnt" if d else "sheet", method="saddle_search", tier=tier,
+        engine="e", value_eV=value, sigma_eV=0.05, saddle_located=located,
+        quantity="E_barrier_recomb", reaction_energy_eV=None, reverse_barrier_eV=None,
+        diameter_nm=d, created="2026-12-06", source_file="t",
+    )  # fmt: skip
+
+
+def test_class_without_a_tier1_pair_takes_the_pooled_offset():
+    """Manual C3 and C4 (calibration footing of the barriers): a class without a pair at its tier
+    is shifted by the pooled offset of that tier, with the pooled within-class spread and the
+    between-class standard deviation common to the class."""
+    from sitewindow.kinetics.workflow import class_shared_draws, shared_offsets
+
+    recs = [
+        _rec("basal", "ortho_recomb", "T1", 2.5), _rec("basal", "ortho_recomb", "T2", 2.0),
+        _rec("basal", "para_recomb", "T1", 1.6), _rec("basal", "para_recomb", "T2", 1.3),
+        _rec("basal", "meta_recomb", "T2", 2.4),
+        _rec("cnt_armchair", "ortho_exterior_recomb", "T2", 2.4, d=0.68),
+        _rec("cnt_armchair", "ortho_exterior_recomb", "T2", 2.6, d=1.36),
+        _rec("basal", "cluster_para_recomb", "T3", 2.8),
+        _rec("basal", "ortho_recomb", "T3", 1.1),
+    ]  # fmt: skip
+    reqs = [
+        bs.BarrierRequest("basal", "ortho_recomb"), bs.BarrierRequest("basal", "para_recomb"),
+        bs.BarrierRequest("basal", "meta_recomb"),
+        bs.BarrierRequest("cnt_armchair", "ortho_exterior_recomb", 0.68),
+        bs.BarrierRequest("cnt_armchair", "ortho_exterior_recomb", 1.36),
+        bs.BarrierRequest("basal", "cluster_para_recomb"),
+    ]  # fmt: skip
+    est = bs.estimate_barriers(recs, reqs)
+    own = est["basal/meta_recomb"]
+    assert own.value_eV == pytest.approx(2.4 + 0.4) and own.sigma_class_shared_eV == 0.0
+    tube = est["cnt_armchair/ortho_exterior_recomb@d=0.68nm"]
+    assert tube.value_eV == pytest.approx(2.4 + 0.4) and tube.calibrated
+    assert tube.offset_applied_eV == pytest.approx(0.4)
+    assert tube.sigma_class_shared_eV == pytest.approx(bs.CLASS_OFFSET_PRIOR_SD_EV)
+    spread = float(np.std([0.5, 0.3], ddof=1))
+    assert tube.sigma_independent_eV == pytest.approx(np.hypot(0.05, spread))
+    assert tube.sigma_discrepancy_eV == 0.0
+    assert any(f.startswith("class_offset_pooled_from_2") for f in tube.flags)
+    # a Tier-3 barrier of a class paired with Tier 1 at Tier 3 takes that class offset
+    t3 = est["basal/cluster_para_recomb"]
+    assert t3.tier == "T3" and t3.value_eV == pytest.approx(2.8 + 1.4)
+    # the class term is one draw per class, tier and sample, common to both tubes
+    draws = class_shared_draws(est.values(), seed=3, n=200)
+    assert set(draws) == {"class:cnt_armchair:T2"}
+    other = est["cnt_armchair/ortho_exterior_recomb@d=1.36nm"]
+    offsets = {"T2": np.zeros(200), **draws}
+    assert np.array_equal(shared_offsets(tube, offsets, 200), shared_offsets(other, offsets, 200))
+    with pytest.raises(KeyError):
+        shared_offsets(tube, {"T2": np.zeros(200)}, 200)
+    # with two paired classes the between-class spread comes from their means
+    recs2 = [*recs, _rec("monovacancy", "dangling_pair_recomb", "T1", 3.0),
+             _rec("monovacancy", "dangling_pair_recomb", "T2", 1.5)]  # fmt: skip
+    cal = bs.barrier_calibration(
+        recs2, [*reqs, bs.BarrierRequest("monovacancy", "dangling_pair_recomb")]
+    )
+    pooled = cal["T2"]["pooled"]
+    assert pooled["classes"] == ["basal", "monovacancy"] and pooled["n_pairs"] == 3
+    assert pooled["mean_eV"] == pytest.approx(np.mean([0.5, 0.3, 1.5]))
+    assert "moments" in pooled["between_class_sd_source"]
+    # without any pair the barrier stays uncalibrated and carries the measured discrepancy
+    alone = bs.estimate_barriers(
+        [recs[5]], [reqs[3]], discrepancy={"T2": {"against": "T1", "extra_sd_eV": 0.5}}
+    )["cnt_armchair/ortho_exterior_recomb@d=0.68nm"]
+    assert not alone.calibrated and alone.sigma_discrepancy_eV == 0.5
+
+
+def test_anchor_stretch_corrections_alone(tmp_path, monkeypatch):
+    """The stretch corrections of the completed anchors run on their own, before any further
+    anchor (manual C4, queue order of the zero-point corrections)."""
+    import yaml
+
+    from sitewindow.atomistic.workflows import tier1
+
+    reg = {
+        "protocol": {"ecut_eV": 500},
+        "anchors": [
+            {"round": 1, "site_class": "basal", "configuration": c, "recipe": {"supercell": 3}}
+            for c in ("monomer", "ortho")
+        ],
+    }
+    path = tmp_path / "anchors.yaml"
+    path.write_text(yaml.safe_dump(reg))
+    calls: list[str] = []
+    monkeypatch.setattr(tier1, "_anchor_zero_point_logged", lambda *a, **k: calls.append("zpe"))
+    monkeypatch.setattr(
+        tier1, "anchor_configuration", lambda cfg, *a, **k: calls.append(f"anchor:{cfg.key}")
+    )
+    res = tier1.run_anchor_set(
+        tier1.Tier1Settings(), tmp_path / "c", tmp_path / "o", path, engine=object(),
+        zero_point_only=True,
+    )  # fmt: skip
+    assert calls == ["zpe"] and [p["status"] for p in res["plan"]] == ["pending", "pending"]
+
+
+def test_verification_configuration_barriers_mark_the_kinetics_provisional():
+    """Manual Section 16 and C4: a barrier from a run in the verification-tier configuration is
+    flagged, listed among the provisional inputs, and makes the kinetics benchmarks provisional
+    and the kinetics hypotheses dependent; a full-tier record carries none of this."""
+    from dataclasses import replace
+
+    from sitewindow.evaluate.hypotheses import (
+        VERIFICATION_CONFIGURATION_PENDING,
+        _kinetics_dependencies,
+    )
+
+    verify = replace(
+        _rec("basal", "para_recomb", "T2", 1.3), source_file="data/verify/barriers_verify.parquet"
+    )
+    full = replace(
+        _rec("basal", "ortho_recomb", "T1", 1.9), source_file="data/tier1/barriers_full.parquet"
+    )
+    assert verify.configuration_tier == "verify" and full.configuration_tier == "full"
+    assert _rec("basal", "para_recomb", "T2", 1.3).configuration_tier == ""
+    est = bs.estimate_barriers(
+        [verify, full],
+        [bs.BarrierRequest("basal", "para_recomb"), bs.BarrierRequest("basal", "ortho_recomb")],
+    )
+    para, ortho = est["basal/para_recomb"], est["basal/ortho_recomb"]
+    assert bs.VERIFICATION_CONFIGURATION_FLAG in para.flags and para.configuration_tier == "verify"
+    assert bs.VERIFICATION_CONFIGURATION_FLAG not in ortho.flags
+    prov = provisional_inputs({"status": "applied"}, est, {}, tier1_queue=[])
+    assert prov["barriers_from_verification_configuration"] == ["basal/para_recomb"]
+    assert prov["provisional"]
+    report = {"provisional_inputs": prov}
+    reasons = runners.provisional_reasons(report)
+    assert reasons == [
+        "1 barriers from the verification-tier configuration (full-tier barrier runs pending)"
+    ]
+    assert VERIFICATION_CONFIGURATION_PENDING in _kinetics_dependencies(
+        {**report, "zero_point_shift": {"status": "applied"}}
+    )
+    only_full = provisional_inputs({"status": "applied"}, {"basal/ortho_recomb": ortho}, {}, [])
+    assert not only_full["barriers_from_verification_configuration"]
+    assert not only_full["provisional"]
+    # A full-tier tube value calibrated by the pooled offset of a pair with a verification-tier
+    # member is flagged as well; with full-tier pairs only, it is not.
+    full_t2 = "data/full/barriers_full.parquet"
+    tube = replace(
+        _rec("cnt_armchair", "ortho_exterior_recomb", "T2", 2.4, d=0.68), source_file=full_t2
+    )
+    para_t1 = replace(_rec("basal", "para_recomb", "T1", 1.6), source_file=full_t2)
+    tube_req = [bs.BarrierRequest("cnt_armchair", "ortho_exterior_recomb", 0.68)]
+    reqs = [bs.BarrierRequest("basal", "para_recomb"), *tube_req]
+    key = "cnt_armchair/ortho_exterior_recomb@d=0.68nm"
+    mixed = bs.estimate_barriers([para_t1, verify, tube], reqs)[key]
+    assert mixed.configuration_tier == "full" and mixed.calibrated
+    assert bs.VERIFICATION_CONFIGURATION_FLAG in mixed.flags
+    clean = bs.estimate_barriers([para_t1, replace(verify, source_file=full_t2), tube], reqs)[key]
+    assert clean.calibrated and bs.VERIFICATION_CONFIGURATION_FLAG not in clean.flags

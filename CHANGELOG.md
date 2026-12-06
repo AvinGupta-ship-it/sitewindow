@@ -6,6 +6,20 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- The registered calibration footing of the barriers (manual C3 and C4): a barrier class without
+  Tier-1 pairs at its tier takes the pooled offset of that tier, with the pooled within-class
+  spread per barrier and a between-class term common to the class (method of moments once two
+  classes are paired, the 0.5 eV prior scale of the binding calibration until then), so that tube
+  and sheet barriers enter B6, H2 and H4 on the Tier-1 scale; a calibrated barrier no longer adds
+  the measured discrepancy, and the kinetics report records the calibration
+  (`barrier_calibration`).
+- The configuration tier of every barrier record (`BarrierRecord.configuration_tier`): an estimate
+  from a run in the verification-tier configuration, or calibrated by a pair with such a member,
+  is flagged, listed under
+  `provisional_inputs.barriers_from_verification_configuration`, makes B5, B6 and B12 provisional
+  and H2, H4 and H6 dependent, and carries a manuscript flag.
+- `tier1 anchors --zero-point-only`, which computes the C-H stretch corrections of the completed
+  anchors without running further anchors.
 - The saddle-search budget recorded in manual C2 as the saddle module set it (three starts in a
   fixed order, at most 150 optimization steps each, 100 relaxation steps per displaced endpoint,
   the tier's force tolerance) and the point at which a pathway is declared to have no verified
@@ -312,6 +326,9 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   to the current HEAD. The lock file records the mirror URL together with the commit.
 
 ### Fixed
+- The full-tier tube barrier pathways were placed on the tier's nominal diameter nearest the
+  registered one, which put the 0.68 nm pathway on the (4,4) tube; the registered diameters are
+  now passed to the catalogue at every tier.
 - Posterior samplers compile with strict arithmetic; the same seed had given different chains with a
   cold and a warm compile cache.
 - A cached relaxation returns its positions in full precision, so that a resumed barrier scan

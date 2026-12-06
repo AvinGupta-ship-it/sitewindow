@@ -862,6 +862,11 @@ def tier1_anchors(
         help="C-H stretch zero-point corrections of the completed anchors (registered C2 "
         "assumption), first for those that lack them and after every anchor",
     ),
+    zero_point_only: bool = typer.Option(
+        False,
+        "--zero-point-only",
+        help="Only the C-H stretch zero-point corrections of the completed anchors, then stop",
+    ),
     cache: Path = typer.Option(None),
     out: Path = typer.Option(None),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
@@ -890,6 +895,7 @@ def tier1_anchors(
         dry_run=dry_run,
         retry_failed=retry_failed,
         zero_point=zero_point,
+        zero_point_only=zero_point_only,
     )
     if not _is_master():
         return

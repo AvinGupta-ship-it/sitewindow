@@ -91,6 +91,15 @@ def preliminary_flags() -> dict[str, str]:
             + ", ".join(pending_saddles)
             + "); the barriers of those pathways are path maxima or uncalibrated lower-tier values"
         )
+    verify_cfg = (kin.get("provisional_inputs") or {}).get(
+        "barriers_from_verification_configuration"
+    )
+    if verify_cfg:
+        flags["verification_configuration"] = (
+            f"{len(verify_cfg)} barriers come from runs in the verification-tier configuration "
+            "(9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the "
+            "full-tier barrier runs are pending"
+        )
     zpb = ev.get("zero_point_binding_bound") or {}
     if zpb.get("status") == "pending":
         lo, hi = zpb.get("bound_eV", [None, None])
@@ -127,8 +136,14 @@ def preliminary_flags() -> dict[str, str]:
 
 FLAG_FAMILIES: dict[str, tuple[str, ...]] = {
     # a result that depends on the Tier-1 barriers depends on their verified saddles and on the
-    # zero-point corrections at those saddles as well (manual C2, barrier value of the decisions)
-    "tier1_barriers": ("tier1_barriers", "tier1_saddles", "zero_point"),
+    # zero-point corrections at those saddles as well (manual C2, barrier value of the decisions),
+    # and on the configuration tier of the lower-tier barriers it uses (manual Section 16)
+    "tier1_barriers": (
+        "tier1_barriers",
+        "tier1_saddles",
+        "zero_point",
+        "verification_configuration",
+    ),
 }
 
 
