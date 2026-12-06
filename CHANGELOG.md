@@ -6,6 +6,10 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- The saddle-search budget recorded in manual C2 as the saddle module set it (three starts in a
+  fixed order, at most 150 optimization steps each, 100 relaxation steps per displaced endpoint,
+  the tier's force tolerance) and the point at which a pathway is declared to have no verified
+  saddle, with a test that holds the code to it.
 - The barrier value of the registered decisions (manual C2): a verified saddle wherever the saddle
   search finds one, the flagged path maximum only where the search ran and found none; the
   saddle-search tables are barrier roots, and the designated Tier-1 pathways still awaiting their

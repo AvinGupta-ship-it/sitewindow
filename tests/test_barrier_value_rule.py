@@ -243,3 +243,28 @@ def test_h6_depends_on_the_pending_barrier_inputs():
     assert ZERO_POINT_BARRIER_PENDING in deps and "Tier-1 verified saddles pending" in deps
     applied = {"zero_point_shift": {"status": "applied"}, "provisional_inputs": {}}
     assert h6_statement(mix, [], kinetics_report=applied)["depends_on"] == []
+
+
+def test_saddle_search_budget_is_the_recorded_one():
+    """The budget of manual C2 (saddle-search budget): three starts in a fixed order, at most 150
+    optimization steps and 100 relaxation steps per endpoint, at the tier's force tolerance."""
+    import inspect
+
+    from sitewindow.atomistic.workflows import barriers as bw
+    from sitewindow.atomistic.workflows import saddles as sd
+
+    spec = bw.BarrierSpec()
+    assert (spec.saddle_attempts, spec.saddle_steps, spec.saddle_relax_steps) == (3, 150, 100)
+    assert bw.SEED_ORDER == (bw.SADDLE, bw.CI_NEB, bw.CONSTRAINED_SCAN)
+    assert bw.SEED_ALIASES == {"ortho_exterior_recomb": ("ortho_recomb",)}
+    assert inspect.signature(sd.prfo_search).parameters["max_steps"].default == 150
+    assert (sd.TRUST_START_A, sd.TRUST_MIN_A, sd.TRUST_MAX_A) == (0.10, 0.01, 0.20)
+    assert (sd.RELAX_CHUNK, sd.IRC_STEP_A, sd.DELTA_A) == (25, 0.10, 0.01)
+    assert sd.IMAGINARY_THRESHOLD_CM1 == 50.0
+    src = inspect.getsource(bw.build_barriers)
+    # the climbing image first, the seeds of the listed profiles next, the scan maximum last
+    i_band = src.index('("climbing image of the band", neb_top)')
+    i_seed = src.index("*saddle_seeds(pw, init, hydrogens, spec.saddle_seed_profiles")
+    i_scan = src.index('("maximum of the constrained scan", scan_top)')
+    assert i_band < i_seed < i_scan
+    assert "candidates[: spec.saddle_attempts]" in src
