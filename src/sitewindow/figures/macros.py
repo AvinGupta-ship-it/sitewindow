@@ -15,7 +15,7 @@ from sitewindow import paths
 from sitewindow.figures.common import tex_text
 from sitewindow.figures.data import Results
 from sitewindow.figures.statements import STATEMENTS
-from sitewindow.figures.status import preliminary_flags
+from sitewindow.figures.status import expand_flag_keys, preliminary_flags
 
 
 def _fmt(x: Any, nd: int = 2) -> str:
@@ -78,6 +78,13 @@ BENCH_TAG = {
 }
 
 
+# Macros whose values use the chemisorption binding energies (the class capacities, the best class
+# per window, the W1 and W2 upper capacities and the coverage optimum), which depend on the zero-point
+# correction of the binding energies while it is pending (manual C7). The hypothesis macros carry it
+# through the hypothesis flags.
+BINDING_MACRO_PREFIXES = ("Best", "Wfour", "WoneUpper", "WtwoUpper", "CovOpt")
+
+
 def tex_name(name: str) -> str:
     """A LaTeX control-sequence name: letters only (digits spelled out, other characters dropped)."""
     out = "".join(_DIGITS.get(ch, ch) for ch in name)
@@ -103,7 +110,8 @@ def build_macros(out_dir: Path | str) -> dict[str, Any]:
     def add(
         name: str, value: Any, source: str, nd: int = 2, flag_keys: tuple[str, ...] = ()
     ) -> None:
-        fl = [k for k in flag_keys if k in flags]
+        binding = ("zero_point_binding",) if name.startswith(BINDING_MACRO_PREFIXES) else ()
+        fl = [k for k in expand_flag_keys(flag_keys + binding) if k in flags]
         macros[tex_name(name)] = {
             "value": _fmt(value, nd),
             "source": source,

@@ -313,7 +313,15 @@ def fig2(R: Results, out: Path) -> dict[str, Any]:
         caption(
             text,
             R.inputs,
-            flags_for(["anchors", "anchors_awaiting", "tier1_barriers", "cluster_edge"]),
+            flags_for(
+                [
+                    "anchors",
+                    "anchors_awaiting",
+                    "tier1_barriers",
+                    "cluster_edge",
+                    "zero_point_binding",
+                ]
+            ),
         ),
     )
 
@@ -422,7 +430,14 @@ def fig3(R: Results, out: Path) -> dict[str, Any]:
             text,
             R.inputs,
             flags_for(
-                ["tier1_barriers", "cluster_edge", "barrier_prior", "tube_proxy", "tube_own"]
+                [
+                    "tier1_barriers",
+                    "cluster_edge",
+                    "barrier_prior",
+                    "tube_proxy",
+                    "tube_own",
+                    "zero_point_binding",
+                ]
             ),
         ),
     )
@@ -486,7 +501,15 @@ def fig4(R: Results, out: Path) -> dict[str, Any]:
         caption(
             text,
             R.inputs,
-            flags_for(["tier1_barriers", "cluster_edge", "barrier_prior", "coverage_model"]),
+            flags_for(
+                [
+                    "tier1_barriers",
+                    "cluster_edge",
+                    "barrier_prior",
+                    "coverage_model",
+                    "zero_point_binding",
+                ]
+            ),
         ),
     )
 
@@ -730,7 +753,14 @@ def fig7(R: Results, out: Path) -> dict[str, Any]:
             text,
             R.inputs,
             flags_for(
-                ["tier1_barriers", "cluster_edge", "barrier_prior", "tube_proxy", "tube_own"]
+                [
+                    "tier1_barriers",
+                    "cluster_edge",
+                    "barrier_prior",
+                    "tube_proxy",
+                    "tube_own",
+                    "zero_point_binding",
+                ]
             ),
         ),
     )
@@ -1104,6 +1134,7 @@ def figS_coverage_map(R: Results, out: Path) -> dict[str, Any] | None:
                     "barrier_prior",
                     "tube_proxy",
                     "tube_own",
+                    "zero_point_binding",
                 ]
             ),
         ),

@@ -272,6 +272,7 @@ def t3_class_energies(R: Results, out: Path) -> dict[str, Any]:
                     "cluster_edge",
                     "tube_proxy",
                     "tube_own",
+                    "zero_point_binding",
                 ]
             ),
         ),
@@ -404,7 +405,14 @@ def t5_hypotheses(R: Results, out: Path) -> dict[str, Any]:
             "Hypothesis outcomes with their posterior statements in the forms of manual Section 3, their status, and the pending inputs on which the preliminary ones depend.",
             R.inputs,
             flags_for(
-                ["tier1_barriers", "anchors_awaiting", "cluster_edge", "tube_proxy", "tube_own"]
+                [
+                    "tier1_barriers",
+                    "anchors_awaiting",
+                    "cluster_edge",
+                    "tube_proxy",
+                    "tube_own",
+                    "zero_point_binding",
+                ]
             ),
         ),
         "tab:hypotheses",
@@ -605,6 +613,7 @@ def st_coverage_optimum(R: Results, out: Path) -> dict[str, Any] | None:
                     "barrier_prior",
                     "tube_proxy",
                     "tube_own",
+                    "zero_point_binding",
                 ]
             ),
         ),

@@ -207,3 +207,19 @@ def test_anchor_stretch_corrections_precede_the_remaining_anchors(tmp_path, monk
         tier1.Tier1Settings(), tmp_path / "cache", out, path, engine=object(), zero_point=True
     )
     assert calls[0] == "zpe" and calls[1].startswith("anchor:")
+
+
+def test_barrier_results_carry_the_pending_saddles_and_zero_point_flags():
+    from sitewindow.figures.macros import BINDING_MACRO_PREFIXES
+    from sitewindow.figures.status import expand_flag_keys
+
+    assert expand_flag_keys(("tier1_barriers", "cluster_edge", "zero_point")) == [
+        "tier1_barriers",
+        "tier1_saddles",
+        "zero_point",
+        "cluster_edge",
+    ]
+    assert expand_flag_keys(("anchors",)) == ["anchors"]
+    for name in ("WfourBasalDhi", "BestWoneD", "CovOptBasalThetaFourSevenThree", "WoneUpperMax"):
+        assert name.startswith(BINDING_MACRO_PREFIXES)
+    assert not "PeakOneH".startswith(BINDING_MACRO_PREFIXES)

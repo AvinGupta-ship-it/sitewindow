@@ -84,6 +84,21 @@ def preliminary_flags() -> dict[str, str]:
             flags[f"benchmark_{b['id']}"] = (
                 f"benchmark {b['id']} decided on Tier-2 barriers and rerun when the Tier-1 scans land"
             )
+    pending_saddles = (kin.get("provisional_inputs") or {}).get("tier1_verified_saddles_pending")
+    if pending_saddles:
+        flags["tier1_saddles"] = (
+            "Tier-1 verified saddles pending ("
+            + ", ".join(pending_saddles)
+            + "); the barriers of those pathways are path maxima or uncalibrated lower-tier values"
+        )
+    zpb = ev.get("zero_point_binding_bound") or {}
+    if zpb.get("status") == "pending":
+        lo, hi = zpb.get("bound_eV", [None, None])
+        flags["zero_point_binding"] = (
+            "zero-point correction of the binding energies pending (class-level C-H stretch "
+            f"correction of the Tier-1 anchors, bounded by {lo:+.2f} to {hi:+.2f} eV per H); the "
+            "binding energies carry none until it is computed"
+        )
     zp = (kin.get("provisional_inputs") or {}).get("zero_point_barriers")
     if kin and zp != "applied":
         flags["zero_point"] = (
@@ -110,9 +125,26 @@ def preliminary_flags() -> dict[str, str]:
     return flags
 
 
+FLAG_FAMILIES: dict[str, tuple[str, ...]] = {
+    # a result that depends on the Tier-1 barriers depends on their verified saddles and on the
+    # zero-point corrections at those saddles as well (manual C2, barrier value of the decisions)
+    "tier1_barriers": ("tier1_barriers", "tier1_saddles", "zero_point"),
+}
+
+
+def expand_flag_keys(keys: list[str] | tuple[str, ...]) -> list[str]:
+    """The flag keys with every family key replaced by its members, in order, without repeats."""
+    out: list[str] = []
+    for k in keys:
+        for m in FLAG_FAMILIES.get(k, (k,)):
+            if m not in out:
+                out.append(m)
+    return out
+
+
 def flags_for(keys: list[str]) -> list[str]:
     f = preliminary_flags()
-    return [f[k] for k in keys if k in f]
+    return [f[k] for k in expand_flag_keys(keys) if k in f]
 
 
-__all__ = ["flags_for", "preliminary_flags"]
+__all__ = ["FLAG_FAMILIES", "expand_flag_keys", "flags_for", "preliminary_flags"]
