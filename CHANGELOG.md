@@ -249,6 +249,17 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- B5, B6, B12, H2, H4, H6 and the W4 capacities under the validity test of path maxima: the ortho
+  barrier enters from Tier 2 (1.718 eV), the basal and pooled Tier-2 offset is +0.084 eV over two
+  pairs (from +0.353 eV over three), and the vacancy classes take the barrier prior. B5 fails
+  (H2 peaks 520 and 602 K, from 580 and 768 K), B6 fails (T90 810 and 867 K, ordering 0.66,
+  complete release of the 1.36 nm tube at 943 K with probability 0.33 below 900 K), B12 fails
+  (T90 1513 K), all provisional; H2 and H4 stay undetermined and H6 not tested; no class has a
+  positive median dischargeable capacity under W4, and the basal plane's capacity against charging
+  coverage at 573 K has a median of 0.23 wt% at a coverage of 0.03. The superseded values stay on
+  record in the manual.
+- The Tier-2 saturated-regime sets of the (8,0) and (10,0) tubes enter the records (cluster-ortho
+  scan maxima reaching the product without a verified saddle; both tubes stay on the sheet proxy).
 - B6, H2, H4 and H6 under the registered calibration footing of the barriers: tube T90 902 K at
   0.68 nm against 960 K at 1.36 nm with ordering probability 0.60, complete release of the 1.36 nm
   tube at 975 K with probability 0.23 below 900 K, so B6 fails as before and stays provisional;
