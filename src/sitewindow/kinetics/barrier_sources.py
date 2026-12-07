@@ -16,6 +16,16 @@ path maximum on which the search has not yet run is a provisional value (``tier1
 for the designated Tier-1 pathways). The saddle searches write to ``processed/saddles``, which is
 one of the barrier roots, so a verified saddle enters the estimates as soon as its table lands.
 
+Validity of path maxima (manual C4, validity of path maxima). A record that enters as a flagged
+path maximum (no located saddle, or the located status withdrawn by the saddle search) is the
+barrier of its pathway only if its path reaches the pathway's own product and, for a
+recombination pathway, its maximum lies inside the recombination channel, each hydrogen of the
+pair within ``CHANNEL_LIMIT_A`` of a carbon or of the other hydrogen (the test the saddle search
+applies to its starts, ``saddles.channel_check``). A record that fails is set aside with its
+reason (``path_maximum_failure``, ``set_aside_path_maxima``): it is kept on record and listed in
+the kinetics report, and no estimate, pair, offset or discrepancy reads it, so its pathway has no
+value at that tier and enters from the next tier down through that tier's calibration.
+
 Selection (``estimate_barriers``). A pathway is requested by site class and name, and by
 diameter for tube pathways. Tiers are preferred in the order T1 (the plane-wave refinement of
 the Tier-1 saddle or scan where present, else the Tier-1 value itself), T2, T3: Tier 2 is the
@@ -23,7 +33,8 @@ calibration input of the landscape and Tier 3 is used only after validation (man
 located saddle is preferred to a path maximum within a tier, the verified saddle of the saddle
 search first. A refined record carries the product status of the path whose structures it
 refines. A path known to end in another product than the
-pathway's own (``product_reached`` false in the profile) is the maximum of a different reaction: it
+pathway's own (``product_reached`` false in the profile) is the maximum of a different reaction: as
+a path maximum it is set aside by the validity test below, and a located saddle on such a path
 ranks behind every record of the pathway that reaches the product, whatever the tier, and is
 flagged ``product_not_reached`` where nothing else exists. When a class holds Tier-1 records for some of its
 pathways, the Tier-2 values of its other pathways are shifted by the mean Tier-1 minus Tier-2
@@ -133,6 +144,10 @@ binding-energy calibration (``landscape.calibration.PRIOR_OFFSET_SD_EV``)."""
 SINGLE_PAIR_SPREAD_EV = 0.1
 """Spread carried by a class offset resting on a single pair (the earlier convention)."""
 PAIRING_REGISTERED = "computed_at_both_tiers"
+CHANNEL_LIMIT_A = 2.5
+"""Largest distance of a hydrogen of the recombining pair from its nearest carbon or from the
+other hydrogen inside the recombination channel (``saddles.channel_check``)."""
+RECOMBINATION_KIND = "recomb"
 PAIRING_LOCATED = "located_at_both_tiers"
 PAIRING_RULES: tuple[str, ...] = (PAIRING_REGISTERED, PAIRING_LOCATED)
 DISCREPANCY_REFERENCE: dict[str, tuple[str, ...]] = {"T3": ("T2",), "T2": ("T1", "T3")}
@@ -164,6 +179,12 @@ class BarrierRecord:
     saddle_search: bool | None = None
     """Verdict of the saddle search on this pathway and tier, in any table: True when it located a
     verified saddle, False when it ran and found none, None when no search has run."""
+    kind: str | None = None
+    """Kind of the pathway in its profile (``recomb``, ``stick``, ``migration``)."""
+    channel_violation: str | None = None
+    """Why the structure at the record's maximum is not inside the recombination channel, or is
+    not recorded; None for a maximum inside the channel and for a pathway that is not a
+    recombination."""
 
     @property
     def key(self) -> str:
@@ -284,12 +305,124 @@ def _with_search_verdicts(
     return [replace(r, saddle_search=verdicts.get((r.pathway, r.tier))) for r in records]
 
 
-def load_barrier_records(
+def _channel_violation(prof: Mapping[str, Any], method: str) -> str | None:
+    """Why the structure at the maximum of ``method`` in a recombination profile leaves the
+    recombination channel, or is not recorded; None when it lies inside the channel or the
+    pathway is not a recombination. A refined record is judged on the structure of the path it
+    refines, which is its own maximum when both maxima sit at the same coordinate."""
+    if prof.get("kind") != RECOMBINATION_KIND:
+        return None
+    hydrogens = [int(h) for h in prof.get("hydrogen_indices") or []]
+    methods = prof.get("methods") or {}
+    mres = methods.get(method) or {}
+    structure = mres.get("transition_structure")
+    if not structure and mres.get("structures_from"):
+        src = methods.get(mres["structures_from"]) or {}
+        same = mres.get("transition_coordinate_A") is None or (
+            src.get("transition_coordinate_A") is not None
+            and abs(float(src["transition_coordinate_A"]) - float(mres["transition_coordinate_A"]))
+            < 1e-6
+        )
+        structure = src.get("transition_structure") if same else None
+    if not structure or len(hydrogens) != 2:
+        return "the structure at the maximum is not recorded"
+    import io
+
+    from ase import Atoms
+    from ase.io import read
+
+    atoms = read(io.StringIO(structure), format="extxyz")
+    if not isinstance(atoms, Atoms):
+        return "the structure at the maximum is not recorded"
+    return channel_violation(atoms, hydrogens)
+
+
+def channel_violation(
+    structure: Any, hydrogens: Sequence[int], limit_A: float = CHANNEL_LIMIT_A
+) -> str | None:
+    """Why a structure of a recombining pair lies outside the recombination channel (a hydrogen
+    of the pair farther than ``limit_A`` from every carbon and from the other hydrogen), or None;
+    the test ``saddles.channel_check`` applies to the starts of the saddle search."""
+    carbons = [k for k in range(len(structure)) if structure.numbers[k] == 6]
+    h1, h2 = (int(h) for h in hydrogens)
+    hh = float(structure.get_distance(h1, h2, mic=True))
+    far = []
+    for h in (h1, h2):
+        dc = float(np.min(structure.get_distances(h, carbons, mic=True)))
+        if min(dc, hh) > limit_A:
+            far.append(f"H{h} {dc:.2f} A from the nearest carbon")
+    if not far:
+        return None
+    return f"the maximum leaves the recombination channel ({', '.join(far)}, H-H {hh:.2f} A)"
+
+
+def path_maximum_failure(rec: BarrierRecord) -> str | None:
+    """Why a record entering as a flagged path maximum is not a barrier of its pathway (module
+    docstring, validity of path maxima), or None when it passes or is a located saddle."""
+    if rec.saddle_located:
+        return None
+    if rec.product_reached is not True:
+        return (
+            "the path does not reach the pathway's product"
+            if rec.product_reached is False
+            else "the path's product is not recorded"
+        )
+    if rec.kind == RECOMBINATION_KIND and rec.channel_violation:
+        return rec.channel_violation
+    return None
+
+
+def set_aside_path_maxima(
+    records: Sequence[BarrierRecord],
+) -> tuple[list[BarrierRecord], list[dict[str, Any]]]:
+    """The records that pass the validity test of path maxima, and those set aside with their
+    reasons."""
+    kept: list[BarrierRecord] = []
+    aside: list[dict[str, Any]] = []
+    for r in records:
+        why = path_maximum_failure(r)
+        if why is None:
+            kept.append(r)
+            continue
+        aside.append(
+            {
+                "pathway": r.pathway,
+                "tier": r.tier,
+                "method": r.method,
+                "engine": r.engine,
+                "value_eV": r.value_eV,
+                "configuration_tier": r.configuration_tier,
+                "diameter_nm": r.diameter_nm,
+                "product_reached": r.product_reached,
+                "saddle_search": r.saddle_search,
+                "reason": why,
+                "source_file": r.source_file,
+            }
+        )
+    aside.sort(key=lambda d: (d["tier"], d["pathway"], d["method"]))
+    return kept, aside
+
+
+def path_maxima_set_aside(
     roots: Sequence[str | Path] = BARRIER_ROOTS, verdicts_applied: bool = True
+) -> list[dict[str, Any]]:
+    """The path-maximum records under ``roots`` that fail the validity test, with their reasons
+    (kept on record; reported by the kinetics)."""
+    return set_aside_path_maxima(
+        load_barrier_records(roots, verdicts_applied, path_maxima_tested=False)
+    )[1]
+
+
+def load_barrier_records(
+    roots: Sequence[str | Path] = BARRIER_ROOTS,
+    verdicts_applied: bool = True,
+    path_maxima_tested: bool = True,
 ) -> list[BarrierRecord]:
     """Every barrier record under ``roots`` (recursively), de-duplicated by pathway, method,
     engine and settings (the latest record kept), with the verdicts of the saddle searches
-    applied (``apply_saddle_verdicts``) unless ``verdicts_applied`` is False."""
+    applied (``apply_saddle_verdicts``) unless ``verdicts_applied`` is False, and the path
+    maxima that fail the validity test set aside (``set_aside_path_maxima``) unless
+    ``path_maxima_tested`` is False."""
     found: dict[tuple[str, str, str, str], BarrierRecord] = {}
     verdicts: dict[tuple[str, str], bool] = {}
     for root in roots:
@@ -341,14 +474,20 @@ def load_barrier_records(
                     created=str(row.get("created", "")),
                     source_file=str(table),
                     product_reached=product,
+                    kind=prof.get("kind"),
+                    channel_violation=_channel_violation(prof, method) if prof else None,
                 )
                 k = (pathway, method, rec.engine, str(row.get("settings_hash", "")))
                 if k not in found or rec.created >= found[k].created:
                     found[k] = rec
     records = list(found.values())
     if verdicts_applied:
-        return apply_saddle_verdicts(records, verdicts)
-    return _with_search_verdicts(records, verdicts)
+        records = apply_saddle_verdicts(records, verdicts)
+    else:
+        records = _with_search_verdicts(records, verdicts)
+    if path_maxima_tested:
+        records = set_aside_path_maxima(records)[0]
+    return records
 
 
 def _opt(x: Any) -> float | None:
@@ -703,19 +842,38 @@ def estimate_barriers(
     return out
 
 
+def tier1_settled_without_value(set_aside: Iterable[Mapping[str, Any]]) -> set[str]:
+    """Keys (class/name) of the pathways whose Tier-1 saddle search ran without a verified saddle
+    and whose Tier-1 path maxima were set aside by the validity test: settled at Tier 1 with no
+    value there, so that they enter from the next tier through its calibration."""
+    out = set()
+    for a in set_aside:
+        if a.get("tier") == "T1" and a.get("saddle_search") is False:
+            parts = str(a["pathway"]).split("/")
+            out.add(f"{parts[0]}/{parts[-1]}")
+    return out
+
+
 def tier1_saddles_pending(
-    estimates: Mapping[str, BarrierEstimate], tier1_queue: Iterable[str]
+    estimates: Mapping[str, BarrierEstimate],
+    tier1_queue: Iterable[str],
+    settled_without_value: Iterable[str] = (),
 ) -> list[str]:
     """The estimates of the designated Tier-1 pathways (``tier1_queue``) whose registered value is
     not yet settled (manual C2, barrier value of the registered decisions): those without a
     Tier-1 record, and those whose Tier-1 value is a path maximum on which the Tier-1 saddle search
     has not run. A verified saddle settles a pathway, and so does a search that found none, the
-    flagged path maximum then being the registered fallback."""
+    flagged path maximum then being the registered fallback, or, where that path maximum fails the
+    validity test (``settled_without_value``, from ``tier1_settled_without_value``), the value of
+    the next tier through its calibration."""
     queue = set(tier1_queue)
+    settled = set(settled_without_value)
     out = []
     for key, e in estimates.items():
         name = key.split("/", 1)[1].split("@", 1)[0] if "/" in key else key
         if name not in queue:
+            continue
+        if e.tier != "T1" and f"{key.split('/', 1)[0]}/{name}" in settled:
             continue
         if e.tier != "T1" or (not e.saddle_located and e.saddle_search is None):
             out.append(key)
@@ -732,6 +890,7 @@ __all__ = [
     "BarrierRecord",
     "BarrierRequest",
     "CALIBRATED_TIERS",
+    "CHANNEL_LIMIT_A",
     "CLASS_OFFSET_PRIOR_SD_EV",
     "CONFIGURATION_TIERS",
     "PAIRING_LOCATED",
@@ -742,16 +901,21 @@ __all__ = [
     "VERIFICATION_CONFIGURATION_FLAG",
     "apply_saddle_verdicts",
     "barrier_calibration",
+    "channel_violation",
     "class_offsets",
     "discrepancy_components",
     "estimate_barriers",
     "load_barrier_records",
     "pairable",
     "paired_differences",
+    "path_maxima_set_aside",
+    "path_maximum_failure",
     "pathway_type",
     "pooled_offset",
+    "set_aside_path_maxima",
     "tier1_barrier_queue",
     "tier1_saddles_pending",
+    "tier1_settled_without_value",
     "tier_discrepancy",
     "tier_systematics",
 ]

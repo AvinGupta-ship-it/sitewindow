@@ -258,16 +258,17 @@ def test_zero_point_shift_comes_from_verified_saddles_only(tmp_path):
     out = tmp_path / "zpe.json"
     doc = saddle_zpe_corrections(profiles, out)
     assert doc["source"] == "saddle_search" and len(doc["pathways"]) == 2
-    prior, info = zero_point_prior(out)
+    none = tmp_path / "no_anchors.json"
+    prior, info = zero_point_prior(out, none)
     assert prior.zpe_shift_D_mean_eV == pytest.approx(0.04)
     assert prior.zpe_shift_D_sd_eV == pytest.approx(np.std([0.03, 0.05], ddof=1))
     assert info["n_pathways"] == 2
-    base, info0 = zero_point_prior(tmp_path / "missing.json")
+    base, info0 = zero_point_prior(tmp_path / "missing.json", none)
     assert base.zpe_shift_D_mean_eV == ZPE_SHIFT_D_MEAN_EV and info0["source"] == "baseline"
     scan_doc = json.loads(out.read_text())
     scan_doc["source"] = "constrained_scan"
     out.write_text(json.dumps(scan_doc))
-    assert zero_point_prior(out)[0].zpe_shift_D_mean_eV == ZPE_SHIFT_D_MEAN_EV
+    assert zero_point_prior(out, none)[0].zpe_shift_D_mean_eV == ZPE_SHIFT_D_MEAN_EV
 
 
 def test_transplant_of_displacements_keeps_the_target_curvature():

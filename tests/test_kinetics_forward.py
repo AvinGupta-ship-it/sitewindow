@@ -438,16 +438,18 @@ def test_workflow_runs_on_the_repository_barriers(tmp_path):
     assert tube["isotopes"]["H"]["T90_K"]["q50"] > 300.0
     assert "model_form" in basal and "ramp_rate_sensitivity" in basal
     draws = pd.read_parquet(tmp_path / "kinetics_draws.parquet")
-    assert set(draws["network"]) >= {
-        "basal",
-        "cnt_armchair_d0.68",
-        "cnt_armchair_d1.36",
-        "monovacancy",
-    }
+    expected = {"basal", "cnt_armchair_d0.68", "cnt_armchair_d1.36"}
+    # The vacancy network runs only on a barrier that passes the validity test of path maxima.
+    if "monovacancy/dangling_pair_recomb" in report["barriers"]:
+        expected.add("monovacancy")
+    else:
+        assert "monovacancy" not in set(draws["network"])
+    assert set(draws["network"]) >= expected
     assert len(draws[(draws["network"] == "basal") & (draws["isotope"] == "H")]) == 6
     # The report is JSON-serializable with the barrier flags and the Tier-1 dependence.
     j = json.loads((tmp_path / "kinetics_report.json").read_text())
     assert isinstance(j["tier1"]["pending_pathways"], list)
+    assert all(a["reason"] for a in j["path_maxima_set_aside"])
     shared = j["sensitivity"].get("discrepancy_shared_by_pathway_type")
     if shared is not None:
         assert shared["used_in_decisions"] is False

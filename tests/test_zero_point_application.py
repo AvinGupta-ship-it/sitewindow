@@ -38,7 +38,7 @@ def _corrections(tmp_path, rows):
 
 
 def test_pending_zero_point_keeps_the_baseline_shift_and_marks_the_status(tmp_path):
-    prior, info = wf.zero_point_prior(tmp_path / "missing.json")
+    prior, info = wf.zero_point_prior(tmp_path / "missing.json", tmp_path / "no_anchors.json")
     assert info["status"] == "pending" and not prior.has_h_zero_point
     assert prior.zero_point("basal/para_recomb", "H") == (0.0, 0.0)
     assert prior.zero_point("basal/para_recomb", "D") == pytest.approx(
@@ -57,8 +57,9 @@ def test_class_level_barrier_corrections_for_both_isotopes(tmp_path):
             ("cnt_armchair/swcnt_5_5_x3/ortho_exterior_recomb", -0.06, 0.02, True),
         ],
     )
-    prior, info = wf.zero_point_prior(path)
+    prior, info = wf.zero_point_prior(path, tmp_path / "no_anchors.json")
     assert info["status"] == "applied" and info["n_pathways"] == 3 and prior.has_h_zero_point
+    assert info["level"] == "verified_saddles"
     h, sd = prior.zero_point("basal/para_recomb", "H")
     assert h == pytest.approx(-0.12) and sd == pytest.approx(np.std([-0.10, -0.14], ddof=1))
     d, _ = prior.zero_point("basal/para_recomb", "D")
@@ -75,6 +76,73 @@ def test_class_level_barrier_corrections_for_both_isotopes(tmp_path):
     assert prior.zero_point("physisorption/basal", "D")[0] == pytest.approx(
         np.mean([0.03, 0.05, 0.02])
     )
+
+
+def _anchor_stretches(tmp_path, rows):
+    anchors = {
+        f"{cls}/{k}": {
+            "site_class": cls,
+            "hydrogens": [{"hydrogen": 0, "carbon": 1, "stretch_cm1": nu} for nu in nus],
+        }
+        for k, (cls, nus) in enumerate(rows)
+    }
+    path = tmp_path / "zpe_anchors.json"
+    path.write_text(json.dumps({"anchors": anchors}))
+    return path
+
+
+def test_pathways_without_a_verified_saddle_take_the_anchor_stretch_estimate(tmp_path):
+    """Level (iii) of the rule of manual C4: with no verified bond-breaking Tier-1 saddle in any
+    class, every barrier takes the class-level estimate from the C-H stretch of the Tier-1
+    anchors in the stretch form of DERIVATIONS 4.8, scaled from the 2900 cm^-1 baseline."""
+    anchors = _anchor_stretches(
+        tmp_path,
+        [("basal", [2610.0, 2650.0]), ("cnt_armchair", [2900.0]), ("edge_zigzag", [3000.0])],
+    )
+    # no saddle corrections at all, or only a sticking pathway and an unverified one
+    only_stick = _corrections(
+        tmp_path,
+        [
+            ("basal/graphene_5x5/monomer_stick", 0.20, 0.10, True),
+            ("basal/graphene_5x5/ortho_recomb", -0.90, 0.50, False),
+        ],
+    )
+    for saddles in (tmp_path / "missing.json", only_stick):
+        prior, info = wf.zero_point_prior(saddles, anchors)
+        assert info["status"] == "applied" and info["level"] == "anchor_stretch"
+        assert prior.has_h_zero_point and prior.zpe_correlated
+        # at the baseline stretch the D-H shift is the 4.8 baseline and c_D = c_H / sqrt(2)
+        h, h_sd = prior.zero_point("cnt_armchair/ortho_exterior_recomb@d=0.68nm", "H")
+        d, d_sd = prior.zero_point("cnt_armchair/ortho_exterior_recomb@d=0.68nm", "D")
+        assert d - h == pytest.approx(wf.ZPE_SHIFT_D_MEAN_EV)
+        assert h == pytest.approx(-wf.ZPE_SHIFT_D_MEAN_EV / (1 - 1 / math.sqrt(2)))
+        assert d == pytest.approx(h / math.sqrt(2)) and d_sd == pytest.approx(h_sd / math.sqrt(2))
+        # the basal class at its own mean stretch, ortho without a saddle like para
+        scale = 2630.0 / 2900.0
+        for name in ("ortho_recomb", "para_recomb"):
+            hb, sb = prior.zero_point(f"basal/{name}", "H")
+            assert hb == pytest.approx(h * scale) and sb == pytest.approx(h_sd * scale)
+        # a class without an anchor takes the mean over every anchor hydrogen
+        pooled = np.mean([2610.0, 2650.0, 2900.0, 3000.0]) / 2900.0
+        assert prior.zero_point("monovacancy/dangling_pair_recomb", "H")[0] == pytest.approx(
+            h * pooled
+        )
+        # physisorption takes the D-H shift only, at the pooled stretch
+        assert prior.zero_point("physisorption/basal", "H") == (0.0, 0.0)
+        assert prior.zero_point("physisorption/basal", "D")[0] == pytest.approx(
+            wf.ZPE_SHIFT_D_MEAN_EV * pooled
+        )
+    # a verified bond-breaking saddle in any class replaces the anchor estimate (levels i, ii)
+    verified = _corrections(tmp_path, [("basal/graphene_5x5/para_recomb", -0.14, 0.05, True)])
+    prior, info = wf.zero_point_prior(verified, anchors)
+    assert info["level"] == "verified_saddles" and not prior.zpe_correlated
+    assert prior.zero_point("basal/ortho_recomb", "H") == pytest.approx(
+        (-0.14, wf.ZPE_SHIFT_D_SD_EV)
+    )
+    assert prior.zero_point("cnt_zigzag/cluster_ortho_recomb", "H")[0] == pytest.approx(-0.14)
+    # no anchor stretch yet: still pending
+    _, info = wf.zero_point_prior(tmp_path / "missing.json", tmp_path / "no_anchors.json")
+    assert info["status"] == "pending"
 
 
 def _flat(net):

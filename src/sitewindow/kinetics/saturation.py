@@ -44,6 +44,7 @@ from sitewindow.kinetics.barrier_sources import (
     barrier_calibration,
     estimate_barriers,
     load_barrier_records,
+    path_maxima_set_aside,
     tier_discrepancy,
 )
 
@@ -250,6 +251,9 @@ def tube_saturation(
     pathway computed at Tier 1 and at the calibrated tier under the registered pairing rule."""
     records = load_barrier_records(roots)
     exclusions = load_exclusions(roots)
+    # a path maximum set aside by the validity test is an excluded pathway of its tier
+    for a in path_maxima_set_aside(roots):
+        exclusions.setdefault((str(a["tier"]), str(a["pathway"])), str(a["reason"]))
     discrepancy = tier_discrepancy(records)
     if calibration is None:
         requests = {

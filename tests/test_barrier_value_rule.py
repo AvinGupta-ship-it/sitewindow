@@ -70,7 +70,7 @@ def test_refined_record_inherits_the_product_of_its_scan(tmp_path):
             }
         ],
     )
-    recs = bs.load_barrier_records([tmp_path])
+    recs = bs.load_barrier_records([tmp_path], path_maxima_tested=False)
     assert {r.method: r.product_reached for r in recs} == {
         "constrained_scan": False,
         "constrained_scan_refined": False,
@@ -85,7 +85,9 @@ def test_saddle_tables_are_barrier_roots_and_settle_the_pending_pathways(tmp_pat
     req = [bs.BarrierRequest("basal", "ortho_recomb"), bs.BarrierRequest("basal", "para_recomb"),
            bs.BarrierRequest("basal", "graphane_pair_recomb")]  # fmt: skip
     queue = {"ortho_recomb", "para_recomb", "graphane_pair_recomb"}
-    est = bs.estimate_barriers(bs.load_barrier_records([tmp_path / "tier1"]), req, queue)
+    # the validity test of path maxima is not at issue here (no profiles): it is off
+    recs = bs.load_barrier_records([tmp_path / "tier1"], path_maxima_tested=False)
+    est = bs.estimate_barriers(recs, req, queue)
     # path maxima on which no search has run, and a pathway without a Tier-1 record: pending
     assert bs.tier1_saddles_pending(est, queue) == ["basal/ortho_recomb", "basal/para_recomb"]
     # the ortho search lands a verified saddle and the para search finds none
@@ -99,7 +101,9 @@ def test_saddle_tables_are_barrier_roots_and_settle_the_pending_pathways(tmp_pat
             {"pathway": para, "methods": {"saddle_search": {"saddle_located": False}}},
         ],
     )
-    recs = bs.load_barrier_records([tmp_path / "tier1", tmp_path / "saddles"])
+    recs = bs.load_barrier_records(
+        [tmp_path / "tier1", tmp_path / "saddles"], path_maxima_tested=False
+    )
     est = bs.estimate_barriers(recs, req, queue)
     assert est["basal/ortho_recomb"].value_eV == pytest.approx(2.1)
     assert est["basal/ortho_recomb"].method == "saddle_search_refined"

@@ -6,6 +6,21 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Validity test of path maxima (manual C2 and C4): a record entering as a flagged path maximum is a
+  barrier of its pathway only if its path reaches the pathway's product and, for a recombination,
+  its maximum lies inside the recombination channel (the test the saddle search applies to its
+  starts); a record that fails is set aside with its reason, listed under `path_maxima_set_aside`
+  in the kinetics report, and read by no estimate, pair, offset or discrepancy, so its pathway
+  enters from the next tier down through that tier's calibration
+  (`barrier_sources.path_maximum_failure`, `set_aside_path_maxima`, `channel_violation`); a
+  designated Tier-1 pathway whose search found no verified saddle and whose Tier-1 path maxima
+  fail is settled at Tier 1 without a value (`tier1_settled_without_value`). Of 32 path-maximum
+  records 21 are set aside, the Tier-1 ortho scan maximum (outside the channel) among them.
+- Zero-point correction of a pathway without a verified saddle (manual C4, DERIVATIONS 4.8): every
+  barrier takes the class-level correction of its class, from the verified Tier-1 bond-breaking
+  saddles of its class, else of every class, else, where none exists, from the registered estimate,
+  the mean C-H stretch of the Tier-1 anchors of its class in the stretch form of the 4.8 baseline
+  (`kinetics.workflow.anchor_stretch_zero_point`, `stretch_zero_point`, `PriorSettings.zpe_correlated`).
 - The registered calibration footing of the barriers (manual C3 and C4): a barrier class without
   Tier-1 pairs at its tier takes the pooled offset of that tier, with the pooled within-class
   spread per barrier and a between-class term common to the class (method of moments once two

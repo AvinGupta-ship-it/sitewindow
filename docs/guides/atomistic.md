@@ -16,7 +16,7 @@ Tier-1 runs use the `gpaw python` wrapper under `mpirun`; every rank computes an
 
 ## Barriers
 
-`sitewindow landscape barriers` computes the sticking, recombination and hop barriers along the designated pathways by constrained scans and climbing-image nudged elastic bands. Every record states whether its saddle was located; a path maximum without a located saddle is recorded as such and carries a wider uncertainty.
+`sitewindow landscape barriers` computes the sticking, recombination and hop barriers along the designated pathways by constrained scans and climbing-image nudged elastic bands. Every record states whether its saddle was located; a path maximum without a located saddle is recorded as such and carries a wider uncertainty. The forward model reads a path maximum only if its path reaches the pathway's product and, for a recombination, its maximum lies inside the recombination channel (each hydrogen of the pair within 2.5 Å of a carbon or of the other hydrogen); a record that fails is set aside with its reason and listed under `path_maxima_set_aside` in the kinetics report, and its pathway enters from the next tier down.
 
 ```bash
 sitewindow landscape barriers --tier verify --method constrained_scan,ci_neb

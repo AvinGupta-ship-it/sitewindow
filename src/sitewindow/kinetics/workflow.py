@@ -69,9 +69,11 @@ from sitewindow.kinetics.barrier_sources import (
     discrepancy_components,
     estimate_barriers,
     load_barrier_records,
+    path_maxima_set_aside,
     pathway_type,
     tier1_barrier_queue,
     tier1_saddles_pending,
+    tier1_settled_without_value,
     tier_discrepancy,
 )
 from sitewindow.kinetics.pathways import (
@@ -118,6 +120,10 @@ class PriorSettings:
     zpe_class_eV: tuple[tuple[str, float, float, float, float], ...] = ()
     """Per site class: (class, H correction mean, sd, D-H shift mean, sd) over the class's
     bond-breaking pathways with a verified Tier-1 saddle; other classes take the pooled values."""
+    zpe_correlated: bool = False
+    """Whether the H correction and the D-H shift of a class are one quantity scaled (the anchor
+    stretch estimate, in which both follow the retained fraction of the stretch, so that the D
+    correction is the H correction over sqrt(2)) rather than independent means."""
     mass_ratio_D_H: float = MASS_RATIO_D_H
     tier_systematic_eV: tuple[tuple[str, float], ...] = tuple(TIER_SYSTEMATIC_EV.items())
 
@@ -144,7 +150,8 @@ class PriorSettings:
                 ),
             )
         if isotope == "D":
-            return h_m + s_m, math.hypot(h_s, s_s)
+            sd = abs(h_s - s_s) if self.zpe_correlated else math.hypot(h_s, s_s)
+            return h_m + s_m, sd
         return h_m, h_s
 
     @property
@@ -153,19 +160,106 @@ class PriorSettings:
 
 
 TIER1_ZPE = paths.processed() / "tier1" / "zpe_corrections.json"
+TIER1_ZPE_ANCHORS = paths.processed() / "tier1" / "zpe_anchors.json"
+ZPE_BASELINE_STRETCH_CM1 = 2900.0
+"""C-H stretch of the DERIVATIONS 4.8 baseline, at which the D-H shift is 0.040 +- 0.015 eV."""
+_ONE_MINUS_INV_SQRT2 = 1.0 - 1.0 / math.sqrt(2.0)
 
 
-def zero_point_prior(path: Path | str = TIER1_ZPE) -> tuple[PriorSettings, dict[str, Any]]:
-    """The prior with the zero-point corrections of the Tier-1 verified saddles (manual C2 and
-    C4: zero-point corrections to barriers, class-level, for both isotopes). For every class with
-    a bond-breaking pathway at a verified saddle the H correction and the D-H shift are the means
-    over those pathways; the pooled values over every such pathway apply to the other classes.
-    The standard deviation is that of the pathways, or the 0.015 eV of DERIVATIONS 4.8 when a
-    class or the pool has a single pathway. Until such a correction exists the H barriers carry
-    none and the D barriers the 0.040 +- 0.015 eV baseline shift of DERIVATIONS 4.8; ``status``
-    records that the correction is pending. Corrections computed at scan maxima, which are not
-    stationary points, and the sticking pathways, whose initial state is the free atom, are not
-    used."""
+def stretch_zero_point(stretch_cm1: float) -> tuple[float, float, float, float]:
+    """(H correction mean, sd, D-H shift mean, sd) of a barrier from a C-H stretch in the stretch
+    form of DERIVATIONS 4.8: the stretch that becomes the reaction coordinate keeps a fraction
+    r ~ U(0, 1/2) of its zero-point energy at the transition state, c_H = -(1/2) h c nu (1 - r)
+    and delta = (1/2) h c nu (1 - 1/sqrt(2)) (1 - r), carried as the 4.8 baseline scaled by
+    nu / 2900 cm^-1 (fully correlated: ``PriorSettings.zpe_correlated``)."""
+    scale = float(stretch_cm1) / ZPE_BASELINE_STRETCH_CM1
+    s_m, s_s = ZPE_SHIFT_D_MEAN_EV * scale, ZPE_SHIFT_D_SD_EV * scale
+    return -s_m / _ONE_MINUS_INV_SQRT2, s_s / _ONE_MINUS_INV_SQRT2, s_m, s_s
+
+
+def anchor_stretch_zero_point(
+    path: Path | str = TIER1_ZPE_ANCHORS,
+) -> tuple[PriorSettings, dict[str, Any]] | None:
+    """The zero-point prior from the C-H stretch of the Tier-1 anchors (level iii of the rule of
+    manual C4, zero-point correction of a pathway without a verified saddle): per class the mean
+    stretch of its anchor hydrogens in ``stretch_zero_point``, and the mean over every anchor
+    hydrogen for a class without an anchor. None when no anchor stretch exists."""
+    path = Path(path)
+    if not path.exists():
+        return None
+    doc = json.loads(path.read_text())
+    by_class: dict[str, list[float]] = {}
+    for a in (doc.get("anchors") or {}).values():
+        for h in a.get("hydrogens") or []:
+            nu = _finite(h.get("stretch_cm1"))
+            if nu is not None and nu > 0.0:
+                by_class.setdefault(str(a.get("site_class")), []).append(nu)
+    every = [v for vs in by_class.values() for v in vs]
+    if not every:
+        return None
+    pooled = stretch_zero_point(float(np.mean(every)))
+    classes = [(cls, *stretch_zero_point(float(np.mean(v)))) for cls, v in sorted(by_class.items())]
+    info = {
+        "source": str(path),
+        "status": "applied",
+        "level": "anchor_stretch",
+        "applied": "H and D barriers: class-level corrections from the C-H stretch of the Tier-1 "
+        "anchors (no bond-breaking pathway has a verified Tier-1 saddle)",
+        "mean_eV": pooled[2],
+        "sd_eV": pooled[3],
+        "H_mean_eV": pooled[0],
+        "H_sd_eV": pooled[1],
+        "stretch_pooled_cm1": float(np.mean(every)),
+        "n_hydrogens": len(every),
+        "n_anchors": len(doc.get("anchors") or {}),
+        "classes": {
+            c[0]: {
+                "stretch_cm1": float(np.mean(by_class[c[0]])),
+                "n_hydrogens": len(by_class[c[0]]),
+                "H_mean_eV": c[1],
+                "H_sd_eV": c[2],
+                "D_minus_H_mean_eV": c[3],
+                "D_minus_H_sd_eV": c[4],
+            }
+            for c in classes
+        },
+    }
+    prior = PriorSettings(
+        zpe_shift_D_mean_eV=pooled[2],
+        zpe_shift_D_sd_eV=pooled[3],
+        zpe_H_mean_eV=pooled[0],
+        zpe_H_sd_eV=pooled[1],
+        zpe_class_eV=tuple(classes),
+        zpe_correlated=True,
+    )
+    return prior, info
+
+
+def _finite(x: Any) -> float | None:
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return v if np.isfinite(v) else None
+
+
+def zero_point_prior(
+    path: Path | str = TIER1_ZPE, anchors: Path | str = TIER1_ZPE_ANCHORS
+) -> tuple[PriorSettings, dict[str, Any]]:
+    """The prior with the zero-point corrections of the barriers (manual C2 and C4: zero-point
+    corrections to barriers, class-level, for both isotopes; manual C4, zero-point correction of
+    a pathway without a verified saddle). Every barrier of a class, with or without a verified
+    saddle of its own, takes the correction of its class: (i) for every class with a
+    bond-breaking pathway at a verified Tier-1 saddle, the means of the H correction and the D-H
+    shift over those pathways; (ii) for the other classes, the pooled values over every such
+    pathway; (iii) where no bond-breaking pathway of any class has a verified saddle, the
+    registered estimate from the C-H stretch of the Tier-1 anchors (``anchor_stretch_zero_point``).
+    The standard deviation of (i) and (ii) is that of the pathways, or the 0.015 eV of
+    DERIVATIONS 4.8 when a class or the pool has a single pathway. Until one of them exists the H
+    barriers carry none and the D barriers the 0.040 +- 0.015 eV baseline shift of DERIVATIONS
+    4.8; ``status`` records that the correction is pending. Corrections computed at scan maxima,
+    which are not stationary points, and the sticking pathways, whose initial state is the free
+    atom, are not used."""
     path = Path(path)
     pending = {
         "source": "baseline",
@@ -175,7 +269,7 @@ def zero_point_prior(path: Path | str = TIER1_ZPE) -> tuple[PriorSettings, dict[
         "note": "the class-level H and D corrections at the Tier-1 verified saddles are pending",
     }
     if not path.exists():
-        return PriorSettings(), pending
+        return anchor_stretch_zero_point(anchors) or (PriorSettings(), pending)
     doc = json.loads(path.read_text())
     rows = [
         (
@@ -190,7 +284,10 @@ def zero_point_prior(path: Path | str = TIER1_ZPE) -> tuple[PriorSettings, dict[
         and not str(r.get("name") or key.split("/")[-1]).endswith("_stick")
     ]
     if not rows:
-        return PriorSettings(), {**pending, "source": str(path)}
+        return anchor_stretch_zero_point(anchors) or (
+            PriorSettings(),
+            {**pending, "source": str(path)},
+        )
 
     def stats(values: list[float]) -> tuple[float, float]:
         sd = float(np.std(values, ddof=1)) if len(values) > 1 else ZPE_SHIFT_D_SD_EV
@@ -206,6 +303,7 @@ def zero_point_prior(path: Path | str = TIER1_ZPE) -> tuple[PriorSettings, dict[
     info = {
         "source": str(path),
         "status": "applied",
+        "level": "verified_saddles",
         "applied": "H and D barriers: class-level corrections at the Tier-1 verified saddles",
         "mean_eV": s_m,
         "sd_eV": s_s,
@@ -1596,11 +1694,12 @@ def run_kinetics(
                 }
             )
     release = pd.DataFrame(release_rows)
+    aside = path_maxima_set_aside(roots)
     report = {
         "package_version": __version__,
         "settings": {**asdict(settings), "prior": asdict(prior), "roots": [str(r) for r in roots]},
         "zero_point_shift": zpe_info,
-        "provisional_inputs": provisional_inputs(zpe_info, estimates, tubes_sat, queue),
+        "provisional_inputs": provisional_inputs(zpe_info, estimates, tubes_sat, queue, aside),
         "tier1": {
             "records_present": tier1_present,
             "queue": sorted(queue),
@@ -1608,6 +1707,7 @@ def run_kinetics(
         },
         "barriers": {k: e.as_dict() for k, e in estimates.items()},
         "n_barrier_records": len(records),
+        "path_maxima_set_aside": aside,
         "omitted_steps": omitted,
         "networks": results,
         "coverage_regimes": coverage_regimes,
@@ -1642,6 +1742,7 @@ def provisional_inputs(
     estimates: Mapping[str, BarrierEstimate],
     tubes_sat: Mapping[str, Any],
     tier1_queue: Iterable[str] | None = None,
+    set_aside: Sequence[Mapping[str, Any]] = (),
 ) -> dict[str, Any]:
     """The inputs whose pending state marks the kinetics statements provisional (manual C4):
     the zero-point corrections of the barriers, the designated Tier-1 pathways whose registered
@@ -1650,13 +1751,17 @@ def provisional_inputs(
     decisions), the tubes whose saturated regime rests on the sheet proxy, and the barriers whose
     value comes from a run in the verification-tier configuration or whose class offset rests on a
     pair with such a member (manual Section 16: such a value cannot settle a full-tier decision),
-    the tube saturation pathways included. Without a
+    the tube saturation pathways included. A designated pathway whose Tier-1 search found no
+    verified saddle and whose Tier-1 path maxima fail the validity test (``set_aside``, from
+    ``path_maxima_set_aside``) is settled at Tier 1 without a value there. Without a
     queue the pathways flagged ``tier1_pending`` (no Tier-1 record) are listed."""
     proxy = sorted(k for k, v in tubes_sat.items() if not getattr(v, "is_own", True))
     if tier1_queue is None:
         pending = sorted({e.key for e in estimates.values() if e.tier1_pending})
     else:
-        pending = tier1_saddles_pending(estimates, tier1_queue)
+        pending = tier1_saddles_pending(
+            estimates, tier1_queue, tier1_settled_without_value(set_aside)
+        )
     verify_cfg = {e.key for e in estimates.values() if VERIFICATION_CONFIGURATION_FLAG in e.flags}
     for name, ts in tubes_sat.items():
         if getattr(ts, "is_own", False):
