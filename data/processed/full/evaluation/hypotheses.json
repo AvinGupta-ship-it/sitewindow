@@ -951,12 +951,12 @@
   "tier_discrepancy_propagated": {
    "T3": {
     "against": "T2",
-    "n_pairs": 13,
-    "rms_eV": 0.8768863798640426,
-    "mean_eV": -0.17046601871533523,
+    "n_pairs": 16,
+    "rms_eV": 0.8716947084840898,
+    "mean_eV": -0.08715672057266488,
     "registered_systematic_eV": 0.2,
-    "extra_sd_eV": 0.8537738126641423,
-    "pairs_against_higher_tier": 13,
+    "extra_sd_eV": 0.8484407255661189,
+    "pairs_against_higher_tier": 16,
     "pairing_rule": "computed_at_both_tiers"
    },
    "T2": {
@@ -972,7 +972,7 @@
   },
   "large_diameter_limit_check": {
    "T1": "not assessable: no tube saturation pathway at this tier",
-   "T2": "not assessable: no tube saturation pathway at this tier",
+   "T2": "not assessable: no pathway with a located saddle reaching the product at both",
    "T3": "not assessable: no pathway with a located saddle reaching the product at both"
   },
   "status": "undetermined",

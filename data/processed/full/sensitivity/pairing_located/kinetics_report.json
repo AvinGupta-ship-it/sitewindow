@@ -734,7 +734,7 @@
    "tier1_pending": false
   }
  },
- "n_barrier_records": 41,
+ "n_barrier_records": 53,
  "omitted_steps": {},
  "networks": {
   "basal": {
@@ -2082,7 +2082,7 @@
     "diameter_nm": 0.6264338560097,
     "source": "sheet_proxy",
     "tier": null,
-    "detail": "no pathway computed",
+    "detail": "T2: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
     "barriers": {},
     "excluded": {},
     "flags": [
@@ -2100,7 +2100,7 @@
     "diameter_nm": 0.7830423200121251,
     "source": "sheet_proxy",
     "tier": null,
-    "detail": "no pathway computed",
+    "detail": "T2: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
     "barriers": {},
     "excluded": {},
     "flags": [
@@ -2582,7 +2582,54 @@
     "status": "not assessable: no tube saturation pathway at this tier"
    },
    "T2": {
-    "status": "not assessable: no tube saturation pathway at this tier"
+    "status": "not assessable: no pathway with a located saddle reaching the product at both",
+    "status_at_earlier_tolerance": null,
+    "widest_tubes": [
+     {
+      "tube": "cnt_armchair_d2.44",
+      "diameter_nm": 2.4412843489276956,
+      "pathways": {
+       "graphane_pair_recomb": {
+        "tube_eV": 3.930548597993038,
+        "sheet_eV": 4.610213279212985,
+        "tube_saddle_located": false,
+        "sheet_saddle_located": false,
+        "tube_product_reached": false,
+        "sheet_product_reached": true,
+        "difference_eV": -0.6796646812199469,
+        "comparable": false
+       },
+       "cluster_para_recomb": {
+        "tube_eV": 1.270460572290176,
+        "sheet_eV": 1.0904321222133149,
+        "tube_saddle_located": false,
+        "sheet_saddle_located": false,
+        "tube_product_reached": false,
+        "sheet_product_reached": false,
+        "difference_eV": 0.1800284500768612,
+        "comparable": false
+       },
+       "cluster_ortho_recomb": {
+        "tube_eV": 1.270460572290176,
+        "sheet_eV": 1.0904330312459933,
+        "tube_saddle_located": false,
+        "sheet_saddle_located": true,
+        "tube_product_reached": true,
+        "sheet_product_reached": true,
+        "difference_eV": 0.18002754104418273,
+        "comparable": false
+       }
+      },
+      "sheet_release_at_point_values": 0.09838410922499245,
+      "tube_release_at_point_values": null,
+      "status": "not assessable: no pathway with a located saddle reaching the product at both"
+     },
+     {
+      "tube": "cnt_zigzag_d2.51",
+      "diameter_nm": 2.5057354240388,
+      "status": "not assessable: the widest tube has no pathway at this tier"
+     }
+    ]
    },
    "T3": {
     "status": "not assessable: no pathway with a located saddle reaching the product at both",
@@ -6398,5 +6445,5 @@
    ]
   }
  },
- "wall_s": 4801.838514624978
+ "wall_s": 4908.84963404201
 }

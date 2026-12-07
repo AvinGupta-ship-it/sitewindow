@@ -490,7 +490,7 @@
    "barrier_prior_eV": null,
    "saturation_source": "sheet_proxy",
    "saturation_tier": null,
-   "saturation_detail": "T3: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
+   "saturation_detail": "T2: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']; T3: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
    "zero_point_binding_eV": 0.0,
    "zero_point_status": "pending",
    "barrier_zero_point_status": "pending"
@@ -533,7 +533,7 @@
    "barrier_prior_eV": null,
    "saturation_source": "sheet_proxy",
    "saturation_tier": null,
-   "saturation_detail": "no pathway computed",
+   "saturation_detail": "T2: computed none, excluded ['cluster_ortho_recomb', 'cluster_para_recomb', 'graphane_pair_recomb']",
    "zero_point_binding_eV": 0.0,
    "zero_point_status": "pending",
    "barrier_zero_point_status": "pending"
@@ -706,7 +706,7 @@
    "barrier_prior_eV": null,
    "saturation_source": "sheet_proxy",
    "saturation_tier": null,
-   "saturation_detail": "no pathway computed",
+   "saturation_detail": "T2: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
    "zero_point_binding_eV": 0.0,
    "zero_point_status": "pending",
    "barrier_zero_point_status": "pending"
@@ -1013,7 +1013,7 @@
    "barrier_prior_eV": null,
    "saturation_source": "sheet_proxy",
    "saturation_tier": null,
-   "saturation_detail": "no pathway computed",
+   "saturation_detail": "T2: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
    "zero_point_binding_eV": 0.0,
    "zero_point_status": "pending",
    "barrier_zero_point_status": "pending"
@@ -1289,7 +1289,7 @@
    "diameter_nm": 2.4412843489276956,
    "source": "sheet_proxy",
    "tier": null,
-   "detail": "T3: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
+   "detail": "T2: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']; T3: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
    "barriers": {},
    "excluded": {},
    "flags": [
@@ -1305,7 +1305,7 @@
    "diameter_nm": 0.5425076330950434,
    "source": "sheet_proxy",
    "tier": null,
-   "detail": "no pathway computed",
+   "detail": "T2: computed none, excluded ['cluster_ortho_recomb', 'cluster_para_recomb', 'graphane_pair_recomb']",
    "barriers": {},
    "excluded": {},
    "flags": [
@@ -1369,7 +1369,7 @@
    "diameter_nm": 0.7830423200121251,
    "source": "sheet_proxy",
    "tier": null,
-   "detail": "no pathway computed",
+   "detail": "T2: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
    "barriers": {},
    "excluded": {},
    "flags": [
@@ -1481,7 +1481,7 @@
    "diameter_nm": 0.6264338560097,
    "source": "sheet_proxy",
    "tier": null,
-   "detail": "no pathway computed",
+   "detail": "T2: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
    "barriers": {},
    "excluded": {},
    "flags": [
@@ -2648,5 +2648,5 @@
    "cnt_zigzag_d2.51"
   ]
  },
- "wall_s": 5474.025715290918
+ "wall_s": 5702.599089708063
 }

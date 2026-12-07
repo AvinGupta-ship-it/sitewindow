@@ -740,7 +740,7 @@
    "tier1_pending": false
   }
  },
- "n_barrier_records": 41,
+ "n_barrier_records": 53,
  "omitted_steps": {},
  "networks": {
   "basal": {
@@ -1952,7 +1952,7 @@
     "diameter_nm": 0.5425076330950434,
     "source": "sheet_proxy",
     "tier": null,
-    "detail": "no pathway computed",
+    "detail": "T2: computed none, excluded ['cluster_ortho_recomb', 'cluster_para_recomb', 'graphane_pair_recomb']",
     "barriers": {},
     "excluded": {},
     "flags": [
@@ -2078,7 +2078,7 @@
     "diameter_nm": 2.4412843489276956,
     "source": "sheet_proxy",
     "tier": null,
-    "detail": "T3: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
+    "detail": "T2: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']; T3: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
     "barriers": {},
     "excluded": {},
     "flags": [
@@ -2096,7 +2096,7 @@
     "diameter_nm": 0.6264338560097,
     "source": "sheet_proxy",
     "tier": null,
-    "detail": "no pathway computed",
+    "detail": "T2: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
     "barriers": {},
     "excluded": {},
     "flags": [
@@ -2114,7 +2114,7 @@
     "diameter_nm": 0.7830423200121251,
     "source": "sheet_proxy",
     "tier": null,
-    "detail": "no pathway computed",
+    "detail": "T2: computed ['cluster_ortho_recomb'], excluded ['cluster_para_recomb', 'graphane_pair_recomb']",
     "barriers": {},
     "excluded": {},
     "flags": [
@@ -2254,11 +2254,11 @@
  "tier_discrepancy": {
   "T3": {
    "against": "T2",
-   "n_pairs": 13,
-   "rms_eV": 0.8768863798640426,
-   "mean_eV": -0.17046601871533523,
+   "n_pairs": 16,
+   "rms_eV": 0.8716947084840898,
+   "mean_eV": -0.08715672057266488,
    "registered_systematic_eV": 0.2,
-   "extra_sd_eV": 0.8537738126641423,
+   "extra_sd_eV": 0.8484407255661189,
    "differences_eV": {
     "basal/graphene_9x9/cluster_ortho_recomb": -0.04458207909601697,
     "basal/graphene_10x10/monomer_stick": -0.014468493686536021,
@@ -2270,11 +2270,14 @@
     "basal/graphene_9x9/meta_recomb": -0.5473322460854888,
     "basal/graphene_9x9/cluster_para_recomb": 1.702078383603748,
     "basal/graphene_6x6/graphane_pair_recomb": -2.0485644712350677,
+    "cnt_armchair/swcnt_18_18_x6/cluster_ortho_recomb": 0.8419697056269797,
     "monovacancy/monovacancy_9x9/dangling_pair_recomb": 0.2737822828398748,
     "cnt_armchair/swcnt_5_5_x6/ortho_exterior_recomb": 0.29438261709947255,
-    "cnt_armchair/swcnt_10_10_x6/ortho_exterior_recomb": -0.14395028607577842
+    "cnt_armchair/swcnt_10_10_x6/ortho_exterior_recomb": -0.14395028607577842,
+    "cnt_armchair/swcnt_18_18_x4/graphane_pair_recomb": -0.8623886971172396,
+    "cnt_armchair/swcnt_18_18_x6/cluster_para_recomb": 0.8419697056269797
    },
-   "pairs_against_higher_tier": 13,
+   "pairs_against_higher_tier": 16,
    "pairing_rule": "computed_at_both_tiers"
   },
   "T2": {
@@ -2392,11 +2395,11 @@
    "tier_discrepancy": {
     "T3": {
      "against": "T2",
-     "n_pairs": 13,
-     "rms_eV": 0.8768863798640426,
-     "mean_eV": -0.17046601871533523,
+     "n_pairs": 16,
+     "rms_eV": 0.8716947084840898,
+     "mean_eV": -0.08715672057266488,
      "registered_systematic_eV": 0.2,
-     "extra_sd_eV": 0.8537738126641423,
+     "extra_sd_eV": 0.8484407255661189,
      "differences_eV": {
       "basal/graphene_9x9/cluster_ortho_recomb": -0.04458207909601697,
       "basal/graphene_10x10/monomer_stick": -0.014468493686536021,
@@ -2408,11 +2411,14 @@
       "basal/graphene_9x9/meta_recomb": -0.5473322460854888,
       "basal/graphene_9x9/cluster_para_recomb": 1.702078383603748,
       "basal/graphene_6x6/graphane_pair_recomb": -2.0485644712350677,
+      "cnt_armchair/swcnt_18_18_x6/cluster_ortho_recomb": 0.8419697056269797,
       "monovacancy/monovacancy_9x9/dangling_pair_recomb": 0.2737822828398748,
       "cnt_armchair/swcnt_5_5_x6/ortho_exterior_recomb": 0.29438261709947255,
-      "cnt_armchair/swcnt_10_10_x6/ortho_exterior_recomb": -0.14395028607577842
+      "cnt_armchair/swcnt_10_10_x6/ortho_exterior_recomb": -0.14395028607577842,
+      "cnt_armchair/swcnt_18_18_x4/graphane_pair_recomb": -0.8623886971172396,
+      "cnt_armchair/swcnt_18_18_x6/cluster_para_recomb": 0.8419697056269797
      },
-     "pairs_against_higher_tier": 13,
+     "pairs_against_higher_tier": 16,
      "pairing_rule": "computed_at_both_tiers"
     },
     "T2": {
@@ -2609,7 +2615,54 @@
     "status": "not assessable: no tube saturation pathway at this tier"
    },
    "T2": {
-    "status": "not assessable: no tube saturation pathway at this tier"
+    "status": "not assessable: no pathway with a located saddle reaching the product at both",
+    "status_at_earlier_tolerance": null,
+    "widest_tubes": [
+     {
+      "tube": "cnt_armchair_d2.44",
+      "diameter_nm": 2.4412843489276956,
+      "pathways": {
+       "graphane_pair_recomb": {
+        "tube_eV": 3.930548597993038,
+        "sheet_eV": 4.610213279212985,
+        "tube_saddle_located": false,
+        "sheet_saddle_located": false,
+        "tube_product_reached": false,
+        "sheet_product_reached": true,
+        "difference_eV": -0.6796646812199469,
+        "comparable": false
+       },
+       "cluster_para_recomb": {
+        "tube_eV": 1.270460572290176,
+        "sheet_eV": 1.0904321222133149,
+        "tube_saddle_located": false,
+        "sheet_saddle_located": false,
+        "tube_product_reached": false,
+        "sheet_product_reached": false,
+        "difference_eV": 0.1800284500768612,
+        "comparable": false
+       },
+       "cluster_ortho_recomb": {
+        "tube_eV": 1.270460572290176,
+        "sheet_eV": 1.0904330312459933,
+        "tube_saddle_located": false,
+        "sheet_saddle_located": true,
+        "tube_product_reached": true,
+        "sheet_product_reached": true,
+        "difference_eV": 0.18002754104418273,
+        "comparable": false
+       }
+      },
+      "sheet_release_at_point_values": 0.09838410922499245,
+      "tube_release_at_point_values": null,
+      "status": "not assessable: no pathway with a located saddle reaching the product at both"
+     },
+     {
+      "tube": "cnt_zigzag_d2.51",
+      "diameter_nm": 2.5057354240388,
+      "status": "not assessable: the widest tube has no pathway at this tier"
+     }
+    ]
    },
    "T3": {
     "status": "not assessable: no pathway with a located saddle reaching the product at both",
@@ -2681,29 +2734,29 @@
    "components": {
     "T3": {
      "against": "T2",
-     "n_pairs": 13,
-     "extra_sd_eV": 0.8537738126641423,
-     "within_type_sd_eV": 0.3099481682524063,
-     "df_within": 1,
+     "n_pairs": 16,
+     "extra_sd_eV": 0.8484407255661189,
+     "within_type_sd_eV": 0.6249909705384298,
+     "df_within": 4,
      "residual_estimable": true,
-     "residual_sd_eV": 0.3099481682524063,
-     "type_sd_eV": 0.7955261505368909,
+     "residual_sd_eV": 0.6249909705384298,
+     "type_sd_eV": 0.5737926032501586,
      "types": {
       "cluster_ortho_recomb": {
-       "n_pairs": 1,
-       "mean_eV": -0.04458207909601697
+       "n_pairs": 2,
+       "mean_eV": 0.39869381326548137
       },
       "cluster_para_recomb": {
-       "n_pairs": 1,
-       "mean_eV": 1.702078383603748
+       "n_pairs": 2,
+       "mean_eV": 1.272024044615364
       },
       "dangling_pair_recomb": {
        "n_pairs": 1,
        "mean_eV": 0.2737822828398748
       },
       "graphane_pair_recomb": {
-       "n_pairs": 1,
-       "mean_eV": -2.0485644712350677
+       "n_pairs": 2,
+       "mean_eV": -1.4554765841761537
       },
       "meta_recomb": {
        "n_pairs": 1,
@@ -6429,5 +6482,5 @@
    ]
   }
  },
- "wall_s": 4965.516018582974
+ "wall_s": 5004.765862000058
 }
