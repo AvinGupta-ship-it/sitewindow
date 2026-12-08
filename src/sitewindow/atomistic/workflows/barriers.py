@@ -183,6 +183,10 @@ RECOMB_BOND = "bond"
 """The first construction: the carbon-hydrogen distance of the first hydrogen of the pair only."""
 RECOMB_COORDINATES = (RECOMB_PAIR, RECOMB_BOND)
 PAIR_COORDINATE_LABEL = "H-H distance of the designated pair"
+PAIR_PLACEMENT_TOLERANCE_A = 1e-4
+"""A pair point whose placed hydrogen-hydrogen distance misses its grid value by more than this
+is not evaluated: a relaxation that starts below the force threshold takes no step, so the
+constraint would never move the pair to the grid value."""
 SCAN_SLOPE_LIMIT_EV_A = 10.0
 FAR_POINT_TOLERANCE_EV = 0.1
 
@@ -669,8 +673,11 @@ def set_pair_coordinate(
     """Return a copy with both hydrogens on the straight lines from their positions in ``atoms``
     to those of the H2 molecule ``height_A`` above the midpoint of the pair carbons
     (``h2_above``), at the common fraction where their distance equals ``q`` (bisection; the
-    distance decreases along the lines). A ``q`` outside the range of the lines places the pair
-    at the nearer end."""
+    distance decreases along the lines). A ``q`` outside the range of the lines, longer than
+    the distance in ``atoms`` (a refinement point on the reactant side of the point it starts
+    from) or shorter than that of the H2 placed above, places the pair at the nearer end and
+    then moves both hydrogens symmetrically along their axis to the distance ``q``, so the
+    returned pair is always at ``q``."""
     a = atoms.copy()
     hs = [int(h) for h in hydrogens]
     p0 = a.positions[hs].copy()
@@ -683,10 +690,10 @@ def set_pair_coordinate(
     lo, hi = 0.0, 1.0
     if q >= q_at(lo):
         q_at(lo)
-        return a
+        return _stretch_pair(a, hs, q)
     if q <= q_at(hi):
         q_at(hi)
-        return a
+        return _stretch_pair(a, hs, q)
     for _ in range(60):
         mid = 0.5 * (lo + hi)
         if q_at(mid) > q:
@@ -694,6 +701,20 @@ def set_pair_coordinate(
         else:
             hi = mid
     q_at(0.5 * (lo + hi))
+    return a
+
+
+def _stretch_pair(a: Atoms, hydrogens: Sequence[int], q: float) -> Atoms:
+    """Move the two hydrogens of the pair symmetrically along their axis, about their midpoint,
+    to the distance ``q`` (in place; returns ``a``)."""
+    h1, h2 = (int(h) for h in hydrogens)
+    v = a.get_distance(h1, h2, mic=True, vector=True)
+    d = float(np.linalg.norm(v))
+    if abs(d - q) < 1e-9 or d < 1e-9:
+        return a
+    shift = 0.5 * (q - d) * v / d
+    a.positions[h1] = a.positions[h1] - shift
+    a.positions[h2] = a.positions[h2] + shift
     return a
 
 
@@ -1333,6 +1354,9 @@ def _pair_evaluator(
         base = init if prev is None or prev.atoms is None else prev.atoms
         try:
             start = set_pair_coordinate(base, carbons, hydrogens, q, normal, height_A)
+            placed = pair_coordinate(start, hydrogens)
+            if abs(placed - q) > PAIR_PLACEMENT_TOLERANCE_A:
+                raise RuntimeError(f"pair placed at {placed:.4f} A, not at {q:.4f} A")
             a, res = relax_with(start, [pair_constraint(hydrogens, q)])
         except (CalculationFailed, RuntimeError) as exc:
             log.warning("pair point %.2f A failed: %s", q, str(exc).splitlines()[0])

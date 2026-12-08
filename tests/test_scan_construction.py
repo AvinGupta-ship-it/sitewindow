@@ -49,6 +49,37 @@ def test_pair_coordinate_places_every_grid_value_and_ends_in_the_own_product(nam
         assert a.get_distance(c, h, mic=True) > 2.5
 
 
+def test_pair_is_placed_at_grid_values_outside_the_lines_from_its_start():
+    """A refinement point on the reactant side of the point it starts from, and a value below
+    the H2 placed above the pair, are both reached by moving the pair along its axis."""
+    pw, init, hs, carbons, _ = _initial("para_recomb")
+    normal = b.departure_normal(init, pw)
+    mid = b.set_pair_coordinate(init, carbons, hs, 1.20, normal, 3.0)
+    for q in (1.22, 1.28, 1.40):
+        a = b.set_pair_coordinate(mid, carbons, hs, q, normal, 3.0)
+        assert b.pair_coordinate(a, hs) == pytest.approx(q, abs=1e-9)
+        centre = 0.5 * (a.positions[hs[0]] + a.positions[hs[1]])
+        assert np.allclose(centre, 0.5 * (mid.positions[hs[0]] + mid.positions[hs[1]]))
+    low = b.set_pair_coordinate(mid, carbons, hs, 0.70, normal, 3.0)
+    assert b.pair_coordinate(low, hs) == pytest.approx(0.70, abs=1e-9)
+
+
+def test_pair_evaluator_places_every_refinement_point_at_its_grid_value():
+    pw, init, hs, carbons, _ = _initial("para_recomb", {"basal": {"supercell": 3}})
+    normal = b.departure_normal(init, pw)
+    seen = []
+
+    def relax(atoms, constraints):
+        seen.append(b.pair_coordinate(atoms, hs))
+        return atoms, type("R", (), {"energy_eV": 0.0, "converged": True})()
+
+    evaluate = b._pair_evaluator(init, carbons, hs, normal, 3.0, relax)
+    top = evaluate(1.20, None)
+    for q in (1.12, 1.18, 1.22, 1.28):
+        evaluate(q, top)
+    assert seen == pytest.approx([1.20, 1.12, 1.18, 1.22, 1.28], abs=1e-9)
+
+
 def test_dangling_pair_leaves_along_the_sheet_normal():
     pw, init, _, _, in_plane = _initial("dangling_pair_recomb")
     assert pw.side == "hole" and abs(in_plane[2]) < 1e-9

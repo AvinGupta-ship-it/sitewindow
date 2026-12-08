@@ -399,6 +399,13 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   to the current HEAD. The lock file records the mirror URL together with the commit.
 
 ### Fixed
+- Placement of the refinement points of a pair-distance scan (manual C4, construction of the
+  recombination scans): a refinement point on the reactant side of the coarse maximum, at a
+  longer H-H distance than the point it starts from, lay outside the lines to H2 and was left at
+  that point's geometry, where a relaxation that starts below the force threshold takes no step;
+  `barriers.set_pair_coordinate` now moves the pair symmetrically along its axis to any distance
+  outside the lines, and the pair evaluator does not evaluate a point placed more than
+  `PAIR_PLACEMENT_TOLERANCE_A` from its grid value.
 - The full-tier tube barrier pathways were placed on the tier's nominal diameter nearest the
   registered one, which put the 0.68 nm pathway on the (4,4) tube; the registered diameters are
   now passed to the catalogue at every tier.
