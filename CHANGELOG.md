@@ -6,17 +6,20 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
-- Pair coordinate of the recombination scans (manual C2 and C4, construction of the recombination
-  scans): every recombination scan holds d(H1-H2) - (d(C1-H1) + d(C2-H2))/2 of its designated pair
-  (an ASE `FixInternals` bond combination, `barriers.RECOMB_PAIR`, the default of
-  `landscape barriers` and `tier1 barriers --recomb-coordinate`), placed along straight lines to
-  H2 above the pair, so that no scan can end by detaching one hydrogen, abstracting another or
-  moving a hydrogen to another carbon; a pair whose C-H bonds lie in the surface (the
+- Pair distance of the recombination scans (manual C2 and C4, construction of the recombination
+  scans): every recombination scan holds the H-H distance of its designated pair (an ASE
+  `FixInternals` bond, `barriers.RECOMB_PAIR`, the default of `landscape barriers` and
+  `tier1 barriers --recomb-coordinate`) from its initial value down to the H2 bond length, placed
+  along straight lines to H2 above the pair, so that neither a hydrogen detaching alone nor one
+  recombining with another neighbour lowers it; a pair whose C-H bonds lie in the surface (the
   dangling-bond pair of a monovacancy) leaves along the surface normal
   (`barriers.departure_normal`), where the in-plane direction had placed the product inside the
-  lattice. The first construction, one C-H distance with the partner free, stays as
-  `RECOMB_BOND`; its records are kept and superseded by a pair-coordinate record of the same
-  pathway, method, engine and settings (`BarrierRecord.superseded_by`).
+  lattice; the recombination product is H2 detached from the surface. The first construction,
+  one C-H distance with the partner free, stays as `RECOMB_BOND`; its records are kept and
+  superseded by a pair-distance record of the same pathway, method, engine and settings
+  (`BarrierRecord.superseded_by`). The combination d(H1-H2) - (d(C1-H1) + d(C2-H2))/2 of
+  e7da79d is withdrawn: on the Tier-3 cluster its para partner recombined with the ortho
+  neighbour.
 - Tests of the channel verdict (manual C4): the energy of removing one hydrogen atom from the
   sheet ortho and para dimers against their path maxima (`barrier_sources.detachment_test`), the
   verdicts at channel radii of 2.0, 2.5 and 3.0 A (`channel_radius_verdicts`), and the kinetics at

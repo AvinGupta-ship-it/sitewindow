@@ -103,12 +103,12 @@ reported by ``channel_radius_verdicts``). ``detachment_test`` compares the sheet
 path maxima with the energy of removing one hydrogen atom from the dimer, the test of the channel
 verdict that uses no distance.
 
-Scan construction (manual C2). A recombination scan holds the pair coordinate
-``PAIR_SCAN_CONSTRUCTION`` of the designated pair; the first construction held the distance of
-one hydrogen to its carbon and left the partner free. Records of the two constructions are
-distinct computations. A record of the first construction is superseded (``superseded_by``) by a
-record of the pair construction of the same pathway, method, engine and settings, and is then
-set aside with that reason; without a successor it is tested like every other record.
+Scan construction (manual C2). A recombination scan holds the hydrogen-hydrogen distance of the
+designated pair (``PAIR_SCAN_CONSTRUCTION``); the first construction held the distance of one
+hydrogen to its carbon and left the partner free. Records of the two constructions are distinct
+computations. A record of the first construction is superseded (``superseded_by``) by a record of
+the pair construction of the same pathway, method, engine and settings, and is then set aside
+with that reason; without a successor it is tested like every other record.
 """
 
 from __future__ import annotations
@@ -147,7 +147,7 @@ METHOD_PREFERENCE: tuple[str, ...] = (
 saddle search (refined at Tier 1 by plane-wave single points), then the refined Tier-1 scan."""
 SADDLE_SEARCH = "saddle_search"
 SCAN_METHODS: tuple[str, ...] = ("constrained_scan", REFINED_METHOD)
-PAIR_SCAN_CONSTRUCTION = "d(H1-H2) - [d(C1-H1) + d(C2-H2)]/2"
+PAIR_SCAN_CONSTRUCTION = "H-H distance of the designated pair"
 """The coordinate a recombination scan of the pair construction records in its profile
 (``barriers.PAIR_COORDINATE_LABEL``, manual C2)."""
 FIRST_SCAN_CONSTRUCTION = "C-H distance"
@@ -429,7 +429,7 @@ def path_maximum_failure(rec: BarrierRecord) -> str | None:
     """Why a record entering as a flagged path maximum is not a barrier of its pathway (module
     docstring, validity of path maxima), or None when it passes or is a located saddle."""
     if rec.superseded_by:
-        return "superseded by the pair-coordinate scan of the same pathway (manual C2)"
+        return "superseded by the pair-distance scan of the same pathway (manual C2)"
     if rec.saddle_located:
         return None
     if rec.product_reached is not True:

@@ -5,23 +5,24 @@ Two methods are implemented.
 - ``constrained_scan``: a reaction coordinate is held fixed while every other degree of freedom
   relaxes, on a 0.1 A grid refined to 0.02 A around the maximum (manual: Tier 2, and the Tier-1
   anchors under MPI). For sticking the coordinate is the carbon-hydrogen distance of the adsorbed
-  hydrogen (fixed bond length). For recombination it is the pair coordinate
-  q = d(H1-H2) - [d(C1-H1) + d(C2-H2)]/2 of the designated pair and the carbons it is bound to
-  (``RECOMB_PAIR``, an ASE ``FixInternals`` bond combination), scanned from its initial value to
-  the engine's H2 bond length minus ``recomb_distance_A``: both carbon-hydrogen distances enter
-  it, and the hydrogen-hydrogen distance of the designated pair enters it with the opposite sign,
-  so that the scan cannot lower the coordinate by detaching one hydrogen alone, by abstracting
-  another hydrogen or by moving a hydrogen to another carbon without bringing the pair together,
-  and every scan ends at H2 of its own pair (manual C2, scan construction). The first
-  construction, which held only the carbon-hydrogen distance of the first hydrogen of the pair
-  (``RECOMB_BOND``), let the leaving hydrogen choose its partner and its product: para pairs in a
-  cluster recombined with the ortho neighbour, the dangling-bond hydrogens of a monovacancy moved
-  to the third dangling carbon, and the hydrogens of graphane pairs and of the Tier-1 ortho dimer
-  left as atoms; it is kept for the reproduction of the records computed with it. The pair is
-  placed on each grid value along straight lines toward H2 ``h2_height_A`` above the midpoint of
-  its carbons, in the direction ``departure_normal``: the direction of the C-H bonds, or the
-  surface normal for a pair whose bonds lie within the surface (the dangling-bond pair of a
-  monovacancy), whose in-plane direction would put the H2 of the product inside the lattice.
+  hydrogen (fixed bond length). For recombination it is the hydrogen-hydrogen distance of the
+  designated pair (``RECOMB_PAIR``, an ASE ``FixInternals`` bond), scanned from its initial value
+  down to the engine's H2 bond length: the coordinate falls only when the two hydrogens of the
+  pair approach each other, so that neither a hydrogen detaching alone nor a hydrogen
+  recombining with another neighbour lowers it, and every scan ends at H2 of its own pair (manual
+  C2, scan construction). Each grid value is placed along the straight lines from the previous
+  point to an H2 molecule ``h2_height_A`` above the midpoint of the pair carbons, in the direction
+  ``departure_normal``: the direction of the C-H bonds, or the surface normal for a pair whose
+  bonds lie within the surface (the dangling-bond pair of a monovacancy), whose in-plane
+  direction would put the H2 of the product inside the lattice. The first construction, which
+  held only the carbon-hydrogen distance of the first hydrogen of the pair (``RECOMB_BOND``), let
+  the leaving hydrogen choose its partner and its product: para pairs in a cluster recombined
+  with the ortho neighbour, the dangling-bond hydrogens of a monovacancy moved to the third
+  dangling carbon, and the hydrogens of graphane pairs and of the Tier-1 ortho dimer left as
+  atoms; it is kept for the reproduction of the records computed with it. A combination
+  d(H1-H2) - (d(C1-H1) + d(C2-H2))/2, tried first at the verification tier, does not hold the
+  pair either: it also falls when one hydrogen leaves its carbon with another neighbour, and the
+  cluster para partner did so.
 - ``ci_neb``: climbing-image nudged elastic band with seven images and a spring constant of
   0.1 eV/A between the relaxed initial state and the relaxed product state: the hydrogen atom
   held far from the surface for sticking; for recombination the relaxed end of the scan when the
@@ -176,12 +177,12 @@ METHODS = (CONSTRAINED_SCAN, CI_NEB, SADDLE)
 H2_BOND_A = 0.75
 PRODUCT_H_H_FACTOR = 1.3
 RECOMB_PAIR = "pair"
-"""Recombination scan along the pair coordinate d(H1-H2) - [d(C1-H1) + d(C2-H2)]/2 (module
+"""Recombination scan along the hydrogen-hydrogen distance of the designated pair (module
 docstring; manual C2, scan construction)."""
 RECOMB_BOND = "bond"
 """The first construction: the carbon-hydrogen distance of the first hydrogen of the pair only."""
 RECOMB_COORDINATES = (RECOMB_PAIR, RECOMB_BOND)
-PAIR_COORDINATE_LABEL = "d(H1-H2) - [d(C1-H1) + d(C2-H2)]/2"
+PAIR_COORDINATE_LABEL = "H-H distance of the designated pair"
 SCAN_SLOPE_LIMIT_EV_A = 10.0
 FAR_POINT_TOLERANCE_EV = 0.1
 
@@ -263,8 +264,9 @@ class BarrierSpec:
     far_distance_A: float = 3.6
     recomb_distance_A: float = 3.0
     recomb_coordinate: str = RECOMB_PAIR
-    """Coordinate of the recombination scan: ``RECOMB_PAIR`` (the pair coordinate of the
-    designated pair) or ``RECOMB_BOND`` (the first construction)."""
+    """Coordinate of the recombination scan: ``RECOMB_PAIR`` (the hydrogen-hydrogen distance of
+    the designated pair) or ``RECOMB_BOND`` (the first construction, whose scan runs to
+    ``recomb_distance_A``)."""
     h2_height_A: float = 3.0
     h2_far_height_A: float = 6.0
     neb_images: int = 7
@@ -644,20 +646,16 @@ def hop_constraint(origin: int, target: int, h: int, q: float) -> FixInternals:
     return FixInternals(bondcombos=[[q, [[target, h, 1.0], [origin, h, -1.0]]]], mic=True)
 
 
-def pair_coordinate(atoms: Atoms, carbons: Sequence[int], hydrogens: Sequence[int]) -> float:
-    """The pair coordinate q = d(H1-H2) - [d(C1-H1) + d(C2-H2)]/2 of a recombining pair, each
-    hydrogen with the carbon it is bound to in the initial state."""
-    (c1, c2), (h1, h2) = (int(c) for c in carbons), (int(h) for h in hydrogens)
-    return float(
-        atoms.get_distance(h1, h2, mic=True)
-        - 0.5 * (atoms.get_distance(c1, h1, mic=True) + atoms.get_distance(c2, h2, mic=True))
-    )
+def pair_coordinate(atoms: Atoms, hydrogens: Sequence[int]) -> float:
+    """The scan coordinate of a recombining pair: the distance between its two hydrogens."""
+    h1, h2 = (int(h) for h in hydrogens)
+    return float(atoms.get_distance(h1, h2, mic=True))
 
 
-def pair_constraint(carbons: Sequence[int], hydrogens: Sequence[int], q: float) -> FixInternals:
-    """ASE constraint holding the pair coordinate at ``q``."""
-    (c1, c2), (h1, h2) = (int(c) for c in carbons), (int(h) for h in hydrogens)
-    return FixInternals(bondcombos=[[q, [[h1, h2, 1.0], [c1, h1, -0.5], [c2, h2, -0.5]]]], mic=True)
+def pair_constraint(hydrogens: Sequence[int], d: float) -> FixInternals:
+    """ASE constraint holding the hydrogen-hydrogen distance of the pair at ``d``."""
+    h1, h2 = (int(h) for h in hydrogens)
+    return FixInternals(bonds=[[d, [h1, h2]]], mic=True)
 
 
 def set_pair_coordinate(
@@ -670,8 +668,8 @@ def set_pair_coordinate(
 ) -> Atoms:
     """Return a copy with both hydrogens on the straight lines from their positions in ``atoms``
     to those of the H2 molecule ``height_A`` above the midpoint of the pair carbons
-    (``h2_above``), at the common fraction where the pair coordinate equals ``q`` (bisection; the
-    coordinate decreases along the lines). A ``q`` outside the range of the lines places the pair
+    (``h2_above``), at the common fraction where their distance equals ``q`` (bisection; the
+    distance decreases along the lines). A ``q`` outside the range of the lines places the pair
     at the nearer end."""
     a = atoms.copy()
     hs = [int(h) for h in hydrogens]
@@ -680,7 +678,7 @@ def set_pair_coordinate(
 
     def q_at(s: float) -> float:
         a.positions[hs] = (1.0 - s) * p0 + s * p1
-        return pair_coordinate(a, carbons, hs)
+        return pair_coordinate(a, hs)
 
     lo, hi = 0.0, 1.0
     if q >= q_at(lo):
@@ -1185,9 +1183,12 @@ def product_distance(
     """The distance that defines the product of a pathway and whether ``atoms`` is that product:
     the carbon-hydrogen distance of the scanned bond for sticking (product: within 1 A of the far
     end of the grid), the hydrogen-hydrogen distance for recombination (product: H2, within
-    ``PRODUCT_H_H_FACTOR`` of the engine's bond length), the target-carbon-hydrogen distance for
-    a migration (product: the hydrogen bonded to the target within ``HOP_PRODUCT_FACTOR`` of the
-    engine's carbon-hydrogen bond length ``ch_bond_A`` and detached from the origin)."""
+    ``PRODUCT_H_H_FACTOR`` of the engine's bond length, detached from the surface, both hydrogens
+    farther than ``HOP_PRODUCT_FACTOR`` times the C-H bond length ``ch_bond_A`` from every carbon,
+    so that a scan held at the H2 bond length is not its product by construction), the
+    target-carbon-hydrogen distance for a migration (product: the hydrogen bonded to the target
+    within ``HOP_PRODUCT_FACTOR`` of the engine's carbon-hydrogen bond length ``ch_bond_A`` and
+    detached from the origin)."""
     if kind == STICK:
         d = float(atoms.get_distance(*coordinate, mic=True))
         return d, bool(d >= far_distance_A - 1.0)
@@ -1201,7 +1202,13 @@ def product_distance(
         return d, bool(d <= limit and d_origin > limit)
     h1, h2 = hydrogens
     d = float(atoms.get_distance(h1, h2, mic=True))
-    return d, bool(d <= PRODUCT_H_H_FACTOR * h2_bond_A)
+    carbons = [k for k in range(len(atoms)) if atoms.numbers[k] == 6]
+    detached = not carbons or all(
+        float(np.min(atoms.get_distances(int(h), carbons, mic=True)))
+        > HOP_PRODUCT_FACTOR * ch_bond_A
+        for h in (h1, h2)
+    )
+    return d, bool(d <= PRODUCT_H_H_FACTOR * h2_bond_A and detached)
 
 
 def saddle_caveat(
@@ -1318,15 +1325,15 @@ def _pair_evaluator(
     height_A: float,
     relax_with: Callable[[Atoms, list[Any]], tuple[Atoms, RelaxResult]],
 ) -> Callable[[float, ScanPoint | None], ScanPoint]:
-    """Constrained relaxation at a fixed pair coordinate, chained from the previous point (both
-    hydrogens are moved towards the H2 molecule above the pair at each coordinate so that the
-    constraint starts satisfied)."""
+    """Constrained relaxation at a fixed hydrogen-hydrogen distance of the pair, chained from the
+    previous point (both hydrogens are moved towards the H2 molecule above the pair at each
+    coordinate so that the constraint starts satisfied)."""
 
     def evaluate(q: float, prev: ScanPoint | None) -> ScanPoint:
         base = init if prev is None or prev.atoms is None else prev.atoms
         try:
             start = set_pair_coordinate(base, carbons, hydrogens, q, normal, height_A)
-            a, res = relax_with(start, [pair_constraint(carbons, hydrogens, q)])
+            a, res = relax_with(start, [pair_constraint(hydrogens, q)])
         except (CalculationFailed, RuntimeError) as exc:
             log.warning("pair point %.2f A failed: %s", q, str(exc).splitlines()[0])
             return ScanPoint(q, float("nan"), False, None)
@@ -1483,8 +1490,8 @@ def build_barriers(
         e_gas = sub_res.energy_eV + (refs["E_H"] if pw.kind == STICK else refs["E_H2"])
         is_hop = pw.kind == MIGRATION
         target = pw.target if is_hop else None
-        # the recombination scan along the pair coordinate of the designated pair (module
-        # docstring), each hydrogen with the carbon it is bound to in the initial state
+        # the recombination scan along the hydrogen-hydrogen distance of the designated pair
+        # (module docstring), placed above the carbons the pair is bound to in the initial state
         is_pair = (
             pw.kind == RECOMB and spec.recomb_coordinate == RECOMB_PAIR and len(hydrogens) == 2
         )
@@ -1492,7 +1499,7 @@ def build_barriers(
         if is_hop:
             d0 = hop_coordinate(init, i, int(target), j)  # type: ignore[arg-type]
         elif is_pair:
-            d0 = pair_coordinate(init, pair_carbons, hydrogens)  # type: ignore[arg-type]
+            d0 = pair_coordinate(init, hydrogens)
         else:
             d0 = float(init.get_distance(i, j, mic=True))
         product_of = functools.partial(
@@ -1565,7 +1572,7 @@ def build_barriers(
                     spec.h2_height_A,
                     functools.partial(relax_with, c=c),  # type: ignore[arg-type]
                 )
-                end = refs["H2_bond_A"] - spec.recomb_distance_A
+                end = refs["H2_bond_A"]
             else:
                 evaluate = _bond_evaluator(init, (i, j), functools.partial(relax_with, c=c))
                 end = spec.far_distance_A if pw.kind == STICK else spec.recomb_distance_A

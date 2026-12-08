@@ -683,9 +683,9 @@ def landscape_barriers(
     recomb_coordinate: str = typer.Option(
         "pair",
         "--recomb-coordinate",
-        help="Coordinate of the recombination scan: pair (H-H distance less the mean of the two C-H distances of "
-        "the designated pair, manual C2) or bond (the C-H distance of the first hydrogen, the "
-        "first construction, kept for reproduction)",
+        help="Coordinate of the recombination scan: pair (the H-H distance of the designated pair, "
+        "manual C2) or bond (the C-H distance of the first hydrogen, the first construction, kept "
+        "for reproduction)",
     ),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
@@ -958,14 +958,14 @@ def tier1_barriers(
     recomb_coordinate: str = typer.Option(
         "pair",
         "--recomb-coordinate",
-        help="Coordinate of the recombination scan: pair (manual C2, scan construction) or bond "
-        "(the first construction)",
+        help="Coordinate of the recombination scan: pair (the H-H distance of the designated pair, "
+        "manual C2) or bond (the first construction)",
     ),
     dry_run: bool = typer.Option(False, help="List the pathways and exit"),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Tier-1 barrier anchors (manual C2 and C3; benchmark B2): constrained scans (the C-H
-    distance for sticking, the pair coordinate for recombination) in the LCAO basis with
+    distance for sticking, the H-H distance of the pair for recombination) in the LCAO basis with
     plane-wave single points on the stationary structures, for the pathways listed under
     barrier_anchors in the anchor registry."""
     import yaml

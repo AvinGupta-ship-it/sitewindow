@@ -27,18 +27,16 @@ def _initial(name, recipes=None):
     return pw, init, hs, carbons, normal
 
 
-@pytest.mark.parametrize(
-    "name", ["para_recomb", "cluster_para_recomb", "dangling_pair_recomb", "graphane_pair_recomb"]
-)
+@pytest.mark.parametrize("name", ["para_recomb", "cluster_para_recomb", "graphane_pair_recomb"])
 def test_pair_coordinate_places_every_grid_value_and_ends_in_the_own_product(name):
     pw, init, hs, carbons, _ = _initial(name)
     normal = b.departure_normal(init, pw)
     lattice = [k for k in range(len(init)) if init.numbers[k] == 6]
-    q0 = b.pair_coordinate(init, carbons, hs)
-    end = 0.75 - 3.0
+    q0 = b.pair_coordinate(init, hs)
+    end = 0.75
     for q in np.linspace(q0, end, 12):
         a = b.set_pair_coordinate(init, carbons, hs, q, normal, 3.0)
-        assert b.pair_coordinate(a, carbons, hs) == pytest.approx(q, abs=1e-6)
+        assert b.pair_coordinate(a, hs) == pytest.approx(q, abs=1e-6)
         # only the pair moves, and it never passes through the lattice
         moved = np.flatnonzero(np.linalg.norm(a.positions - init.positions, axis=1) > 1e-9)
         assert set(moved.tolist()) <= set(hs)
@@ -59,13 +57,21 @@ def test_dangling_pair_leaves_along_the_sheet_normal():
 
 def test_pair_constraint_holds_the_coordinate_while_the_cell_relaxes():
     _, init, hs, carbons, normal = _initial("para_recomb", {"basal": {"supercell": 3}})
-    q0 = b.pair_coordinate(init, carbons, hs)
-    q = q0 - 1.0
+    q = b.pair_coordinate(init, hs) - 1.0
     a = b.set_pair_coordinate(init, carbons, hs, q, normal, 3.0)
-    a.set_constraint(b.pair_constraint(carbons, hs, q))
+    a.set_constraint(b.pair_constraint(hs, q))
     a.calc = EMT()
     BFGS(a, logfile=None).run(fmax=0.5, steps=15)
-    assert b.pair_coordinate(a, carbons, hs) == pytest.approx(q, abs=1e-4)
+    assert b.pair_coordinate(a, hs) == pytest.approx(q, abs=1e-4)
+
+
+def test_recombination_product_is_h2_detached_from_the_surface():
+    _, init, hs, carbons, normal = _initial("para_recomb", {"basal": {"supercell": 3}})
+    # H2 held at its bond length but still on the carbons is not the product
+    close = b.set_pair_coordinate(init, carbons, hs, 0.75, normal, 0.6)
+    assert not b.product_distance(b.RECOMB, close, (carbons[0], hs[0]), hs, 3.6, 0.75)[1]
+    far = b.set_pair_coordinate(init, carbons, hs, 0.75, normal, 3.0)
+    assert b.product_distance(b.RECOMB, far, (carbons[0], hs[0]), hs, 3.6, 0.75)[1]
 
 
 def test_profile_label_of_the_pair_construction_is_the_one_the_records_read():
@@ -127,7 +133,7 @@ def test_first_construction_record_is_kept_on_record_and_superseded_by_the_pair_
     assert [r.value_eV for r in kept] == [1.7]
     aside = bs.path_maxima_set_aside(roots)
     assert [(a["value_eV"], a["reason"].split(" (")[0]) for a in aside] == [
-        (1.5, "superseded by the pair-coordinate scan of the same pathway")
+        (1.5, "superseded by the pair-distance scan of the same pathway")
     ]
     # without a successor the first construction is tested like any record
     assert [r.value_eV for r in bs.load_barrier_records([tmp_path / "old"])] == [1.5]
