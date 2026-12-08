@@ -190,9 +190,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 4.565389236609727e-21,
-     "q50": 7.410529475097401e-13,
-     "q95": 0.00015747111650757226
+     "q05": 5.899803006627423e-35,
+     "q50": 9.049737756499008e-19,
+     "q95": 0.0156838861889655
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -200,16 +200,19 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 4.565389236609727e-21,
-     "q50": 7.410529475097401e-13,
-     "q95": 0.00015747111650757226
+     "q05": 5.899803006627423e-35,
+     "q50": 9.049737756499008e-19,
+     "q95": 0.0156838861889655
     },
     "gain_over_saturation_q50": 0.0,
     "optimum_at_grid_edge": false,
     "saturation_source": "not_applicable",
-    "pending_tier1": false,
+    "pending_tier1": true,
     "barrier_flags": [
-     "barrier_prior_no_pathway"
+     "path_maximum_not_a_saddle",
+     "class_offset_pooled_from_2_tier1_pair(s)",
+     "tier1_pending",
+     "verification_tier_configuration"
     ]
    },
    "W4_423": {
@@ -218,30 +221,33 @@
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.0
+     "q95": 0.00042309369572553847
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 1.3413635719777614e-15,
-     "q50": 1.2231265062789861e-08,
-     "q95": 0.10259486612797095
+     "q05": 2.439190576733663e-27,
+     "q50": 1.2623215562270742e-13,
+     "q95": 0.2111011631620113
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.0
+     "q95": 0.2111011631620113
     },
     "D_released_at_saturation": {
-     "q05": 1.3413635719777614e-15,
-     "q50": 1.2231265062789861e-08,
-     "q95": 0.10259486612797095
+     "q05": 2.439190576733663e-27,
+     "q50": 1.2623215562270742e-13,
+     "q95": 0.2111011631620113
     },
     "gain_over_saturation_q50": 0.0,
     "optimum_at_grid_edge": false,
     "saturation_source": "not_applicable",
-    "pending_tier1": false,
+    "pending_tier1": true,
     "barrier_flags": [
-     "barrier_prior_no_pathway"
+     "path_maximum_not_a_saddle",
+     "class_offset_pooled_from_2_tier1_pair(s)",
+     "tier1_pending",
+     "verification_tier_configuration"
     ]
    },
    "W4_473": {
@@ -250,30 +256,33 @@
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.0004230936957255389
+     "q95": 0.0004230936957255391
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 2.016902912302943e-12,
-     "q50": 3.554126608435561e-06,
-     "q95": 0.2111011631620115
+     "q05": 6.15755396592291e-23,
+     "q50": 1.1737541503017628e-10,
+     "q95": 0.2111011631620116
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.2111011631620115
+     "q95": 0.2111011631620116
     },
     "D_released_at_saturation": {
-     "q05": 2.016902912302943e-12,
-     "q50": 3.554126608435561e-06,
-     "q95": 0.2111011631620115
+     "q05": 6.15755396592291e-23,
+     "q50": 1.1737541503017628e-10,
+     "q95": 0.2111011631620116
     },
     "gain_over_saturation_q50": 0.0,
     "optimum_at_grid_edge": false,
     "saturation_source": "not_applicable",
-    "pending_tier1": false,
+    "pending_tier1": true,
     "barrier_flags": [
-     "barrier_prior_no_pathway"
+     "path_maximum_not_a_saddle",
+     "class_offset_pooled_from_2_tier1_pair(s)",
+     "tier1_pending",
+     "verification_tier_configuration"
     ]
    },
    "W4_573": {
@@ -286,8 +295,8 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 9.527966273967914e-08,
-     "q50": 0.014528323427399448,
+     "q05": 2.091832160873119e-16,
+     "q50": 3.091850284133046e-06,
      "q95": 0.2111011631620116
     },
     "D_dischargeable_at_saturation": {
@@ -296,16 +305,19 @@
      "q95": 0.2111011631620116
     },
     "D_released_at_saturation": {
-     "q05": 9.527966273967914e-08,
-     "q50": 0.014528323427399448,
+     "q05": 2.091832160873119e-16,
+     "q50": 3.091850284133046e-06,
      "q95": 0.2111011631620116
     },
     "gain_over_saturation_q50": 0.0,
     "optimum_at_grid_edge": false,
     "saturation_source": "not_applicable",
-    "pending_tier1": false,
+    "pending_tier1": true,
     "barrier_flags": [
-     "barrier_prior_no_pathway"
+     "path_maximum_not_a_saddle",
+     "class_offset_pooled_from_2_tier1_pair(s)",
+     "tier1_pending",
+     "verification_tier_configuration"
     ]
    }
   },
@@ -3914,9 +3926,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 9.111543898068613e-21,
-     "q50": 1.4789837431347454e-12,
-     "q95": 0.00031427878684055265
+     "q05": 1.1828481869963599e-34,
+     "q50": 1.7231369619697695e-18,
+     "q95": 0.061441903448388936
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -3924,16 +3936,20 @@
      "q95": 0.0
     },
     "D_released_at_saturation": {
-     "q05": 9.111543898068613e-21,
-     "q50": 1.4789837431347454e-12,
-     "q95": 0.00031427878684055265
+     "q05": 1.1828481869963599e-34,
+     "q50": 1.7231369619697695e-18,
+     "q95": 0.061441903448388936
     },
     "gain_over_saturation_q50": 0.0,
     "optimum_at_grid_edge": false,
     "saturation_source": "not_applicable",
-    "pending_tier1": false,
+    "pending_tier1": true,
     "barrier_flags": [
-     "barrier_prior_no_pathway"
+     "path_maximum_not_a_saddle",
+     "class_offset_pooled_from_2_tier1_pair(s)",
+     "tier1_pending",
+     "verification_tier_configuration",
+     "sheet_vacancy_barrier_applied_to_tube_vacancy"
     ]
    },
    "W4_423": {
@@ -3942,30 +3958,34 @@
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.0
+     "q95": 0.0008461838113007184
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 2.6770758057907692e-15,
-     "q50": 2.4410998224388575e-08,
-     "q95": 0.2047574868196044
+     "q05": 4.5222895635271304e-27,
+     "q50": 2.4756016784529706e-13,
+     "q95": 0.421312929828603
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.0
+     "q95": 0.421312929828603
     },
     "D_released_at_saturation": {
-     "q05": 2.6770758057907692e-15,
-     "q50": 2.4410998224388575e-08,
-     "q95": 0.2047574868196044
+     "q05": 4.5222895635271304e-27,
+     "q50": 2.4756016784529706e-13,
+     "q95": 0.421312929828603
     },
     "gain_over_saturation_q50": 0.0,
     "optimum_at_grid_edge": false,
     "saturation_source": "not_applicable",
-    "pending_tier1": false,
+    "pending_tier1": true,
     "barrier_flags": [
-     "barrier_prior_no_pathway"
+     "path_maximum_not_a_saddle",
+     "class_offset_pooled_from_2_tier1_pair(s)",
+     "tier1_pending",
+     "verification_tier_configuration",
+     "sheet_vacancy_barrier_applied_to_tube_vacancy"
     ]
    },
    "W4_473": {
@@ -3974,30 +3994,34 @@
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.0008461838113007179
+     "q95": 0.0008461838113007184
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 4.025308351854264e-12,
-     "q50": 7.093279221927302e-06,
-     "q95": 0.4213129298286028
+     "q05": 1.22048844406364e-22,
+     "q50": 2.3215729360294974e-10,
+     "q95": 0.421312929828603
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.4213129298286028
+     "q95": 0.421312929828603
     },
     "D_released_at_saturation": {
-     "q05": 4.025308351854264e-12,
-     "q50": 7.093279221927302e-06,
-     "q95": 0.4213129298286028
+     "q05": 1.22048844406364e-22,
+     "q50": 2.3215729360294974e-10,
+     "q95": 0.421312929828603
     },
     "gain_over_saturation_q50": 0.0,
     "optimum_at_grid_edge": false,
     "saturation_source": "not_applicable",
-    "pending_tier1": false,
+    "pending_tier1": true,
     "barrier_flags": [
-     "barrier_prior_no_pathway"
+     "path_maximum_not_a_saddle",
+     "class_offset_pooled_from_2_tier1_pair(s)",
+     "tier1_pending",
+     "verification_tier_configuration",
+     "sheet_vacancy_barrier_applied_to_tube_vacancy"
     ]
    },
    "W4_573": {
@@ -4010,8 +4034,8 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 1.901578999407389e-07,
-     "q50": 0.028995437149711943,
+     "q05": 4.50204921162464e-16,
+     "q50": 5.79813219787717e-06,
      "q95": 0.421312929828603
     },
     "D_dischargeable_at_saturation": {
@@ -4020,16 +4044,20 @@
      "q95": 0.421312929828603
     },
     "D_released_at_saturation": {
-     "q05": 1.901578999407389e-07,
-     "q50": 0.028995437149711943,
+     "q05": 4.50204921162464e-16,
+     "q50": 5.79813219787717e-06,
      "q95": 0.421312929828603
     },
     "gain_over_saturation_q50": 0.0,
     "optimum_at_grid_edge": false,
     "saturation_source": "not_applicable",
-    "pending_tier1": false,
+    "pending_tier1": true,
     "barrier_flags": [
-     "barrier_prior_no_pathway"
+     "path_maximum_not_a_saddle",
+     "class_offset_pooled_from_2_tier1_pair(s)",
+     "tier1_pending",
+     "verification_tier_configuration",
+     "sheet_vacancy_barrier_applied_to_tube_vacancy"
     ]
    }
   },

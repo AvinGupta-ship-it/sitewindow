@@ -278,6 +278,18 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   Tier 3 when Tier-1 pairs number fewer than three, a decision after registration, is reported as
   a sensitivity analysis (`discrepancy_reference_sensitivity`). Every barrier is calibrated, so no
   estimate changes.
+- Evaluation chain rerun on the stretch corrections of all 18 anchors and the pair-distance
+  confirmation records (manual C4): hydrogen barrier correction -0.132 eV pooled, the basal class
+  unchanged at -0.129 eV. Of 37 path maxima 14 pass and 23 are set aside (the two Tier-3 records
+  of the first construction now superseded). B5 fails (H2 peaks 484 and 564 K), B6 fails (T90 783
+  and 823 K, ordering 0.64), B12 fails (T90 1470 K), also at the channel radius of 3.0 A (H2 peaks
+  536 and 724 K; T90 870 and 908 K, ordering 0.58; T90 1558 K). The monovacancy network is
+  computed on its Tier-3 pair-distance record (2.365 eV calibrated, T90 710 K, undecided); the
+  cluster-edge network becomes admissible. H2 and H4 stay undetermined (H2 also at 3.0 A, flat
+  peak 724 K); H6 is supported on its mixture-bound clause through 15 conditions with a nonzero
+  median, its mixed-class clause not tested. Results are the same under the Tier-3 reference of
+  the Tier-2 discrepancy. The Tier-2 (32,0) tube saturation set of the first construction is
+  added.
 - Evaluation chain rerun on the Tier-1 sheet saddle table and the zero-point corrections (manual
   C4): the para search found no verified saddle from three starts, so the para pathway keeps its
   flagged Tier-1 path maximum (1.615 eV) and the ortho pathway enters from Tier 2; the sticking

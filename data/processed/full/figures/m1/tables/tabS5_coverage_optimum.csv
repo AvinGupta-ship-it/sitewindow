@@ -3,10 +3,10 @@ basal,358,,"0.00 [0.00, 0.00]",1.00,"0.19 [0.00, 1.84]",0.00,sheet
 basal,423,,"0.00 [0.00, 0.02]",1.00,"0.47 [0.00, 2.01]",0.00,sheet
 basal,473,,"0.00 [0.00, 0.02]",1.00,"0.60 [0.00, 2.08]",0.00,sheet
 basal,573,0.03,"0.23 [0.00, 0.25]",0.25,"0.83 [0.29, 1.38]",0.00,sheet
-monovacancy,358,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.00]",0.00,coverage independent
-monovacancy,423,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.10]",0.00,coverage independent
+monovacancy,358,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.02]",0.00,coverage independent
+monovacancy,423,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.21]",0.00,coverage independent
 monovacancy,473,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.21]",0.00,coverage independent
-monovacancy,573,,"0.00 [0.00, 0.00]",1.00,"0.01 [0.00, 0.21]",0.00,coverage independent
+monovacancy,573,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.21]",0.00,coverage independent
 divacancy 585,358,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.00]",0.00,coverage independent
 divacancy 585,423,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.14]",0.00,coverage independent
 divacancy 585,473,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.28]",0.00,coverage independent
@@ -107,10 +107,10 @@ carboxyl,358,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.00]",0.00,coverage indepen
 carboxyl,423,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.13]",0.00,coverage independent
 carboxyl,473,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.27]",0.00,coverage independent
 carboxyl,573,,"0.00 [0.00, 0.00]",1.00,"0.02 [0.00, 0.27]",0.00,coverage independent
-mixed vacancy cnt,358,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.00]",0.00,coverage independent
-mixed vacancy cnt,423,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.20]",0.00,coverage independent
+mixed vacancy cnt,358,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.06]",0.00,coverage independent
+mixed vacancy cnt,423,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.42]",0.00,coverage independent
 mixed vacancy cnt,473,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.42]",0.00,coverage independent
-mixed vacancy cnt,573,,"0.00 [0.00, 0.00]",1.00,"0.03 [0.00, 0.42]",0.00,coverage independent
+mixed vacancy cnt,573,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.42]",0.00,coverage independent
 mixed sw cnt,358,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.00]",0.00,coverage independent
 mixed sw cnt,423,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.14]",0.00,coverage independent
 mixed sw cnt,473,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.28]",0.00,coverage independent

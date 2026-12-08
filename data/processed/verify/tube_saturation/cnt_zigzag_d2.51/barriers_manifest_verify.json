@@ -1,0 +1,77 @@
+{
+  "tier": "verify",
+  "calculator": {
+    "name": "tblite",
+    "tier": "T2",
+    "settings": {
+      "method": "GFN2-xTB",
+      "accuracy": 1.0,
+      "electronic_temperature": 3000.0,
+      "max_iterations": 300,
+      "spin_polarized": true
+    },
+    "settings_hash": "1db062cf2e92d31d"
+  },
+  "stick_calculator_settings": {
+    "electronic_temperature": 300.0
+  },
+  "stick_recipes": {
+    "basal": {
+      "supercell": 10
+    }
+  },
+  "stick_settings_hash": "1ad38283192827fb",
+  "methods": [
+    "constrained_scan",
+    "saddle_search"
+  ],
+  "primary_method": {
+    "stick": "constrained_scan",
+    "recomb": "ci_neb",
+    "migration": "ci_neb"
+  },
+  "verified_saddle_first": true,
+  "saddle_seed_profiles": [
+    "data/processed/verify/tier3/c4_cluster/barrier_profiles_verify.json",
+    "data/processed/verify/tier3/c4_recomb/barrier_profiles_verify.json"
+  ],
+  "saddle_steps": 150,
+  "saddle_attempts": 3,
+  "saddle_relax_steps": 100,
+  "graphane_supercell": 6,
+  "grid_step_A": 0.1,
+  "refine_step_A": 0.02,
+  "fmax_eV_A": 0.05,
+  "tube_radius_optimization": {
+    "swcnt_32_0_x3@1db062cf2e92d31d": {
+      "scale": 0.99564105,
+      "dE_eV": -0.23282258752078633,
+      "n_single_points": 7
+    },
+    "swcnt_32_0_x4@1db062cf2e92d31d": {
+      "scale": 0.99585742,
+      "dE_eV": -0.28024871032175724,
+      "n_single_points": 7
+    }
+  },
+  "neb_images": 7,
+  "neb_spring_eV_A": 0.1,
+  "refinement": null,
+  "seed_profiles": null,
+  "seed_pathways": null,
+  "reference_energies_eV": {
+    "E_H2": -26.740252835707306,
+    "E_H": -11.681719145327678,
+    "H2_bond_A": 0.7766856000000004
+  },
+  "n_records": 3,
+  "n_pathways": 3,
+  "n_excluded": 0,
+  "package_version": "0.1.0",
+  "wall_s": 293970.672134625,
+  "files": {
+    "barriers_verify.parquet": "4a2c1bb5f8c35bcb7dfd5ab125c90b0f25443d5f6e6f5c1c01e8f2e40b7002d2",
+    "barrier_profiles_verify.json": "71df2bedf7fffdb2766127ca5add88278c8411e21d50d8e1569c6d4a985e03bf",
+    "barriers_verify_excluded.csv": "9dcfdf55e8e366ffd2dcc504d24acf6deb74a82b73788fc0dcbeb6f1c4e37e6a"
+  }
+}

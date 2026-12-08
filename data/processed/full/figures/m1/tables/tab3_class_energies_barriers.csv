@@ -22,6 +22,7 @@ basal,,,para to meta hop,"1.51 ± 0.28 eV (T2, saddle)",class_offset_from_2_tier
 basal,,,monomer hop,"1.03 ± 0.28 eV (T2, saddle)",class_offset_from_2_tier1_pair(s); verification_tier_configu
 cnt armchair,,,ortho exterior recomb@d=0.68nm,"2.54 ± 0.28 eV (T2, saddle)",class_offset_pooled_from_2_tier1_pair(s); tier1_pending; ver
 cnt armchair,,,ortho exterior recomb@d=1.36nm,"2.70 ± 0.28 eV (T2, saddle)",class_offset_pooled_from_2_tier1_pair(s); tier1_pending; ver
+monovacancy,,,dangling pair recomb,"2.36 ± 0.45 eV (T3, path maximum)",path_maximum_not_a_saddle; class_offset_pooled_from_2_tier1_
 basal,,,graphane pair recomb,"4.69 ± 0.41 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_from_2_tier1_pair(s)
 basal,,,cluster para recomb,"2.46 ± 0.45 eV (T3, path maximum)",path_maximum_not_a_saddle; class_offset_from_2_tier1_pair(s)
 basal,,,cluster ortho recomb,"1.17 ± 0.28 eV (T2, saddle)",class_offset_from_2_tier1_pair(s); verification_tier_configu

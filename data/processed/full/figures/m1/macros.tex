@@ -68,12 +68,12 @@
 \newcommand{\BasalDiluteAdmissibility}{\prelim{undecided}}
 \newcommand{\BasalSatRelease}{\prelim{0.08}}
 \newcommand{\BasalSatReleaseHi}{\prelim{0.27}}
-\newcommand{\BasalSatTNineZero}{\prelim{1510}}
+\newcommand{\BasalSatTNineZero}{\prelim{1502}}
 \newcommand{\BasalSatAdmissibility}{\prelim{inadmissible}}
-\newcommand{\EdgeFraction}{\prelim{0.10}}
+\newcommand{\EdgeFraction}{\prelim{0.09}}
 \newcommand{\EdgeFractionLo}{\prelim{0.035}}
 \newcommand{\EdgeFractionHi}{\prelim{0.27}}
-\newcommand{\ClusterEdgeBarrier}{\prelim{1.16}}
+\newcommand{\ClusterEdgeBarrier}{\prelim{1.14}}
 \newcommand{\ClusterEdgeSource}{\prelim{computed}}
 \newcommand{\BarrierPara}{\prelim{1.61}}
 \newcommand{\BarrierParaTier}{T1}
@@ -83,6 +83,8 @@
 \newcommand{\BarrierMetaTier}{T2}
 \newcommand{\BarrierGraphane}{\prelim{4.69}}
 \newcommand{\BarrierGraphaneTier}{T2}
+\newcommand{\BarrierVacancy}{\prelim{2.36}}
+\newcommand{\BarrierVacancyTier}{T3}
 \newcommand{\BarrierClusterPara}{\prelim{2.46}}
 \newcommand{\BarrierClusterParaTier}{T3}
 \newcommand{\BarrierClusterOrtho}{\prelim{1.17}}
@@ -99,12 +101,12 @@
 \newcommand{\TubeTninetyLargeLo}{\prelim{516}}
 \newcommand{\TubeTninetyLargeHi}{\prelim{1143}}
 \newcommand{\TubeTninetynineLarge}{\prelim{906}}
-\newcommand{\TubeOrderingP}{\prelim{0.68}}
+\newcommand{\TubeOrderingP}{\prelim{0.66}}
 \newcommand{\PeakOneH}{\prelim{484}}
 \newcommand{\PeakTwoH}{\prelim{564}}
 \newcommand{\PeakOneD}{\prelim{492}}
 \newcommand{\PeakTwoD}{\prelim{573}}
-\newcommand{\GraphaneReleaseHold}{\prelim{$1.7 \times 10^{-14}$}}
+\newcommand{\GraphaneReleaseHold}{\prelim{$1.2 \times 10^{-14}$}}
 \newcommand{\GraphaneTNineZero}{\prelim{1470}}
 \newcommand{\HoneSupported}{29}
 \newcommand{\HoneClasses}{29}
@@ -115,7 +117,7 @@
 \newcommand{\HtwoPWithin}{\prelim{0.23}}
 \newcommand{\HtwoPMiss}{\prelim{0.59}}
 \newcommand{\HtwoPCurvature}{\prelim{0.64}}
-\newcommand{\HtwoPCurvatureShared}{\prelim{0.68}}
+\newcommand{\HtwoPCurvatureShared}{\prelim{0.66}}
 \newcommand{\HtwoStatus}{\prelim{undetermined}}
 \newcommand{\HthreePWone}{1.00}
 \newcommand{\HthreePWtwo}{1.00}
@@ -128,23 +130,23 @@
 \newcommand{\SurfaceGeomWtwoMax}{4.86}
 \newcommand{\HfourPFlatBelowHalf}{\prelim{1.00}}
 \newcommand{\HfourFlatRegime}{\prelim{saturated sheet (graphane pair and cluster-edge pathways)}}
-\newcommand{\HfourFlatQfifty}{\prelim{0.080}}
-\newcommand{\HfourFlatQninetyfive}{\prelim{0.268}}
+\newcommand{\HfourFlatQfifty}{\prelim{0.077}}
+\newcommand{\HfourFlatQninetyfive}{\prelim{0.267}}
 \newcommand{\HfourDilutePBelowHalf}{\prelim{0.36}}
-\newcommand{\HfourBestClass}{\prelim{monovacancy}}
+\newcommand{\HfourBestClass}{\prelim{divacancy 585}}
 \newcommand{\HfourBestP}{\prelim{0.17}}
 \newcommand{\HfourStatus}{\prelim{undetermined}}
 \newcommand{\HfiveFraction}{0.77}
 \newcommand{\HfiveN}{60}
 \newcommand{\HfiveNViolations}{19}
 \newcommand{\HsixMinP}{\prelim{1.00}}
-\newcommand{\HsixMaxExceed}{\prelim{0.00}}
+\newcommand{\HsixMaxExceed}{\prelim{0.10}}
 \newcommand{\HsixSlope}{\prelim{0.000}}
-\newcommand{\HsixStatus}{\prelim{not tested}}
-\newcommand{\HsixMixtureClause}{\prelim{not tested}}
+\newcommand{\HsixStatus}{\prelim{supported}}
+\newcommand{\HsixMixtureClause}{\prelim{holds}}
 \newcommand{\HsixMixedClause}{\prelim{not tested}}
 \newcommand{\HsixNConditions}{931}
-\newcommand{\HsixNVacuous}{931}
+\newcommand{\HsixNVacuous}{916}
 \newcommand{\HsixFirstStatus}{supported}
 \newcommand{\BestWoneClass}{\prelim{basal}}
 \newcommand{\BestWoneD}{\prelim{0.00}}
@@ -164,7 +166,7 @@
 \newcommand{\WfourBasalDhiHot}{\prelim{0.00}}
 \newcommand{\WoneUpperMax}{0.018}
 \newcommand{\WtwoUpperMax}{0.083}
-\newcommand{\NClassesPrior}{\prelim{12}}
+\newcommand{\NClassesPrior}{\prelim{10}}
 \newcommand{\GthreeHolds}{holds}
 \newcommand{\GtwoHolds}{met}
 \newcommand{\SobolANameOne}{delta S over R}
@@ -228,15 +230,15 @@
 \newcommand{\TubeWfourStatement}{\prelim{Every tube class at saturation rests on the saturation pathways of the sheet as a proxy and repeats the sheet's release; no number is quoted, because the proxy carries no information about curvature.}}
 \newcommand{\TubeCoverageStatement}{\prelim{The coverage dependence of every tube class rests on the sheet proxy and is not reported as a tube result.}}
 \newcommand{\CounterfactualStatement}{lowering the saturation release barrier of the sheet by 1.0 eV leaves its median release at 473 K at 0.00; the curve of the tubes on the sheet proxy repeats the sheet's and is not a tube result}
-\newcommand{\HfourResults}{\prelim{The flat-sheet clause of H4 is met, with a posterior probability of 1.00 that the saturated sheet releases less than half of its hydrogen at 473 K. Of the 5 curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is 0.17, for the monovacancy class on its barrier prior. Every Tier-2 and Tier-3 barrier enters the release with the measured inter-tier discrepancy of its tier (root mean square of the paired differences: Tier 2 against Tier 3, 0.87 eV over 10 pathways; Tier 3 against Tier 2, 0.87 eV over 10 pathways). The registered graphene limit of the curvature series is not assessable for the saturation barriers at any tier, no widest tube having a verified saddle comparable with the sheet's. 16 of 16 tube classes rest on the sheet proxy and are not evaluated. H4 is undetermined.}}
+\newcommand{\HfourResults}{\prelim{The flat-sheet clause of H4 is met, with a posterior probability of 1.00 that the saturated sheet releases less than half of its hydrogen at 473 K. Of the 5 curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is 0.17, for the divacancy 585 class on its barrier prior. Every Tier-2 and Tier-3 barrier enters the release with the measured inter-tier discrepancy of its tier (root mean square of the paired differences: Tier 2 against Tier 1, 0.21 eV over 2 pathways; Tier 3 against Tier 2, 0.87 eV over 10 pathways). The registered graphene limit of the curvature series is not assessable for the saturation barriers at any tier, no widest tube having a verified saddle comparable with the sheet's. 16 of 16 tube classes rest on the sheet proxy and are not evaluated. H4 is undetermined.}}
 \newcommand{\HfourAbstract}{\prelim{the posterior probability that the saturated flat sheet releases less than half of its hydrogen is 1.00, the largest probability that an evaluated curved or vacancy-derived class releases a majority is 0.17, 16 of 16 tube classes rest on the sheet proxy and are not evaluated, and H4 is undetermined}}
 \newcommand{\HfourDiscussion}{\prelim{H4 is undetermined: its flat-sheet clause holds, no evaluated class releases a majority with the registered probability, and the 16 tube classes that could decide the curved clause rest on the sheet proxy.}}
 \newcommand{\HsixTubeStatement}{\prelim{in 14 of the 14 class and window comparisons both medians are zero, so that those comparisons carry no information, and the pure tube of the comparison rests on the sheet proxy under atomic-hydrogen charging}}
-\newcommand{\HsixAbstract}{Irradiation populations and their best single classes both deliver zero median capacity in every simulated condition, so neither clause of H6 is tested and H6 is not tested}
-\newcommand{\HsixMixtureStatement}{In 931 of the 931 simulated population conditions the median capacity of the population and that of its best single class are both zero, and the mixture bound, which follows from the linearity of the capacity in the class densities wherever capacity is delivered, is therefore not tested}
-\newcommand{\HsixSynergyStatement}{Whether irradiation creates a synergy is not tested by these results (H6 not tested)}
+\newcommand{\HsixAbstract}{Irradiation populations deliver no more than their best single class wherever they deliver capacity (H6 supported on its mixture-bound clause; the mixed configurations compare zero with zero and are not tested)}
+\newcommand{\HsixMixtureStatement}{In 916 of the 931 simulated population conditions the median capacity of the population and that of its best single class are both zero; in the other 15, all in W4 at 573 K, the population delivers a median of at most below 0.001 wt\% and its best single class at most 0.01 wt\%, and the mixture bound, which follows from the linearity of the capacity in the class densities wherever capacity is delivered, holds with posterior probability of at least 1.00 in each}
+\newcommand{\HsixSynergyStatement}{Whether irradiation creates a synergy is not tested by these results: H6 is supported at its registered criterion through its mixture-bound clause alone, while its mixed-class clause compares zero with zero}
 \newcommand{\BasalCoverageStatement}{Charged to a coverage $\theta$ instead of to saturation, the registered dischargeable capacity of the basal plane (released hydrogen counted only when the release fraction reaches 0.9) has a zero median at every coverage of the grid at 473 K, so it has no optimum, and the released hydrogen without the admissibility gate is largest at $\theta$ = 1.00 with 0.60 wt\% (90 \% interval 0.002 to 2.08)}
-\newcommand{\BasalCoverageDiscussion}{the isolated dimers release a median fraction of 0.54 at 473 K against 0.08 for the saturated sheet, so the released hydrogen of the basal plane is largest at saturation, and the registered dischargeable capacity has a zero median at every coverage}
+\newcommand{\BasalCoverageDiscussion}{the isolated dimers release a median fraction of 0.54 at 473 K against 0.077 for the saturated sheet, so the released hydrogen of the basal plane is largest at saturation, and the registered dischargeable capacity has a zero median at every coverage}
 \newcommand{\BfiveStatement}{the central positions lie within the 50 K tolerance and the posterior probability of each peak lying within it is at most 0.35, against the registered 0.9, so benchmark B5 fails}
 \newcommand{\RamanSlopeStatement}{the registered dischargeable capacity does not change with the Raman coordinate, because the saturated host releases no registered capacity}
 \newcommand{\VacancyRoleStatement}{in the atomic channel neither the saturated host nor the vacancies have a registered dischargeable capacity, so the Raman coordinate carries no capacity signal at saturation}
@@ -272,5 +274,5 @@
 \newcommand{\BenchBten}{passes}
 \newcommand{\BenchBeleven}{fails}
 \newcommand{\BenchBtwelve}{\prelim{fails}}
-\newcommand{\NFlaggedMacros}{119}
-\newcommand{\PreliminaryStatement}{10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending; H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending)); H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior)); H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy\_555777, divacancy\_585, mixed\_sw\_cnt, mixed\_vacancy\_cnt, stone\_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4); Tier-1 anchors: 18 of 49 computed; the calibration is rerun as they land; Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=0.68nm, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values; all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature; benchmark B12 provisional: Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=0.68nm, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending); benchmark B5 provisional: Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=0.68nm, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending); benchmark B6 provisional: Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=0.68nm, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy; classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl\_pair, carboxyl, divacancy\_555777, divacancy\_585, edge\_armchair, edge\_zigzag, epoxide, hydroxyl, mixed\_sw\_cnt, mixed\_vacancy\_cnt, monovacancy, stone\_wales; cluster-edge barriers of the sheet at T2, T3; every other tier is pending; the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions}
+\newcommand{\NFlaggedMacros}{120}
+\newcommand{\PreliminaryStatement}{11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending; H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending)); H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum); H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy\_555777, divacancy\_585, mixed\_sw\_cnt, stone\_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4); Tier-1 anchors: 18 of 49 computed; the calibration is rerun as they land; Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=0.68nm, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm, monovacancy/dangling\_pair\_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values; all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature; benchmark B12 provisional: Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=0.68nm, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm, monovacancy/dangling\_pair\_recomb); 11 barriers from the verification-tier configuration (full-tier barrier runs pending); benchmark B5 provisional: Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=0.68nm, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm, monovacancy/dangling\_pair\_recomb); 11 barriers from the verification-tier configuration (full-tier barrier runs pending); benchmark B6 provisional: Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=0.68nm, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm, monovacancy/dangling\_pair\_recomb); 11 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy; classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl\_pair, carboxyl, divacancy\_555777, divacancy\_585, edge\_armchair, edge\_zigzag, epoxide, hydroxyl, mixed\_sw\_cnt, stone\_wales; cluster-edge barriers of the sheet at T2, T3; every other tier is pending; the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions}
