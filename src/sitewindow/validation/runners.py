@@ -1121,6 +1121,35 @@ def _with_pairing_sensitivity(result: dict, evaluate, reg: dict, used: str | Non
     }
 
 
+def _with_channel_sensitivity(result: dict, evaluate, reg: dict) -> dict:
+    """The benchmark at the channel radius of the sensitivity run (manual C4, validity of path
+    maxima; ``CHANNEL_SENSITIVITY_RADIUS_A``), when its kinetics outputs exist; the registered
+    decision is unchanged."""
+    from sitewindow.kinetics.barrier_sources import CHANNEL_SENSITIVITY_DIR
+
+    report, draws = kinetics_outputs(
+        CHANNEL_SENSITIVITY_DIR / "kinetics_report.json",
+        CHANNEL_SENSITIVITY_DIR / "kinetics_draws.parquet",
+    )
+    if report is None or result.get("passed") is None:
+        return result
+    alt = evaluate(draws, report, reg)
+    if alt.get("passed") is None:
+        return result
+    radius = report.get("channel_radius")
+    word = "pass" if alt["passed"] else "fail"
+    return {
+        **result,
+        "sensitivity_channel_radius": {
+            "channel_radius_A": radius,
+            "passed": alt["passed"],
+            "summary": alt["summary"],
+            "label": "sensitivity analysis at a channel radius where the Tier-1 ortho scan passes the validity test; changes no registered decision",
+        },
+        "summary": f"{result['summary']}; channel radius {radius:g} A (sensitivity): {word}",
+    }
+
+
 def _dependence(report: dict, network: str) -> dict:
     net = (report.get("networks") or {}).get(network) or {}
     keys = list((net.get("barrier_keys") or {}).values())
@@ -1348,7 +1377,8 @@ def _run_kinetics_benchmark(evaluate, reg: dict, tubes: bool = False) -> dict:
     report, draws = kinetics_outputs()
     report = report or {}
     result = _with_provisional(evaluate(draws, report, reg), report, tubes)
-    return _with_pairing_sensitivity(result, evaluate, reg, report.get("pairing_rule"))
+    result = _with_pairing_sensitivity(result, evaluate, reg, report.get("pairing_rule"))
+    return _with_channel_sensitivity(result, evaluate, reg)
 
 
 def run_B5(reg: dict) -> dict:

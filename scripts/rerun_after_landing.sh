@@ -16,6 +16,9 @@ set -e
 export PYTHONUNBUFFERED=1
 $PY/sitewindow landscape calibrate --tier full --cores $CORES -v
 $PY/sitewindow kinetics run -v
+# Sensitivity of the validity test of path maxima to the channel radius (manual C4): read by the
+# H2 statement of the evaluation and by the kinetics benchmarks of the validation.
+$PY/sitewindow kinetics run --channel-radius 3.0 --out data/processed/full/sensitivity/channel_3.0A -v
 $PY/sitewindow defects populations -v
 $PY/sitewindow evaluate run -v
 $PY/sitewindow kinetics run --pairing located_at_both_tiers --out data/processed/full/sensitivity/pairing_located -v

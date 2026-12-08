@@ -14,7 +14,10 @@ import pandas as pd
 
 from sitewindow import paths
 from sitewindow.evaluate.sites import CURVED_OR_VACANCY_CLASSES, ClassLandscape
-from sitewindow.kinetics.barrier_sources import VERIFICATION_CONFIGURATION_FLAG
+from sitewindow.kinetics.barrier_sources import (
+    CHANNEL_SENSITIVITY_DIR,
+    VERIFICATION_CONFIGURATION_FLAG,
+)
 
 AED_REPORT = paths.results() / "aed_report.json"
 KINETICS_DRAWS = paths.results() / "kinetics_draws.parquet"
@@ -240,6 +243,32 @@ def h2_statement(
         }
     )
     return out
+
+
+def h2_channel_sensitivity(directory: Any = CHANNEL_SENSITIVITY_DIR) -> dict[str, Any]:
+    """H2 from the kinetics run at the channel radius of the sensitivity analysis (manual C4,
+    validity of path maxima): a sensitivity analysis that changes no registered status."""
+    from pathlib import Path
+
+    directory = Path(directory)
+    report = json.loads((directory / "kinetics_report.json").read_text())
+    draws_path = directory / "kinetics_draws.parquet"
+    draws = pd.read_parquet(draws_path) if draws_path.exists() else None
+    alt = h2_statement(report, draws)
+    keep = (
+        "status",
+        "flat_limit_high_temperature_peak_K",
+        "p_flat_peak_within_50K_of_560K",
+        "p_flat_peak_misses_by_more_than_100K",
+        "p_T90_decreasing_with_curvature",
+        "p_ordering_reversed",
+        "T90_K",
+    )
+    return {
+        "channel_radius_A": report.get("channel_radius"),
+        **{k: alt.get(k) for k in keep},
+        "used_in_decisions": False,
+    }
 
 
 def h3_statement(het: dict[str, Any], level: float = 0.95) -> dict[str, Any]:
@@ -607,6 +636,7 @@ def hypotheses(
     sampler: Any | None = None,
     zero_point_bound: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    from_disk = kinetics_report is None
     kinetics_report = kinetics_report or (
         json.loads(KINETICS_REPORT.read_text()) if KINETICS_REPORT.exists() else {}
     )
@@ -625,6 +655,9 @@ def hypotheses(
             mix, mixed_tests, landscapes=landscapes, kinetics_report=kinetics_report
         ),
     }
+    channel_report = CHANNEL_SENSITIVITY_DIR / "kinetics_report.json"
+    if from_disk and channel_report.exists():
+        out["H2"] = {**out["H2"], "sensitivity_channel_radius": h2_channel_sensitivity()}
     out["summary"] = {
         k: {
             "status": v.get("status"),
@@ -638,6 +671,7 @@ def hypotheses(
 
 __all__ = [
     "h1_statement",
+    "h2_channel_sensitivity",
     "h2_statement",
     "h3_statement",
     "h4_statement",

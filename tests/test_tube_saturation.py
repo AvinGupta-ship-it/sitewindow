@@ -116,6 +116,8 @@ def test_a_tier3_tube_set_is_reported_and_never_replaces_the_proxy():
 
 def test_measured_tier_discrepancy_widens_every_uncalibrated_estimate():
     from sitewindow.kinetics.barrier_sources import (
+        CLASS_OFFSET_PRIOR_SD_EV,
+        DISCREPANCY_REFERENCE_TIER3_FALLBACK,
         BarrierRequest,
         estimate_barriers,
         tier_discrepancy,
@@ -130,19 +132,28 @@ def test_measured_tier_discrepancy_widens_every_uncalibrated_estimate():
     disc = tier_discrepancy(recs)
     rms = float(np.sqrt(2.0 / 3.0))
     assert disc["T3"]["against"] == "T2" and disc["T3"]["rms_eV"] == pytest.approx(rms)
-    # no Tier-1 pairs: Tier 2 carries the disagreement it is part of
-    assert disc["T2"]["against"] == "T3" and disc["T2"]["n_pairs"] == 3
     extra = float(np.sqrt(rms**2 - 0.2**2))
     assert disc["T3"]["extra_sd_eV"] == pytest.approx(extra)
+    # registered (C3): Tier 2 against Tier 1; without a Tier-1 pair, the prior of the offset
+    assert disc["T2"]["against"] == "T1" and disc["T2"]["n_pairs"] == 0
+    assert disc["T2"]["basis"] == "prior"
+    assert disc["T2"]["extra_sd_eV"] == CLASS_OFFSET_PRIOR_SD_EV
     req = [BarrierRequest("basal", "p0")]
     plain = estimate_barriers(recs, req)["basal/p0"]
     wide = estimate_barriers(recs, req, discrepancy=disc)["basal/p0"]
     assert plain.sigma_independent_eV == pytest.approx(0.05)
-    assert wide.sigma_independent_eV == pytest.approx(np.hypot(0.05, extra))
-    assert wide.sigma_discrepancy_eV == pytest.approx(extra) and wide.value_eV == plain.value_eV
-    assert "t2_discrepancy_against_t3_propagated" in wide.flags
-    # fewer than three pairs measure nothing
-    assert tier_discrepancy(recs[:4]) == {}
+    prior = CLASS_OFFSET_PRIOR_SD_EV
+    assert wide.sigma_independent_eV == pytest.approx(np.hypot(0.05, prior))
+    assert wide.sigma_discrepancy_eV == pytest.approx(prior) and wide.value_eV == plain.value_eV
+    assert "t2_discrepancy_against_t1_propagated" in wide.flags
+    # the fallback after registration: Tier 2 carries the disagreement it is part of
+    fallback = tier_discrepancy(recs, reference=DISCREPANCY_REFERENCE_TIER3_FALLBACK)
+    assert fallback["T2"]["against"] == "T3" and fallback["T2"]["n_pairs"] == 3
+    alt = estimate_barriers(recs, req, discrepancy=fallback)["basal/p0"]
+    assert alt.sigma_independent_eV == pytest.approx(np.hypot(0.05, extra))
+    assert "t2_discrepancy_against_t3_propagated" in alt.flags
+    # fewer than three Tier-3/Tier-2 pairs measure nothing
+    assert "T3" not in tier_discrepancy(recs[:4])
 
 
 def test_type_shared_discrepancy_keeps_each_barrier_and_correlates_one_pathway_type():

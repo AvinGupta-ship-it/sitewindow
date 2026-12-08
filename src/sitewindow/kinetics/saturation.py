@@ -245,16 +245,23 @@ def tube_saturation(
     roots: Sequence[str | Path] = BARRIER_ROOTS,
     tier1_queue: set[str] | None = None,
     calibration: Mapping[str, Mapping[str, Any]] | None = None,
+    reference: Mapping[str, tuple[str, ...]] | None = None,
 ) -> dict[str, TubeSaturation]:
     """Saturation pathways of every catalogue tube, by class name; ``calibration``
     (``barrier_sources.barrier_calibration``) calibrates their barriers, by default from every
-    pathway computed at Tier 1 and at the calibrated tier under the registered pairing rule."""
+    pathway computed at Tier 1 and at the calibrated tier under the registered pairing rule;
+    ``reference`` replaces the registered reference tiers of the measured discrepancy
+    (sensitivity analysis, manual C4)."""
     records = load_barrier_records(roots)
     exclusions = load_exclusions(roots)
     # a path maximum set aside by the validity test is an excluded pathway of its tier
     for a in path_maxima_set_aside(roots):
         exclusions.setdefault((str(a["tier"]), str(a["pathway"])), str(a["reason"]))
-    discrepancy = tier_discrepancy(records)
+    discrepancy = (
+        tier_discrepancy(records)
+        if reference is None
+        else tier_discrepancy(records, reference=reference)
+    )
     if calibration is None:
         requests = {
             BarrierRequest(r.site_class, r.name, r.diameter_nm).key: BarrierRequest(

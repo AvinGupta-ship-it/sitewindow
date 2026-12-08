@@ -57,6 +57,8 @@ from sitewindow.kinetics import saturation as sat
 from sitewindow.kinetics.admissibility import classify_release
 from sitewindow.kinetics.barrier_sources import (
     BARRIER_ROOTS,
+    CHANNEL_LIMIT_A,
+    DISCREPANCY_REFERENCE_TIER3_FALLBACK,
     PAIRING_LOCATED,
     PAIRING_REGISTERED,
     TIER_SYSTEMATIC_EV,
@@ -65,7 +67,10 @@ from sitewindow.kinetics.barrier_sources import (
     BarrierRequest,
     _rank,
     barrier_calibration,
+    channel_limit,
+    channel_radius_verdicts,
     class_offsets,
+    detachment_test,
     discrepancy_components,
     estimate_barriers,
     load_barrier_records,
@@ -348,6 +353,7 @@ class RunSettings:
     graphane_tau_s: float = 8.64e4
     complete_release_fraction: float = 0.99
     beta_sensitivity_K_s: tuple[float, ...] = (0.1, 10.0)
+    channel_limit_A: float = CHANNEL_LIMIT_A
 
 
 # --------------------------------------------------------------------------- estimates
@@ -1415,6 +1421,82 @@ def pairing_sensitivity(
     return out
 
 
+def _estimate_differs(a: BarrierEstimate, b: BarrierEstimate) -> bool:
+    return (
+        abs(a.value_eV - b.value_eV) > 1e-12
+        or abs(a.sigma_independent_eV - b.sigma_independent_eV) > 1e-12
+    )
+
+
+def discrepancy_reference_sensitivity(
+    networks: Sequence[Network],
+    records: Sequence[Any],
+    estimates: Mapping[str, BarrierEstimate],
+    queue: set[str] | None,
+    pairing: str,
+    roots: Sequence[str | Path] = BARRIER_ROOTS,
+    tubes: Mapping[str, sat.TubeSaturation] | None = None,
+    calibration: Mapping[str, Mapping[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """The Tier-2 discrepancy measured against Tier 3 when Tier-1 pairs are fewer than the
+    minimum (the post-registration fallback, manual C4) beside the registered measurement against
+    Tier 1, and the barrier estimates of the networks and of the tube saturation sets (``tubes``)
+    the fallback would change. With no estimate changed, every result of the run is the same
+    under both treatments."""
+    fallback = tier_discrepancy(
+        records, rule=pairing, reference=DISCREPANCY_REFERENCE_TIER3_FALLBACK
+    )
+    alt = estimate_barriers(
+        records, barrier_requests(networks).values(), queue, discrepancy=fallback, rule=pairing
+    )
+    changed = []
+    if tubes:
+        alt_tubes = sat.tube_saturation(
+            roots, queue, calibration=calibration, reference=DISCREPANCY_REFERENCE_TIER3_FALLBACK
+        )
+        for name, ts in tubes.items():
+            other = alt_tubes.get(name)
+            for attr in ("estimates", "reported_estimates"):
+                mine = getattr(ts, attr, None) or {}
+                theirs = (getattr(other, attr, None) or {}) if other is not None else {}
+                for k, e in mine.items():
+                    a = theirs.get(k)
+                    if a is not None and _estimate_differs(e, a):
+                        changed.append(
+                            {
+                                "key": f"{name}:{attr}:{k}",
+                                "registered": [e.value_eV, e.sigma_independent_eV],
+                                "fallback": [a.value_eV, a.sigma_independent_eV],
+                            }
+                        )
+    for key, e in alt.items():
+        plain = key
+        ref = estimates.get(key)
+        if ref is None:
+            for k, v in estimates.items():
+                if v.key == key:
+                    ref, plain = v, k
+                    break
+        if ref is None:
+            continue
+        if _estimate_differs(ref, e):
+            changed.append(
+                {
+                    "key": plain,
+                    "registered": [ref.value_eV, ref.sigma_independent_eV],
+                    "fallback": [e.value_eV, e.sigma_independent_eV],
+                }
+            )
+    return {
+        "registered_reference": "Tier 2 against Tier 1 (manual C3 and C4)",
+        "fallback_reference": "Tier 2 against Tier 1, else Tier 3 when Tier-1 pairs are fewer than the minimum",
+        "fallback_discrepancy": fallback,
+        "estimates_changed": changed,
+        "results_identical": not changed,
+        "used_in_decisions": False,
+    }
+
+
 def run_kinetics(
     out_dir: Path | str = paths.results(),
     settings: RunSettings | None = None,
@@ -1423,9 +1505,21 @@ def run_kinetics(
     pairing: str = PAIRING_REGISTERED,
 ) -> dict[str, Any]:
     """Execute the forward model over the standard networks and write the outputs; ``pairing``
-    is the pairing rule of the class offsets and the measured discrepancy (manual C4)."""
-    t_start = time.perf_counter()
+    is the pairing rule of the class offsets and the measured discrepancy (manual C4), and
+    ``settings.channel_limit_A`` the channel radius of the validity test of path maxima."""
     settings = settings or RunSettings()
+    with channel_limit(settings.channel_limit_A):
+        return _run_kinetics(out_dir, settings, prior, roots, pairing)
+
+
+def _run_kinetics(
+    out_dir: Path | str,
+    settings: RunSettings,
+    prior: PriorSettings | None,
+    roots: Sequence[str | Path],
+    pairing: str,
+) -> dict[str, Any]:
+    t_start = time.perf_counter()
     zpe_info: dict[str, Any] = {"source": "given"}
     if prior is None:
         prior, zpe_info = zero_point_prior()
@@ -1717,6 +1811,12 @@ def run_kinetics(
         "barrier_calibration": calibration,
         "pairing_rule": pairing,
         "pairing_sensitivity": pairing_sensitivity(networks, roots, pairing),
+        "discrepancy_reference_sensitivity": discrepancy_reference_sensitivity(
+            networks, records, estimates, queue, pairing, roots, tubes_sat, calibration
+        ),
+        "channel_radius": settings.channel_limit_A,
+        "channel_radius_verdicts": channel_radius_verdicts(roots),
+        "detachment_test": detachment_test(roots),
         "class_offset_located_only": offsets_located,
         "large_diameter_limit": limit_check,
         "sensitivity": sensitivity,
@@ -1798,6 +1898,7 @@ __all__ = [
     "RunSettings",
     "TypeSharedDiscrepancy",
     "build_estimates",
+    "discrepancy_reference_sensitivity",
     "discrepancy_type_sensitivity",
     "class_shared_draws",
     "located_class_offsets",

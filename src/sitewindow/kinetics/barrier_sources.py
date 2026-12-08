@@ -78,24 +78,45 @@ located status of a pathway whose saddle search found no verified saddle
 no registered decision.
 
 Measured inter-tier discrepancy (decision recorded in manual C4, added after the Tier-3 release
-of the (18,18) tube was seen). Beyond the registered tier systematic, every estimate of tier T2
-or T3 carries an independent term for the disagreement measured between its tier and the next
-higher tier (``tier_discrepancy``): the root mean square of the paired differences under the
-pairing rule (Tier 3 against Tier 2; Tier 2 against Tier 1, and against Tier 3 while fewer than
-``DISCREPANCY_MIN_PAIRS`` Tier-1 pairs exist, that being the only measured disagreement
-involving Tier 2). The term's standard deviation is the part of the
-measured root mean square that the registered systematic does not already carry,
+of the (18,18) tube was seen). Beyond the registered tier systematic, an estimate of tier T2 or
+T3 that no calibration applies to carries an independent term for the disagreement measured
+between its tier and a reference tier (``tier_discrepancy``): the root mean square of the paired
+differences under the pairing rule. The term's standard deviation is the part of the measured
+root mean square that the registered systematic does not already carry,
 sqrt(max(rms^2 - systematic^2, 0)), so that a barrier's total tier uncertainty equals the measured
-disagreement whenever that exceeds the registered value. A Tier-2 estimate shifted by its class's
-Tier-1 offset already carries the residual spread of its pairs and takes no further term; Tier-1
-estimates carry their registered systematic only.
+disagreement whenever that exceeds the registered value. A calibrated estimate (a class or pooled
+offset) carries the transfer uncertainty of its calibration instead and takes no further term;
+Tier-1 estimates carry their registered systematic only. Reference tiers
+(``DISCREPANCY_REFERENCE``): Tier 3 against Tier 2, and Tier 2 against Tier 1 only, the registered
+multi-fidelity calibration of C3 mapping each tier onto Tier 1 from Tier-1 anchors (with fewer
+than three anchors the offset alone, and without any the prior-widened value, so that a Tier-2
+estimate with no Tier-1 pair at all carries the prior scale of the class offset,
+``CLASS_OFFSET_PRIOR_SD_EV``). The first version measured Tier 2 against Tier 3 while fewer than
+``DISCREPANCY_MIN_PAIRS`` Tier-1 pairs existed (9985fdf, not in the registered text); it is
+reported as a sensitivity analysis (``DISCREPANCY_REFERENCE_TIER3_FALLBACK``,
+``discrepancy_reference_sensitivity``), with the estimates it would change.
+
+Channel radius (manual C4, validity of path maxima). The radius of the recombination channel is
+``CHANNEL_LIMIT_A``; ``channel_limit`` sets another radius for the record loads inside its block,
+for the sensitivity analysis of the validity test (the radii and the verdicts they change are
+reported by ``channel_radius_verdicts``). ``detachment_test`` compares the sheet ortho and para
+path maxima with the energy of removing one hydrogen atom from the dimer, the test of the channel
+verdict that uses no distance.
+
+Scan construction (manual C2). A recombination scan holds the pair coordinate
+``PAIR_SCAN_CONSTRUCTION`` of the designated pair; the first construction held the distance of
+one hydrogen to its carbon and left the partner free. Records of the two constructions are
+distinct computations. A record of the first construction is superseded (``superseded_by``) by a
+record of the pair construction of the same pathway, method, engine and settings, and is then
+set aside with that reason; without a successor it is tested like every other record.
 """
 
 from __future__ import annotations
 
 import json
 import logging
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Any
@@ -125,6 +146,12 @@ METHOD_PREFERENCE: tuple[str, ...] = (
 """Methods ranked ahead of the others at equal tier and saddle status: the verified saddle of the
 saddle search (refined at Tier 1 by plane-wave single points), then the refined Tier-1 scan."""
 SADDLE_SEARCH = "saddle_search"
+SCAN_METHODS: tuple[str, ...] = ("constrained_scan", REFINED_METHOD)
+PAIR_SCAN_CONSTRUCTION = "d(H1-H2) - [d(C1-H1) + d(C2-H2)]/2"
+"""The coordinate a recombination scan of the pair construction records in its profile
+(``barriers.PAIR_COORDINATE_LABEL``, manual C2)."""
+FIRST_SCAN_CONSTRUCTION = "C-H distance"
+"""Methods whose record is a scan of one construction (manual C2, scan construction)."""
 """The verified saddle search of the barrier workflow (manual C2, saddle verification)."""
 DISCREPANCY_MIN_PAIRS = 3
 CONFIGURATION_TIERS = ("verify", "full")
@@ -150,8 +177,47 @@ other hydrogen inside the recombination channel (``saddles.channel_check``)."""
 RECOMBINATION_KIND = "recomb"
 PAIRING_LOCATED = "located_at_both_tiers"
 PAIRING_RULES: tuple[str, ...] = (PAIRING_REGISTERED, PAIRING_LOCATED)
-DISCREPANCY_REFERENCE: dict[str, tuple[str, ...]] = {"T3": ("T2",), "T2": ("T1", "T3")}
+DISCREPANCY_REFERENCE: dict[str, tuple[str, ...]] = {"T3": ("T2",), "T2": ("T1",)}
+"""Reference tier of the measured discrepancy of each tier (module docstring): Tier 2 against
+Tier 1 only, as the registered calibration of C3 maps each tier onto Tier 1."""
+DISCREPANCY_REFERENCE_TIER3_FALLBACK: dict[str, tuple[str, ...]] = {
+    "T3": ("T2",),
+    "T2": ("T1", "T3"),
+}
+"""The first version (9985fdf): Tier 2 against Tier 3 while fewer than ``DISCREPANCY_MIN_PAIRS``
+Tier-1 pairs exist; reported as a sensitivity analysis."""
+CHANNEL_RADII_SENSITIVITY_A: tuple[float, ...] = (2.0, 2.5, 3.0)
+"""Channel radii of the sensitivity analysis of the validity test (manual C4)."""
+CHANNEL_SENSITIVITY_RADIUS_A = 3.0
+"""The channel radius of the kinetics sensitivity run: the smallest radius of
+``CHANNEL_RADII_SENSITIVITY_A`` at which the Tier-1 ortho scan passes (manual C4)."""
+CHANNEL_SENSITIVITY_DIR = (
+    paths.results() / "sensitivity" / f"channel_{CHANNEL_SENSITIVITY_RADIUS_A:.1f}A"
+)
+"""Kinetics outputs at ``CHANNEL_SENSITIVITY_RADIUS_A``, written by ``sitewindow kinetics run
+--channel-radius 3.0``."""
 TIER1_QUEUE_REGISTRY = Path("data/registry/tier1_anchors.yaml")
+
+
+_channel_limit_A = CHANNEL_LIMIT_A
+
+
+@contextmanager
+def channel_limit(limit_A: float) -> Iterator[None]:
+    """Judge the recombination channel with radius ``limit_A`` in the record loads of the block
+    (sensitivity analysis of the validity test; module docstring)."""
+    global _channel_limit_A
+    previous = _channel_limit_A
+    _channel_limit_A = float(limit_A)
+    try:
+        yield
+    finally:
+        _channel_limit_A = previous
+
+
+def active_channel_limit() -> float:
+    """The channel radius the record loads use."""
+    return _channel_limit_A
 
 
 @dataclass(frozen=True)
@@ -185,6 +251,9 @@ class BarrierRecord:
     """Why the structure at the record's maximum is not inside the recombination channel, or is
     not recorded; None for a maximum inside the channel and for a pathway that is not a
     recombination."""
+    superseded_by: str | None = None
+    """The scan construction whose record of the same pathway, method, engine and settings
+    supersedes this record of the first construction (module docstring), or None."""
 
     @property
     def key(self) -> str:
@@ -334,7 +403,7 @@ def _channel_violation(prof: Mapping[str, Any], method: str) -> str | None:
     atoms = read(io.StringIO(structure), format="extxyz")
     if not isinstance(atoms, Atoms):
         return "the structure at the maximum is not recorded"
-    return channel_violation(atoms, hydrogens)
+    return channel_violation(atoms, hydrogens, _channel_limit_A)
 
 
 def channel_violation(
@@ -359,6 +428,8 @@ def channel_violation(
 def path_maximum_failure(rec: BarrierRecord) -> str | None:
     """Why a record entering as a flagged path maximum is not a barrier of its pathway (module
     docstring, validity of path maxima), or None when it passes or is a located saddle."""
+    if rec.superseded_by:
+        return "superseded by the pair-coordinate scan of the same pathway (manual C2)"
     if rec.saddle_located:
         return None
     if rec.product_reached is not True:
@@ -423,7 +494,7 @@ def load_barrier_records(
     applied (``apply_saddle_verdicts``) unless ``verdicts_applied`` is False, and the path
     maxima that fail the validity test set aside (``set_aside_path_maxima``) unless
     ``path_maxima_tested`` is False."""
-    found: dict[tuple[str, str, str, str], BarrierRecord] = {}
+    found: dict[tuple[str, str, str, str, str], BarrierRecord] = {}
     verdicts: dict[tuple[str, str], bool] = {}
     for root in roots:
         root = Path(root)
@@ -477,10 +548,24 @@ def load_barrier_records(
                     kind=prof.get("kind"),
                     channel_violation=_channel_violation(prof, method) if prof else None,
                 )
-                k = (pathway, method, rec.engine, str(row.get("settings_hash", "")))
+                # records of the two scan constructions (manual C2) are distinct computations
+                construction = (
+                    str(prof.get("coordinate") or FIRST_SCAN_CONSTRUCTION)
+                    if method in SCAN_METHODS
+                    else ""
+                )
+                k = (pathway, method, rec.engine, str(row.get("settings_hash", "")), construction)
                 if k not in found or rec.created >= found[k].created:
                     found[k] = rec
-    records = list(found.values())
+    successors = {k[:4] for k in found if k[4] == PAIR_SCAN_CONSTRUCTION}
+    records = [
+        replace(r, superseded_by=PAIR_SCAN_CONSTRUCTION)
+        if k[4] not in ("", PAIR_SCAN_CONSTRUCTION)
+        and k[:4] in successors
+        and r.kind == RECOMBINATION_KIND
+        else r
+        for k, r in found.items()
+    ]
     if verdicts_applied:
         records = apply_saddle_verdicts(records, verdicts)
     else:
@@ -577,32 +662,188 @@ def tier_discrepancy(
     tier_systematic: dict[str, float] | None = None,
     min_pairs: int = DISCREPANCY_MIN_PAIRS,
     rule: str = PAIRING_REGISTERED,
+    reference: Mapping[str, tuple[str, ...]] = DISCREPANCY_REFERENCE,
 ) -> dict[str, dict[str, Any]]:
     """Measured inter-tier discrepancy of Tier 2 and Tier 3 under the pairing rule and the
-    independent standard deviation it adds to their estimates (module docstring)."""
+    independent standard deviation it adds to the estimates no calibration applies to (module
+    docstring). Each tier is measured against the first of its ``reference`` tiers with at least
+    ``min_pairs`` pairs. Against Tier 1, the registered calibration of C3 uses whatever Tier-1
+    pairs exist (``below_min_pairs`` with fewer than ``min_pairs``) and, with none, the prior
+    scale of the class offset (``basis`` ``prior``)."""
     reg = tier_systematics(tier_systematic)
     out: dict[str, dict[str, Any]] = {}
-    for tier, references in DISCREPANCY_REFERENCE.items():
-        for ref in references:
+    for tier, references in reference.items():
+        for k, ref in enumerate(references):
             diffs = paired_differences(records, tier, ref, rule)
-            if len(diffs) >= min_pairs:
+            last = k == len(references) - 1
+            if len(diffs) < min_pairs and not (ref == "T1" and last):
+                continue
+            entry: dict[str, Any] = {
+                "against": ref,
+                "n_pairs": len(diffs),
+                "registered_systematic_eV": float(reg.get(tier, 0.0)),
+                "differences_eV": diffs,
+                "pairs_against_higher_tier": len(
+                    paired_differences(records, tier, references[0], rule)
+                ),
+                "pairing_rule": rule,
+                "below_min_pairs": len(diffs) < min_pairs,
+            }
+            if diffs:
                 arr = np.asarray(list(diffs.values()), dtype=float)
                 rms = float(np.sqrt(np.mean(arr**2)))
-                out[tier] = {
-                    "against": ref,
-                    "n_pairs": len(diffs),
-                    "rms_eV": rms,
-                    "mean_eV": float(arr.mean()),
-                    "registered_systematic_eV": float(reg.get(tier, 0.0)),
-                    "extra_sd_eV": float(np.sqrt(max(rms**2 - reg.get(tier, 0.0) ** 2, 0.0))),
-                    "differences_eV": diffs,
-                    "pairs_against_higher_tier": len(
-                        paired_differences(records, tier, references[0], rule)
-                    ),
-                    "pairing_rule": rule,
-                }
-                break
+                entry.update(
+                    {
+                        "rms_eV": rms,
+                        "mean_eV": float(arr.mean()),
+                        "extra_sd_eV": float(np.sqrt(max(rms**2 - reg.get(tier, 0.0) ** 2, 0.0))),
+                        "basis": "measured",
+                    }
+                )
+            else:
+                entry.update(
+                    {
+                        "rms_eV": None,
+                        "mean_eV": None,
+                        "extra_sd_eV": CLASS_OFFSET_PRIOR_SD_EV,
+                        "basis": "prior",
+                    }
+                )
+            out[tier] = entry
+            break
     return out
+
+
+def channel_radius_verdicts(
+    roots: Sequence[str | Path] = BARRIER_ROOTS,
+    radii: Sequence[float] = CHANNEL_RADII_SENSITIVITY_A,
+) -> dict[str, Any]:
+    """The verdict of the validity test on every path-maximum record at each channel radius of
+    ``radii`` (manual C4, sensitivity analysis), and the records whose verdict differs from the
+    verdict at ``CHANNEL_LIMIT_A``."""
+    verdicts: dict[tuple[str, str, str, str], dict[str, str]] = {}
+    labels: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+    for radius in radii:
+        with channel_limit(radius):
+            records = load_barrier_records(roots, path_maxima_tested=False)
+        for r in records:
+            if r.saddle_located:
+                continue
+            key = (r.tier, r.pathway, r.method, r.source_file)
+            why = path_maximum_failure(r)
+            verdicts.setdefault(key, {})[f"{radius:g}"] = (
+                "pass" if why is None else "channel" if r.product_reached else "product"
+            )
+            labels.setdefault(
+                key,
+                {
+                    "tier": r.tier,
+                    "pathway": r.pathway,
+                    "method": r.method,
+                    "value_eV": r.value_eV,
+                    "source_file": r.source_file,
+                },
+            )
+    ref = f"{CHANNEL_LIMIT_A:g}"
+    rows = [{**labels[k], "verdicts": v} for k, v in sorted(verdicts.items())]
+    changed = {
+        f"{radius:g}": [
+            {k: row[k] for k in ("tier", "pathway", "method", "value_eV")}
+            for row in rows
+            if row["verdicts"].get(f"{radius:g}") != row["verdicts"].get(ref)
+        ]
+        for radius in radii
+        if f"{radius:g}" != ref
+    }
+    return {
+        "radii_A": [float(x) for x in radii],
+        "registered_radius_A": CHANNEL_LIMIT_A,
+        "n_records": len(rows),
+        "n_pass": {
+            f"{x:g}": sum(r["verdicts"].get(f"{x:g}") == "pass" for r in rows) for x in radii
+        },
+        "changed_against_registered": changed,
+        "records": rows,
+    }
+
+
+def detachment_test(roots: Sequence[str | Path] = BARRIER_ROOTS) -> list[dict[str, Any]]:
+    """The path maximum of each sheet ortho and para recombination scan against the energy of
+    removing one hydrogen atom from its dimer, E(monomer) + E(H) - E(dimer), at the same tier
+    and engine (manual C4, validity of path maxima: the test of the channel verdict that uses no
+    distance). The monomer energy is that of the initial state of the basal sticking pathway; the
+    two cells differ at the verification tier, where the monomer binding of the sticking cell is
+    used (``same_cell``). A maximum above the detachment energy is reached by a state in which a
+    free hydrogen atom is accessible, so it belongs to atomic desorption, not to recombination."""
+    profiles: list[dict[str, Any]] = []
+    for root in roots:
+        root = Path(root)
+        if not root.exists():
+            continue
+        for table in sorted(root.rglob("barriers_*.parquet")):
+            try:
+                frame = pd.read_parquet(table)
+            except Exception:  # pragma: no cover - unreadable table
+                continue
+            tiers = {
+                str(i).rsplit("@", 1)[0]: str(t)
+                for i, t in zip(frame["identifier"], frame["tier"], strict=False)
+            }
+            for key, prof in _profiles_beside(table).items():
+                if key.startswith("basal/") and key in tiers:
+                    profiles.append({**prof, "_tier": tiers[key], "_file": str(table)})
+    out: list[dict[str, Any]] = []
+    for prof in profiles:
+        name = prof["pathway"].rsplit("/", 1)[-1]
+        if name not in ("ortho_recomb", "para_recomb"):
+            continue
+        monos = [
+            m
+            for m in profiles
+            if m["pathway"].endswith("/monomer_stick")
+            and m["_tier"] == prof["_tier"]
+            and abs(float(m["E_H_eV"]) - float(prof["E_H_eV"])) < 1e-9
+        ]
+        if not monos:
+            continue
+        mono = sorted(monos, key=lambda m: m["E_substrate_eV"] != prof["E_substrate_eV"])[0]
+        for method, label in (("constrained_scan", None), (REFINED_METHOD, "refined")):
+            r = (prof.get("methods") or {}).get(method) or {}
+            mr = (mono.get("methods") or {}).get(method) or {}
+            if r.get("barrier_from_initial_eV") is None or r.get("saddle_located"):
+                continue
+            if label is None:
+                e = (prof["E_substrate_eV"], prof["E_H_eV"], prof["E_initial_eV"])
+                em = (mono["E_substrate_eV"], mono["E_H_eV"], mono["E_initial_eV"])
+            else:
+                if not mr or mr.get("E_initial_eV") is None:
+                    continue
+                e = (r["E_substrate_eV"], r["E_H_eV"], r["E_initial_eV"])
+                em = (mr["E_substrate_eV"], mr["E_H_eV"], mr["E_initial_eV"])
+            dimer_binding = e[0] + 2.0 * e[1] - e[2]
+            monomer_binding = em[0] + em[1] - em[2]
+            e_det = dimer_binding - monomer_binding
+            e_max = float(r["barrier_from_initial_eV"])
+            out.append(
+                {
+                    "tier": prof["_tier"],
+                    "pathway": prof["pathway"],
+                    "method": method,
+                    "path_maximum_eV": e_max,
+                    "detachment_energy_eV": float(e_det),
+                    "maximum_minus_detachment_eV": float(e_max - e_det),
+                    "monomer_binding_eV": float(monomer_binding),
+                    "monomer_pathway": mono["pathway"],
+                    "same_cell": bool(mono["E_substrate_eV"] == prof["E_substrate_eV"]),
+                    "belongs_to": "atomic desorption" if e_max >= e_det else "recombination",
+                    "source_file": prof["_file"],
+                }
+            )
+    # a profile written into two tables (the scan table and the saddle table) is one record
+    unique: dict[tuple[str, str, str, float], dict[str, Any]] = {}
+    for d in out:
+        unique.setdefault((d["tier"], d["pathway"], d["method"], round(d["path_maximum_eV"], 6)), d)
+    return sorted(unique.values(), key=lambda d: (d["tier"], d["pathway"], d["method"]))
 
 
 def pathway_type(label: str) -> str:
@@ -891,18 +1132,29 @@ __all__ = [
     "BarrierRequest",
     "CALIBRATED_TIERS",
     "CHANNEL_LIMIT_A",
+    "CHANNEL_RADII_SENSITIVITY_A",
+    "CHANNEL_SENSITIVITY_DIR",
+    "CHANNEL_SENSITIVITY_RADIUS_A",
+    "DISCREPANCY_REFERENCE",
+    "DISCREPANCY_REFERENCE_TIER3_FALLBACK",
     "CLASS_OFFSET_PRIOR_SD_EV",
     "CONFIGURATION_TIERS",
+    "FIRST_SCAN_CONSTRUCTION",
     "PAIRING_LOCATED",
     "PAIRING_REGISTERED",
     "PAIRING_RULES",
+    "PAIR_SCAN_CONSTRUCTION",
     "TIER_SYSTEMATIC_EV",
     "UNLOCATED_SIGMA_EV",
     "VERIFICATION_CONFIGURATION_FLAG",
     "apply_saddle_verdicts",
     "barrier_calibration",
+    "active_channel_limit",
+    "channel_limit",
+    "channel_radius_verdicts",
     "channel_violation",
     "class_offsets",
+    "detachment_test",
     "discrepancy_components",
     "estimate_barriers",
     "load_barrier_records",

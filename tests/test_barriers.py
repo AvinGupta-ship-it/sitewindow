@@ -14,6 +14,7 @@ from sitewindow.atomistic.workflows.adsorption import relax, single_point
 from sitewindow.atomistic.workflows.barriers import (
     CI_NEB,
     CONSTRAINED_SCAN,
+    PAIR_COORDINATE_LABEL,
     BarrierSpec,
     ScanPoint,
     build_barriers,
@@ -326,13 +327,19 @@ def test_build_barriers_writes_validated_tables_with_both_methods(tmp_path):
         scan = prof["methods"][CONSTRAINED_SCAN]
         pts = scan["points"]
         assert all(p["coordinate_A"] < q["coordinate_A"] for p, q in zip(pts, pts[1:]))
-        assert pts[0]["energy_eV"] == pytest.approx(prof["E_initial_eV"])
+        # the initial state is the first point of an increasing coordinate (sticking) and the
+        # last of a decreasing one (the pair coordinate of recombination)
+        start = pts[0] if prof["kind"] == "stick" else pts[-1]
+        assert start["energy_eV"] == pytest.approx(prof["E_initial_eV"])
         assert scan["transition_structure"].splitlines()[0].strip().isdigit()
         assert len(prof["methods"][CI_NEB]["image_energies_eV"]) == 3
     for prof in profiles:
-        assert prof["methods"][CONSTRAINED_SCAN]["points"][0]["coordinate_A"] == pytest.approx(
-            prof["initial_coordinate_A"]
-        )
+        pts = prof["methods"][CONSTRAINED_SCAN]["points"]
+        start = pts[0] if prof["kind"] == "stick" else pts[-1]
+        assert start["coordinate_A"] == pytest.approx(prof["initial_coordinate_A"])
+    recomb_scan = next(p for p in profiles if p["kind"] == "recomb")
+    assert recomb_scan["coordinate"] == PAIR_COORDINATE_LABEL
+    assert recomb_scan["pair_carbon_indices"] is not None
     recomb = next(p for p in profiles if p["kind"] == "recomb")
     assert recomb["initial_H_H_distance_A"] > 1.0 and len(recomb["hydrogen_indices"]) == 2
     for prof in profiles:

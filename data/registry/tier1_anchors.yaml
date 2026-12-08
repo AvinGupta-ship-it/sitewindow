@@ -89,16 +89,20 @@ anchors:
   - {round: 7, site_class: basal, configuration: graphane, recipe: {supercell: 5}}
 
 # Tier-1 barrier anchors (manual C2 and C3; benchmark B2 is decided at Tier 1 only): constrained
-# scans along the C-H distance with the Tier-1 LCAO relaxation protocol and plane-wave single
-# points on the stationary structures (sitewindow tier1 barriers). They run after round 1 of the
-# anchor set, so that every class has a calibration anchor before the barrier scans start.
+# scans (the C-H distance for sticking, the pair coordinate for recombination, manual C2, scan
+# construction) with the Tier-1 LCAO relaxation protocol and plane-wave single points on the
+# stationary structures (sitewindow tier1 barriers). They run after round 1 of the anchor set, so
+# that every class has a calibration anchor before the barrier scans start.
 barrier_anchors:
   after_round: 1
-  # Run in the listed order: the four scans that decide B2 and replace the Tier-2 recombination
-  # barriers of B5 and B6 first, then the graphane same-side pair recombination (its Tier-2 and
-  # Tier-3 values differ by 2 eV; the 5x5 chair-graphane cell holds 100 atoms), followed by the
-  # zero-point corrections of every scanned pathway (`sitewindow tier1 zpe`).
-  pathways: [monomer_stick, ortho_recomb, para_recomb, ortho_exterior_recomb, graphane_pair_recomb]
+  # The designated Tier-1 pathways of C2. Run in the listed order: the four scans that decide B2
+  # and replace the Tier-2 recombination barriers of B5 and B6 first, then the graphane same-side
+  # pair recombination (its Tier-2 and Tier-3 values differ by 2 eV; the 5x5 chair-graphane cell
+  # holds 100 atoms), then the recombination of the dangling-bond pair of the monovacancy (6x6
+  # cell, the full-tier recipe of the class), then the exterior ortho pair of the second tube
+  # diameter (1.36 nm, the (10,10) tube, run with --tube-diameters 1.36 after the vacancy pair),
+  # followed by the zero-point corrections at the verified saddles (`sitewindow tier1 zpe`).
+  pathways: [monomer_stick, ortho_recomb, para_recomb, ortho_exterior_recomb, graphane_pair_recomb, dangling_pair_recomb]
   order_as_listed: true
   graphane_supercell: 5
   recipes:
@@ -106,5 +110,5 @@ barrier_anchors:
     cnt_armchair: {diameters_nm: [0.68], length: 3}
   stick_recipes:
     basal: {supercell: 5}
-  tube_diameters_nm: [0.68]
+  tube_diameters_nm: [0.68, 1.36]
   after_scans: [zpe]

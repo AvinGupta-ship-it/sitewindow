@@ -6,6 +6,25 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Pair coordinate of the recombination scans (manual C2 and C4, construction of the recombination
+  scans): every recombination scan holds d(H1-H2) - (d(C1-H1) + d(C2-H2))/2 of its designated pair
+  (an ASE `FixInternals` bond combination, `barriers.RECOMB_PAIR`, the default of
+  `landscape barriers` and `tier1 barriers --recomb-coordinate`), placed along straight lines to
+  H2 above the pair, so that no scan can end by detaching one hydrogen, abstracting another or
+  moving a hydrogen to another carbon; a pair whose C-H bonds lie in the surface (the
+  dangling-bond pair of a monovacancy) leaves along the surface normal
+  (`barriers.departure_normal`), where the in-plane direction had placed the product inside the
+  lattice. The first construction, one C-H distance with the partner free, stays as
+  `RECOMB_BOND`; its records are kept and superseded by a pair-coordinate record of the same
+  pathway, method, engine and settings (`BarrierRecord.superseded_by`).
+- Tests of the channel verdict (manual C4): the energy of removing one hydrogen atom from the
+  sheet ortho and para dimers against their path maxima (`barrier_sources.detachment_test`), the
+  verdicts at channel radii of 2.0, 2.5 and 3.0 A (`channel_radius_verdicts`), and the kinetics at
+  another radius as a sensitivity analysis (`kinetics run --channel-radius`, written by the chain
+  to `full/sensitivity/channel_3.0A` and reported beside the kinetics benchmarks and H2).
+- `tier1 barriers --tube-diameters`, so that the second tube diameter runs as its own queue step;
+  the registry of the barrier anchors lists the monovacancy dangling-bond pair and both tube
+  diameters, the designated Tier-1 pathways of C2.
 - Validity test of path maxima (manual C2 and C4): a record entering as a flagged path maximum is a
   barrier of its pathway only if its path reaches the pathway's product and, for a recombination,
   its maximum lies inside the recombination channel (the test the saddle search applies to its
@@ -249,6 +268,11 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- The Tier-2 discrepancy is measured against Tier 1 with whatever Tier-1 pairs exist, the
+  registered calibration of C3 (`barrier_sources.DISCREPANCY_REFERENCE`); the measurement against
+  Tier 3 when Tier-1 pairs number fewer than three, a decision after registration, is reported as
+  a sensitivity analysis (`discrepancy_reference_sensitivity`). Every barrier is calibrated, so no
+  estimate changes.
 - Evaluation chain rerun on the Tier-1 sheet saddle table and the zero-point corrections (manual
   C4): the para search found no verified saddle from three starts, so the para pathway keeps its
   flagged Tier-1 path maximum (1.615 eV) and the ortho pathway enters from Tier 2; the sticking

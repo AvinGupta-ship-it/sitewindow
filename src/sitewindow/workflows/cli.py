@@ -680,6 +680,13 @@ def landscape_barriers(
         help="Comma-separated <class>:<diameter in nm> tubes whose saturated-regime pathways are "
         "computed (for example cnt_armchair:0.54); only these pathways run",
     ),
+    recomb_coordinate: str = typer.Option(
+        "pair",
+        "--recomb-coordinate",
+        help="Coordinate of the recombination scan: pair (H-H distance less the mean of the two C-H distances of "
+        "the designated pair, manual C2) or bond (the C-H distance of the first hydrogen, the "
+        "first construction, kept for reproduction)",
+    ),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Sticking and recombination barriers along the designated pathways (C2; benchmark B2)."""
@@ -734,6 +741,7 @@ def landscape_barriers(
             for t in (tube_saturation or "").split(",")
             if t.strip()
         ),
+        recomb_coordinate=recomb_coordinate,
     )
     barrier_cfg = {
         **cfg,
@@ -927,7 +935,7 @@ def tier1_barriers(
     ),
     vacuum: float = typer.Option(15.0),
     fmax: float = typer.Option(0.02, help="Force tolerance of the constrained relaxations (eV/A)"),
-    grid_step: float = typer.Option(0.1, help="Scan step along the C-H distance (A)"),
+    grid_step: float = typer.Option(0.1, help="Scan step along the scan coordinate (A)"),
     method: str = typer.Option(
         "constrained_scan",
         help="Comma-separated: constrained_scan, saddle_search (the saddle search records the "
@@ -942,12 +950,24 @@ def tier1_barriers(
     out: Path = typer.Option(
         None, help="Output directory (default: $SITEWINDOW_DATA/processed/tier1)"
     ),
+    tube_diameters: str = typer.Option(
+        None,
+        help="Comma-separated tube diameters (nm) of the tube pathways of this run (default: the "
+        "registry's tube_diameters_nm)",
+    ),
+    recomb_coordinate: str = typer.Option(
+        "pair",
+        "--recomb-coordinate",
+        help="Coordinate of the recombination scan: pair (manual C2, scan construction) or bond "
+        "(the first construction)",
+    ),
     dry_run: bool = typer.Option(False, help="List the pathways and exit"),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
-    """Tier-1 barrier anchors (manual C2 and C3; benchmark B2): constrained scans along the C-H
-    distance in the LCAO basis with plane-wave single points on the stationary structures, for
-    the pathways listed under barrier_anchors in the anchor registry."""
+    """Tier-1 barrier anchors (manual C2 and C3; benchmark B2): constrained scans (the C-H
+    distance for sticking, the pair coordinate for recombination) in the LCAO basis with
+    plane-wave single points on the stationary structures, for the pathways listed under
+    barrier_anchors in the anchor registry."""
     import yaml
 
     from sitewindow.atomistic.workflows.barriers import (
@@ -967,7 +987,11 @@ def tier1_barriers(
     )
     recipes = {k: dict(v) for k, v in (section.get("recipes") or {}).items()}
     stick_recipes = {k: dict(v) for k, v in (section.get("stick_recipes") or {}).items()}
-    diameters = tuple(float(d) for d in section.get("tube_diameters_nm", [0.68]))
+    diameters = (
+        tuple(float(d) for d in tube_diameters.split(",") if d.strip())
+        if tube_diameters
+        else tuple(float(d) for d in section.get("tube_diameters_nm", [0.68]))
+    )
     settings = Tier1Settings(vacuum_A=vacuum, ecut_eV=ecut, fmax_eV_A=fmax)
     spec = BarrierSpec(
         tier="full",
@@ -985,6 +1009,7 @@ def tier1_barriers(
         tube_diameters_nm=diameters,
         graphane_supercell=int(section.get("graphane_supercell", 6)),
         order=tuple(names) if section.get("order_as_listed", False) else None,
+        recomb_coordinate=recomb_coordinate,
     )
     if dry_run:
         for pw in list_pathways(spec):
@@ -1426,6 +1451,11 @@ def kinetics_run(
         help="Pairing rule of the class offsets and the measured tier discrepancy: "
         "computed_at_both_tiers (registered) or located_at_both_tiers (sensitivity)",
     ),
+    channel_radius: float = typer.Option(
+        2.5,
+        help="Channel radius of the validity test of path maxima in angstrom: 2.5 (registered) "
+        "or another radius (sensitivity)",
+    ),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Forward desorption model over the standard networks: barrier estimates from every
@@ -1448,6 +1478,7 @@ def kinetics_run(
         ortho_fraction=ortho_fraction,
         tau_r_s=tau_r,
         T_r_K=t_r,
+        channel_limit_A=channel_radius,
     )
     report = run_kinetics(out, settings, pairing=pairing)
     rows = []
