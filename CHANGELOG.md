@@ -19,7 +19,9 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   superseded by a pair-distance record of the same pathway, method, engine and settings
   (`BarrierRecord.superseded_by`). The combination d(H1-H2) - (d(C1-H1) + d(C2-H2))/2 of
   e7da79d is withdrawn: on the Tier-3 cluster its para partner recombined with the ortho
-  neighbour.
+  neighbour. Confirmation records at Tier 3 (verification tier, 9x9 cells):
+  `data/processed/verify/tier3/scan_construction`, the cluster para pair and the dangling-bond
+  pair of the monovacancy, both ending in H2 of their own pair.
 - Tests of the channel verdict (manual C4): the energy of removing one hydrogen atom from the
   sheet ortho and para dimers against their path maxima (`barrier_sources.detachment_test`), the
   verdicts at channel radii of 2.0, 2.5 and 3.0 A (`channel_radius_verdicts`), and the kinetics at
