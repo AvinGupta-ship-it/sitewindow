@@ -48,7 +48,7 @@
  "tables": [],
  "macros": {
   "n_macros": 272,
-  "n_flagged": 121,
+  "n_flagged": 119,
   "flagged": [
    "BarrierClusterOrtho",
    "BarrierClusterPara",
@@ -168,9 +168,7 @@
    "WfourBasalDhi",
    "WfourBasalDhiHot",
    "WfourTopClass",
-   "WfourTopDhi",
-   "WoneUpperMax",
-   "WtwoUpperMax"
+   "WfourTopDhi"
   ]
  },
  "bibliography": {
@@ -223,18 +221,16 @@
   "anchors": "Tier-1 anchors: 18 of 49 computed; the calibration is rerun as they land",
   "cluster_edge": "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
   "barrier_prior": "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, mixed_vacancy_cnt, monovacancy, stone_wales",
-  "hypothesis_H2": "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))",
-  "hypothesis_H4": "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))",
-  "hypothesis_H6": "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))",
-  "benchmark_B5": "benchmark B5 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending)",
-  "benchmark_B6": "benchmark B6 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy",
-  "benchmark_B12": "benchmark B12 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending)",
-  "tier1_saddles": "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+  "hypothesis_H2": "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))",
+  "hypothesis_H4": "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior))",
+  "hypothesis_H6": "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4)",
+  "benchmark_B5": "benchmark B5 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending)",
+  "benchmark_B6": "benchmark B6 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy",
+  "benchmark_B12": "benchmark B12 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending)",
+  "tier1_saddles": "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
   "verification_configuration": "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-  "zero_point_binding": "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed",
-  "zero_point": "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
   "coverage_model": "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
   "tube_proxy": "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
  },
- "wall_s": 16.809939041966572
+ "wall_s": 16.97282812499907
 }

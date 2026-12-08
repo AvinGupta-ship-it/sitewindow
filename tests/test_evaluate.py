@@ -28,10 +28,13 @@ def test_landscapes_follow_the_catalogue_and_the_tier1_offset():
         & (t["site_class"] == "basal")
     ].iloc[0]
     basal = L["basal"].sites[0]
+    # and by the class-level binding zero-point correction once the anchor stretches exist
+    zp_info = sites.anchor_zero_point()
+    zp = float(zp_info["classes"].get("basal", zp_info["pooled_eV"] or 0.0))
     assert basal.eps_mean_eV == pytest.approx(
-        float(row["calibrated_mean_T1_eV"]) + sites.HALF_H2_OFFSET_EV, abs=1e-12
+        float(row["calibrated_mean_T1_eV"]) + sites.HALF_H2_OFFSET_EV + zp, abs=1e-12
     )
-    assert abs(basal.eps_mean_eV - sites.HALF_H2_OFFSET_EV + 0.828) < 3.0 * basal.eps_sd_eV
+    assert abs(basal.eps_mean_eV - sites.HALF_H2_OFFSET_EV - zp + 0.828) < 3.0 * basal.eps_sd_eV
     assert L["monovacancy"].delta_mass_per_defect_amu < 0 and L["monovacancy"].sites_per_defect == 3
     tubes = [k for k in L if k.startswith("cnt_armchair_d")]
     assert len(tubes) == 8 and all(L[k].whole_material and L[k].diameter_nm for k in tubes)

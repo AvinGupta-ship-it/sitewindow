@@ -249,6 +249,15 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Evaluation chain rerun on the Tier-1 sheet saddle table and the zero-point corrections (manual
+  C4): the para search found no verified saddle from three starts, so the para pathway keeps its
+  flagged Tier-1 path maximum (1.615 eV) and the ortho pathway enters from Tier 2; the sticking
+  saddle is verified (0.142 eV). Every recombination barrier takes the anchor-stretch zero-point
+  correction of its class; the chain read the stretch file while it held five of the 18 anchors
+  (hydrogen barrier correction -0.129 eV on the basal plane). B5 fails (H2 peaks 484 and 564 K),
+  B6 fails (T90 783 and 823 K, ordering 0.64), B12 fails (T90 1470 K); H2 and H4 stay
+  undetermined and H6 not tested. The Tier-3 (32,0) tube saturation set is added. These values are
+  superseded by the chain on all 18 anchors.
 - B5, B6, B12, H2, H4, H6 and the W4 capacities under the validity test of path maxima: the ortho
   barrier enters from Tier 2 (1.718 eV), the basal and pooled Tier-2 offset is +0.084 eV over two
   pairs (from +0.353 eV over three), and the vacancy classes take the barrier prior. B5 fails

@@ -377,44 +377,38 @@
    "flag_text": []
   },
   "BasalDiluteRelease": {
-   "value": "0.50",
+   "value": "0.54",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BasalDiluteReleaseLo": {
-   "value": "$8.10 \\times 10^{-6}$",
+   "value": "$1.82 \\times 10^{-4}$",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BasalDiluteTNineZero": {
-   "value": "544",
+   "value": "500",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
@@ -423,12 +417,10 @@
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
@@ -437,14 +429,12 @@
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration",
     "cluster_edge",
     "coverage_model"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
@@ -455,32 +445,28 @@
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration",
     "cluster_edge",
     "coverage_model"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
    ]
   },
   "BasalSatTNineZero": {
-   "value": "1502",
+   "value": "1510",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration",
     "cluster_edge",
     "coverage_model"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
@@ -491,21 +477,19 @@
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration",
     "cluster_edge",
     "coverage_model"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
    ]
   },
   "EdgeFraction": {
-   "value": "0.09",
+   "value": "0.10",
    "source": "kinetics_report.json",
    "flags": [
     "coverage_model"
@@ -515,7 +499,7 @@
    ]
   },
   "EdgeFractionLo": {
-   "value": "0.036",
+   "value": "0.035",
    "source": "kinetics_report.json",
    "flags": [
     "coverage_model"
@@ -525,7 +509,7 @@
    ]
   },
   "EdgeFractionHi": {
-   "value": "0.28",
+   "value": "0.27",
    "source": "kinetics_report.json",
    "flags": [
     "coverage_model"
@@ -535,7 +519,7 @@
    ]
   },
   "ClusterEdgeBarrier": {
-   "value": "1.19",
+   "value": "1.16",
    "source": "kinetics_report.json",
    "flags": [
     "cluster_edge"
@@ -559,12 +543,10 @@
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
@@ -579,12 +561,10 @@
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
@@ -599,12 +579,10 @@
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
@@ -619,12 +597,10 @@
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
@@ -639,13 +615,11 @@
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration",
     "cluster_edge"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending"
    ]
@@ -661,13 +635,11 @@
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration",
     "cluster_edge"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending"
    ]
@@ -683,12 +655,10 @@
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
@@ -703,12 +673,10 @@
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
@@ -719,212 +687,182 @@
    "flag_text": []
   },
   "TubeTninetySmall": {
-   "value": "810",
+   "value": "783",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetySmallLo": {
-   "value": "485",
+   "value": "474",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetySmallHi": {
-   "value": "1137",
+   "value": "1083",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetynineSmall": {
-   "value": "894",
+   "value": "873",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetyLarge": {
-   "value": "867",
+   "value": "823",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetyLargeLo": {
-   "value": "559",
+   "value": "516",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetyLargeHi": {
-   "value": "1194",
+   "value": "1143",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetynineLarge": {
-   "value": "943",
+   "value": "906",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeOrderingP": {
-   "value": "0.65",
+   "value": "0.68",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "PeakOneH": {
-   "value": "520",
+   "value": "484",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "PeakTwoH": {
-   "value": "602",
+   "value": "564",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "PeakOneD": {
-   "value": "545",
+   "value": "492",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "PeakTwoD": {
-   "value": "616",
+   "value": "573",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "GraphaneReleaseHold": {
-   "value": "$1.7 \\times 10^{-15}$",
+   "value": "$1.7 \\times 10^{-14}$",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "GraphaneTNineZero": {
-   "value": "1513",
+   "value": "1470",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
@@ -947,33 +885,33 @@
    "flag_text": []
   },
   "HtwoPeak": {
-   "value": "602",
+   "value": "564",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
    ]
   },
   "HtwoPeakLo": {
-   "value": "458",
+   "value": "430",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
    ]
   },
   "HtwoPeakHi": {
-   "value": "763",
+   "value": "719",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
    ]
   },
   "HtwoPWithin": {
@@ -983,37 +921,37 @@
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
    ]
   },
   "HtwoPMiss": {
-   "value": "0.61",
+   "value": "0.59",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
    ]
   },
   "HtwoPCurvature": {
-   "value": "0.66",
+   "value": "0.64",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
    ]
   },
   "HtwoPCurvatureShared": {
-   "value": "0.65",
+   "value": "0.68",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
    ]
   },
   "HtwoStatus": {
@@ -1023,7 +961,7 @@
     "hypothesis_H2"
    ],
    "flag_text": [
-    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
+    "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))"
    ]
   },
   "HthreePWone": {
@@ -1087,7 +1025,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior))"
    ]
   },
   "HfourFlatRegime": {
@@ -1097,37 +1035,37 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior))"
    ]
   },
   "HfourFlatQfifty": {
-   "value": "0.076",
+   "value": "0.080",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior))"
    ]
   },
   "HfourFlatQninetyfive": {
-   "value": "0.270",
+   "value": "0.268",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior))"
    ]
   },
   "HfourDilutePBelowHalf": {
-   "value": "0.51",
+   "value": "0.36",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior))"
    ]
   },
   "HfourBestClass": {
@@ -1137,7 +1075,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior))"
    ]
   },
   "HfourBestP": {
@@ -1147,7 +1085,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior))"
    ]
   },
   "HfourStatus": {
@@ -1157,7 +1095,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior))"
    ]
   },
   "HfiveFraction": {
@@ -1185,7 +1123,7 @@
     "hypothesis_H6"
    ],
    "flag_text": [
-    "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4)"
    ]
   },
   "HsixMaxExceed": {
@@ -1195,7 +1133,7 @@
     "hypothesis_H6"
    ],
    "flag_text": [
-    "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4)"
    ]
   },
   "HsixSlope": {
@@ -1205,7 +1143,7 @@
     "hypothesis_H6"
    ],
    "flag_text": [
-    "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4)"
    ]
   },
   "HsixStatus": {
@@ -1215,7 +1153,7 @@
     "hypothesis_H6"
    ],
    "flag_text": [
-    "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4)"
    ]
   },
   "HsixMixtureClause": {
@@ -1225,7 +1163,7 @@
     "hypothesis_H6"
    ],
    "flag_text": [
-    "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4)"
    ]
   },
   "HsixMixedClause": {
@@ -1235,7 +1173,7 @@
     "hypothesis_H6"
    ],
    "flag_text": [
-    "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))"
+    "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4)"
    ]
   },
   "HsixNConditions": {
@@ -1261,15 +1199,11 @@
    "source": "evaluation_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWoneD": {
@@ -1277,15 +1211,11 @@
    "source": "evaluation_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWoneDhi": {
@@ -1293,15 +1223,11 @@
    "source": "evaluation_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWtwoClass": {
@@ -1309,15 +1235,11 @@
    "source": "evaluation_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWtwoD": {
@@ -1325,15 +1247,11 @@
    "source": "evaluation_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWtwoDhi": {
@@ -1341,15 +1259,11 @@
    "source": "evaluation_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWfourSevenThreeClass": {
@@ -1357,15 +1271,11 @@
    "source": "evaluation_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWfourSevenThreeD": {
@@ -1373,15 +1283,11 @@
    "source": "evaluation_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWfourSevenThreeDhi": {
@@ -1389,15 +1295,11 @@
    "source": "evaluation_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWfourFiveSevenThreeClass": {
@@ -1405,15 +1307,11 @@
    "source": "evaluation_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWfourFiveSevenThreeD": {
@@ -1421,15 +1319,11 @@
    "source": "evaluation_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWfourFiveSevenThreeDhi": {
@@ -1437,15 +1331,11 @@
    "source": "evaluation_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "WfourTopClass": {
@@ -1454,16 +1344,12 @@
    "flags": [
     "barrier_prior",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, mixed_vacancy_cnt, monovacancy, stone_wales",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "WfourTopDhi": {
@@ -1472,16 +1358,12 @@
    "flags": [
     "barrier_prior",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, mixed_vacancy_cnt, monovacancy, stone_wales",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "WfourBasalDhi": {
@@ -1489,19 +1371,15 @@
    "source": "class_capacity.parquet",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration",
     "cluster_edge",
-    "coverage_model",
-    "zero_point_binding"
+    "coverage_model"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
    ]
   },
   "WfourBasalDhiHot": {
@@ -1509,40 +1387,28 @@
    "source": "class_capacity.parquet",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration",
     "cluster_edge",
-    "coverage_model",
-    "zero_point_binding"
+    "coverage_model"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
    ]
   },
   "WoneUpperMax": {
-   "value": "0.021",
+   "value": "0.018",
    "source": "class_capacity.parquet",
-   "flags": [
-    "zero_point_binding"
-   ],
-   "flag_text": [
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
-   ]
+   "flags": [],
+   "flag_text": []
   },
   "WtwoUpperMax": {
-   "value": "0.059",
+   "value": "0.083",
    "source": "class_capacity.parquet",
-   "flags": [
-    "zero_point_binding"
-   ],
-   "flag_text": [
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
-   ]
+   "flags": [],
+   "flag_text": []
   },
   "NClassesPrior": {
    "value": "12",
@@ -1645,17 +1511,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalDFourSevenThree": {
@@ -1665,17 +1527,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalDloFourSevenThree": {
@@ -1685,17 +1543,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalDhiFourSevenThree": {
@@ -1705,17 +1559,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalThetaRelFourSevenThree": {
@@ -1725,17 +1575,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalRelFourSevenThree": {
@@ -1745,17 +1591,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalRelloFourSevenThree": {
@@ -1765,17 +1607,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalRelhiFourSevenThree": {
@@ -1785,17 +1623,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalThetaFiveSevenThree": {
@@ -1805,17 +1639,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalDFiveSevenThree": {
@@ -1825,17 +1655,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalDloFiveSevenThree": {
@@ -1845,17 +1671,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalDhiFiveSevenThree": {
@@ -1865,17 +1687,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalThetaRelFiveSevenThree": {
@@ -1885,17 +1703,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalRelFiveSevenThree": {
@@ -1905,17 +1719,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalRelloFiveSevenThree": {
@@ -1925,17 +1735,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalRelhiFiveSevenThree": {
@@ -1945,17 +1751,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesThetaFourSevenThree": {
@@ -1965,17 +1767,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesDFourSevenThree": {
@@ -1985,17 +1783,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesDloFourSevenThree": {
@@ -2005,17 +1799,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesDhiFourSevenThree": {
@@ -2025,17 +1815,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesThetaRelFourSevenThree": {
@@ -2045,17 +1831,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesRelFourSevenThree": {
@@ -2065,17 +1847,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesRelloFourSevenThree": {
@@ -2085,17 +1863,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesRelhiFourSevenThree": {
@@ -2105,17 +1879,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesThetaFiveSevenThree": {
@@ -2125,17 +1895,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesDFiveSevenThree": {
@@ -2145,17 +1911,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesDloFiveSevenThree": {
@@ -2165,17 +1927,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesDhiFiveSevenThree": {
@@ -2185,17 +1943,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesThetaRelFiveSevenThree": {
@@ -2205,17 +1959,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesRelFiveSevenThree": {
@@ -2225,17 +1975,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesRelloFiveSevenThree": {
@@ -2245,17 +1991,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesRelhiFiveSevenThree": {
@@ -2265,17 +2007,13 @@
     "coverage_model",
     "cluster_edge",
     "tier1_saddles",
-    "zero_point",
-    "verification_configuration",
-    "zero_point_binding"
+    "verification_configuration"
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
     "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
-    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BarrierLimitThreeFiveEight": {
@@ -2325,12 +2063,10 @@
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
-    "zero_point",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
     "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
@@ -2414,7 +2150,7 @@
     "tube_proxy"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))",
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior))",
     "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
    ],
    "sentence": true
@@ -2427,7 +2163,7 @@
     "tube_proxy"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))",
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior))",
     "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
    ],
    "sentence": true
@@ -2440,7 +2176,7 @@
     "tube_proxy"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))",
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior))",
     "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
    ],
    "sentence": true
@@ -2485,14 +2221,14 @@
    "sentence": true
   },
   "BasalCoverageDiscussion": {
-   "value": "the isolated dimers release a median fraction of 0.5 at 473 K against 0.076 for the saturated sheet, so the released hydrogen of the basal plane is largest at saturation, and the registered dischargeable capacity has a zero median at every coverage",
+   "value": "the isolated dimers release a median fraction of 0.54 at 473 K against 0.08 for the saturated sheet, so the released hydrogen of the basal plane is largest at saturation, and the registered dischargeable capacity has a zero median at every coverage",
    "source": "evaluation_report.json",
    "flags": [],
    "flag_text": [],
    "sentence": true
   },
   "BfiveStatement": {
-   "value": "the central positions lie outside the 50 K tolerance and the posterior probability of each peak lying within it is at most 0.29, against the registered 0.9, so benchmark B5 fails",
+   "value": "the central positions lie within the 50 K tolerance and the posterior probability of each peak lying within it is at most 0.35, against the registered 0.9, so benchmark B5 fails",
    "source": "evaluation_report.json",
    "flags": [],
    "flag_text": [],
@@ -2658,7 +2394,7 @@
     "benchmark_B5"
    ],
    "flag_text": [
-    "benchmark B5 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending)"
+    "benchmark B5 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending)"
    ]
   },
   "BenchBsix": {
@@ -2668,7 +2404,7 @@
     "benchmark_B6"
    ],
    "flag_text": [
-    "benchmark B6 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy"
+    "benchmark B6 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy"
    ]
   },
   "BenchBseven": {
@@ -2714,7 +2450,7 @@
     "benchmark_B12"
    ],
    "flag_text": [
-    "benchmark B12 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending)"
+    "benchmark B12 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending)"
    ]
   }
  },
@@ -2722,18 +2458,16 @@
   "anchors": "Tier-1 anchors: 18 of 49 computed; the calibration is rerun as they land",
   "cluster_edge": "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
   "barrier_prior": "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, mixed_vacancy_cnt, monovacancy, stone_wales",
-  "hypothesis_H2": "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))",
-  "hypothesis_H4": "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))",
-  "hypothesis_H6": "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4; zero-point correction of the barriers pending (H uncorrected, D on the DERIVATIONS 4.8 baseline); zero-point correction of the binding energies pending (Tier-1 anchor stretches))",
-  "benchmark_B5": "benchmark B5 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending)",
-  "benchmark_B6": "benchmark B6 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy",
-  "benchmark_B12": "benchmark B12 provisional: zero-point corrections of the barriers pending; Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending)",
-  "tier1_saddles": "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+  "hypothesis_H2": "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))",
+  "hypothesis_H4": "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior))",
+  "hypothesis_H6": "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, mixed_vacancy_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4)",
+  "benchmark_B5": "benchmark B5 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending)",
+  "benchmark_B6": "benchmark B6 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy",
+  "benchmark_B12": "benchmark B12 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); 10 barriers from the verification-tier configuration (full-tier barrier runs pending)",
+  "tier1_saddles": "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
   "verification_configuration": "10 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-  "zero_point_binding": "zero-point correction of the binding energies pending (class-level C-H stretch correction of the Tier-1 anchors, bounded by -0.02 to +0.08 eV per H); the binding energies carry none until it is computed",
-  "zero_point": "zero-point corrections pending: the H barriers are electronic and the D barriers carry the 0.040 eV baseline shift until the Tier-1 corrections at the verified saddles are applied",
   "coverage_model": "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
   "tube_proxy": "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
  },
- "n_flagged": 121
+ "n_flagged": 119
 }

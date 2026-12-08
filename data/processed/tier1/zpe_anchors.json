@@ -1,0 +1,334 @@
+{
+ "package_version": "0.1.0",
+ "method": "finite-difference C-H stretch of each anchor hydrogen (carbon held) and H2 stretch; correction per H against 1/2 H2 = (1/2) h c nu_CH - (1/4) h c nu_HH",
+ "registered_protocol": "manual C2 Assumptions (registered): zero-point energy corrections estimated from finite-difference C-H stretch frequencies for Tier-1 anchors and applied as class-level corrections",
+ "H2": {
+  "stretch_cm1": 4250.772953571658,
+  "zpe_eV": 0.2635143386850546
+ },
+ "anchors": {
+  "basal/graphene_5x5/monomer": {
+   "site_class": "basal",
+   "hydrogens": [
+    {
+     "hydrogen": 50,
+     "carbon": 25,
+     "stretch_cm1": 2612.068804442995,
+     "zpe_stretch_eV": 0.1619276284856162
+    }
+   ],
+   "correction_H_atom_eV": 0.1619276284856162,
+   "correction_half_H2_eV": 0.030170459143088912
+  },
+  "basal/graphene_5x5/ortho": {
+   "site_class": "basal",
+   "hydrogens": [
+    {
+     "hydrogen": 50,
+     "carbon": 25,
+     "stretch_cm1": 2788.1442255211377,
+     "zpe_stretch_eV": 0.1728429134586971
+    },
+    {
+     "hydrogen": 51,
+     "carbon": 24,
+     "stretch_cm1": 2788.1458086893776,
+     "zpe_stretch_eV": 0.1728430116026197
+    }
+   ],
+   "correction_H_atom_eV": 0.1728429625306584,
+   "correction_half_H2_eV": 0.0410857931881311
+  },
+  "carbonyl_pair/carbonyl_pair_7x7/monomer_hole": {
+   "site_class": "carbonyl_pair",
+   "hydrogens": [
+    {
+     "hydrogen": 98,
+     "carbon": 33,
+     "stretch_cm1": 2359.847244145635,
+     "zpe_stretch_eV": 0.14629188449509659
+    }
+   ],
+   "correction_H_atom_eV": 0.14629188449509659,
+   "correction_half_H2_eV": 0.014534715152569294
+  },
+  "carboxyl/carboxyl_6x6/monomer_adjacent": {
+   "site_class": "carboxyl",
+   "hydrogens": [
+    {
+     "hydrogen": 76,
+     "carbon": 29,
+     "stretch_cm1": 2849.8214138122567,
+     "zpe_stretch_eV": 0.17666641183464107
+    }
+   ],
+   "correction_H_atom_eV": 0.17666641183464107,
+   "correction_half_H2_eV": 0.04490924249211378
+  },
+  "cnt_armchair/swcnt_5_5_x3/monomer_exterior": {
+   "site_class": "cnt_armchair",
+   "hydrogens": [
+    {
+     "hydrogen": 60,
+     "carbon": 31,
+     "stretch_cm1": 2727.1837401032426,
+     "zpe_stretch_eV": 0.16906384499837884
+    }
+   ],
+   "correction_H_atom_eV": 0.16906384499837884,
+   "correction_half_H2_eV": 0.03730667565585155
+  },
+  "cnt_zigzag/swcnt_10_0_x2/monomer_exterior": {
+   "site_class": "cnt_zigzag",
+   "hydrogens": [
+    {
+     "hydrogen": 80,
+     "carbon": 64,
+     "stretch_cm1": 2715.576498785427,
+     "zpe_stretch_eV": 0.16834428774297377
+    }
+   ],
+   "correction_H_atom_eV": 0.16834428774297377,
+   "correction_half_H2_eV": 0.03658711840044648
+  },
+  "cnt_zigzag/swcnt_8_0_x2/monomer_exterior": {
+   "site_class": "cnt_zigzag",
+   "hydrogens": [
+    {
+     "hydrogen": 64,
+     "carbon": 17,
+     "stretch_cm1": 2727.1710423232817,
+     "zpe_stretch_eV": 0.16906305783634365
+    }
+   ],
+   "correction_H_atom_eV": 0.16906305783634365,
+   "correction_half_H2_eV": 0.03730588849381636
+  },
+  "divacancy_555777/divacancy_555777_7x7/seq1": {
+   "site_class": "divacancy_555777",
+   "hydrogens": [
+    {
+     "hydrogen": 96,
+     "carbon": 60,
+     "stretch_cm1": 2784.8253503138785,
+     "zpe_stretch_eV": 0.17263716941756116
+    }
+   ],
+   "correction_H_atom_eV": 0.17263716941756116,
+   "correction_half_H2_eV": 0.04088000007503387
+  },
+  "divacancy_585/divacancy_585_7x7/seq1": {
+   "site_class": "divacancy_585",
+   "hydrogens": [
+    {
+     "hydrogen": 96,
+     "carbon": 60,
+     "stretch_cm1": 2769.8637685942363,
+     "zpe_stretch_eV": 0.17170966955915984
+    }
+   ],
+   "correction_H_atom_eV": 0.17170966955915984,
+   "correction_half_H2_eV": 0.03995250021663255
+  },
+  "edge_armchair/ribbon_armchair_10x3_bare_edge/edge_CH": {
+   "site_class": "edge_armchair",
+   "hydrogens": [
+    {
+     "hydrogen": 131,
+     "carbon": 1,
+     "stretch_cm1": 3010.088924705073,
+     "zpe_stretch_eV": 0.18660173127110607
+    }
+   ],
+   "correction_H_atom_eV": 0.18660173127110607,
+   "correction_half_H2_eV": 0.05484456192857878
+  },
+  "edge_zigzag/ribbon_zigzag_6x4/subedge_monomer": {
+   "site_class": "edge_zigzag",
+   "hydrogens": [
+    {
+     "hydrogen": 56,
+     "carbon": 1,
+     "stretch_cm1": 2543.6406503100875,
+     "zpe_stretch_eV": 0.15768562356540022
+    }
+   ],
+   "correction_H_atom_eV": 0.15768562356540022,
+   "correction_half_H2_eV": 0.025928454222872932
+  },
+  "edge_zigzag/ribbon_zigzag_6x4_bare_edge/edge_CH": {
+   "site_class": "edge_zigzag",
+   "hydrogens": [
+    {
+     "hydrogen": 55,
+     "carbon": 0,
+     "stretch_cm1": 2954.0557542447473,
+     "zpe_stretch_eV": 0.1831281174085089
+    }
+   ],
+   "correction_H_atom_eV": 0.1831281174085089,
+   "correction_half_H2_eV": 0.05137094806598161
+  },
+  "epoxide/epoxide_6x6/monomer_adjacent": {
+   "site_class": "epoxide",
+   "hydrogens": [
+    {
+     "hydrogen": 73,
+     "carbon": 28,
+     "stretch_cm1": 2691.171684133013,
+     "zpe_stretch_eV": 0.1668313820516786
+    }
+   ],
+   "correction_H_atom_eV": 0.1668313820516786,
+   "correction_half_H2_eV": 0.035074212709151315
+  },
+  "hydroxyl/hydroxyl_6x6/monomer_adjacent": {
+   "site_class": "hydroxyl",
+   "hydrogens": [
+    {
+     "hydrogen": 74,
+     "carbon": 29,
+     "stretch_cm1": 2739.129639468796,
+     "zpe_stretch_eV": 0.16980439637707975
+    }
+   ],
+   "correction_H_atom_eV": 0.16980439637707975,
+   "correction_half_H2_eV": 0.03804722703455246
+  },
+  "mixed_sw_cnt/swcnt_10_0_x3_stone_wales/monomer": {
+   "site_class": "mixed_sw_cnt",
+   "hydrogens": [
+    {
+     "hydrogen": 120,
+     "carbon": 62,
+     "stretch_cm1": 2701.2922210293264,
+     "zpe_stretch_eV": 0.16745877537908013
+    }
+   ],
+   "correction_H_atom_eV": 0.16745877537908013,
+   "correction_half_H2_eV": 0.03570160603655284
+  },
+  "mixed_vacancy_cnt/swcnt_10_0_x3_vacancy/seq1": {
+   "site_class": "mixed_vacancy_cnt",
+   "hydrogens": [
+    {
+     "hydrogen": 119,
+     "carbon": 61,
+     "stretch_cm1": 3095.1382234165353,
+     "zpe_stretch_eV": 0.19187411583512928
+    }
+   ],
+   "correction_H_atom_eV": 0.19187411583512928,
+   "correction_half_H2_eV": 0.06011694649260199
+  },
+  "monovacancy/monovacancy_6x6/seq1": {
+   "site_class": "monovacancy",
+   "hydrogens": [
+    {
+     "hydrogen": 71,
+     "carbon": 29,
+     "stretch_cm1": 3575.9065124445583,
+     "zpe_stretch_eV": 0.22167795130874962
+    }
+   ],
+   "correction_H_atom_eV": 0.22167795130874962,
+   "correction_half_H2_eV": 0.08992078196622233
+  },
+  "stone_wales/stone_wales_6x6/monomer_rotated_bond": {
+   "site_class": "stone_wales",
+   "hydrogens": [
+    {
+     "hydrogen": 72,
+     "carbon": 29,
+     "stretch_cm1": 2743.3158423423874,
+     "zpe_stretch_eV": 0.17006390788096024
+    }
+   ],
+   "correction_H_atom_eV": 0.17006390788096024,
+   "correction_half_H2_eV": 0.038306738538432944
+  }
+ },
+ "classes": {
+  "basal": {
+   "mean_eV": 0.03562812616561001,
+   "sd_eV": 0.007718306722165721,
+   "n": 2
+  },
+  "carbonyl_pair": {
+   "mean_eV": 0.014534715152569294,
+   "sd_eV": null,
+   "n": 1
+  },
+  "carboxyl": {
+   "mean_eV": 0.04490924249211378,
+   "sd_eV": null,
+   "n": 1
+  },
+  "cnt_armchair": {
+   "mean_eV": 0.03730667565585155,
+   "sd_eV": null,
+   "n": 1
+  },
+  "cnt_zigzag": {
+   "mean_eV": 0.03694650344713142,
+   "sd_eV": 0.0005082472071359264,
+   "n": 2
+  },
+  "divacancy_555777": {
+   "mean_eV": 0.04088000007503387,
+   "sd_eV": null,
+   "n": 1
+  },
+  "divacancy_585": {
+   "mean_eV": 0.03995250021663255,
+   "sd_eV": null,
+   "n": 1
+  },
+  "edge_armchair": {
+   "mean_eV": 0.05484456192857878,
+   "sd_eV": null,
+   "n": 1
+  },
+  "edge_zigzag": {
+   "mean_eV": 0.03864970114442727,
+   "sd_eV": 0.01799055992675913,
+   "n": 2
+  },
+  "epoxide": {
+   "mean_eV": 0.035074212709151315,
+   "sd_eV": null,
+   "n": 1
+  },
+  "hydroxyl": {
+   "mean_eV": 0.03804722703455246,
+   "sd_eV": null,
+   "n": 1
+  },
+  "mixed_sw_cnt": {
+   "mean_eV": 0.03570160603655284,
+   "sd_eV": null,
+   "n": 1
+  },
+  "mixed_vacancy_cnt": {
+   "mean_eV": 0.06011694649260199,
+   "sd_eV": null,
+   "n": 1
+  },
+  "monovacancy": {
+   "mean_eV": 0.08992078196622233,
+   "sd_eV": null,
+   "n": 1
+  },
+  "stone_wales": {
+   "mean_eV": 0.038306738538432944,
+   "sd_eV": null,
+   "n": 1
+  }
+ },
+ "pooled": {
+  "mean_eV": 0.041780214989590614,
+  "sd_eV": 0.015781850712536002,
+  "n": 18
+ },
+ "wall_s": 21610.976140707964
+}

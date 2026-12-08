@@ -1,0 +1,85 @@
+{
+ "package_version": "0.1.0",
+ "method": "finite-difference hydrogen Hessian block, lowest transition mode dropped",
+ "source": "saddle_search",
+ "pathways": {
+  "basal/graphene_5x5/monomer_stick": {
+   "site_class": "basal",
+   "name": "monomer_stick",
+   "method": "saddle_search",
+   "barrier_eV": 0.14221522197067316,
+   "saddle_located": true,
+   "imaginary_cm1": -787.171898122743,
+   "H": {
+    "zpe_barrier_correction_eV": -0.26196916404128273
+   },
+   "D": {
+    "zpe_barrier_correction_eV": -0.18532192727961605
+   },
+   "delta_barrier_D_minus_H_eV": 0.07664723676166668,
+   "zpe_initial": {
+    "hydrogen_indices": [
+     50
+    ],
+    "H": {
+     "frequencies_cm1": [
+      1085.1004145670304,
+      1100.7336695621461,
+      2702.310577436018
+     ],
+     "zpe_eV": 0.3030263488448438
+    },
+    "D": {
+     "frequencies_cm1": [
+      767.6204978376122,
+      778.6797572582819,
+      1911.6654670074693
+     ],
+     "zpe_eV": 0.214366554132234
+    }
+   },
+   "zpe_saddle": {
+    "hydrogen_indices": [
+     50
+    ],
+    "H": {
+     "frequencies_cm1": [
+      -523.719144238078,
+      235.16162223910624,
+      427.13543371487054
+     ],
+     "zpe_eV": 0.041057184803561096
+    },
+    "D": {
+     "frequencies_cm1": [
+      -370.4887997739195,
+      166.35776662891712,
+      302.1636614184882
+     ],
+     "zpe_eV": 0.029044626852617925
+    }
+   }
+  }
+ },
+ "classes": {
+  "basal": {
+   "delta_barrier_D_minus_H_eV": 0.07664723676166668,
+   "sd_eV": null,
+   "n_pathways": 1,
+   "bond_breaking": null,
+   "sticking": {
+    "H": {
+     "mean_eV": -0.26196916404128273,
+     "sd_eV": null,
+     "n": 1
+    },
+    "D": {
+     "mean_eV": -0.18532192727961605,
+     "sd_eV": null,
+     "n": 1
+    }
+   }
+  }
+ },
+ "wall_s": 0.002761333016678691
+}

@@ -241,14 +241,18 @@
         "T3:constrained_scan:graphene_10x10": 0.23788860284662405,
         "T2:constrained_scan:graphene_11x11": 0.24425869170590886,
         "T1:constrained_scan:graphene_5x5": 0.1422077455496833,
-        "T1:constrained_scan_refined:graphene_5x5": 0.13981802738015858
+        "T1:constrained_scan_refined:graphene_5x5": 0.13981802738015858,
+        "T1:saddle_search:graphene_5x5": 0.14221522197067316,
+        "T1:saddle_search_refined:graphene_5x5": 0.13981802738015858
       },
       "saddle_located": {
         "T2:constrained_scan:graphene_10x10": true,
         "T3:constrained_scan:graphene_10x10": true,
         "T2:constrained_scan:graphene_11x11": true,
         "T1:constrained_scan:graphene_5x5": true,
-        "T1:constrained_scan_refined:graphene_5x5": true
+        "T1:constrained_scan_refined:graphene_5x5": true,
+        "T1:saddle_search:graphene_5x5": true,
+        "T1:saddle_search_refined:graphene_5x5": true
       },
       "reference": {
         "value_eV": 0.2,
@@ -259,10 +263,12 @@
         "T3:constrained_scan:graphene_10x10": true,
         "T2:constrained_scan:graphene_11x11": true,
         "T1:constrained_scan:graphene_5x5": false,
-        "T1:constrained_scan_refined:graphene_5x5": false
+        "T1:constrained_scan_refined:graphene_5x5": false,
+        "T1:saddle_search:graphene_5x5": false,
+        "T1:saddle_search_refined:graphene_5x5": false
       },
       "metric": "absolute difference of the sticking barrier (tier T1)",
-      "summary": "H sticking barrier on the basal plane, eV from H atom + substrate: T2:constrained_scan:graphene_10x10 +0.252; T3:constrained_scan:graphene_10x10 +0.238; T2:constrained_scan:graphene_11x11 +0.244; T1:constrained_scan:graphene_5x5 +0.142; T1:constrained_scan_refined:graphene_5x5 +0.140 vs 0.2 eV",
+      "summary": "H sticking barrier on the basal plane, eV from H atom + substrate: T2:constrained_scan:graphene_10x10 +0.252; T3:constrained_scan:graphene_10x10 +0.238; T2:constrained_scan:graphene_11x11 +0.244; T1:constrained_scan:graphene_5x5 +0.142; T1:constrained_scan_refined:graphene_5x5 +0.140; T1:saddle_search:graphene_5x5 +0.142; T1:saddle_search_refined:graphene_5x5 +0.140 vs 0.2 eV",
       "zero_point_convention": "electronic: the reference is the PBE sticking barrier of the cited calculations, an electronic barrier, so the computed barrier is compared without a zero-point correction"
     },
     {
@@ -595,14 +601,14 @@
               560.0
             ],
             "peak_median_K": [
-              520.0,
-              602.0
+              484.0,
+              564.0
             ],
             "p_within_tolerance": [
-              0.293,
-              0.23
+              0.348,
+              0.225
             ],
-            "p_two_or_more_peaks": 0.575
+            "p_two_or_more_peaks": 0.544
           },
           "D": {
             "reference_K": [
@@ -610,17 +616,17 @@
               580.0
             ],
             "peak_median_K": [
-              545.0,
-              616.0
+              492.0,
+              573.0
             ],
             "p_within_tolerance": [
-              0.289,
-              0.226
+              0.346,
+              0.267
             ],
-            "p_two_or_more_peaks": 0.579
+            "p_two_or_more_peaks": 0.59
           }
         },
-        "p_D_above_H": 0.5205338809034907,
+        "p_D_above_H": 0.5209003215434084,
         "ramp_rate_K_s": 1.0,
         "pending_tier1": true,
         "barriers": {
@@ -712,18 +718,17 @@
         "ramp_rate_K_s": 1.0
       },
       "metric": "two lowest H2/D2 peak temperatures within +/-50 K at 90% posterior, two peaks, D above H",
-      "summary": "H2: peaks 520/602 K vs 445/560 K (P within 50 K 0.29/0.23; two peaks 0.57); D2: peaks 545/616 K vs 490/580 K (P within 50 K 0.29/0.23; two peaks 0.58); P(D peak above H peak) 0.52; depends on the pending Tier-1 barrier scans; provisional: zero-point corrections of the barriers pending, Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm), 10 barriers from the verification-tier configuration (full-tier barrier runs pending); located-only pairing (sensitivity): fail",
+      "summary": "H2: peaks 484/564 K vs 445/560 K (P within 50 K 0.35/0.23; two peaks 0.54); D2: peaks 492/573 K vs 490/580 K (P within 50 K 0.35/0.27; two peaks 0.59); P(D peak above H peak) 0.52; depends on the pending Tier-1 barrier scans; provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm), 10 barriers from the verification-tier configuration (full-tier barrier runs pending); located-only pairing (sensitivity): fail",
       "provisional": true,
       "provisional_reasons": [
-        "zero-point corrections of the barriers pending",
-        "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm)",
+        "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm)",
         "10 barriers from the verification-tier configuration (full-tier barrier runs pending)"
       ],
       "sensitivity_located_pairing": {
         "rule": "located_at_both_tiers",
         "registered_rule": "computed_at_both_tiers",
         "passed": false,
-        "summary": "H2: peaks 504/521 K vs 445/560 K (P within 50 K 0.32/0.15; two peaks 0.36); D2: peaks 516/540 K vs 490/580 K (P within 50 K 0.36/0.17; two peaks 0.39); P(D peak above H peak) 0.53; depends on the pending Tier-1 barrier scans",
+        "summary": "H2: peaks 461/486 K vs 445/560 K (P within 50 K 0.37/0.12; two peaks 0.34); D2: peaks 472/502 K vs 490/580 K (P within 50 K 0.35/0.11; two peaks 0.35); P(D peak above H peak) 0.53; depends on the pending Tier-1 barrier scans",
         "label": "sensitivity analysis; the located-only pairing rule was introduced after registration and changes no registered decision"
       },
       "zero_point_convention": "zero-point included: measured desorption peaks include zero-point energy, so the H and D barriers carry the class-level zero-point corrections at the Tier-1 verified saddles (pending: H uncorrected, D on the DERIVATIONS 4.8 baseline)"
@@ -732,60 +737,60 @@
       "id": "B6",
       "passed": false,
       "predicted": {
-        "p_ordering": 0.661,
-        "p_ordering_shared_prefactor": 0.652,
+        "p_ordering": 0.642,
+        "p_ordering_shared_prefactor": 0.681,
         "discrepancy_shared_by_pathway_type": {
           "networks": [
             "cnt_armchair_d0.68",
             "cnt_armchair_d1.36"
           ],
           "p_ordering": {
-            "registered": 0.661,
-            "shared_by_type": 0.646,
-            "shared_by_type_and_prefactor": 0.632
+            "registered": 0.642,
+            "shared_by_type": 0.631,
+            "shared_by_type_and_prefactor": 0.643
           },
           "T90_q50_K": {
             "cnt_armchair_d0.68": {
-              "registered": 810.24812591409,
-              "shared_by_type": 815.2740104141068
+              "registered": 783.0710947760764,
+              "shared_by_type": 772.8995478735246
             },
             "cnt_armchair_d1.36": {
-              "registered": 866.8750349011717,
-              "shared_by_type": 860.984575043107
+              "registered": 823.2539702361889,
+              "shared_by_type": 821.0703268696637
             }
           },
           "p_complete_release_below_900K": {
             "cnt_armchair_d1.36": {
-              "registered": 0.329,
-              "shared_by_type": 0.347
+              "registered": 0.431,
+              "shared_by_type": 0.445
             }
           },
           "note": "the type component is common to one pathway on every diameter and cancels in the ordering; the release of each network alone is unchanged up to sampling"
         },
         "T90_K": {
           "cnt_armchair_d0.68": {
-            "q05": 484.868797111141,
-            "q50": 810.24812591409,
-            "q95": 1136.5735595928845,
+            "q05": 473.883872163259,
+            "q50": 783.0710947760764,
+            "q95": 1083.453217513152,
             "p_undefined": 0.0
           },
           "cnt_armchair_d1.36": {
-            "q05": 559.049574442362,
-            "q50": 866.8750349011717,
-            "q95": 1193.7697652870331,
+            "q05": 516.3492338632974,
+            "q50": 823.2539702361889,
+            "q95": 1142.826033722386,
             "p_undefined": 0.0
           }
         },
         "T99_ramp_K": {
           "cnt_armchair_d1.36": {
-            "q05": 629.2363625804893,
-            "q50": 943.2250352044395,
-            "q95": 1162.2930743276347,
-            "p_undefined": 0.15100000000000002
+            "q05": 584.7878813815227,
+            "q50": 906.4921000611744,
+            "q95": 1154.5835750123376,
+            "p_undefined": 0.118
           }
         },
         "p_complete_release_below_reference": {
-          "cnt_armchair_d1.36": 0.329
+          "cnt_armchair_d1.36": 0.431
         },
         "diameters_nm": {
           "cnt_armchair_d0.68": 0.68,
@@ -833,11 +838,10 @@
         "ordering": "smaller d releases at lower T"
       },
       "metric": "P(T90 smaller d < T90 larger d) > 0.9 and P(complete release below 900 K) > 0.9 for d of 1 to 2 nm",
-      "summary": "T90 810 K at d = 0.68 nm vs 867 K at 1.36 nm, P(ordering) 0.66; complete release 943 K [629, 1162] at d = 1.36 nm, P(< 900 K) 0.33; P(ordering) 0.65 with one prefactor shared across diameters (sensitivity); P(ordering) 0.65 with the inter-tier discrepancy shared by pathway type (sensitivity); depends on the pending Tier-1 barrier scans; provisional: zero-point corrections of the barriers pending, Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm), 10 barriers from the verification-tier configuration (full-tier barrier runs pending), 16 tube saturation regimes on the sheet proxy; located-only pairing (sensitivity): fail",
+      "summary": "T90 783 K at d = 0.68 nm vs 823 K at 1.36 nm, P(ordering) 0.64; complete release 906 K [585, 1155] at d = 1.36 nm, P(< 900 K) 0.43; P(ordering) 0.68 with one prefactor shared across diameters (sensitivity); P(ordering) 0.63 with the inter-tier discrepancy shared by pathway type (sensitivity); depends on the pending Tier-1 barrier scans; provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm), 10 barriers from the verification-tier configuration (full-tier barrier runs pending), 16 tube saturation regimes on the sheet proxy; located-only pairing (sensitivity): fail",
       "provisional": true,
       "provisional_reasons": [
-        "zero-point corrections of the barriers pending",
-        "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm)",
+        "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm)",
         "10 barriers from the verification-tier configuration (full-tier barrier runs pending)",
         "16 tube saturation regimes on the sheet proxy"
       ],
@@ -845,7 +849,7 @@
         "rule": "located_at_both_tiers",
         "registered_rule": "computed_at_both_tiers",
         "passed": false,
-        "summary": "T90 755 K at d = 0.68 nm vs 804 K at 1.36 nm, P(ordering) 0.78; complete release 899 K [597, 1149] at d = 1.36 nm, P(< 900 K) 0.47; P(ordering) 0.83 with one prefactor shared across diameters (sensitivity); P(ordering) 0.79 with the inter-tier discrepancy shared by pathway type (sensitivity); depends on the pending Tier-1 barrier scans",
+        "summary": "T90 713 K at d = 0.68 nm vs 761 K at 1.36 nm, P(ordering) 0.77; complete release 856 K [553, 1121] at d = 1.36 nm, P(< 900 K) 0.57; P(ordering) 0.82 with one prefactor shared across diameters (sensitivity); P(ordering) 0.76 with the inter-tier discrepancy shared by pathway type (sensitivity); depends on the pending Tier-1 barrier scans",
         "label": "sensitivity analysis; the located-only pairing rule was introduced after registration and changes no registered decision"
       },
       "zero_point_convention": "zero-point included: measured release temperatures include zero-point energy, so the H barriers carry the class-level zero-point correction (pending: H uncorrected)"
@@ -902,15 +906,15 @@
       "predicted": {
         "p_release_gt": 0.0,
         "release_fraction": {
-          "q05": 1.6217764663559277e-20,
-          "q50": 1.68058572530044e-15,
-          "q95": 2.781003381569784e-10,
+          "q05": 6.03161396329061e-20,
+          "q50": 1.721389174342312e-14,
+          "q95": 3.86602397846135e-09,
           "p_undefined": 0.0
         },
         "T90_K": {
-          "q05": 1263.6820768024136,
-          "q50": 1513.497389836882,
-          "q95": 1772.5696155699384,
+          "q05": 1217.4991855534938,
+          "q50": 1469.6250707753284,
+          "q95": 1738.8397321001346,
           "p_undefined": 0.0
         },
         "hold": {
@@ -938,18 +942,17 @@
         "release_fraction_gt": 0.9
       },
       "metric": "P(release fraction > 0.9 at 723 K over 8.6e4 s) > 0.9",
-      "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1513 K; provisional: zero-point corrections of the barriers pending, Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm), 10 barriers from the verification-tier configuration (full-tier barrier runs pending); located-only pairing (sensitivity): fail",
+      "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1470 K; provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm), 10 barriers from the verification-tier configuration (full-tier barrier runs pending); located-only pairing (sensitivity): fail",
       "provisional": true,
       "provisional_reasons": [
-        "zero-point corrections of the barriers pending",
-        "Tier-1 verified saddles pending (basal/graphane_pair_recomb, basal/ortho_recomb, basal/para_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm)",
+        "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm)",
         "10 barriers from the verification-tier configuration (full-tier barrier runs pending)"
       ],
       "sensitivity_located_pairing": {
         "rule": "located_at_both_tiers",
         "registered_rule": "computed_at_both_tiers",
         "passed": false,
-        "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1452 K",
+        "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1403 K",
         "label": "sensitivity analysis; the located-only pairing rule was introduced after registration and changes no registered decision"
       },
       "zero_point_convention": "zero-point included: the measured dehydrogenation includes zero-point energy, so the H barriers carry the class-level zero-point correction (pending: H uncorrected)"
