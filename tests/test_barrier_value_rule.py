@@ -318,8 +318,11 @@ def test_class_without_a_tier1_pair_takes_the_pooled_offset():
     assert tube.sigma_independent_eV == pytest.approx(np.hypot(0.05, spread))
     assert tube.sigma_discrepancy_eV == 0.0
     assert any(f.startswith("class_offset_pooled_from_2") for f in tube.flags)
-    # a Tier-3 barrier of a class paired with Tier 1 at Tier 3 takes that class offset
-    t3 = est["basal/cluster_para_recomb"]
+    # a Tier-3 barrier enters only for a class with a passed per-class validation (one pair
+    # here), and then takes that class's Tier-3 offset
+    assert "basal/cluster_para_recomb" not in est
+    passed = {"basal": {"passed": True}}
+    t3 = bs.estimate_barriers(recs, reqs, validation=passed)["basal/cluster_para_recomb"]
     assert t3.tier == "T3" and t3.value_eV == pytest.approx(2.8 + 1.4)
     # the class term is one draw per class, tier and sample, common to both tubes
     draws = class_shared_draws(est.values(), seed=3, n=200)

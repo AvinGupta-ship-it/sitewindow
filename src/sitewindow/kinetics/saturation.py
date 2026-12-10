@@ -16,7 +16,9 @@ Tube evidence rule (manual C4, revision after the (18,18) Tier-3 release was see
 Tier 2 differ by about 1 eV root mean square over the pathways both computed, so a Tier-3 tube
 set does not replace the proxy. A tube complete at Tier 3 only stays on the proxy; its Tier-3 set
 is kept as ``reported_estimates`` and its release is reported beside the decision, never used in
-it. Every barrier is calibrated onto the Tier-1 scale as the other barriers are: a tube class
+it, so it is computed without the per-class validation that admits Tier-3 values into the
+estimates (``barrier_sources``, admission of Tier-3 values). Every barrier is calibrated onto the
+Tier-1 scale as the other barriers are: a tube class
 without a Tier-1 pair takes the pooled offset of its tier (``barrier_sources``, classes without a
 Tier-1 pair), from the calibration of every record, which the caller passes.
 
@@ -209,6 +211,8 @@ def resolve(
                 tier1_queue,
                 discrepancy=discrepancy,
                 calibration=calibration,
+                # a set that does not decide is reported only (module docstring)
+                admit_unvalidated_tier3=tier not in deciding_tiers,
             )
             named = {k.split("/", 1)[1]: e for k, e in est.items()}
             if tier in deciding_tiers:

@@ -61,7 +61,11 @@ from sitewindow.kinetics.barrier_sources import (
     DISCREPANCY_REFERENCE_TIER3_FALLBACK,
     PAIRING_LOCATED,
     PAIRING_REGISTERED,
+    TIER3_VALIDATION_LEVEL,
+    TIER3_VALIDATION_MIN_COVERAGE,
+    TIER3_VALIDATION_MIN_PAIRS,
     TIER_SYSTEMATIC_EV,
+    VALIDATED_TIERS,
     VERIFICATION_CONFIGURATION_FLAG,
     BarrierEstimate,
     BarrierRequest,
@@ -79,6 +83,8 @@ from sitewindow.kinetics.barrier_sources import (
     tier1_barrier_queue,
     tier1_saddles_pending,
     tier1_settled_without_value,
+    tier3_validation,
+    tier3_withheld,
     tier_discrepancy,
 )
 from sitewindow.kinetics.pathways import (
@@ -1360,7 +1366,10 @@ def _limit_entry(
     sheet_est = {
         k.split("/", 1)[1]: e
         for k, e in estimate_barriers(
-            [r for r in records if r.tier == tier and r.site_class == "basal"], sheet_req
+            [r for r in records if r.tier == tier and r.site_class == "basal"],
+            sheet_req,
+            # a comparison within one tier that enters no estimate
+            admit_unvalidated_tier3=True,
         ).items()
     }
     sheet_complete = (
@@ -1536,6 +1545,7 @@ def _run_kinetics(
     tier_offsets = {tier: rng.normal(0.0, sd, n) for tier, sd in prior.tier_systematics.items()}
     tier_offsets.update(class_shared_draws(estimates.values(), settings.seed, n))
     calibration = barrier_calibration(records, barrier_requests(networks).values(), pairing)
+    validation = tier3_validation(records, barrier_requests(networks).values(), pairing)
     tier1_present = any(r.tier == "T1" for r in records)
     results: dict[str, Any] = {}
     omitted: dict[str, list[str]] = {}
@@ -1809,6 +1819,15 @@ def _run_kinetics(
         "paired_tier_spread_T2_T3": sat.paired_tier_spread(records),
         "tier_discrepancy": discrepancy,
         "barrier_calibration": calibration,
+        "tier3_admission": {
+            "tiers": list(VALIDATED_TIERS),
+            "min_pairs": TIER3_VALIDATION_MIN_PAIRS,
+            "level": TIER3_VALIDATION_LEVEL,
+            "min_coverage": TIER3_VALIDATION_MIN_COVERAGE,
+            "classes": validation,
+            "withheld": tier3_withheld(records, barrier_requests(networks).values(), validation),
+            "entering": sorted(k for k, e in estimates.items() if e.tier in VALIDATED_TIERS),
+        },
         "pairing_rule": pairing,
         "pairing_sensitivity": pairing_sensitivity(networks, roots, pairing),
         "discrepancy_reference_sensitivity": discrepancy_reference_sensitivity(

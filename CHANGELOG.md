@@ -6,6 +6,16 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Admission of Tier-3 barriers (manual C2, Tier 3; C3; C4, admission of Tier-3 barriers): a
+  Tier-3 barrier enters an estimate only for a class that passed the per-class validation
+  against Tier 1 (`barrier_sources.tier3_validation`: at least three Tier-1/Tier-3 pairs under
+  the registered pairing rule, and leave-one-out 90 % predictive intervals of the Tier-1 minus
+  Tier-3 differences covering at least 85 % of them); otherwise its pathway takes its Tier-1 or
+  Tier-2 value or the barrier prior of its class. `estimate_barriers` takes the validation
+  (`validation`, `admit_unvalidated_tier3`), `tier3_withheld` lists the withheld records with the
+  selection each would have made, and the kinetics report carries both under
+  `tier3_admission`. The reported Tier-3 tube saturation sets and per-tier graphene limits are
+  computed without the validation, as diagnostics.
 - Pair distance of the recombination scans (manual C2 and C4, construction of the recombination
   scans): every recombination scan holds the H-H distance of its designated pair (an ASE
   `FixInternals` bond, `barriers.RECOMB_PAIR`, the default of `landscape barriers` and

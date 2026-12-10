@@ -24,7 +24,8 @@ pair within ``CHANNEL_LIMIT_A`` of a carbon or of the other hydrogen (the test t
 applies to its starts, ``saddles.channel_check``). A record that fails is set aside with its
 reason (``path_maximum_failure``, ``set_aside_path_maxima``): it is kept on record and listed in
 the kinetics report, and no estimate, pair, offset or discrepancy reads it, so its pathway has no
-value at that tier and enters from the next tier down through that tier's calibration.
+value at that tier and enters from the next tier down through that tier's calibration, from Tier 3
+only for a class whose Tier-3 values passed the per-class validation (below).
 
 Selection (``estimate_barriers``). A pathway is requested by site class and name, and by
 diameter for tube pathways. Tiers are preferred in the order T1 (the plane-wave refinement of
@@ -102,6 +103,21 @@ for the sensitivity analysis of the validity test (the radii and the verdicts th
 reported by ``channel_radius_verdicts``). ``detachment_test`` compares the sheet ortho and para
 path maxima with the energy of removing one hydrogen atom from the dimer, the test of the channel
 verdict that uses no distance.
+
+Admission of Tier-3 values (manual C2, Tier 3; C3; C4, admission of Tier-3 barriers). Tier-3
+results are used only after per-class validation against Tier 1, and the results of a class that
+has not passed are excluded (``tier3_validation``). A class passes when it holds at least
+``TIER3_VALIDATION_MIN_PAIRS`` pathways paired with Tier 1 under the pairing rule and the
+leave-one-out predictive intervals of its calibrated Tier-3 barriers, at level
+``TIER3_VALIDATION_LEVEL``, cover at least ``TIER3_VALIDATION_MIN_COVERAGE`` of its held-out
+Tier-1 barriers (the coverage test of C3 applied to the class; coverage above the band calls for
+recalibration, not exclusion). A Tier-3 record of a class without a passed validation is withheld
+from the selection (``estimate_barriers``): its pathway takes its Tier-1 or Tier-2 value, and
+without one it has no estimate and its class takes the barrier prior. The withheld records are
+listed with the selection they would have changed (``tier3_withheld``). Quantities that compare
+Tier 3 with Tier 3 or with another tier and enter no estimate (the Tier-3 discrepancy, the
+paired spread, the per-tier graphene limit, the Tier-3 tube sets reported beside the decision)
+still read them.
 
 Scan construction (manual C2). A recombination scan holds the hydrogen-hydrogen distance of the
 designated pair (``PAIR_SCAN_CONSTRUCTION``); the first construction held the distance of one
@@ -197,6 +213,17 @@ CHANNEL_SENSITIVITY_DIR = (
 """Kinetics outputs at ``CHANNEL_SENSITIVITY_RADIUS_A``, written by ``sitewindow kinetics run
 --channel-radius 3.0``."""
 TIER1_QUEUE_REGISTRY = Path("data/registry/tier1_anchors.yaml")
+VALIDATED_TIERS: tuple[str, ...] = ("T3",)
+"""Tiers whose values enter only for classes with a passed per-class validation against Tier 1
+(manual C2: MACE results are used only after per-class validation in C3)."""
+TIER3_VALIDATION_MIN_PAIRS = DISCREPANCY_MIN_PAIRS
+"""Fewest Tier-1/Tier-3 pairs of a class for its validation: the class-level minimum of C3 (a
+class transfer with fewer than three anchors is not identifiable) and of the measured
+discrepancy; with fewer, no pair is held out against a spread estimated from the others."""
+TIER3_VALIDATION_LEVEL = 0.90
+"""Level of the leave-one-out predictive intervals (C3 acceptance (ii))."""
+TIER3_VALIDATION_MIN_COVERAGE = 0.85
+"""Lowest coverage of the held-out Tier-1 barriers that passes (the lower edge of the C3 band)."""
 
 
 _channel_limit_A = CHANNEL_LIMIT_A
@@ -981,6 +1008,124 @@ def barrier_calibration(
     return out
 
 
+def tier3_validation(
+    records: Sequence[BarrierRecord],
+    requests: Iterable[BarrierRequest],
+    rule: str = PAIRING_REGISTERED,
+) -> dict[str, dict[str, Any]]:
+    """Per class with a Tier-3 record of a requested pathway, the per-class validation of its
+    Tier-3 barriers against Tier 1 (module docstring, admission of Tier-3 values). Each pair of
+    the class (Tier-1 minus Tier-3 difference of a requested pathway under ``rule``) is held out
+    in turn and predicted by the mean of the others, with the predictive interval of a new
+    observation from a normal sample, mean +- t(n-2) s sqrt(1 + 1/(n-1)); the class passes when
+    it holds at least ``TIER3_VALIDATION_MIN_PAIRS`` pairs and the intervals cover at least
+    ``TIER3_VALIDATION_MIN_COVERAGE`` of the held-out differences."""
+    from scipy import stats
+
+    requests = list(requests)
+    offsets = class_offsets(records, requests, rule, "T3")
+    wanted = {(q.site_class, q.name) for q in requests}
+    classes = {r.site_class for r in records if r.tier == "T3" and (r.site_class, r.name) in wanted}
+    out: dict[str, dict[str, Any]] = {}
+    for cls in sorted(classes | set(offsets)):
+        diffs = dict((offsets.get(cls) or {}).get("differences_eV") or {})
+        n = len(diffs)
+        entry: dict[str, Any] = {
+            "n_pairs": n,
+            "differences_eV": diffs,
+            "pairing_rule": rule,
+            "min_pairs": TIER3_VALIDATION_MIN_PAIRS,
+            "level": TIER3_VALIDATION_LEVEL,
+            "min_coverage": TIER3_VALIDATION_MIN_COVERAGE,
+            "held_out": [],
+            "coverage": None,
+        }
+        if n < TIER3_VALIDATION_MIN_PAIRS:
+            entry["passed"] = False
+            entry["reason"] = (
+                f"{n} Tier-1/Tier-3 pair(s), fewer than the {TIER3_VALIDATION_MIN_PAIRS} a "
+                "per-class validation needs"
+            )
+            out[cls] = entry
+            continue
+        keys = list(diffs)
+        vals = np.asarray([diffs[k] for k in keys], dtype=float)
+        tq = float(stats.t.ppf(0.5 + TIER3_VALIDATION_LEVEL / 2.0, n - 2))
+        covered = 0
+        for i, k in enumerate(keys):
+            rest = np.delete(vals, i)
+            mean, sd = float(rest.mean()), float(rest.std(ddof=1))
+            half = tq * sd * float(np.sqrt(1.0 + 1.0 / len(rest)))
+            inside = bool(abs(vals[i] - mean) <= half)
+            covered += inside
+            entry["held_out"].append(
+                {
+                    "pathway": k,
+                    "difference_eV": float(vals[i]),
+                    "predicted_eV": mean,
+                    "half_width_eV": half,
+                    "covered": inside,
+                }
+            )
+        coverage = covered / n
+        entry["coverage"] = coverage
+        entry["passed"] = bool(coverage >= TIER3_VALIDATION_MIN_COVERAGE)
+        entry["reason"] = (
+            f"leave-one-out coverage {covered}/{n} at the {TIER3_VALIDATION_LEVEL:.0%} level"
+        )
+        out[cls] = entry
+    return out
+
+
+def _admitted(rec: BarrierRecord, validation: Mapping[str, Mapping[str, Any]] | None) -> bool:
+    """Whether a record may enter the selection under the per-class validation (``None``: every
+    record, for quantities that enter no estimate)."""
+    if validation is None or rec.tier not in VALIDATED_TIERS:
+        return True
+    return bool((validation.get(rec.site_class) or {}).get("passed", False))
+
+
+def tier3_withheld(
+    records: Sequence[BarrierRecord],
+    requests: Iterable[BarrierRequest],
+    validation: Mapping[str, Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    """Per requested pathway with a Tier-3 record withheld by the per-class validation, the
+    records withheld, the record the selection would take without the validation and the one it
+    takes (None: no estimate, the class takes the barrier prior)."""
+    out: list[dict[str, Any]] = []
+    for req in {q.key: q for q in requests}.values():
+        cands = [r for r in records if _matches(r, req)]
+        held = [r for r in cands if not _admitted(r, validation)]
+        if not held:
+            continue
+        ungated = sorted(cands, key=_rank)[0]
+        admitted = sorted((r for r in cands if _admitted(r, validation)), key=_rank)
+        gated = admitted[0] if admitted else None
+        out.append(
+            {
+                "pathway": req.key,
+                "site_class": req.site_class,
+                "withheld": [
+                    {
+                        "record": f"{r.pathway}@{r.method}",
+                        "engine": r.engine,
+                        "value_eV": r.value_eV,
+                        "saddle_located": r.saddle_located,
+                        "source_file": r.source_file,
+                    }
+                    for r in sorted(held, key=_rank)
+                ],
+                "without_validation": f"{ungated.tier} {ungated.pathway}@{ungated.method}",
+                "with_validation": None
+                if gated is None
+                else f"{gated.tier} {gated.pathway}@{gated.method}",
+                "selection_changed": gated is not ungated,
+            }
+        )
+    return out
+
+
 def estimate_barriers(
     records: Sequence[BarrierRecord],
     requests: Iterable[BarrierRequest],
@@ -989,20 +1134,31 @@ def estimate_barriers(
     discrepancy: dict[str, dict[str, Any]] | None = None,
     rule: str = PAIRING_REGISTERED,
     calibration: Mapping[str, Mapping[str, Any]] | None = None,
+    validation: Mapping[str, Mapping[str, Any]] | None = None,
+    admit_unvalidated_tier3: bool = False,
 ) -> dict[str, BarrierEstimate]:
-    """The barrier estimate of every request that has a record (see the module docstring).
-    ``discrepancy`` (from ``tier_discrepancy`` over every record) adds the measured inter-tier
-    discrepancy of the estimate's tier where no calibration applies; ``rule`` selects the pairs
-    of the class offsets; ``calibration`` (``barrier_calibration``) is computed from ``records``
-    and the requests that have a record when not given."""
+    """The barrier estimate of every request that has an admitted record (see the module
+    docstring). ``discrepancy`` (from ``tier_discrepancy`` over every record) adds the measured
+    inter-tier discrepancy of the estimate's tier where no calibration applies; ``rule`` selects
+    the pairs of the class offsets; ``calibration`` (``barrier_calibration``) is computed from
+    ``records`` and the requests that have a record when not given; ``validation``
+    (``tier3_validation``) decides the admission of Tier-3 records and is computed from
+    ``records`` and ``requests`` when not given. ``admit_unvalidated_tier3`` admits every record,
+    for a quantity reported beside the decisions that enters no estimate (a Tier-3 tube set, the
+    per-tier graphene limit)."""
     tier1_queue = set(tier1_queue or ())
     requests = list(requests)
+    if admit_unvalidated_tier3:
+        validation = None
+    elif validation is None:
+        validation = tier3_validation(records, requests, rule)
     chosen: dict[str, tuple[BarrierRequest, BarrierRecord, list[BarrierRecord]]] = {}
     for req in requests:
         cands = [r for r in records if _matches(r, req)]
-        if not cands:
+        admitted = [r for r in cands if _admitted(r, validation)]
+        if not admitted:
             continue
-        best = sorted(cands, key=_rank)[0]
+        best = sorted(admitted, key=_rank)[0]
         chosen[req.key] = (req, best, cands)
     # Class offsets of each calibrated tier from its pairs with Tier 1 over the chosen set, and
     # the pooled offset of the classes without a pair.
@@ -1144,8 +1300,12 @@ __all__ = [
     "PAIRING_REGISTERED",
     "PAIRING_RULES",
     "PAIR_SCAN_CONSTRUCTION",
+    "TIER3_VALIDATION_LEVEL",
+    "TIER3_VALIDATION_MIN_COVERAGE",
+    "TIER3_VALIDATION_MIN_PAIRS",
     "TIER_SYSTEMATIC_EV",
     "UNLOCATED_SIGMA_EV",
+    "VALIDATED_TIERS",
     "VERIFICATION_CONFIGURATION_FLAG",
     "apply_saddle_verdicts",
     "barrier_calibration",
@@ -1168,6 +1328,8 @@ __all__ = [
     "tier1_barrier_queue",
     "tier1_saddles_pending",
     "tier1_settled_without_value",
+    "tier3_validation",
+    "tier3_withheld",
     "tier_discrepancy",
     "tier_systematics",
 ]
