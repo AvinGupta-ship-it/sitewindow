@@ -283,6 +283,12 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Evaluation chain rerun under the admission of Tier-3 barriers (manual C4): 22 Tier-3 records of
+  11 pathways are withheld (basal two Tier-1/Tier-3 pairs, monovacancy none) and no estimate or
+  decision changes against the chain on the full-tier sheet set. The Tier-3 monovacancy and
+  cluster para values that entered the chain on all 18 anchor stretch corrections are removed.
+  Long runs that end abnormally are rerun from their checkpoints at most twice (manual 10.5);
+  the Tier-1 runs use the shared-memory MPI transport.
 - Evaluation chain rerun on the full-tier 12x12 sheet set on the pair distance and the Tier-1
   (5,5) exterior record (manual C4): the Tier-2 ortho and para saddles are verified (2.262 and
   1.297 eV); the cluster and monovacancy pathways have path maxima only (Tier-2 monovacancy 2.659

@@ -233,5 +233,5 @@
   "coverage_model": "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
   "tube_proxy": "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
  },
- "wall_s": 16.673246916849166
+ "wall_s": 15.080900499830022
 }
