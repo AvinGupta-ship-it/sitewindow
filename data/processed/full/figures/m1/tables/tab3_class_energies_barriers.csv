@@ -15,16 +15,16 @@ mixed vacancy cnt,-1.48,"[-2.85, -0.09]",4,1,offset calibrated
 monovacancy,-0.85,"[-1.62, -0.29]",6,1,offset calibrated
 stone wales,0.14,"[-0.28, 0.67]",5,1,offset calibrated
 basal,,,para recomb,"1.61 ± 0.30 eV (T1, path maximum)",path_maximum_not_a_saddle; tier1_anchor
-basal,,,ortho recomb,"1.72 ± 0.41 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_from_2_tier1_pair(s)
-basal,,,meta recomb,"2.50 ± 0.28 eV (T2, saddle)",class_offset_from_2_tier1_pair(s); verification_tier_configu
-basal,,,meta to ortho hop,"0.88 ± 0.28 eV (T2, saddle)",class_offset_from_2_tier1_pair(s); verification_tier_configu
-basal,,,para to meta hop,"1.51 ± 0.28 eV (T2, saddle)",class_offset_from_2_tier1_pair(s); verification_tier_configu
-basal,,,monomer hop,"1.03 ± 0.28 eV (T2, saddle)",class_offset_from_2_tier1_pair(s); verification_tier_configu
-cnt armchair,,,ortho exterior recomb@d=0.68nm,"2.54 ± 0.28 eV (T2, saddle)",class_offset_pooled_from_2_tier1_pair(s); tier1_pending; ver
-cnt armchair,,,ortho exterior recomb@d=1.36nm,"2.70 ± 0.28 eV (T2, saddle)",class_offset_pooled_from_2_tier1_pair(s); tier1_pending; ver
-monovacancy,,,dangling pair recomb,"2.36 ± 0.45 eV (T3, path maximum)",path_maximum_not_a_saddle; class_offset_pooled_from_2_tier1_
-basal,,,graphane pair recomb,"4.69 ± 0.41 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_from_2_tier1_pair(s)
-basal,,,cluster para recomb,"2.46 ± 0.45 eV (T3, path maximum)",path_maximum_not_a_saddle; class_offset_from_2_tier1_pair(s)
-basal,,,cluster ortho recomb,"1.17 ± 0.28 eV (T2, saddle)",class_offset_from_2_tier1_pair(s); verification_tier_configu
+basal,,,ortho recomb,"2.36 ± 0.31 eV (T2, saddle)",class_offset_from_2_tier1_pair(s); tier1_pending
+basal,,,meta recomb,"2.52 ± 0.31 eV (T2, saddle)",class_offset_from_2_tier1_pair(s); verification_tier_configu
+basal,,,meta to ortho hop,"0.90 ± 0.31 eV (T2, saddle)",class_offset_from_2_tier1_pair(s); verification_tier_configu
+basal,,,para to meta hop,"1.53 ± 0.31 eV (T2, saddle)",class_offset_from_2_tier1_pair(s); verification_tier_configu
+basal,,,monomer hop,"1.05 ± 0.31 eV (T2, saddle)",class_offset_from_2_tier1_pair(s); verification_tier_configu
+cnt armchair,,,ortho exterior recomb@d=0.68nm,"2.14 ± 0.30 eV (T1, path maximum)",path_maximum_not_a_saddle; tier1_anchor
+cnt armchair,,,ortho exterior recomb@d=1.36nm,"2.30 ± 0.11 eV (T2, saddle)",class_offset_from_1_tier1_pair(s); tier1_pending
+monovacancy,,,dangling pair recomb,"2.62 ± 0.43 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_pooled_from_3_tier1_
+basal,,,graphane pair recomb,"4.71 ± 0.43 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_from_2_tier1_pair(s)
+basal,,,cluster para recomb,"2.55 ± 0.43 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_from_2_tier1_pair(s)
+basal,,,cluster ortho recomb,"1.19 ± 0.31 eV (T2, saddle)",class_offset_from_2_tier1_pair(s); verification_tier_configu
 basal,,,monomer stick,"0.14 ± 0.05 eV (T1, saddle)",tier1_anchor
 basal,,,monomer atom desorption,"1.00 ± 0.13 eV (T1, saddle)",composite_binding_plus_sticking; tier1_anchor

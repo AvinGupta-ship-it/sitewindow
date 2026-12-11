@@ -1,0 +1,95 @@
+{
+  "tier": "full",
+  "calculator": {
+    "name": "gpaw",
+    "tier": "T1",
+    "settings": {
+      "mode": "lcao",
+      "xc": "PBE",
+      "dispersion": "d3bj",
+      "k_ref": 4,
+      "kmesh": null,
+      "spin_polarized": true,
+      "dipole_correction": true,
+      "smearing_eV": 0.05,
+      "convergence_energy_eV": 0.0005,
+      "basis": "dzp",
+      "grid_spacing_A": 0.18
+    },
+    "settings_hash": "f3a08863cfb7aabc"
+  },
+  "stick_calculator_settings": {},
+  "stick_recipes": {
+    "basal": {
+      "supercell": 5
+    }
+  },
+  "stick_settings_hash": "f3a08863cfb7aabc",
+  "methods": [
+    "constrained_scan",
+    "saddle_search"
+  ],
+  "primary_method": {
+    "stick": "constrained_scan",
+    "recomb": "ci_neb",
+    "migration": "ci_neb"
+  },
+  "verified_saddle_first": true,
+  "saddle_seed_profiles": [
+    "data/processed/saddles/tier1/barrier_profiles_full.json",
+    "data/processed/verify/barrier_profiles_verify.json",
+    "data/processed/verify/tier3/barrier_profiles_verify.json"
+  ],
+  "saddle_steps": 150,
+  "saddle_attempts": 3,
+  "saddle_relax_steps": 100,
+  "graphane_supercell": 5,
+  "grid_step_A": 0.1,
+  "recombination_scan_coordinate": "H-H distance of the designated pair",
+  "refine_step_A": 0.02,
+  "fmax_eV_A": 0.02,
+  "tube_radius_optimization": {
+    "swcnt_5_5_x3@f3a08863cfb7aabc": {
+      "scale": 1.02151056,
+      "dE_eV": -0.8596488642251643,
+      "n_single_points": 11
+    }
+  },
+  "neb_images": 7,
+  "neb_spring_eV_A": 0.1,
+  "refinement": {
+    "method": "constrained_scan_refined",
+    "engine": "gpaw:PBE",
+    "tier": "T1",
+    "settings": {
+      "mode": "pw",
+      "xc": "PBE",
+      "dispersion": "d3bj",
+      "k_ref": 4,
+      "kmesh": null,
+      "spin_polarized": true,
+      "dipole_correction": true,
+      "smearing_eV": 0.05,
+      "convergence_energy_eV": 0.0005,
+      "ecut_eV": 500.0
+    },
+    "settings_hash": "269fe4a154d09e19"
+  },
+  "seed_profiles": null,
+  "seed_pathways": null,
+  "reference_energies_eV": {
+    "E_H2": -6.507478244185291,
+    "E_H": -1.045208147853182,
+    "H2_bond_A": 0.7776615400000004
+  },
+  "n_records": 2,
+  "n_pathways": 1,
+  "n_excluded": 0,
+  "package_version": "0.1.0",
+  "wall_s": 176601.98439616605,
+  "files": {
+    "barriers_full.parquet": "6060ebecd50a1a1cb893af2ff9d7c5b9d812bb8870fcb2b5e86c05e485a75001",
+    "barrier_profiles_full.json": "4e322c56b989741b791080387108c94472d05d834d9ea770fc8f6e4d48a4c660",
+    "barriers_full_excluded.csv": "9dcfdf55e8e366ffd2dcc504d24acf6deb74a82b73788fc0dcbeb6f1c4e37e6a"
+  }
+}

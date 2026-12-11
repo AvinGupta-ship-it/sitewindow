@@ -377,39 +377,39 @@
    "flag_text": []
   },
   "BasalDiluteRelease": {
-   "value": "0.54",
+   "value": "0.35",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BasalDiluteReleaseLo": {
-   "value": "$1.82 \\times 10^{-4}$",
+   "value": "$2.52 \\times 10^{-6}$",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BasalDiluteTNineZero": {
-   "value": "500",
+   "value": "563",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BasalDiluteAdmissibility": {
@@ -420,12 +420,12 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BasalSatRelease": {
-   "value": "0.08",
+   "value": "0.07",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -434,14 +434,14 @@
     "coverage_model"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
    ]
   },
   "BasalSatReleaseHi": {
-   "value": "0.27",
+   "value": "0.26",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -450,14 +450,14 @@
     "coverage_model"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
    ]
   },
   "BasalSatTNineZero": {
-   "value": "1502",
+   "value": "1508",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -466,9 +466,9 @@
     "coverage_model"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
    ]
   },
@@ -482,9 +482,9 @@
     "coverage_model"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
    ]
   },
@@ -519,13 +519,13 @@
    ]
   },
   "ClusterEdgeBarrier": {
-   "value": "1.14",
+   "value": "1.16",
    "source": "kinetics_report.json",
    "flags": [
     "cluster_edge"
    ],
    "flag_text": [
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending"
    ]
   },
   "ClusterEdgeSource": {
@@ -535,7 +535,7 @@
     "cluster_edge"
    ],
    "flag_text": [
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending"
    ]
   },
   "BarrierPara": {
@@ -546,8 +546,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BarrierParaTier": {
@@ -557,15 +557,15 @@
    "flag_text": []
   },
   "BarrierOrtho": {
-   "value": "1.72",
+   "value": "2.36",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BarrierOrthoTier": {
@@ -575,15 +575,15 @@
    "flag_text": []
   },
   "BarrierMeta": {
-   "value": "2.50",
+   "value": "2.52",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BarrierMetaTier": {
@@ -593,15 +593,15 @@
    "flag_text": []
   },
   "BarrierGraphane": {
-   "value": "4.69",
+   "value": "4.71",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BarrierGraphaneTier": {
@@ -611,25 +611,25 @@
    "flag_text": []
   },
   "BarrierVacancy": {
-   "value": "2.36",
+   "value": "2.62",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BarrierVacancyTier": {
-   "value": "T3",
+   "value": "T2",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "BarrierClusterPara": {
-   "value": "2.46",
+   "value": "2.55",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -637,19 +637,19 @@
     "cluster_edge"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
+    "cluster-edge barriers of the sheet at T2; every other tier is pending"
    ]
   },
   "BarrierClusterParaTier": {
-   "value": "T3",
+   "value": "T2",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "BarrierClusterOrtho": {
-   "value": "1.17",
+   "value": "1.19",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -657,9 +657,9 @@
     "cluster_edge"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
+    "cluster-edge barriers of the sheet at T2; every other tier is pending"
    ]
   },
   "BarrierClusterOrthoTier": {
@@ -669,33 +669,33 @@
    "flag_text": []
   },
   "BarrierTubeSmall": {
-   "value": "2.54",
+   "value": "2.14",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BarrierTubeSmallTier": {
-   "value": "T2",
+   "value": "T1",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "BarrierTubeLarge": {
-   "value": "2.70",
+   "value": "2.30",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BarrierTubeLargeTier": {
@@ -705,183 +705,183 @@
    "flag_text": []
   },
   "TubeTninetySmall": {
-   "value": "783",
+   "value": "649",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetySmallLo": {
-   "value": "474",
+   "value": "482",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetySmallHi": {
-   "value": "1083",
+   "value": "835",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetynineSmall": {
-   "value": "873",
+   "value": "740",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetyLarge": {
-   "value": "823",
+   "value": "698",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetyLargeLo": {
-   "value": "516",
+   "value": "565",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetyLargeHi": {
-   "value": "1143",
+   "value": "832",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeTninetynineLarge": {
-   "value": "906",
+   "value": "797",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeOrderingP": {
-   "value": "0.66",
+   "value": "0.68",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "PeakOneH": {
-   "value": "484",
+   "value": "536",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "PeakTwoH": {
-   "value": "564",
+   "value": "628",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "PeakOneD": {
-   "value": "492",
+   "value": "546",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "PeakTwoD": {
-   "value": "573",
+   "value": "646",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "GraphaneReleaseHold": {
-   "value": "$1.2 \\times 10^{-14}$",
+   "value": "$9.3 \\times 10^{-15}$",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "GraphaneTNineZero": {
-   "value": "1470",
+   "value": "1476",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "HoneSupported": {
@@ -903,7 +903,7 @@
    "flag_text": []
   },
   "HtwoPeak": {
-   "value": "564",
+   "value": "628",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -913,7 +913,7 @@
    ]
   },
   "HtwoPeakLo": {
-   "value": "430",
+   "value": "471",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -923,7 +923,7 @@
    ]
   },
   "HtwoPeakHi": {
-   "value": "719",
+   "value": "781",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -933,7 +933,7 @@
    ]
   },
   "HtwoPWithin": {
-   "value": "0.23",
+   "value": "0.16",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -943,7 +943,7 @@
    ]
   },
   "HtwoPMiss": {
-   "value": "0.59",
+   "value": "0.70",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -953,7 +953,7 @@
    ]
   },
   "HtwoPCurvature": {
-   "value": "0.64",
+   "value": "0.65",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -963,7 +963,7 @@
    ]
   },
   "HtwoPCurvatureShared": {
-   "value": "0.66",
+   "value": "0.68",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -1043,7 +1043,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum)"
    ]
   },
   "HfourFlatRegime": {
@@ -1053,37 +1053,37 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum)"
    ]
   },
   "HfourFlatQfifty": {
-   "value": "0.077",
+   "value": "0.073",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum)"
    ]
   },
   "HfourFlatQninetyfive": {
-   "value": "0.267",
+   "value": "0.264",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum)"
    ]
   },
   "HfourDilutePBelowHalf": {
-   "value": "0.36",
+   "value": "0.57",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum)"
    ]
   },
   "HfourBestClass": {
@@ -1093,7 +1093,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum)"
    ]
   },
   "HfourBestP": {
@@ -1103,7 +1103,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum)"
    ]
   },
   "HfourStatus": {
@@ -1113,7 +1113,7 @@
     "hypothesis_H4"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)"
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum)"
    ]
   },
   "HfiveFraction": {
@@ -1145,7 +1145,7 @@
    ]
   },
   "HsixMaxExceed": {
-   "value": "0.10",
+   "value": "0.04",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H6"
@@ -1165,7 +1165,7 @@
    ]
   },
   "HsixStatus": {
-   "value": "supported",
+   "value": "not tested",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H6"
@@ -1175,7 +1175,7 @@
    ]
   },
   "HsixMixtureClause": {
-   "value": "holds",
+   "value": "not tested",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H6"
@@ -1201,7 +1201,7 @@
    "flag_text": []
   },
   "HsixNVacuous": {
-   "value": "916",
+   "value": "931",
    "source": "hypotheses.json",
    "flags": [],
    "flag_text": []
@@ -1220,8 +1220,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWoneD": {
@@ -1232,8 +1232,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWoneDhi": {
@@ -1244,8 +1244,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWtwoClass": {
@@ -1256,8 +1256,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWtwoD": {
@@ -1268,8 +1268,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWtwoDhi": {
@@ -1280,8 +1280,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWfourSevenThreeClass": {
@@ -1292,8 +1292,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWfourSevenThreeD": {
@@ -1304,8 +1304,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWfourSevenThreeDhi": {
@@ -1316,8 +1316,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWfourFiveSevenThreeClass": {
@@ -1328,8 +1328,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWfourFiveSevenThreeD": {
@@ -1340,8 +1340,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BestWfourFiveSevenThreeDhi": {
@@ -1352,8 +1352,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "WfourTopClass": {
@@ -1366,8 +1366,8 @@
    ],
    "flag_text": [
     "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, stone_wales",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "WfourTopDhi": {
@@ -1380,8 +1380,8 @@
    ],
    "flag_text": [
     "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, stone_wales",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "WfourBasalDhi": {
@@ -1394,9 +1394,9 @@
     "coverage_model"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
    ]
   },
@@ -1410,9 +1410,9 @@
     "coverage_model"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions"
    ]
   },
@@ -1533,9 +1533,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalDFourSevenThree": {
@@ -1549,9 +1549,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalDloFourSevenThree": {
@@ -1565,9 +1565,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalDhiFourSevenThree": {
@@ -1581,9 +1581,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalThetaRelFourSevenThree": {
@@ -1597,13 +1597,13 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalRelFourSevenThree": {
-   "value": "0.60",
+   "value": "0.58",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1613,12 +1613,60 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalRelloFourSevenThree": {
+   "value": "$4.9 \\times 10^{-4}$",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_saddles",
+    "verification_configuration"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+   ]
+  },
+  "CovOptBasalRelhiFourSevenThree": {
+   "value": "2.06",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_saddles",
+    "verification_configuration"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+   ]
+  },
+  "CovOptBasalThetaFiveSevenThree": {
+   "value": "n/a",
+   "source": "coverage_optimum.json",
+   "flags": [
+    "coverage_model",
+    "cluster_edge",
+    "tier1_saddles",
+    "verification_configuration"
+   ],
+   "flag_text": [
+    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+   ]
+  },
+  "CovOptBasalDFiveSevenThree": {
    "value": "0.00",
    "source": "coverage_optimum.json",
    "flags": [
@@ -1629,57 +1677,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
-   ]
-  },
-  "CovOptBasalRelhiFourSevenThree": {
-   "value": "2.08",
-   "source": "coverage_optimum.json",
-   "flags": [
-    "coverage_model",
-    "cluster_edge",
-    "tier1_saddles",
-    "verification_configuration"
-   ],
-   "flag_text": [
-    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
-   ]
-  },
-  "CovOptBasalThetaFiveSevenThree": {
-   "value": "0.03",
-   "source": "coverage_optimum.json",
-   "flags": [
-    "coverage_model",
-    "cluster_edge",
-    "tier1_saddles",
-    "verification_configuration"
-   ],
-   "flag_text": [
-    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
-   ]
-  },
-  "CovOptBasalDFiveSevenThree": {
-   "value": "0.23",
-   "source": "coverage_optimum.json",
-   "flags": [
-    "coverage_model",
-    "cluster_edge",
-    "tier1_saddles",
-    "verification_configuration"
-   ],
-   "flag_text": [
-    "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalDloFiveSevenThree": {
@@ -1693,13 +1693,13 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalDhiFiveSevenThree": {
-   "value": "0.25",
+   "value": "0.02",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1709,9 +1709,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalThetaRelFiveSevenThree": {
@@ -1725,13 +1725,13 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalRelFiveSevenThree": {
-   "value": "0.83",
+   "value": "0.74",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1741,13 +1741,13 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalRelloFiveSevenThree": {
-   "value": "0.29",
+   "value": "0.16",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1757,13 +1757,13 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptBasalRelhiFiveSevenThree": {
-   "value": "1.38",
+   "value": "1.30",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1773,9 +1773,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesThetaFourSevenThree": {
@@ -1789,9 +1789,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesDFourSevenThree": {
@@ -1805,9 +1805,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesDloFourSevenThree": {
@@ -1821,9 +1821,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesDhiFourSevenThree": {
@@ -1837,9 +1837,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesThetaRelFourSevenThree": {
@@ -1853,9 +1853,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesRelFourSevenThree": {
@@ -1869,9 +1869,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesRelloFourSevenThree": {
@@ -1885,9 +1885,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesRelhiFourSevenThree": {
@@ -1901,9 +1901,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesThetaFiveSevenThree": {
@@ -1917,9 +1917,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesDFiveSevenThree": {
@@ -1933,9 +1933,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesDloFiveSevenThree": {
@@ -1949,9 +1949,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesDhiFiveSevenThree": {
@@ -1965,9 +1965,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesThetaRelFiveSevenThree": {
@@ -1981,9 +1981,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesRelFiveSevenThree": {
@@ -1997,9 +1997,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesRelloFiveSevenThree": {
@@ -2013,9 +2013,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "CovOptStoneWalesRelhiFiveSevenThree": {
@@ -2029,9 +2029,9 @@
    ],
    "flag_text": [
     "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
-    "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "cluster-edge barriers of the sheet at T2; every other tier is pending",
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "BarrierLimitThreeFiveEight": {
@@ -2084,8 +2084,8 @@
     "verification_configuration"
    ],
    "flag_text": [
-    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-    "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
+    "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+    "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending"
    ]
   },
   "TubeCellShift": {
@@ -2161,14 +2161,14 @@
    "sentence": true
   },
   "HfourResults": {
-   "value": "The flat-sheet clause of H4 is met, with a posterior probability of 1.00 that the saturated sheet releases less than half of its hydrogen at 473 K. Of the 5 curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is 0.17, for the divacancy 585 class on its barrier prior. Every Tier-2 and Tier-3 barrier enters the release with the measured inter-tier discrepancy of its tier (root mean square of the paired differences: Tier 2 against Tier 1, 0.21 eV over 2 pathways; Tier 3 against Tier 2, 0.87 eV over 10 pathways). The registered graphene limit of the curvature series is not assessable for the saturation barriers at any tier, no widest tube having a verified saddle comparable with the sheet's. 16 of 16 tube classes rest on the sheet proxy and are not evaluated. H4 is undetermined.",
+   "value": "The flat-sheet clause of H4 is met, with a posterior probability of 1.00 that the saturated sheet releases less than half of its hydrogen at 473 K. Of the 5 curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is 0.17, for the divacancy 585 class on its barrier prior. Every Tier-2 and Tier-3 barrier enters the release with the measured inter-tier discrepancy of its tier (root mean square of the paired differences: Tier 2 against Tier 1, 0.27 eV over 3 pathways; Tier 3 against Tier 2, 0.78 eV over 16 pathways). The registered graphene limit of the curvature series is not assessable for the saturation barriers at any tier, no widest tube having a verified saddle comparable with the sheet's. 16 of 16 tube classes rest on the sheet proxy and are not evaluated. H4 is undetermined.",
    "source": "evaluation_report.json",
    "flags": [
     "hypothesis_H4",
     "tube_proxy"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)",
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum)",
     "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
    ],
    "sentence": true
@@ -2181,7 +2181,7 @@
     "tube_proxy"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)",
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum)",
     "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
    ],
    "sentence": true
@@ -2194,7 +2194,7 @@
     "tube_proxy"
    ],
    "flag_text": [
-    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)",
+    "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum)",
     "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
    ],
    "sentence": true
@@ -2211,42 +2211,42 @@
    "sentence": true
   },
   "HsixAbstract": {
-   "value": "Irradiation populations deliver no more than their best single class wherever they deliver capacity (H6 supported on its mixture-bound clause; the mixed configurations compare zero with zero and are not tested)",
+   "value": "Irradiation populations and their best single classes both deliver zero median capacity in every simulated condition, so neither clause of H6 is tested and H6 is not tested",
    "source": "evaluation_report.json",
    "flags": [],
    "flag_text": [],
    "sentence": true
   },
   "HsixMixtureStatement": {
-   "value": "In 916 of the 931 simulated population conditions the median capacity of the population and that of its best single class are both zero; in the other 15, all in W4 at 573 K, the population delivers a median of at most below 0.001 wt% and its best single class at most 0.01 wt%, and the mixture bound, which follows from the linearity of the capacity in the class densities wherever capacity is delivered, holds with posterior probability of at least 1.00 in each",
+   "value": "In 931 of the 931 simulated population conditions the median capacity of the population and that of its best single class are both zero, and the mixture bound, which follows from the linearity of the capacity in the class densities wherever capacity is delivered, is therefore not tested",
    "source": "evaluation_report.json",
    "flags": [],
    "flag_text": [],
    "sentence": true
   },
   "HsixSynergyStatement": {
-   "value": "Whether irradiation creates a synergy is not tested by these results: H6 is supported at its registered criterion through its mixture-bound clause alone, while its mixed-class clause compares zero with zero",
+   "value": "Whether irradiation creates a synergy is not tested by these results (H6 not tested)",
    "source": "evaluation_report.json",
    "flags": [],
    "flag_text": [],
    "sentence": true
   },
   "BasalCoverageStatement": {
-   "value": "Charged to a coverage \u03b8 instead of to saturation, the registered dischargeable capacity of the basal plane (released hydrogen counted only when the release fraction reaches 0.9) has a zero median at every coverage of the grid at 473 K, so it has no optimum, and the released hydrogen without the admissibility gate is largest at \u03b8 = 1.00 with 0.60 wt% (90 % interval 0.002 to 2.08)",
+   "value": "Charged to a coverage \u03b8 instead of to saturation, the registered dischargeable capacity of the basal plane (released hydrogen counted only when the release fraction reaches 0.9) has a zero median at every coverage of the grid at 473 K, so it has no optimum, and the released hydrogen without the admissibility gate is largest at \u03b8 = 1.00 with 0.58 wt% (90 % interval below 0.001 to 2.06)",
    "source": "evaluation_report.json",
    "flags": [],
    "flag_text": [],
    "sentence": true
   },
   "BasalCoverageDiscussion": {
-   "value": "the isolated dimers release a median fraction of 0.54 at 473 K against 0.077 for the saturated sheet, so the released hydrogen of the basal plane is largest at saturation, and the registered dischargeable capacity has a zero median at every coverage",
+   "value": "the isolated dimers release a median fraction of 0.35 at 473 K against 0.073 for the saturated sheet, so the released hydrogen of the basal plane is largest at saturation, and the registered dischargeable capacity has a zero median at every coverage",
    "source": "evaluation_report.json",
    "flags": [],
    "flag_text": [],
    "sentence": true
   },
   "BfiveStatement": {
-   "value": "the central positions lie within the 50 K tolerance and the posterior probability of each peak lying within it is at most 0.35, against the registered 0.9, so benchmark B5 fails",
+   "value": "the central positions lie outside the 50 K tolerance and the posterior probability of each peak lying within it is at most 0.32, against the registered 0.9, so benchmark B5 fails",
    "source": "evaluation_report.json",
    "flags": [],
    "flag_text": [],
@@ -2412,7 +2412,7 @@
     "benchmark_B5"
    ],
    "flag_text": [
-    "benchmark B5 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); 11 barriers from the verification-tier configuration (full-tier barrier runs pending)"
+    "benchmark B5 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); 5 barriers from the verification-tier configuration (full-tier barrier runs pending)"
    ]
   },
   "BenchBsix": {
@@ -2422,7 +2422,7 @@
     "benchmark_B6"
    ],
    "flag_text": [
-    "benchmark B6 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); 11 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy"
+    "benchmark B6 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); 5 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy"
    ]
   },
   "BenchBseven": {
@@ -2468,22 +2468,22 @@
     "benchmark_B12"
    ],
    "flag_text": [
-    "benchmark B12 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); 11 barriers from the verification-tier configuration (full-tier barrier runs pending)"
+    "benchmark B12 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); 5 barriers from the verification-tier configuration (full-tier barrier runs pending)"
    ]
   }
  },
  "flags": {
   "anchors": "Tier-1 anchors: 18 of 49 computed; the calibration is rerun as they land",
-  "cluster_edge": "cluster-edge barriers of the sheet at T2, T3; every other tier is pending",
+  "cluster_edge": "cluster-edge barriers of the sheet at T2; every other tier is pending",
   "barrier_prior": "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, stone_wales",
   "hypothesis_H2": "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))",
-  "hypothesis_H4": "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2, T3; no computed release pathway (barrier prior); release barrier is a path maximum)",
+  "hypothesis_H4": "H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum)",
   "hypothesis_H6": "H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy_555777, divacancy_585, mixed_sw_cnt, stone_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4)",
-  "benchmark_B5": "benchmark B5 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); 11 barriers from the verification-tier configuration (full-tier barrier runs pending)",
-  "benchmark_B6": "benchmark B6 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); 11 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy",
-  "benchmark_B12": "benchmark B12 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); 11 barriers from the verification-tier configuration (full-tier barrier runs pending)",
-  "tier1_saddles": "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=0.68nm, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
-  "verification_configuration": "11 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
+  "benchmark_B5": "benchmark B5 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); 5 barriers from the verification-tier configuration (full-tier barrier runs pending)",
+  "benchmark_B6": "benchmark B6 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); 5 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy",
+  "benchmark_B12": "benchmark B12 provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); 5 barriers from the verification-tier configuration (full-tier barrier runs pending)",
+  "tier1_saddles": "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values",
+  "verification_configuration": "5 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending",
   "coverage_model": "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
   "tube_proxy": "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
  },

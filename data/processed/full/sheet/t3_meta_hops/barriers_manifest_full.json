@@ -1,0 +1,66 @@
+{
+  "tier": "full",
+  "calculator": {
+    "name": "mace",
+    "tier": "T3",
+    "settings": {
+      "model": "medium",
+      "device": "cpu",
+      "default_dtype": "float64",
+      "dispersion": false
+    },
+    "settings_hash": "0001941085bd4d81"
+  },
+  "stick_calculator_settings": {},
+  "stick_recipes": {
+    "basal": {
+      "supercell": 10
+    }
+  },
+  "stick_settings_hash": "0001941085bd4d81",
+  "methods": [
+    "constrained_scan",
+    "ci_neb",
+    "saddle_search"
+  ],
+  "primary_method": {
+    "stick": "constrained_scan",
+    "recomb": "ci_neb",
+    "migration": "ci_neb"
+  },
+  "verified_saddle_first": true,
+  "saddle_seed_profiles": [
+    "data/processed/verify/tier3/c4_cluster/barrier_profiles_verify.json",
+    "data/processed/verify/tier3/c4_recomb/barrier_profiles_verify.json",
+    "data/processed/verify/tier3/barrier_profiles_verify.json"
+  ],
+  "saddle_steps": 150,
+  "saddle_attempts": 3,
+  "saddle_relax_steps": 100,
+  "graphane_supercell": 6,
+  "grid_step_A": 0.1,
+  "recombination_scan_coordinate": "H-H distance of the designated pair",
+  "refine_step_A": 0.02,
+  "fmax_eV_A": 0.05,
+  "tube_radius_optimization": {},
+  "neb_images": 7,
+  "neb_spring_eV_A": 0.1,
+  "refinement": null,
+  "seed_profiles": null,
+  "seed_pathways": null,
+  "reference_energies_eV": {
+    "E_H2": -6.524490106774508,
+    "E_H": -1.1589879653522108,
+    "H2_bond_A": 0.7472067800000008
+  },
+  "n_records": 4,
+  "n_pathways": 4,
+  "n_excluded": 0,
+  "package_version": "0.1.0",
+  "wall_s": 34235.77975091711,
+  "files": {
+    "barriers_full.parquet": "acfa812a2e9c4048b7ae0c23b5c8c90b8fef3b4f174f394cb1c96f4a2693e1d4",
+    "barrier_profiles_full.json": "541051e0a958bc15bffa6dd4d916b98940934da7779fee04865e4f50972afd38",
+    "barriers_full_excluded.csv": "9dcfdf55e8e366ffd2dcc504d24acf6deb74a82b73788fc0dcbeb6f1c4e37e6a"
+  }
+}
