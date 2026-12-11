@@ -283,6 +283,18 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Evaluation chain rerun on the full-tier 12x12 sheet set on the pair distance and the Tier-1
+  (5,5) exterior record (manual C4): the Tier-2 ortho and para saddles are verified (2.262 and
+  1.297 eV); the cluster and monovacancy pathways have path maxima only (Tier-2 monovacancy 2.659
+  eV, the band's highest image at the product, no verified saddle); the Tier-1 (5,5) record is a
+  refined path maximum of 2.140 eV with no verified saddle. The ortho barrier enters from the
+  verified 12x12 saddle (2.365 eV), the armchair offset is -0.317 eV, and the full-tier Tier-2
+  monovacancy and cluster para records displace their Tier-3 records, so no Tier-3 barrier is
+  selected. B5 fails (H2 peaks 536 and 628 K), B6 fails (T90 649 and 698 K, ordering 0.65,
+  release of the 1.36 nm tube at 797 K with probability 0.86 below 900 K), B12 fails (T90 1476
+  K). The monovacancy network becomes inadmissible (T90 783 K) and the cluster-edge network
+  undecided (0.87). H2 and H4 stay undetermined; H6 becomes not tested, every condition comparing
+  zero with zero. Previous values are kept in the manual as superseded.
 - The Tier-2 discrepancy is measured against Tier 1 with whatever Tier-1 pairs exist, the
   registered calibration of C3 (`barrier_sources.DISCREPANCY_REFERENCE`); the measurement against
   Tier 3 when Tier-1 pairs number fewer than three, a decision after registration, is reported as
