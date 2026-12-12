@@ -99,7 +99,8 @@
    "barrier_flags": [
     "path_maximum_not_a_saddle",
     "class_offset_pooled_from_3_tier1_pair(s)",
-    "tier1_pending"
+    "tier1_pending",
+    "verification_tier_configuration"
    ],
    "pending_tier1": true,
    "anchor_status": "offset_calibrated",
@@ -351,6 +352,7 @@
    "network": "cnt_armchair_d1.36",
    "barrier_flags": [
     "class_offset_from_1_tier1_pair(s)",
+    "path_maximum_not_a_saddle",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "tier1_pending"
@@ -393,6 +395,7 @@
    "barrier_flags": [
     "barrier_of_d1.36nm_tube",
     "class_offset_from_1_tier1_pair(s)",
+    "path_maximum_not_a_saddle",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "tier1_pending"
@@ -435,6 +438,7 @@
    "barrier_flags": [
     "barrier_of_d1.36nm_tube",
     "class_offset_from_1_tier1_pair(s)",
+    "path_maximum_not_a_saddle",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "tier1_pending"
@@ -477,6 +481,7 @@
    "barrier_flags": [
     "barrier_of_d1.36nm_tube",
     "class_offset_from_1_tier1_pair(s)",
+    "path_maximum_not_a_saddle",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "tier1_pending"
@@ -645,6 +650,7 @@
    "barrier_flags": [
     "barrier_of_d1.36nm_tube",
     "class_offset_from_1_tier1_pair(s)",
+    "path_maximum_not_a_saddle",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "tier1_pending"
@@ -774,6 +780,7 @@
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d1.36nm_tube",
     "class_offset_from_1_tier1_pair(s)",
+    "path_maximum_not_a_saddle",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "tier1_pending"
@@ -816,6 +823,7 @@
    "barrier_flags": [
     "armchair_exterior_barrier_applied_to_zigzag",
     "class_offset_from_1_tier1_pair(s)",
+    "path_maximum_not_a_saddle",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "tier1_pending"
@@ -859,6 +867,7 @@
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d1.36nm_tube",
     "class_offset_from_1_tier1_pair(s)",
+    "path_maximum_not_a_saddle",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "tier1_pending"
@@ -902,6 +911,7 @@
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d1.36nm_tube",
     "class_offset_from_1_tier1_pair(s)",
+    "path_maximum_not_a_saddle",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "tier1_pending"
@@ -945,6 +955,7 @@
     "armchair_exterior_barrier_applied_to_zigzag",
     "barrier_of_d1.36nm_tube",
     "class_offset_from_1_tier1_pair(s)",
+    "path_maximum_not_a_saddle",
     "saturation_pathways_graphane_pair_and_cluster_edge",
     "sheet_saturation_pathways_applied_to_tube",
     "tier1_pending"
@@ -1163,6 +1174,7 @@
     "path_maximum_not_a_saddle",
     "class_offset_pooled_from_3_tier1_pair(s)",
     "tier1_pending",
+    "verification_tier_configuration",
     "sheet_vacancy_barrier_applied_to_tube_vacancy"
    ],
    "pending_tier1": true,
@@ -1808,7 +1820,7 @@
    "pending_tier1": true,
    "barrier_flags": "class_offset_from_2_tier1_pair(s);composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;tier1_anchor;tier1_pending;verification_tier_configuration",
    "best_class_upper_bound": "basal",
-   "D_upper_q50_wt": 0.1044532524270346
+   "D_upper_q50_wt": 0.10148705296438
   },
   "W4_423": {
    "best_class": "basal",
@@ -1818,7 +1830,7 @@
    "pending_tier1": true,
    "barrier_flags": "class_offset_from_2_tier1_pair(s);composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;tier1_anchor;tier1_pending;verification_tier_configuration",
    "best_class_upper_bound": "basal",
-   "D_upper_q50_wt": 0.43528121421160304
+   "D_upper_q50_wt": 0.4350942421130216
   },
   "W4_473": {
    "best_class": "basal",
@@ -1828,7 +1840,7 @@
    "pending_tier1": true,
    "barrier_flags": "class_offset_from_2_tier1_pair(s);composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;tier1_anchor;tier1_pending;verification_tier_configuration",
    "best_class_upper_bound": "basal",
-   "D_upper_q50_wt": 0.5753002258369035
+   "D_upper_q50_wt": 0.5753195833576018
   },
   "W4_573": {
    "best_class": "basal",
@@ -1838,7 +1850,7 @@
    "pending_tier1": true,
    "barrier_flags": "class_offset_from_2_tier1_pair(s);composite_binding_plus_sticking;path_maximum_not_a_saddle;saturation_pathways_graphane_pair_and_cluster_edge;tier1_anchor;tier1_pending;verification_tier_configuration",
    "best_class_upper_bound": "basal",
-   "D_upper_q50_wt": 0.7085245127972419
+   "D_upper_q50_wt": 0.7085245127972417
   }
  },
  "coverage_optimum": {
@@ -1852,9 +1864,9 @@
     },
     "theta_optimum_released": 0.4,
     "D_released_at_optimum": {
-     "q05": 1.8974013759880516e-08,
-     "q50": 0.1422605537059946,
-     "q95": 1.073677948067867
+     "q05": 1.942860135226319e-08,
+     "q50": 0.1416253793311196,
+     "q95": 1.0736779480678742
     },
     "gain_over_saturation_q50": 0.0
    },
@@ -1867,9 +1879,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 2.7969910477794193e-06,
-     "q50": 0.43528121421160304,
-     "q95": 1.9903659755866554
+     "q05": 2.7883913784547044e-06,
+     "q50": 0.4350942421130216,
+     "q95": 1.990365975586662
     },
     "gain_over_saturation_q50": 0.0
    },
@@ -1878,12 +1890,12 @@
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.01664737019895572
+     "q95": 0.016641226041484995
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0004854929910860175,
-     "q50": 0.5753002258369035,
+     "q05": 0.0004946538435601802,
+     "q50": 0.5753195833576018,
      "q95": 2.0615692961788548
     },
     "gain_over_saturation_q50": 0.0
@@ -1897,9 +1909,9 @@
     },
     "theta_optimum_released": 0.25,
     "D_released_at_optimum": {
-     "q05": 0.15868866919095645,
-     "q50": 0.7435884548592792,
-     "q95": 1.3018975379919229
+     "q05": 0.15849445290557018,
+     "q50": 0.7436017967850773,
+     "q95": 1.3019265156256783
     },
     "gain_over_saturation_q50": 0.0
    }
@@ -1914,9 +1926,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 1.3550799075813952e-33,
-     "q50": 2.941733432493216e-22,
-     "q95": 3.988467390700163e-11
+     "q05": 1.3390427970386559e-33,
+     "q50": 2.908827364895754e-22,
+     "q95": 3.938003262399299e-11
     },
     "gain_over_saturation_q50": 0.0
    },
@@ -1929,9 +1941,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 3.4553231917353696e-26,
-     "q50": 1.391978058610333e-16,
-     "q95": 3.741333293804717e-07
+     "q05": 3.2921570658891145e-26,
+     "q50": 1.350572472788476e-16,
+     "q95": 3.72681077395637e-07
     },
     "gain_over_saturation_q50": 0.0
    },
@@ -1944,9 +1956,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 7.0570987552433395e-22,
-     "q50": 2.751532849562409e-13,
-     "q95": 8.343555029457104e-05
+     "q05": 6.759673769128122e-22,
+     "q50": 2.680307191207455e-13,
+     "q95": 8.13005382448466e-05
     },
     "gain_over_saturation_q50": 0.0
    },
@@ -1959,9 +1971,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 1.6263570292722563e-15,
-     "q50": 2.025077542093799e-08,
-     "q95": 0.1350861111962088
+     "q05": 1.597075154759951e-15,
+     "q50": 1.9729864185457885e-08,
+     "q95": 0.13324847420635538
     },
     "gain_over_saturation_q50": 0.0
    }
@@ -2038,9 +2050,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 4.31830835504875e-10,
-     "q50": 0.1044532524270346,
-     "q95": 1.8071665473461629
+     "q05": 4.362600340793325e-10,
+     "q50": 0.10148705296438,
+     "q95": 1.8071591859107232
     },
     "gain_over_saturation_q50": 0.0
    },
@@ -2053,9 +2065,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 2.7969910477794193e-06,
-     "q50": 0.43528121421160304,
-     "q95": 1.9903659755866554
+     "q05": 2.7883913784547044e-06,
+     "q50": 0.4350942421130216,
+     "q95": 1.990365975586662
     },
     "gain_over_saturation_q50": 0.0
    },
@@ -2068,8 +2080,8 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0004854929910860175,
-     "q50": 0.5753002258369035,
+     "q05": 0.0004946538435601802,
+     "q50": 0.5753195833576018,
      "q95": 2.0615692961788548
     },
     "gain_over_saturation_q50": 0.0
@@ -2079,13 +2091,13 @@
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.0
+     "q95": 0.016778100478449794
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2486761550951021,
-     "q50": 0.7085245127972419,
-     "q95": 2.121013721465941
+     "q05": 0.24867615509510207,
+     "q50": 0.7085245127972417,
+     "q95": 2.1210137214659412
     },
     "gain_over_saturation_q50": 0.0
    }
@@ -2100,9 +2112,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 4.31830835504875e-10,
-     "q50": 0.1044532524270346,
-     "q95": 1.8071665473461629
+     "q05": 4.362600340793325e-10,
+     "q50": 0.10148705296438,
+     "q95": 1.8071591859107232
     },
     "gain_over_saturation_q50": 0.0
    },
@@ -2115,9 +2127,9 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 2.7969910477794193e-06,
-     "q50": 0.43528121421160304,
-     "q95": 1.9903659755866554
+     "q05": 2.7883913784547044e-06,
+     "q50": 0.4350942421130216,
+     "q95": 1.990365975586662
     },
     "gain_over_saturation_q50": 0.0
    },
@@ -2130,8 +2142,8 @@
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.0004854929910860175,
-     "q50": 0.5753002258369035,
+     "q05": 0.0004946538435601802,
+     "q50": 0.5753195833576018,
      "q95": 2.0615692961788548
     },
     "gain_over_saturation_q50": 0.0
@@ -2141,13 +2153,13 @@
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.016781217670817642
+     "q95": 0.016781217670817673
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
-     "q05": 0.2486761550951021,
-     "q50": 0.7085245127972419,
-     "q95": 2.121013721465941
+     "q05": 0.24867615509510207,
+     "q50": 0.7085245127972417,
+     "q95": 2.1210137214659412
     },
     "gain_over_saturation_q50": 0.0
    }
@@ -2220,7 +2232,7 @@
     "window": "W2",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0002,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0003,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -2248,7 +2260,7 @@
     "window": "W4_358",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.001,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0011,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -2262,7 +2274,7 @@
     "window": "W4_423",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0036,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0035,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -2276,7 +2288,7 @@
     "window": "W4_473",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.008,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0079,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -2544,5 +2556,5 @@
    "cnt_zigzag_d2.51"
   ]
  },
- "wall_s": 5498.7060674999375
+ "wall_s": 7803.997869874816
 }

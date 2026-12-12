@@ -283,6 +283,14 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Evaluation chain rerun on the Tier-2 verification-tier saddles of the pathways with Tier-1
+  records (manual C4): the (10,10) exterior search found no verified saddle, so its full-tier
+  climbing image (2.298 eV under the armchair offset) enters as a flagged path maximum, and the
+  1.36 nm tube's T90 becomes 700 K [504, 906], the ordering probability 0.63 and its complete
+  release 799 K with probability 0.76 below 900 K; B6 still fails. The verified 10x10 sticking
+  saddle becomes the Tier-2 member of the sticking pair, so the basal and pooled offsets rest on a
+  verification-tier pair and nine barriers carry that flag. The Tier-3 discrepancy against Tier 2
+  is 0.818 eV over sixteen pairs. No other estimate, benchmark or hypothesis status changes.
 - Evaluation chain rerun under the admission of Tier-3 barriers (manual C4): 22 Tier-3 records of
   11 pathways are withheld (basal two Tier-1/Tier-3 pairs, monovacancy none) and no estimate or
   decision changes against the chain on the full-tier sheet set. The Tier-3 monovacancy and
