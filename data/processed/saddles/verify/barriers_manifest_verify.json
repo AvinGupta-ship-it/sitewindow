@@ -1,0 +1,80 @@
+{
+  "tier": "verify",
+  "calculator": {
+    "name": "tblite",
+    "tier": "T2",
+    "settings": {
+      "method": "GFN2-xTB",
+      "accuracy": 1.0,
+      "electronic_temperature": 3000.0,
+      "max_iterations": 300,
+      "spin_polarized": true
+    },
+    "settings_hash": "1db062cf2e92d31d"
+  },
+  "stick_calculator_settings": {
+    "electronic_temperature": 300.0
+  },
+  "stick_recipes": {
+    "basal": {
+      "supercell": 10
+    }
+  },
+  "stick_settings_hash": "1ad38283192827fb",
+  "methods": [
+    "constrained_scan",
+    "ci_neb",
+    "saddle_search"
+  ],
+  "primary_method": {
+    "stick": "constrained_scan",
+    "recomb": "ci_neb",
+    "migration": "ci_neb"
+  },
+  "verified_saddle_first": true,
+  "saddle_seed_profiles": [
+    "data/processed/verify/tier3/c4_cluster/barrier_profiles_verify.json",
+    "data/processed/verify/tier3/c4_recomb/barrier_profiles_verify.json",
+    "data/processed/verify/tier3/barrier_profiles_verify.json"
+  ],
+  "saddle_steps": 150,
+  "saddle_attempts": 3,
+  "saddle_relax_steps": 100,
+  "graphane_supercell": 6,
+  "grid_step_A": 0.1,
+  "recombination_scan_coordinate": "H-H distance of the designated pair",
+  "refine_step_A": 0.02,
+  "fmax_eV_A": 0.05,
+  "tube_radius_optimization": {
+    "swcnt_5_5_x6@1db062cf2e92d31d": {
+      "scale": 1.00475271,
+      "dE_eV": -0.08421689815077116,
+      "n_single_points": 7
+    },
+    "swcnt_10_10_x6@1db062cf2e92d31d": {
+      "scale": 0.99795022,
+      "dE_eV": -0.03257724304603471,
+      "n_single_points": 7
+    }
+  },
+  "neb_images": 7,
+  "neb_spring_eV_A": 0.1,
+  "refinement": null,
+  "seed_profiles": null,
+  "seed_pathways": null,
+  "reference_energies_eV": {
+    "E_H2": -26.740252835707306,
+    "E_H": -11.681719145327678,
+    "H2_bond_A": 0.7766856000000004
+  },
+  "n_records": 5,
+  "n_pathways": 5,
+  "n_excluded": 0,
+  "package_version": "0.1.0",
+  "wall_s": 62189.820121542085,
+  "files": {
+    "barriers_verify.parquet": "d628cf1e8c1598bbf30730fa0a2130c5c1ac010484d8ec469f9ca3b398476e4b",
+    "barrier_profiles_verify.json": "861cf73c6c39afdcdfba49a1949c6a86e3810085a378a832dfc26928c09ab5e5",
+    "barriers_verify_excluded.csv": "9dcfdf55e8e366ffd2dcc504d24acf6deb74a82b73788fc0dcbeb6f1c4e37e6a"
+  }
+}
