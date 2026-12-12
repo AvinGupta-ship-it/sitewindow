@@ -109,9 +109,12 @@ results are used only after per-class validation against Tier 1, and the results
 has not passed are excluded (``tier3_validation``). A class passes when it holds at least
 ``TIER3_VALIDATION_MIN_PAIRS`` pathways paired with Tier 1 under the pairing rule and the
 leave-one-out predictive intervals of its calibrated Tier-3 barriers, at level
-``TIER3_VALIDATION_LEVEL``, cover at least ``TIER3_VALIDATION_MIN_COVERAGE`` of its held-out
-Tier-1 barriers (the coverage test of C3 applied to the class; coverage above the band calls for
-recalibration, not exclusion). A Tier-3 record of a class without a passed validation is withheld
+``TIER3_VALIDATION_LEVEL``, cover a fraction of its held-out Tier-1 barriers within the band
+``TIER3_VALIDATION_MIN_COVERAGE`` to ``TIER3_VALIDATION_MAX_COVERAGE`` (the coverage criterion
+of C3 applied to the class: coverage below the band is overconfidence and coverage above it
+intervals too wide to be calibrated, and either fails). With k of n pairs covered the coverage
+k/n first falls inside the band at n = ``TIER3_VALIDATION_FEWEST_PASSING_PAIRS`` (6 of 7); a
+class with fewer pairs reports its coverage and cannot pass. A Tier-3 record of a class without a passed validation is withheld
 from the selection (``estimate_barriers``): its pathway takes its Tier-1 or Tier-2 value, and
 without one it has no estimate and its class takes the barrier prior. The withheld records are
 listed with the selection they would have changed (``tier3_withheld``). Quantities that compare
@@ -134,6 +137,7 @@ import logging
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field, replace
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -224,6 +228,32 @@ TIER3_VALIDATION_LEVEL = 0.90
 """Level of the leave-one-out predictive intervals (C3 acceptance (ii))."""
 TIER3_VALIDATION_MIN_COVERAGE = 0.85
 """Lowest coverage of the held-out Tier-1 barriers that passes (the lower edge of the C3 band)."""
+TIER3_VALIDATION_MAX_COVERAGE = 0.95
+"""Highest coverage of the held-out Tier-1 barriers that passes (the upper edge of the C3 band;
+coverage above it is a calibration failure, as in C3 acceptance (ii))."""
+
+
+def _in_coverage_band(covered: int, n: int) -> bool:
+    """Whether ``covered`` of ``n`` held-out pairs lies in the C3 band, compared exactly."""
+    k = Fraction(covered, n)
+    return (
+        Fraction(str(TIER3_VALIDATION_MIN_COVERAGE))
+        <= k
+        <= Fraction(str(TIER3_VALIDATION_MAX_COVERAGE))
+    )
+
+
+def fewest_passing_pairs() -> int:
+    """Fewest Tier-1/Tier-3 pairs at which some count of covered pairs lies in the C3 band."""
+    n = TIER3_VALIDATION_MIN_PAIRS
+    while not any(_in_coverage_band(k, n) for k in range(n + 1)):
+        n += 1
+    return n
+
+
+TIER3_VALIDATION_FEWEST_PASSING_PAIRS = fewest_passing_pairs()
+"""Fewest pairs with which a class can pass: 7, at 6 of 7 covered (0.857); no count of 3 to 6
+pairs lies in the band (5 of 6 is 0.833, 6 of 6 is 1)."""
 
 
 _channel_limit_A = CHANNEL_LIMIT_A
@@ -1018,8 +1048,9 @@ def tier3_validation(
     the class (Tier-1 minus Tier-3 difference of a requested pathway under ``rule``) is held out
     in turn and predicted by the mean of the others, with the predictive interval of a new
     observation from a normal sample, mean +- t(n-2) s sqrt(1 + 1/(n-1)); the class passes when
-    it holds at least ``TIER3_VALIDATION_MIN_PAIRS`` pairs and the intervals cover at least
-    ``TIER3_VALIDATION_MIN_COVERAGE`` of the held-out differences."""
+    it holds at least ``TIER3_VALIDATION_MIN_PAIRS`` pairs and the intervals cover a fraction of
+    the held-out differences within ``TIER3_VALIDATION_MIN_COVERAGE`` to
+    ``TIER3_VALIDATION_MAX_COVERAGE`` (which needs ``TIER3_VALIDATION_FEWEST_PASSING_PAIRS``)."""
     from scipy import stats
 
     requests = list(requests)
@@ -1037,6 +1068,8 @@ def tier3_validation(
             "min_pairs": TIER3_VALIDATION_MIN_PAIRS,
             "level": TIER3_VALIDATION_LEVEL,
             "min_coverage": TIER3_VALIDATION_MIN_COVERAGE,
+            "max_coverage": TIER3_VALIDATION_MAX_COVERAGE,
+            "fewest_passing_pairs": TIER3_VALIDATION_FEWEST_PASSING_PAIRS,
             "held_out": [],
             "coverage": None,
         }
@@ -1069,9 +1102,24 @@ def tier3_validation(
             )
         coverage = covered / n
         entry["coverage"] = coverage
-        entry["passed"] = bool(coverage >= TIER3_VALIDATION_MIN_COVERAGE)
+        entry["passed"] = _in_coverage_band(covered, n)
+        band = (
+            f"the band {TIER3_VALIDATION_MIN_COVERAGE:.2f} to {TIER3_VALIDATION_MAX_COVERAGE:.2f}"
+        )
+        if entry["passed"]:
+            verdict = f"inside {band}"
+        elif coverage > TIER3_VALIDATION_MAX_COVERAGE:
+            verdict = f"above {band}: intervals too wide to be calibrated"
+        else:
+            verdict = f"below {band}: intervals overconfident"
+        if n < TIER3_VALIDATION_FEWEST_PASSING_PAIRS:
+            verdict += (
+                f"; no count of {n} pairs lies in the band, which needs "
+                f"{TIER3_VALIDATION_FEWEST_PASSING_PAIRS}"
+            )
         entry["reason"] = (
-            f"leave-one-out coverage {covered}/{n} at the {TIER3_VALIDATION_LEVEL:.0%} level"
+            f"leave-one-out coverage {covered}/{n} at the {TIER3_VALIDATION_LEVEL:.0%} level, "
+            f"{verdict}"
         )
         out[cls] = entry
     return out
@@ -1300,7 +1348,9 @@ __all__ = [
     "PAIRING_REGISTERED",
     "PAIRING_RULES",
     "PAIR_SCAN_CONSTRUCTION",
+    "TIER3_VALIDATION_FEWEST_PASSING_PAIRS",
     "TIER3_VALIDATION_LEVEL",
+    "TIER3_VALIDATION_MAX_COVERAGE",
     "TIER3_VALIDATION_MIN_COVERAGE",
     "TIER3_VALIDATION_MIN_PAIRS",
     "TIER_SYSTEMATIC_EV",
@@ -1317,6 +1367,7 @@ __all__ = [
     "detachment_test",
     "discrepancy_components",
     "estimate_barriers",
+    "fewest_passing_pairs",
     "load_barrier_records",
     "pairable",
     "paired_differences",

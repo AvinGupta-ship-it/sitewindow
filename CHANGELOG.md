@@ -291,6 +291,17 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   saddle becomes the Tier-2 member of the sticking pair, so the basal and pooled offsets rest on a
   verification-tier pair and nine barriers carry that flag. The Tier-3 discrepancy against Tier 2
   is 0.818 eV over sixteen pairs. No other estimate, benchmark or hypothesis status changes.
+- Anchors beside the Tier-1 barrier steps (manual C2): the remaining 31 Tier-1 anchors run in a
+  second Tier-1 queue on the verification pool's cores, claimed one at a time in registry order,
+  instead of after the barrier steps; the barrier queue joins them with its five ranks when its
+  steps end.
+- Coverage band of the Tier-3 admission (manual C4, coverage band of the Tier-3 admission): the
+  per-class validation applies acceptance criterion (ii) of C3 as a band, so a class passes only
+  when its leave-one-out coverage lies between 0.85 and 0.95 (`TIER3_VALIDATION_MAX_COVERAGE`,
+  compared exactly as a fraction) and complete coverage fails; no count of fewer than seven
+  pairs lies in the band (`TIER3_VALIDATION_FEWEST_PASSING_PAIRS`, `fewest_passing_pairs`). Each
+  class reports the band, the fewest passing pairs and whether its coverage lies below, inside or
+  above the band. No estimate changes: no class has more than three Tier-1/Tier-3 pairs.
 - Evaluation chain rerun under the admission of Tier-3 barriers (manual C4): 22 Tier-3 records of
   11 pathways are withheld (basal two Tier-1/Tier-3 pairs, monovacancy none) and no estimate or
   decision changes against the chain on the full-tier sheet set. The Tier-3 monovacancy and
