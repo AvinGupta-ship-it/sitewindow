@@ -38,15 +38,46 @@ def test_a_class_with_fewer_than_three_pairs_has_no_passed_validation():
     assert alone["monovacancy"]["n_pairs"] == 0 and not alone["monovacancy"]["passed"]
 
 
+# six of seven held-out differences covered (0.857): the fewest pairs a count can pass with
+PASSING = [0.10, 0.12, 0.08, 0.11, 0.09, 0.10, 0.6]
+
+
 def test_leave_one_out_coverage_decides_the_validation():
-    recs, reqs = _paired("basal", [0.10, 0.12, 0.08])
+    recs, reqs = _paired("basal", PASSING)
     ok = bs.tier3_validation(recs, reqs)["basal"]
-    assert ok["passed"] and ok["coverage"] == pytest.approx(1.0) and len(ok["held_out"]) == 3
+    assert ok["passed"] and ok["coverage"] == pytest.approx(6 / 7) and len(ok["held_out"]) == 7
+    outlier = next(h for h in ok["held_out"] if h["difference_eV"] == pytest.approx(0.6))
+    assert not outlier["covered"]
     recs, reqs = _paired("basal", [0.10, 0.12, 0.08, 1.5])
     bad = bs.tier3_validation(recs, reqs)["basal"]
     outlier = next(h for h in bad["held_out"] if h["difference_eV"] == pytest.approx(1.5))
     assert not outlier["covered"]
     assert bad["coverage"] == pytest.approx(0.75) and not bad["passed"]
+    assert "below the band" in bad["reason"]
+
+
+def test_coverage_above_the_band_fails_the_validation():
+    """C3 acceptance (ii) is a band, 0.85 to 0.95: full coverage is a calibration failure, so
+    three concordant pairs (3 of 3) and seven (7 of 7) both fail, and no count of three to six
+    pairs can pass."""
+    assert (bs.TIER3_VALIDATION_MIN_COVERAGE, bs.TIER3_VALIDATION_MAX_COVERAGE) == (0.85, 0.95)
+    assert bs.TIER3_VALIDATION_FEWEST_PASSING_PAIRS == bs.fewest_passing_pairs() == 7
+    recs, reqs = _paired("basal", [0.10, 0.12, 0.08])
+    three = bs.tier3_validation(recs, reqs)["basal"]
+    assert three["coverage"] == pytest.approx(1.0) and not three["passed"]
+    assert "above the band" in three["reason"] and "needs 7" in three["reason"]
+    assert three["max_coverage"] == 0.95 and three["fewest_passing_pairs"] == 7
+    recs, reqs = _paired("basal", [0.0, 0.01, -0.01, 0.02, -0.02, 0.005, -0.005])
+    seven = bs.tier3_validation(recs, reqs)["basal"]
+    assert seven["coverage"] == pytest.approx(1.0) and not seven["passed"]
+    # a class whose coverage is above the band admits no Tier-3 value
+    recs.append(_rec("basal", "edge", "T3", 2.5))
+    reqs.append(bs.BarrierRequest("basal", "edge"))
+    assert "basal/edge" not in bs.estimate_barriers(recs, reqs)
+    # the band is compared exactly at its edges (17 of 20 and 19 of 20 pass, 20 of 20 fails)
+    assert bs._in_coverage_band(17, 20) and bs._in_coverage_band(19, 20)
+    assert not bs._in_coverage_band(20, 20) and not bs._in_coverage_band(16, 20)
+    assert not any(bs._in_coverage_band(k, n) for n in range(3, 7) for k in range(n + 1))
 
 
 def test_an_unvalidated_tier3_value_does_not_enter():
@@ -67,11 +98,11 @@ def test_an_unvalidated_tier3_value_does_not_enter():
     assert withheld["basal/edge"]["selection_changed"]
     assert not withheld["basal/meta"]["selection_changed"]
     # a validated class admits its Tier-3 values with its Tier-3 class offset
-    recs3, reqs3 = _paired("basal", [0.10, 0.12, 0.08])
+    recs3, reqs3 = _paired("basal", PASSING)
     recs3.append(_rec("basal", "edge", "T3", 2.5))
     reqs3.append(bs.BarrierRequest("basal", "edge"))
     edge = bs.estimate_barriers(recs3, reqs3)["basal/edge"]
-    assert edge.tier == "T3" and edge.value_eV == pytest.approx(2.5 + 0.1)
+    assert edge.tier == "T3" and edge.value_eV == pytest.approx(2.5 + sum(PASSING) / 7)
 
 
 def test_a_tier3_tube_set_is_still_reported_beside_the_decision():
