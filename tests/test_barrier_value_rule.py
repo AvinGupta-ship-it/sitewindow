@@ -377,6 +377,52 @@ def test_anchor_stretch_corrections_alone(tmp_path, monkeypatch):
     assert calls == ["zpe"] and [p["status"] for p in res["plan"]] == ["pending", "pending"]
 
 
+def test_full_tier_record_breaks_a_tie_with_a_verification_tier_record():
+    """Manual C4 (configuration tier in the selection): of two records equal in product status,
+    tier, saddle status and method, the full-tier one is taken whatever the order in which the
+    tables are read, in the estimate and in the pairs of the class offsets; a better record from
+    the verification tier on any earlier key is still taken."""
+    from dataclasses import replace
+
+    def at(rec, config, substrate):
+        return replace(
+            rec,
+            pathway=f"{rec.site_class}/{substrate}/{rec.name}",
+            substrate=substrate,
+            source_file=f"data/{config}/barriers_{config}.parquet",
+        )
+
+    hop = _rec("basal", "monomer_hop", "T2", 0.951)
+    verify, full = at(hop, "verify", "graphene_9x9"), at(hop, "full", "graphene_12x12")
+    unnamed = replace(hop, value_eV=0.9)
+    assert bs._rank(full) < bs._rank(verify) < bs._rank(unnamed)
+    assert bs.CONFIGURATION_PREFERENCE == ("full", "verify")
+    req = [bs.BarrierRequest("basal", "monomer_hop")]
+    for order in ([verify, full], [full, verify], [unnamed, verify, full]):
+        e = bs.estimate_barriers(order, req)["basal/monomer_hop"]
+        assert e.configuration_tier == "full" and e.value_eV == pytest.approx(0.951)
+        assert bs.VERIFICATION_CONFIGURATION_FLAG not in e.flags
+    # the key only breaks ties: a located saddle from the verification tier is taken before a
+    # full-tier path maximum, and a Tier-1 record before either
+    scan = replace(full, saddle_located=False, value_eV=1.2)
+    e = bs.estimate_barriers([scan, verify], req)["basal/monomer_hop"]
+    assert e.configuration_tier == "verify" and bs.VERIFICATION_CONFIGURATION_FLAG in e.flags
+    t1 = at(_rec("basal", "monomer_hop", "T1", 1.05), "verify", "graphene_9x9")
+    assert bs.estimate_barriers([full, t1], req)["basal/monomer_hop"].tier == "T1"
+    # the pair of a class offset takes the full-tier member of a tie at each tier
+    t1_full = at(_rec("basal", "para_recomb", "T1", 1.6), "full", "graphene_12x12")
+    t2 = _rec("basal", "para_recomb", "T2", 1.3)
+    t2_verify, t2_full = (
+        at(t2, "verify", "graphene_9x9"),
+        at(replace(t2, value_eV=1.4), "full", "graphene_12x12"),
+    )
+    para = [bs.BarrierRequest("basal", "para_recomb")]
+    for order in ([t2_verify, t2_full, t1_full], [t1_full, t2_full, t2_verify]):
+        off = bs.class_offsets(order, para)["basal"]
+        assert off["mean_eV"] == pytest.approx(0.2)
+        assert off["verification_configuration_pairs"] == []
+
+
 def test_verification_configuration_barriers_mark_the_kinetics_provisional():
     """Manual Section 16 and C4: a barrier from a run in the verification-tier configuration is
     flagged, listed among the provisional inputs, and makes the kinetics benchmarks provisional

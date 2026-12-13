@@ -32,8 +32,9 @@ diameter for tube pathways. Tiers are preferred in the order T1 (the plane-wave 
 the Tier-1 saddle or scan where present, else the Tier-1 value itself), T2, T3: Tier 2 is the
 calibration input of the landscape and Tier 3 is used only after validation (manual C2). A
 located saddle is preferred to a path maximum within a tier, the verified saddle of the saddle
-search first. A refined record carries the product status of the path whose structures it
-refines. A path known to end in another product than the
+search first. Of records equal in all of these, the one from the full-tier configuration is taken
+before one from the verification tier (``CONFIGURATION_PREFERENCE``). A refined record carries the
+product status of the path whose structures it refines. A path known to end in another product than the
 pathway's own (``product_reached`` false in the profile) is the maximum of a different reaction: as
 a path maximum it is set aside by the validity test below, and a located saddle on such a path
 ranks behind every record of the pathway that reaches the product, whatever the tier, and is
@@ -176,6 +177,12 @@ FIRST_SCAN_CONSTRUCTION = "C-H distance"
 DISCREPANCY_MIN_PAIRS = 3
 CONFIGURATION_TIERS = ("verify", "full")
 """Configuration tiers of the barrier runs (``configs/tiers``; manual Section 16)."""
+CONFIGURATION_PREFERENCE: tuple[str, ...] = ("full", "verify")
+"""Order of the configuration tiers as the last key of the selection (``_rank``, manual C4,
+configuration tier in the selection): of two records equal in product status, tier, saddle status
+and method, the one from the full-tier configuration is taken, since a verification-tier value
+cannot settle a full-tier decision (manual Section 16); a record whose table names no
+configuration tier ranks after both."""
 VERIFICATION_CONFIGURATION_FLAG = "verification_tier_configuration"
 """Flag of a barrier whose value comes from a run in the verification-tier configuration (9 x 9
 sheets and the reduced class set of ``configs/tiers/verify.yaml``), or whose class offset rests on
@@ -662,7 +669,11 @@ def _matches(rec: BarrierRecord, req: BarrierRequest) -> bool:
     return abs(rec.diameter_nm - req.diameter_nm) < 0.05
 
 
-def _rank(rec: BarrierRecord) -> tuple[int, int, int, int]:
+def _rank(rec: BarrierRecord) -> tuple[int, int, int, int, int]:
+    """Selection key of a record (module docstring, selection): product status, tier, saddle
+    status, method, and last the configuration tier of its run (``CONFIGURATION_PREFERENCE``), so
+    that no choice between records of the two configurations is left to the order in which the
+    tables are read."""
     product_rank = 1 if rec.product_reached is False else 0
     tier_rank = TIER_PREFERENCE.index(rec.tier) if rec.tier in TIER_PREFERENCE else 9
     method_rank = (
@@ -670,7 +681,12 @@ def _rank(rec: BarrierRecord) -> tuple[int, int, int, int]:
         if rec.method in METHOD_PREFERENCE
         else len(METHOD_PREFERENCE)
     )
-    return (product_rank, tier_rank, 0 if rec.saddle_located else 1, method_rank)
+    config_rank = (
+        CONFIGURATION_PREFERENCE.index(rec.configuration_tier)
+        if rec.configuration_tier in CONFIGURATION_PREFERENCE
+        else len(CONFIGURATION_PREFERENCE)
+    )
+    return (product_rank, tier_rank, 0 if rec.saddle_located else 1, method_rank, config_rank)
 
 
 def pairable(rec: BarrierRecord, rule: str = PAIRING_REGISTERED) -> bool:
@@ -1342,6 +1358,7 @@ __all__ = [
     "DISCREPANCY_REFERENCE",
     "DISCREPANCY_REFERENCE_TIER3_FALLBACK",
     "CLASS_OFFSET_PRIOR_SD_EV",
+    "CONFIGURATION_PREFERENCE",
     "CONFIGURATION_TIERS",
     "FIRST_SCAN_CONSTRUCTION",
     "PAIRING_LOCATED",
