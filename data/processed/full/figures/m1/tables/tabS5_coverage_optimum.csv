@@ -1,8 +1,8 @@
 Class,T_r (K),theta* (dischargeable),D at theta* (wt%) median [90 %],theta* (released),Released at theta* (wt%) median [90 %],Saturation (wt%),Saturation pathways
-basal,358,,"0.00 [0.00, 0.00]",0.40,"0.14 [0.00, 1.07]",0.00,sheet
+basal,358,,"0.00 [0.00, 0.00]",0.40,"0.14 [0.00, 1.08]",0.00,sheet
 basal,423,,"0.00 [0.00, 0.00]",1.00,"0.44 [0.00, 1.99]",0.00,sheet
 basal,473,,"0.00 [0.00, 0.02]",1.00,"0.58 [0.00, 2.06]",0.00,sheet
-basal,573,,"0.00 [0.00, 0.02]",0.25,"0.74 [0.16, 1.30]",0.00,sheet
+basal,573,,"0.00 [0.00, 0.02]",0.25,"0.77 [0.20, 1.33]",0.00,sheet
 monovacancy,358,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.00]",0.00,coverage independent
 monovacancy,423,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.00]",0.00,coverage independent
 monovacancy,473,,"0.00 [0.00, 0.00]",1.00,"0.00 [0.00, 0.00]",0.00,coverage independent

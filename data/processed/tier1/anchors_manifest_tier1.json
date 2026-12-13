@@ -1,8 +1,8 @@
 {
   "tier": "T1",
   "package_version": "0.1.0",
-  "n_anchors": 18,
-  "n_records": 88,
+  "n_anchors": 20,
+  "n_records": 104,
   "classes": [
     "basal",
     "carbonyl_pair",
@@ -141,6 +141,20 @@
       "wall_s": 10238.969998125001
     },
     {
+      "key": "monovacancy/monovacancy_6x6/seq2",
+      "n_atoms": 73,
+      "converged": true,
+      "E_bind_H_atom_PBE_D3": -3.3691631329195237,
+      "wall_s": 16921.491637583124
+    },
+    {
+      "key": "stone_wales/stone_wales_6x6/monomer_first_neighbor",
+      "n_atoms": 73,
+      "converged": true,
+      "E_bind_H_atom_PBE_D3": -2.076814723329547,
+      "wall_s": 3032.2395712079015
+    },
+    {
       "key": "stone_wales/stone_wales_6x6/monomer_rotated_bond",
       "n_atoms": 73,
       "converged": true,
@@ -148,9 +162,9 @@
       "wall_s": 11218.666441334004
     }
   ],
-  "wall_s_total": 283924.6703736631,
+  "wall_s_total": 303878.4015824541,
   "failed": [],
   "files": {
-    "anchors_tier1.parquet": "9772becb5c36da98f6c4ff23d0ed3bd0d37c11a404c4dda5873a139193722ba7"
+    "anchors_tier1.parquet": "15eec860d4079b6209e78ad317959111f949a881b510a9be23b00ce761e588e2"
   }
 }

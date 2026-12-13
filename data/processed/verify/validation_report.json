@@ -601,14 +601,14 @@
               560.0
             ],
             "peak_median_K": [
-              536.0,
-              628.0
+              516.0,
+              618.0
             ],
             "p_within_tolerance": [
-              0.258,
-              0.16
+              0.298,
+              0.184
             ],
-            "p_two_or_more_peaks": 0.527
+            "p_two_or_more_peaks": 0.559
           },
           "D": {
             "reference_K": [
@@ -616,17 +616,17 @@
               580.0
             ],
             "peak_median_K": [
-              546.0,
-              646.0
+              532.0,
+              627.0
             ],
             "p_within_tolerance": [
-              0.32,
-              0.189
+              0.362,
+              0.235
             ],
-            "p_two_or_more_peaks": 0.537
+            "p_two_or_more_peaks": 0.562
           }
         },
-        "p_D_above_H": 0.532520325203252,
+        "p_D_above_H": 0.5365853658536586,
         "ramp_rate_K_s": 1.0,
         "pending_tier1": true,
         "barriers": {
@@ -652,7 +652,7 @@
             ]
           },
           "basal/meta_recomb": {
-            "value_eV": 2.520787293744746,
+            "value_eV": 1.4011723271708831,
             "tier": "T2",
             "saddle_located": true,
             "calibrated": true,
@@ -682,7 +682,7 @@
             ]
           },
           "basal/monomer_atom_desorption": {
-            "value_eV": 0.9986233336570908,
+            "value_eV": 1.0051447828848206,
             "tier": "T1",
             "saddle_located": true,
             "calibrated": true,
@@ -717,7 +717,7 @@
         "ramp_rate_K_s": 1.0
       },
       "metric": "two lowest H2/D2 peak temperatures within +/-50 K at 90% posterior, two peaks, D above H",
-      "summary": "H2: peaks 536/628 K vs 445/560 K (P within 50 K 0.26/0.16; two peaks 0.53); D2: peaks 546/646 K vs 490/580 K (P within 50 K 0.32/0.19; two peaks 0.54); P(D peak above H peak) 0.53; depends on the pending Tier-1 barrier scans; provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb), 9 barriers from the verification-tier configuration (full-tier barrier runs pending); located-only pairing (sensitivity): fail; channel radius 3 A (sensitivity): fail",
+      "summary": "H2: peaks 516/618 K vs 445/560 K (P within 50 K 0.30/0.18; two peaks 0.56); D2: peaks 532/627 K vs 490/580 K (P within 50 K 0.36/0.23; two peaks 0.56); P(D peak above H peak) 0.54; depends on the pending Tier-1 barrier scans; provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb), 9 barriers from the verification-tier configuration (full-tier barrier runs pending); located-only pairing (sensitivity): fail; channel radius 3 A (sensitivity): fail",
       "provisional": true,
       "provisional_reasons": [
         "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb)",
@@ -727,13 +727,13 @@
         "rule": "located_at_both_tiers",
         "registered_rule": "computed_at_both_tiers",
         "passed": false,
-        "summary": "H2: peaks 544/528 K vs 445/560 K (P within 50 K 0.24/0.12; two peaks 0.24); D2: peaks 562/546 K vs 490/580 K (P within 50 K 0.27/0.10; two peaks 0.25); P(D peak above H peak) 0.54; depends on the pending Tier-1 barrier scans",
+        "summary": "H2: peaks 518/526 K vs 445/560 K (P within 50 K 0.29/0.12; two peaks 0.24); D2: peaks 538/544 K vs 490/580 K (P within 50 K 0.34/0.10; two peaks 0.25); P(D peak above H peak) 0.56; depends on the pending Tier-1 barrier scans",
         "label": "sensitivity analysis; the located-only pairing rule was introduced after registration and changes no registered decision"
       },
       "sensitivity_channel_radius": {
         "channel_radius_A": 3.0,
         "passed": false,
-        "summary": "H2: peaks 538/623 K vs 445/560 K (P within 50 K 0.26/0.18; two peaks 0.54); D2: peaks 548/638 K vs 490/580 K (P within 50 K 0.32/0.21; two peaks 0.57); P(D peak above H peak) 0.52",
+        "summary": "H2: peaks 528/620 K vs 445/560 K (P within 50 K 0.28/0.19; two peaks 0.55); D2: peaks 538/632 K vs 490/580 K (P within 50 K 0.35/0.24; two peaks 0.58); P(D peak above H peak) 0.53",
         "label": "sensitivity analysis at a channel radius where the Tier-1 ortho scan passes the validity test; changes no registered decision"
       },
       "zero_point_convention": "zero-point included: measured desorption peaks include zero-point energy, so the H and D barriers carry the class-level zero-point corrections at the Tier-1 verified saddles (pending: H uncorrected, D on the DERIVATIONS 4.8 baseline)"

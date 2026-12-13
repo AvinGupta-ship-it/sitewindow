@@ -283,6 +283,16 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Evaluation chain rerun on two further Tier-1 anchors (the second hydrogen at the
+  monovacancy and the Stone-Wales first-neighbour monomer; 20 of 49) and the full-tier Tier-2
+  meta set (manual C3 and C4): Tier-2 leave-one-anchor-out coverage 17 of 20 (0.85, on the
+  lower edge of the registered band; previously 17 of 18), the two basal anchors joining the
+  carbonyl-pair hole carbon outside their intervals; the basal meta recombination takes the
+  verified 12x12 saddle (1.401 eV under the basal offset; previously 2.521 eV from the 9x9
+  band), which lowers the central H2 peaks to 516 and 618 K (B5 still fails) and the H2
+  flat-limit peak to 618 K; the Tier-3 discrepancy against Tier 2 is 0.790 eV over twenty pairs;
+  the report at the channel radius of 3.0 A is written under the coverage band, the basal class
+  (three pairs, all covered) failing above it. No benchmark or hypothesis status changes.
 - Evaluation chain rerun on the Tier-2 verification-tier saddles of the pathways with Tier-1
   records (manual C4): the (10,10) exterior search found no verified saddle, so its full-tier
   climbing image (2.298 eV under the armchair offset) enters as a flagged path maximum, and the

@@ -246,6 +246,38 @@
    ],
    "correction_H_atom_eV": 0.17006390788096024,
    "correction_half_H2_eV": 0.038306738538432944
+  },
+  "monovacancy/monovacancy_6x6/seq2": {
+   "site_class": "monovacancy",
+   "hydrogens": [
+    {
+     "hydrogen": 71,
+     "carbon": 29,
+     "stretch_cm1": 3165.8067776231633,
+     "zpe_stretch_eV": 0.19625500785900027
+    },
+    {
+     "hydrogen": 72,
+     "carbon": 31,
+     "stretch_cm1": 3163.5688670200116,
+     "zpe_stretch_eV": 0.1961162750828518
+    }
+   ],
+   "correction_H_atom_eV": 0.19618564147092604,
+   "correction_half_H2_eV": 0.06442847212839875
+  },
+  "stone_wales/stone_wales_6x6/monomer_first_neighbor": {
+   "site_class": "stone_wales",
+   "hydrogens": [
+    {
+     "hydrogen": 72,
+     "carbon": 28,
+     "stretch_cm1": 2734.5279101974147,
+     "zpe_stretch_eV": 0.16951912551952034
+    }
+   ],
+   "correction_H_atom_eV": 0.16951912551952034,
+   "correction_half_H2_eV": 0.037761956176993045
   }
  },
  "classes": {
@@ -315,20 +347,20 @@
    "n": 1
   },
   "monovacancy": {
-   "mean_eV": 0.08992078196622233,
-   "sd_eV": null,
-   "n": 1
+   "mean_eV": 0.07717462704731054,
+   "sd_eV": 0.01802578515443359,
+   "n": 2
   },
   "stone_wales": {
-   "mean_eV": 0.038306738538432944,
-   "sd_eV": null,
-   "n": 1
+   "mean_eV": 0.038034347357712994,
+   "sd_eV": 0.0003852193020449736,
+   "n": 2
   }
  },
  "pooled": {
-  "mean_eV": 0.041780214989590614,
-  "sd_eV": 0.015781850712536002,
-  "n": 18
+  "mean_eV": 0.042711714905901144,
+  "sd_eV": 0.01580451620323162,
+  "n": 20
  },
- "wall_s": 21610.976140707964
+ "wall_s": 1281.409923415864
 }
