@@ -259,3 +259,31 @@ def test_generated_statements_follow_the_results():
     assert "lie within" in STATEMENTS["BfiveStatement"](R) and "undecided" in STATEMENTS[
         "BfiveStatement"
     ](R)
+
+
+def test_anchor_flag_counts_chemisorption_and_physisorption_anchors(tmp_path, monkeypatch):
+    from sitewindow.figures import status
+
+    data = tmp_path / "data"
+    (data / "registry").mkdir(parents=True)
+    (data / "registry" / "tier1_anchors.yaml").write_text(
+        yaml.safe_dump(
+            {"anchors": [{"id": i} for i in range(3)], "physisorption_anchors": [{"id": 0}]}
+        )
+    )
+    full = data / "processed" / "full"
+    full.mkdir(parents=True)
+    (full / "calibration_report.json").write_text(
+        json.dumps({"anchors": {"n_anchor_configurations": 2}})
+    )
+    (data / "processed" / "tier1").mkdir()
+    (data / "processed" / "tier1" / "anchors_manifest_tier1.json").write_text(
+        json.dumps({"n_physisorption_anchors": 1})
+    )
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("SITEWINDOW_DATA", str(data))
+    monkeypatch.setattr(status, "ROOT", full)
+    assert status.preliminary_flags()["anchors"] == (
+        "Tier-1 anchors: 2 of 3 chemisorption and 1 of 1 physisorption computed; "
+        "the calibration is rerun as they land"
+    )

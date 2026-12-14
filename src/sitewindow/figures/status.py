@@ -35,8 +35,14 @@ def preliminary_flags() -> dict[str, str]:
     n_reg = len(reg.get("anchors", []))
     n_done = cal.get("anchors", {}).get("n_anchor_configurations")
     if n_done is not None and n_reg:
+        # the physisorption anchors check the potential tier and do not enter the calibration
+        n_reg_p = len(reg.get("physisorption_anchors", []))
+        man = _load(paths.processed() / "tier1" / "anchors_manifest_tier1.json")
+        n_done_p = man.get("n_physisorption_anchors", 0)
+        physi = f" and {n_done_p} of {n_reg_p} physisorption" if n_reg_p else ""
         flags["anchors"] = (
-            f"Tier-1 anchors: {n_done} of {n_reg} computed; the calibration is rerun as they land"
+            f"Tier-1 anchors: {n_done} of {n_reg} chemisorption{physi} computed; "
+            "the calibration is rerun as they land"
         )
     awaiting = [
         c["site_class"]
