@@ -301,6 +301,17 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Tier-1 para recombination on the pair distance (manual C4): the 5x5 scan maximum of 1.222 eV
+  (1.319 eV refined), a path maximum before a 0.90 eV step that reaches the product and passes the
+  validity test, supersedes the first-construction record (1.615 eV refined); its saddle search
+  found no verified saddle from three starts. The basal Tier-2 offset moves to -0.044 eV
+  (previously +0.103 eV), the pooled Tier-2 offset to -0.135 eV (previously -0.037 eV) and the
+  Tier-2 discrepancy against Tier 1 to 0.194 eV root mean square, within the systematic; B5 H2
+  peaks 448 and 526 K and D2 peaks 456 and 542 K (previously 516/620 and 534/632 K), B12 T90
+  1431 K, the H2 flat-limit peak 526 K (previously 620 K), the cluster-edge network admissible;
+  B6, the leave-one-out coverage and every benchmark and hypothesis status unchanged.
+- Evaluation chain rerun on the four Tier-1 physisorption anchors: no estimate changes; the anchor
+  flag of the captions counts the physisorption anchors beside the chemisorption anchors.
 - Evaluation chain rerun on the full-tier Tier-2 sticking record and the configuration
   tie-break of the selection (manual C4): one barrier from the verification-tier configuration,
   the cluster ortho recombination (previously nine); offsets and the Tier-2 discrepancy against

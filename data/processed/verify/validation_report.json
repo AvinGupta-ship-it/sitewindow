@@ -601,14 +601,14 @@
               560.0
             ],
             "peak_median_K": [
-              516.0,
-              620.0
+              448.0,
+              526.0
             ],
             "p_within_tolerance": [
-              0.29,
-              0.183
+              0.325,
+              0.227
             ],
-            "p_two_or_more_peaks": 0.57
+            "p_two_or_more_peaks": 0.482
           },
           "D": {
             "reference_K": [
@@ -616,22 +616,22 @@
               580.0
             ],
             "peak_median_K": [
-              534.0,
-              632.0
+              456.0,
+              542.0
             ],
             "p_within_tolerance": [
-              0.354,
-              0.226
+              0.327,
+              0.231
             ],
-            "p_two_or_more_peaks": 0.58
+            "p_two_or_more_peaks": 0.518
           }
         },
-        "p_D_above_H": 0.5441624365482234,
+        "p_D_above_H": 0.525,
         "ramp_rate_K_s": 1.0,
         "pending_tier1": true,
         "barriers": {
           "basal/para_recomb": {
-            "value_eV": 1.6148377820095448,
+            "value_eV": 1.3194804321873335,
             "tier": "T1",
             "saddle_located": false,
             "calibrated": true,
@@ -641,7 +641,7 @@
             ]
           },
           "basal/ortho_recomb": {
-            "value_eV": 2.3657156851353136,
+            "value_eV": 2.218037010224208,
             "tier": "T2",
             "saddle_located": true,
             "calibrated": true,
@@ -651,7 +651,7 @@
             ]
           },
           "basal/meta_recomb": {
-            "value_eV": 1.4011723271708831,
+            "value_eV": 1.2534936522597775,
             "tier": "T2",
             "saddle_located": true,
             "calibrated": true,
@@ -660,7 +660,7 @@
             ]
           },
           "basal/meta_to_ortho_hop": {
-            "value_eV": 0.9018657831423695,
+            "value_eV": 0.7541871082312639,
             "tier": "T2",
             "saddle_located": true,
             "calibrated": true,
@@ -669,7 +669,7 @@
             ]
           },
           "basal/para_to_meta_hop": {
-            "value_eV": 1.5344266998384626,
+            "value_eV": 1.386748024927357,
             "tier": "T2",
             "saddle_located": true,
             "calibrated": true,
@@ -688,7 +688,7 @@
             ]
           },
           "basal/monomer_hop": {
-            "value_eV": 1.0601818485832553,
+            "value_eV": 0.9125031736721496,
             "tier": "T2",
             "saddle_located": true,
             "calibrated": true,
@@ -712,7 +712,7 @@
         "ramp_rate_K_s": 1.0
       },
       "metric": "two lowest H2/D2 peak temperatures within +/-50 K at 90% posterior, two peaks, D above H",
-      "summary": "H2: peaks 516/620 K vs 445/560 K (P within 50 K 0.29/0.18; two peaks 0.57); D2: peaks 534/632 K vs 490/580 K (P within 50 K 0.35/0.23; two peaks 0.58); P(D peak above H peak) 0.54; depends on the pending Tier-1 barrier scans; provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb), 1 barriers from the verification-tier configuration (full-tier barrier runs pending); located-only pairing (sensitivity): fail; channel radius 3 A (sensitivity): fail",
+      "summary": "H2: peaks 448/526 K vs 445/560 K (P within 50 K 0.33/0.23; two peaks 0.48); D2: peaks 456/542 K vs 490/580 K (P within 50 K 0.33/0.23; two peaks 0.52); P(D peak above H peak) 0.53; depends on the pending Tier-1 barrier scans; provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb), 1 barriers from the verification-tier configuration (full-tier barrier runs pending); located-only pairing (sensitivity): fail; channel radius 3 A (sensitivity): fail",
       "provisional": true,
       "provisional_reasons": [
         "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb)",
@@ -728,7 +728,7 @@
       "sensitivity_channel_radius": {
         "channel_radius_A": 3.0,
         "passed": false,
-        "summary": "H2: peaks 528/622 K vs 445/560 K (P within 50 K 0.28/0.19; two peaks 0.57); D2: peaks 540/636 K vs 490/580 K (P within 50 K 0.35/0.24; two peaks 0.59); P(D peak above H peak) 0.53",
+        "summary": "H2: peaks 446/568 K vs 445/560 K (P within 50 K 0.34/0.25; two peaks 0.60); D2: peaks 454/580 K vs 490/580 K (P within 50 K 0.34/0.32; two peaks 0.65); P(D peak above H peak) 0.53",
         "label": "sensitivity analysis at a channel radius where the Tier-1 ortho scan passes the validity test; changes no registered decision"
       },
       "zero_point_convention": "zero-point included: measured desorption peaks include zero-point energy, so the H and D barriers carry the class-level zero-point corrections at the Tier-1 verified saddles (pending: H uncorrected, D on the DERIVATIONS 4.8 baseline)"
@@ -911,15 +911,15 @@
       "predicted": {
         "p_release_gt": 0.0,
         "release_fraction": {
-          "q05": 3.345278226449854e-20,
-          "q50": 9.188612063973487e-15,
-          "q95": 1.048191147303247e-09,
+          "q05": 5.993430203716574e-18,
+          "q50": 9.651048808836326e-14,
+          "q95": 1.3221098469316433e-09,
           "p_undefined": 0.0
         },
         "T90_K": {
-          "q05": 1236.2263210263752,
-          "q50": 1476.4354271158427,
-          "q95": 1752.3505998872895,
+          "q05": 1230.6879757325842,
+          "q50": 1430.5771593897591,
+          "q95": 1652.7575669285043,
           "p_undefined": 0.0
         },
         "hold": {
@@ -929,7 +929,7 @@
         "pending_tier1": true,
         "barriers": {
           "basal/graphane_pair_recomb": {
-            "value_eV": 4.713511497732128,
+            "value_eV": 4.565832822821022,
             "tier": "T2",
             "saddle_located": false,
             "calibrated": true,
@@ -946,7 +946,7 @@
         "release_fraction_gt": 0.9
       },
       "metric": "P(release fraction > 0.9 at 723 K over 8.6e4 s) > 0.9",
-      "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1476 K; provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb), 1 barriers from the verification-tier configuration (full-tier barrier runs pending); located-only pairing (sensitivity): fail; channel radius 3 A (sensitivity): fail",
+      "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1431 K; provisional: Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb), 1 barriers from the verification-tier configuration (full-tier barrier runs pending); located-only pairing (sensitivity): fail; channel radius 3 A (sensitivity): fail",
       "provisional": true,
       "provisional_reasons": [
         "Tier-1 verified saddles pending (basal/graphane_pair_recomb, cnt_armchair/ortho_exterior_recomb@d=1.36nm, monovacancy/dangling_pair_recomb)",
@@ -962,7 +962,7 @@
       "sensitivity_channel_radius": {
         "channel_radius_A": 3.0,
         "passed": false,
-        "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1496 K",
+        "summary": "graphane same-side pair: release 0.00 [0.00, 0.00] at 723 K over 8.6e4 s, P(> 0.9) 0.00; T90 1464 K",
         "label": "sensitivity analysis at a channel radius where the Tier-1 ortho scan passes the validity test; changes no registered decision"
       },
       "zero_point_convention": "zero-point included: the measured dehydrogenation includes zero-point energy, so the H barriers carry the class-level zero-point correction (pending: H uncorrected)"
