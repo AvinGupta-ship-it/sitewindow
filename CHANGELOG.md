@@ -14,6 +14,10 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   `physisorption_anchors` in `data/registry/tier1_anchors.yaml`), run by `sitewindow tier1
   anchors` beside the chemisorption anchors and tabulated in `anchors_tier1_physisorption.parquet`
   with the classical minimum of every registered pair potential on the same structure.
+- Results of the four Tier-1 physisorption anchors (manual C2): counterpoise-corrected binding
+  energies of -9.84, -15.82, -11.87 and -9.14 kJ/mol for the slit, the tube interior, the
+  interstitial channel and the groove, with which every class of the registered C2 class table has
+  a Tier-1 anchor and C2 acceptance (iii) is met.
 - C2 acceptance (iii) in the validation report (`validation.runners.evaluate_anchor_coverage`,
   `tier1.anchor_class_coverage`): the classes of the registered C2 class table with a completed
   Tier-1 anchor and the tier metadata of the Tier-2 and Tier-3 records.

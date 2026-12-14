@@ -163,8 +163,111 @@
     }
   ],
   "wall_s_total": 303878.4015824541,
+  "n_physisorption_anchors": 4,
+  "physisorption_anchors": [
+    {
+      "key": "cnt_groove/swcnt_7_7_x3_raft/h2_groove",
+      "n_atoms": 86,
+      "converged": true,
+      "E_bind_H2_kJ_mol": -9.14296570163852,
+      "E_bind_H2_uncorrected_kJ_mol": -16.94600683190428,
+      "potential_tier_minimum_kJ_mol": {
+        "steele_buch": -6.252662880174464,
+        "steele_darkrim_levesque": -6.473661936912697,
+        "steele_buch_b3": -9.112683330515285
+      },
+      "wall_s": 5859.424307000125
+    },
+    {
+      "key": "cnt_interior/swcnt_6_6_x3/h2_interior",
+      "n_atoms": 74,
+      "converged": true,
+      "E_bind_H2_kJ_mol": -15.820664323991178,
+      "E_bind_H2_uncorrected_kJ_mol": -22.045948356423388,
+      "potential_tier_minimum_kJ_mol": {
+        "steele_buch": -9.562756937596689,
+        "steele_darkrim_levesque": -9.893303106349158,
+        "steele_buch_b3": -13.936842179291812
+      },
+      "wall_s": 1897.979809917044
+    },
+    {
+      "key": "cnt_interstitial/swcnt_10_10_x2_bundle_lattice/h2_interstitial",
+      "n_atoms": 82,
+      "converged": true,
+      "E_bind_H2_kJ_mol": -11.866202137493119,
+      "E_bind_H2_uncorrected_kJ_mol": -26.509707876026795,
+      "potential_tier_minimum_kJ_mol": {
+        "steele_buch": -7.067454755865401,
+        "steele_darkrim_levesque": -7.338353024671476,
+        "steele_buch_b3": -10.300167844831686
+      },
+      "wall_s": 5106.950915249996
+    },
+    {
+      "key": "pore_slit/slit_pore_0.70nm_4x4/h2_pore_centre",
+      "n_atoms": 66,
+      "converged": true,
+      "E_bind_H2_kJ_mol": -9.840169746815759,
+      "E_bind_H2_uncorrected_kJ_mol": -14.949327156895064,
+      "potential_tier_minimum_kJ_mol": {
+        "steele_buch": -6.613057073257358,
+        "steele_darkrim_levesque": -6.8411794480923875,
+        "steele_buch_b3": -9.637924850593752
+      },
+      "wall_s": 1333.3056112499908
+    }
+  ],
+  "class_coverage": {
+    "registered_classes": [
+      "basal",
+      "carbonyl_pair",
+      "carboxyl",
+      "cnt_armchair",
+      "cnt_groove",
+      "cnt_interior",
+      "cnt_interstitial",
+      "cnt_zigzag",
+      "divacancy_555777",
+      "divacancy_585",
+      "edge_armchair",
+      "edge_zigzag",
+      "epoxide",
+      "hydroxyl",
+      "mixed_sw_cnt",
+      "mixed_vacancy_cnt",
+      "monovacancy",
+      "pore_slit",
+      "stone_wales"
+    ],
+    "n_registered_classes": 19,
+    "with_tier1_anchor": [
+      "basal",
+      "carbonyl_pair",
+      "carboxyl",
+      "cnt_armchair",
+      "cnt_groove",
+      "cnt_interior",
+      "cnt_interstitial",
+      "cnt_zigzag",
+      "divacancy_555777",
+      "divacancy_585",
+      "edge_armchair",
+      "edge_zigzag",
+      "epoxide",
+      "hydroxyl",
+      "mixed_sw_cnt",
+      "mixed_vacancy_cnt",
+      "monovacancy",
+      "pore_slit",
+      "stone_wales"
+    ],
+    "without_tier1_anchor": [],
+    "criterion_iii_met": true
+  },
   "failed": [],
   "files": {
-    "anchors_tier1.parquet": "15eec860d4079b6209e78ad317959111f949a881b510a9be23b00ce761e588e2"
+    "anchors_tier1.parquet": "2b45e894b1be1a29fbb73382867755427935994778b5183d56dd38be66935c8d",
+    "anchors_tier1_physisorption.parquet": "27f406afaedf7f8b2aa91d0977154809870d9e9aba9469046f399d5475d4ba13"
   }
 }
