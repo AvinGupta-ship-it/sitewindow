@@ -36,9 +36,9 @@
     },
     "theta_optimum_released": 0.4,
     "D_released_at_optimum": {
-     "q05": 2.3807706695264674e-08,
-     "q50": 0.14245958088068716,
-     "q95": 1.0768457872896624
+     "q05": 2.3807706692666976e-08,
+     "q50": 0.14215490282613102,
+     "q95": 1.0762979235668757
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -108,7 +108,7 @@
     "D_dischargeable_at_optimum": {
      "q05": 0.0,
      "q50": 0.0,
-     "q95": 0.016766542215952383
+     "q95": 0.016754540658840668
     },
     "theta_optimum_released": 1.0,
     "D_released_at_optimum": {
@@ -150,9 +150,9 @@
     },
     "theta_optimum_released": 0.25,
     "D_released_at_optimum": {
-     "q05": 0.1959317344424225,
-     "q50": 0.7732552991701298,
-     "q95": 1.3304474209947952
+     "q05": 0.19198176596544939,
+     "q50": 0.7676619515390153,
+     "q95": 1.3254099618952804
     },
     "D_dischargeable_at_saturation": {
      "q05": 0.0,
@@ -211,8 +211,7 @@
     "barrier_flags": [
      "path_maximum_not_a_saddle",
      "class_offset_pooled_from_3_tier1_pair(s)",
-     "tier1_pending",
-     "verification_tier_configuration"
+     "tier1_pending"
     ]
    },
    "W4_423": {
@@ -246,8 +245,7 @@
     "barrier_flags": [
      "path_maximum_not_a_saddle",
      "class_offset_pooled_from_3_tier1_pair(s)",
-     "tier1_pending",
-     "verification_tier_configuration"
+     "tier1_pending"
     ]
    },
    "W4_473": {
@@ -281,8 +279,7 @@
     "barrier_flags": [
      "path_maximum_not_a_saddle",
      "class_offset_pooled_from_3_tier1_pair(s)",
-     "tier1_pending",
-     "verification_tier_configuration"
+     "tier1_pending"
     ]
    },
    "W4_573": {
@@ -316,8 +313,7 @@
     "barrier_flags": [
      "path_maximum_not_a_saddle",
      "class_offset_pooled_from_3_tier1_pair(s)",
-     "tier1_pending",
-     "verification_tier_configuration"
+     "tier1_pending"
     ]
    }
   },
@@ -3924,7 +3920,6 @@
      "path_maximum_not_a_saddle",
      "class_offset_pooled_from_3_tier1_pair(s)",
      "tier1_pending",
-     "verification_tier_configuration",
      "sheet_vacancy_barrier_applied_to_tube_vacancy"
     ]
    },
@@ -3960,7 +3955,6 @@
      "path_maximum_not_a_saddle",
      "class_offset_pooled_from_3_tier1_pair(s)",
      "tier1_pending",
-     "verification_tier_configuration",
      "sheet_vacancy_barrier_applied_to_tube_vacancy"
     ]
    },
@@ -3996,7 +3990,6 @@
      "path_maximum_not_a_saddle",
      "class_offset_pooled_from_3_tier1_pair(s)",
      "tier1_pending",
-     "verification_tier_configuration",
      "sheet_vacancy_barrier_applied_to_tube_vacancy"
     ]
    },
@@ -4032,7 +4025,6 @@
      "path_maximum_not_a_saddle",
      "class_offset_pooled_from_3_tier1_pair(s)",
      "tier1_pending",
-     "verification_tier_configuration",
      "sheet_vacancy_barrier_applied_to_tube_vacancy"
     ]
    }

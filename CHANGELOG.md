@@ -301,6 +301,13 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Evaluation chain rerun on the full-tier Tier-2 sticking record and the configuration
+  tie-break of the selection (manual C4): one barrier from the verification-tier configuration,
+  the cluster ortho recombination (previously nine); offsets and the Tier-2 discrepancy against
+  Tier 1 unchanged; with the 12x12 hop records B5 H2 peaks 516 and 620 K and D2 peaks 534 and
+  632 K (previously 516/618 and 532/627 K) and the H2 flat-limit peak 620 K (previously 618 K);
+  B6, B12, H4, the leave-one-out coverage and every benchmark and hypothesis status unchanged;
+  C2 acceptance (iii) passes in the validation report.
 - Configuration tier in the barrier selection (manual C4, configuration tier in the selection):
   the configuration tier of the run is the last key of `barrier_sources._rank`
   (`CONFIGURATION_PREFERENCE`, full tier before verification tier), so that of two records equal

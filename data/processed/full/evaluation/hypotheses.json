@@ -724,13 +724,13 @@
   "p_ordering_reversed": 0.368,
   "p_ordering_shared_prefactor_sensitivity": 0.632,
   "flat_limit_high_temperature_peak_K": {
-   "q05": 461.8,
-   "q50": 618.0,
-   "q95": 766.2,
-   "p_undefined": 0.44099999999999995
+   "q05": 468.9,
+   "q50": 620.0,
+   "q95": 770.0,
+   "p_undefined": 0.43000000000000005
   },
-  "p_flat_peak_within_50K_of_560K": 0.18400000000000002,
-  "p_flat_peak_misses_by_more_than_100K": 0.6499999999999999,
+  "p_flat_peak_within_50K_of_560K": 0.183,
+  "p_flat_peak_misses_by_more_than_100K": 0.647,
   "status": "undetermined",
   "preliminary": true,
   "depends_on": [
@@ -744,13 +744,13 @@
    "channel_radius_A": 3.0,
    "status": "undetermined",
    "flat_limit_high_temperature_peak_K": {
-    "q05": 478.0,
-    "q50": 620.0,
-    "q95": 754.0,
-    "p_undefined": 0.44599999999999995
+    "q05": 478.5,
+    "q50": 622.0,
+    "q95": 759.5,
+    "p_undefined": 0.43400000000000005
    },
-   "p_flat_peak_within_50K_of_560K": 0.194,
-   "p_flat_peak_misses_by_more_than_100K": 0.637,
+   "p_flat_peak_within_50K_of_560K": 0.19299999999999998,
+   "p_flat_peak_misses_by_more_than_100K": 0.636,
    "p_T90_decreasing_with_curvature": 0.632,
    "p_ordering_reversed": 0.368,
    "T90_K": {
@@ -825,8 +825,8 @@
    "f_q05": 7.948665238853503e-05,
    "f_q95": 0.2639237996775304,
    "dilute_dimers_for_comparison": {
-    "p_f_below_half": 0.49,
-    "f_q50": 0.5000000436189573
+    "p_f_below_half": 0.503,
+    "f_q50": 0.49999077624920085
    }
   },
   "flat_sheet_clause_met": true,
@@ -840,7 +840,6 @@
     "barrier_prior_only": false,
     "depends_on": [
      "Tier-1 barrier scan pending",
-     "barriers from the verification-tier configuration (full-tier barrier runs pending)",
      "release barrier is a path maximum"
     ]
    },
@@ -876,7 +875,6 @@
     "depends_on": [
      "Tier-1 barrier scan pending",
      "barrier transferred from another diameter or class",
-     "barriers from the verification-tier configuration (full-tier barrier runs pending)",
      "release barrier is a path maximum"
     ]
    },
@@ -934,7 +932,6 @@
    "depends_on": [
     "Tier-1 barrier scan pending",
     "barrier transferred from another diameter or class",
-    "barriers from the verification-tier configuration (full-tier barrier runs pending)",
     "release barrier is a path maximum"
    ]
   },
