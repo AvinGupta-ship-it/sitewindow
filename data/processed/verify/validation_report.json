@@ -722,7 +722,7 @@
         "rule": "located_at_both_tiers",
         "registered_rule": "computed_at_both_tiers",
         "passed": false,
-        "summary": "H2: peaks 520/529 K vs 445/560 K (P within 50 K 0.29/0.12; two peaks 0.25); D2: peaks 540/548 K vs 490/580 K (P within 50 K 0.34/0.11; two peaks 0.26); P(D peak above H peak) 0.56; depends on the pending Tier-1 barrier scans",
+        "summary": "H2: peaks 448/516 K vs 445/560 K (P within 50 K 0.34/0.19; two peaks 0.41); D2: peaks 454/526 K vs 490/580 K (P within 50 K 0.34/0.17; two peaks 0.46); P(D peak above H peak) 0.53; depends on the pending Tier-1 barrier scans",
         "label": "sensitivity analysis; the located-only pairing rule was introduced after registration and changes no registered decision"
       },
       "sensitivity_channel_radius": {
