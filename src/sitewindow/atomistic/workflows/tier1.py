@@ -812,6 +812,73 @@ def _anchor_record(
 
 
 ENGINE_LABELS = {"PBE_D3": "gpaw:PBE-D3(BJ)", "PBE": "gpaw:PBE"}
+PHYSISORPTION_NUMERICAL_SIGMA_EV = 0.005
+"""Numerical uncertainty of a Tier-1 physisorption binding energy (self-consistent field at
+1e-5 eV per valence electron, k-mesh of the chemisorption protocol); the basis component, half the
+counterpoise correction, is added in quadrature (manual C2, Tier-1 physisorption protocol)."""
+
+
+def _physisorption_record(d: dict[str, Any]) -> SiteEnergyRecord:
+    """Tier-1 H2 binding energy of a physisorption anchor (counterpoise-corrected)."""
+    from sitewindow.atomistic.workflows.tier1_physisorption import ENGINE_LABEL
+
+    b = d["binding_eV"]
+    basis = 0.5 * abs(float(b["basis_superposition_eV"]))
+    return SiteEnergyRecord(
+        config_hash=d["config_hash"],
+        tier=Tier.T1,
+        engine=ENGINE_LABEL,
+        quantity=Quantity.E_bind_H2,
+        value=UncertainScalar(
+            value=float(b["E_bind_H2_counterpoise"]),
+            sigma=float(np.hypot(PHYSISORPTION_NUMERICAL_SIGMA_EV, basis)),
+            components={"numerical": PHYSISORPTION_NUMERICAL_SIGMA_EV, "basis": basis},
+        ),
+        reference_state=ReferenceState.H2_molecule,
+        converged=bool(d["converged"]),
+        provenance=Provenance(
+            kind=ProvenanceKind.computed_here,
+            source_id=d["config_hash"],
+            identifier=d["key"],
+            extraction=Extraction.computed,
+            settings_hash=d["settings_hash"],
+        ),
+        site_class=SiteClassName(d["site_class"]),
+        site_id=d["site_id"],
+        n_H=0,
+        n_atoms=d["n_atoms"],
+        supercell=d["substrate"],
+    )
+
+
+def _physisorption_summary(d: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "key": d["key"],
+        "n_atoms": d["n_atoms"],
+        "converged": d["converged"],
+        "E_bind_H2_kJ_mol": d["binding_kJ_mol"]["E_bind_H2_counterpoise"],
+        "E_bind_H2_uncorrected_kJ_mol": d["binding_kJ_mol"]["E_bind_H2_uncorrected"],
+        "potential_tier_minimum_kJ_mol": {
+            k: v["E_site_min_kJ_mol"] for k, v in (d.get("potential_tier") or {}).items()
+        },
+        "wall_s": d["wall_s"],
+    }
+
+
+def anchor_class_coverage(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Acceptance criterion (iii) of C2 over the registered class list, the catalogue's classes
+    (the class table of C2, physisorption set included): which classes have at least one
+    completed Tier-1 anchor, chemisorption or physisorption."""
+    registered = sorted(catalogue())
+    have = sorted({str(d["site_class"]) for d in records} & set(registered))
+    missing = [c for c in registered if c not in have]
+    return {
+        "registered_classes": registered,
+        "n_registered_classes": len(registered),
+        "with_tier1_anchor": have,
+        "without_tier1_anchor": missing,
+        "criterion_iii_met": not missing,
+    }
 
 
 def collect_anchor_table(out_dir: Path) -> dict[str, Any]:
@@ -820,11 +887,16 @@ def collect_anchor_table(out_dir: Path) -> dict[str, Any]:
     Records are written for both the PBE-D3(BJ) (the Tier-1 protocol) and the PBE-only energies,
     distinguished by the engine label, so that the PBE values can be compared with published PBE
     anchors while the calibration of C3 uses the dispersion-corrected tier. Sequential binding
-    energies are formed when the parent configuration's anchor exists.
+    energies are formed when the parent configuration's anchor exists. Physisorption anchors
+    (optB88-vdW, ``tier1_physisorption``) go to ``anchors_tier1_physisorption.parquet``, and the
+    manifest records which classes of the catalogue have a completed Tier-1 anchor (acceptance
+    criterion (iii) of C2).
     """
     out_dir = Path(out_dir)
     files = sorted((out_dir / "anchors").glob("*.json")) if (out_dir / "anchors").exists() else []
-    anchors = [json.loads(p.read_text()) for p in files]
+    loaded = [json.loads(p.read_text()) for p in files]
+    anchors = [d for d in loaded if d.get("kind") != "physisorption"]
+    physisorption = [d for d in loaded if d.get("kind") == "physisorption"]
     by_key = {d["key"]: d for d in anchors}
     records: list[SiteEnergyRecord] = []
     for d in anchors:
@@ -919,6 +991,9 @@ def collect_anchor_table(out_dir: Path) -> dict[str, Any]:
             for d in anchors
         ],
         "wall_s_total": float(sum(d["wall_s"] for d in anchors)),
+        "n_physisorption_anchors": len(physisorption),
+        "physisorption_anchors": [_physisorption_summary(d) for d in physisorption],
+        "class_coverage": anchor_class_coverage(loaded),
         "failed": [
             json.loads(p.read_text()) for p in sorted((out_dir / "anchors_failed").glob("*.json"))
         ]
@@ -929,6 +1004,13 @@ def collect_anchor_table(out_dir: Path) -> dict[str, Any]:
         out_dir.mkdir(parents=True, exist_ok=True)
         p = write_table(frame, out_dir / "anchors_tier1.parquet", {"tier": "T1"})
         manifest["files"] = {p.name: sha256_file(p)}
+        if physisorption:
+            q = write_table(
+                records_to_frame([_physisorption_record(d) for d in physisorption]),
+                out_dir / "anchors_tier1_physisorption.parquet",
+                {"tier": "T1"},
+            )
+            manifest["files"][q.name] = sha256_file(q)
         (out_dir / "anchors_manifest_tier1.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return {"records": frame, "manifest": manifest}
 
@@ -978,6 +1060,20 @@ def _anchor_zero_point_logged(
         log.error("anchor zero-point corrections failed: %s", str(exc).splitlines()[0])
 
 
+def _plan_item(
+    rnd: int, key: str, tag: str, n_atoms: int, kind: str = "chemisorption"
+) -> dict[str, Any]:
+    return {
+        "round": rnd,
+        "key": key,
+        "kind": kind,
+        "n_atoms": n_atoms,
+        "selected": False,
+        "status": "pending",
+        "record": f"{tag}.json",
+    }
+
+
 def run_anchor_set(
     settings: Tier1Settings,
     cache_dir: Path,
@@ -993,7 +1089,9 @@ def run_anchor_set(
     zero_point_only: bool = False,
 ) -> dict[str, Any]:
     """Run the anchor registry in order, skipping anchors whose record exists, rebuilding the
-    anchor table after each one; returns the plan with the status of every anchor.
+    anchor table after each one; returns the plan with the status of every anchor. The
+    registry's physisorption anchors (``physisorption_anchors``, optB88-vdW) are part of the same
+    plan and are computed by ``tier1_physisorption.anchor_physisorption``.
 
     An anchor whose self-consistent field or relaxation fails is recorded under
     ``anchors_failed/`` with the reason and the set continues; failed anchors are skipped on
@@ -1003,23 +1101,30 @@ def run_anchor_set(
     the corrections of the completed anchors, before any further anchor (manual C4, queue order of
     the zero-point corrections).
     """
+    from sitewindow.atomistic.workflows.tier1_physisorption import (
+        PhysisorptionSettings,
+        anchor_physisorption,
+        physisorption_anchors,
+    )
+
     cache_dir, out_dir = Path(cache_dir), Path(out_dir)
+    registry = load_anchor_registry(registry_path)
+    targets: list[Any] = [cfg for _, cfg in resolve_anchors(registry)]
     plan: list[dict[str, Any]] = []
-    for rnd, cfg in resolve_anchors(load_anchor_registry(registry_path)):
-        selected = (rounds is None or rnd in rounds) and (keys is None or cfg.key in keys)
-        record = out_dir / "anchors" / f"{anchor_tag(cfg)}.json"
-        failed = out_dir / "anchors_failed" / f"{anchor_tag(cfg)}.json"
-        status = "done" if record.exists() else ("failed" if failed.exists() else "pending")
-        plan.append(
-            {
-                "round": rnd,
-                "key": cfg.key,
-                "n_atoms": len(cfg.substrate) + cfg.n_H,
-                "selected": selected,
-                "status": status,
-                "record": str(record),
-            }
+    for rnd, cfg in resolve_anchors(registry):
+        plan.append(_plan_item(rnd, cfg.key, anchor_tag(cfg), len(cfg.substrate) + cfg.n_H))
+    for a in physisorption_anchors(registry):
+        targets.append(a)
+        plan.append(_plan_item(a.round, a.key, a.tag, a.n_atoms(), "physisorption"))
+    for item in plan:
+        item["selected"] = (rounds is None or item["round"] in rounds) and (
+            keys is None or item["key"] in keys
         )
+        record = Path(item["record"])
+        failed = out_dir / "anchors_failed" / record.name
+        item["record"] = str(out_dir / "anchors" / record.name)
+        done = (out_dir / "anchors" / record.name).exists()
+        item["status"] = "done" if done else ("failed" if failed.exists() else "pending")
     if dry_run:
         return {"plan": plan}
     if engine is None:
@@ -1029,7 +1134,11 @@ def run_anchor_set(
         _anchor_zero_point_logged(settings, cache_dir, out_dir, engine)
     if zero_point_only:
         return {"plan": plan}
-    for item, (_, cfg) in zip(plan, resolve_anchors(load_anchor_registry(registry_path))):
+    phys_settings = replace(PhysisorptionSettings.from_registry(registry), kmesh=settings.kmesh)
+    # every class receives its round-r anchor before any class its round-(r+1) anchor
+    order = sorted(range(len(plan)), key=lambda i: plan[i]["round"])
+    for i in order:
+        item, cfg = plan[i], targets[i]
         if not item["selected"] or item["status"] == "done":
             continue
         if item["status"] == "failed" and not retry_failed:
@@ -1037,7 +1146,10 @@ def run_anchor_set(
         log.info("anchor %s (round %d, %d atoms) starting", cfg.key, item["round"], item["n_atoms"])
         t0 = time.perf_counter()
         try:
-            res = anchor_configuration(cfg, settings, cache_dir, out_dir, log_dir, engine)
+            if item["kind"] == "physisorption":
+                res = anchor_physisorption(cfg, phys_settings, cache_dir, out_dir, log_dir)
+            else:
+                res = anchor_configuration(cfg, settings, cache_dir, out_dir, log_dir, engine)
         except (ConvergenceError, RuntimeError) as exc:
             reason = str(exc).splitlines()[0]
             log.error("anchor %s failed: %s", cfg.key, reason)
@@ -1045,7 +1157,7 @@ def run_anchor_set(
             item["reason"] = reason
             if is_master():
                 (out_dir / "anchors_failed").mkdir(parents=True, exist_ok=True)
-                (out_dir / "anchors_failed" / f"{anchor_tag(cfg)}.json").write_text(
+                (out_dir / "anchors_failed" / Path(item["record"]).name).write_text(
                     json.dumps(
                         {"key": cfg.key, "reason": reason, "wall_s": time.perf_counter() - t0},
                         indent=2,
@@ -1055,7 +1167,10 @@ def run_anchor_set(
             continue
         item["status"] = "done"
         item["wall_s"] = res["wall_s"]
-        item["E_bind_H_atom_PBE_D3"] = res["binding_eV"]["E_bind_H_atom_PBE_D3"]
+        if item["kind"] == "physisorption":
+            item["E_bind_H2_eV"] = res["binding_eV"]["E_bind_H2_counterpoise"]
+        else:
+            item["E_bind_H_atom_PBE_D3"] = res["binding_eV"]["E_bind_H_atom_PBE_D3"]
         collect_anchor_table(out_dir)
         if zero_point:
             _anchor_zero_point_logged(settings, cache_dir, out_dir, engine)
@@ -1064,6 +1179,7 @@ def run_anchor_set(
 
 __all__ = [
     "ANCHOR_ZPE_FILE",
+    "anchor_class_coverage",
     "anchor_zero_point",
     "Tier1Settings",
     "Tier1Engine",

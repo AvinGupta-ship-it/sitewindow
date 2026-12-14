@@ -1684,6 +1684,66 @@ def run_monotone_convergence(tier: str = "verify") -> dict:
     return evaluate_monotone_convergence(frames)
 
 
+def evaluate_anchor_coverage(anchor_records: list[dict], frames: dict[str, pd.DataFrame]) -> dict:
+    """C2 acceptance (iii): every class has at least one Tier-1 anchor and all Tier-2/3 values
+    carry tier metadata. The class list is the registered class table of C2, which the catalogue
+    holds as its classes, the physisorption set included (``tier1.anchor_class_coverage``); the
+    anchors are the completed records, chemisorption (PBE-D3(BJ)) and physisorption
+    (optB88-vdW)."""
+    from sitewindow.atomistic.workflows.tier1 import anchor_class_coverage
+
+    cov = anchor_class_coverage(anchor_records)
+    n_phys = sum(1 for d in anchor_records if d.get("kind") == "physisorption")
+    n_chem = len(anchor_records) - n_phys
+    meta = {
+        label: {"n_records": int(len(f)), "with_tier": int((f["tier"].astype(str) == label).sum())}
+        for label, f in frames.items()
+    }
+    tiers_ok = all(v["n_records"] == v["with_tier"] for v in meta.values())
+    passed = bool(cov["criterion_iii_met"] and tiers_ok) if anchor_records else None
+    missing = cov["without_tier1_anchor"]
+    summary = (
+        f"Tier-1 anchor of every class of the C2 class list (the catalogue's "
+        f"{cov['n_registered_classes']} classes, physisorption set included): "
+        f"{len(cov['with_tier1_anchor'])} of {cov['n_registered_classes']} with a completed anchor "
+        f"({n_chem} chemisorption, {n_phys} physisorption anchors)"
+        + (f"; without an anchor: {', '.join(missing)}" if missing else "")
+        + "; tier metadata: "
+        + (
+            ", ".join(f"{k} {v['with_tier']}/{v['n_records']}" for k, v in meta.items())
+            or "no Tier-2/3 table"
+        )
+    )
+    return {
+        "id": "C2(iii)",
+        "passed": passed,
+        "predicted": {"class_coverage": cov, "tier_metadata": meta},
+        "reference": {
+            "criterion": "every class has >= 1 Tier-1 anchor (registered C2 acceptance (iii))"
+        },
+        "metric": "classes of the C2 class list with a completed Tier-1 anchor; Tier-2/3 records "
+        "whose tier field names their tier",
+        "summary": summary,
+    }
+
+
+def run_anchor_coverage(tier: str = "verify") -> dict:
+    """C2 acceptance (iii) from the Tier-1 anchor records and the Tier-2/3 landscape tables
+    (``evaluate_anchor_coverage``)."""
+    import pandas as pd
+
+    root = paths.processed() / "tier1" / "anchors"
+    records = (
+        [json.loads(q.read_text()) for q in sorted(root.glob("*.json"))] if root.exists() else []
+    )
+    frames = {}
+    for label, sub in (("T2", ""), ("T3", "tier3")):
+        found = _landscape_table(tier, sub)
+        if found is not None:
+            frames[label] = pd.read_parquet(found[0])
+    return evaluate_anchor_coverage(records, frames)
+
+
 ZERO_POINT_CONVENTION: dict[str, str] = {
     "B1": "electronic: the reference is a 0 K electronic binding energy without zero-point energy (DMC and PBE, registry conditions), so the computed binding energy is compared without the C-H stretch correction",
     "B2": "electronic: the reference is the PBE sticking barrier of the cited calculations, an electronic barrier, so the computed barrier is compared without a zero-point correction",
@@ -1717,6 +1777,7 @@ def run_all(tier: str = "verify") -> dict:
         run_B7(reg),
         run_B11(reg, tier),
         run_B12(reg),
+        run_anchor_coverage(tier),
         run_graphene_limit(tier),
         run_monotone_convergence(tier),
     ]
@@ -1764,6 +1825,8 @@ __all__ = [
     "evaluate_B11",
     "run_B11",
     "run_graphene_limit",
+    "run_anchor_coverage",
+    "evaluate_anchor_coverage",
     "evaluate_graphene_limit",
     "evaluate_B5",
     "evaluate_B6",

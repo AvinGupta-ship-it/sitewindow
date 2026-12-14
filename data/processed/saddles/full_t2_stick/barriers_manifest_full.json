@@ -1,0 +1,69 @@
+{
+  "tier": "full",
+  "calculator": {
+    "name": "tblite",
+    "tier": "T2",
+    "settings": {
+      "method": "GFN2-xTB",
+      "accuracy": 1.0,
+      "electronic_temperature": 3000.0,
+      "max_iterations": 300,
+      "spin_polarized": true
+    },
+    "settings_hash": "1db062cf2e92d31d"
+  },
+  "stick_calculator_settings": {
+    "electronic_temperature": 300.0
+  },
+  "stick_recipes": {
+    "basal": {
+      "supercell": 10
+    }
+  },
+  "stick_settings_hash": "1ad38283192827fb",
+  "methods": [
+    "constrained_scan",
+    "ci_neb",
+    "saddle_search"
+  ],
+  "primary_method": {
+    "stick": "constrained_scan",
+    "recomb": "ci_neb",
+    "migration": "ci_neb"
+  },
+  "verified_saddle_first": true,
+  "saddle_seed_profiles": [
+    "data/processed/verify/tier3/c4_cluster/barrier_profiles_verify.json",
+    "data/processed/verify/tier3/c4_recomb/barrier_profiles_verify.json",
+    "data/processed/verify/tier3/barrier_profiles_verify.json"
+  ],
+  "saddle_steps": 150,
+  "saddle_attempts": 3,
+  "saddle_relax_steps": 100,
+  "graphane_supercell": 6,
+  "grid_step_A": 0.1,
+  "recombination_scan_coordinate": "H-H distance of the designated pair",
+  "refine_step_A": 0.02,
+  "fmax_eV_A": 0.05,
+  "tube_radius_optimization": {},
+  "neb_images": 7,
+  "neb_spring_eV_A": 0.1,
+  "refinement": null,
+  "seed_profiles": null,
+  "seed_pathways": null,
+  "reference_energies_eV": {
+    "E_H2": -26.740252835707285,
+    "E_H": -11.681719145258556,
+    "H2_bond_A": 0.7766856000000004
+  },
+  "n_records": 1,
+  "n_pathways": 1,
+  "n_excluded": 0,
+  "package_version": "0.1.0",
+  "wall_s": 1.234849083935842,
+  "files": {
+    "barriers_full.parquet": "b1b9868625060a3bd90c712c0ef3965380b0160b56dc4ed53284c8fb6ff43822",
+    "barrier_profiles_full.json": "f31eacf20afc3822b70c9a771c1d2b1c03b7b9be32ae74956b433c9c3df9d1fe",
+    "barriers_full_excluded.csv": "9dcfdf55e8e366ffd2dcc504d24acf6deb74a82b73788fc0dcbeb6f1c4e37e6a"
+  }
+}

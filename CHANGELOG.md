@@ -6,6 +6,20 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Tier-1 physisorption anchors (manual C2, Tier 1 and acceptance (iii)): one optB88-vdW anchor
+  for each class of the physisorption set without a chemisorption configuration (slit pore, tube
+  interior, the interstitial channel of the hexagonal bundle lattice, the groove of a tube raft),
+  H2 relaxed on a rigid carbon substrate in the LCAO dzp basis with the counterpoise correction
+  (`atomistic.workflows.tier1_physisorption`; `physisorption_protocol` and
+  `physisorption_anchors` in `data/registry/tier1_anchors.yaml`), run by `sitewindow tier1
+  anchors` beside the chemisorption anchors and tabulated in `anchors_tier1_physisorption.parquet`
+  with the classical minimum of every registered pair potential on the same structure.
+- C2 acceptance (iii) in the validation report (`validation.runners.evaluate_anchor_coverage`,
+  `tier1.anchor_class_coverage`): the classes of the registered C2 class table with a completed
+  Tier-1 anchor and the tier metadata of the Tier-2 and Tier-3 records.
+- Full-tier record of the Tier-2 monomer sticking pathway (`data/processed/saddles/full_t2_stick`),
+  reproduced from the verification-tier cache without a new evaluation, so that the Tier-2 basal
+  and pooled barrier offsets rest on full-tier records.
 - Admission of Tier-3 barriers (manual C2, Tier 3; C3; C4, admission of Tier-3 barriers): a
   Tier-3 barrier enters an estimate only for a class that passed the per-class validation
   against Tier 1 (`barrier_sources.tier3_validation`: at least three Tier-1/Tier-3 pairs under

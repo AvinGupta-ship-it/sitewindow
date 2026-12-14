@@ -88,6 +88,36 @@ anchors:
   - {round: 7, site_class: basal, configuration: tetramer, recipe: {supercell: 5}}
   - {round: 7, site_class: basal, configuration: graphane, recipe: {supercell: 5}}
 
+# Tier-1 physisorption anchors (manual C2, Tier 1 and acceptance criterion (iii)): the registered
+# Tier 1 treats physisorption with the vdW-DF family (optB88-vdW), and criterion (iii) asks a
+# Tier-1 anchor of every class of the C2 class table, whose physisorption set the catalogue holds
+# as four classes without chemisorption configurations. One anchor each, in round 1: H2 at the
+# class's site on a rigid carbon substrate (a slit of two 4x4 sheets, an isolated armchair tube, the
+# hexagonal bundle lattice with one tube per cell for the interstitial channel, a raft of parallel
+# tubes for the groove; walls 3.2 A apart as in the catalogue's bundles), the molecule relaxed with
+# optB88-vdW in the LCAO dzp basis and its binding energy corrected by the counterpoise method
+# (sitewindow.atomistic.workflows.tier1_physisorption; the plane-wave form of optB88-vdW does not
+# converge in the environment's GPAW build). Sizes are catalogue recipe values: the 0.7 nm slit of
+# the verification recipe, the 0.8 nm interior, and for the interstitial channel the 1.4 nm tube,
+# the smallest recipe diameter whose channel binds H2 under the pair potentials (the 1.0 nm
+# channel is repulsive, +12 kJ/mol); the groove on the 1.0 nm tube.
+physisorption_protocol:
+  engine: gpaw
+  functional: optB88-vdW
+  mode: lcao
+  basis: dzp
+  grid_spacing_A: 0.18
+  convergence_energy_eV: 1.0e-5
+  fmax_eV_A: 0.02
+  relax_steps: 150
+  counterpoise: true
+  substrate: rigid builder geometry
+physisorption_anchors:
+  - {round: 1, site_class: pore_slit, geometry: slit, width_nm: 0.7, supercell: 4}
+  - {round: 1, site_class: cnt_interior, geometry: tube_interior, diameter_nm: 0.8, length: 3}
+  - {round: 1, site_class: cnt_interstitial, geometry: bundle_lattice, diameter_nm: 1.4, length: 2}
+  - {round: 1, site_class: cnt_groove, geometry: raft, diameter_nm: 1.0, length: 3}
+
 # Tier-1 barrier anchors (manual C2 and C3; benchmark B2 is decided at Tier 1 only): constrained
 # scans (the C-H distance for sticking, the pair coordinate for recombination, manual C2, scan
 # construction) with the Tier-1 LCAO relaxation protocol and plane-wave single points on the
