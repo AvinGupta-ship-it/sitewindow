@@ -301,6 +301,17 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Tier-1 ortho recombination on the pair distance (manual C4): the 5x5 scan maximum of 1.857 eV
+  (1.819 eV refined), a path maximum before a 2.41 eV step that reaches the product and passes the
+  validity test, supersedes the first-construction record (2.526 eV refined, set aside as atomic
+  desorption) and replaces the full-tier Tier-2 saddle as the ortho barrier; its saddle search
+  found no verified saddle from three starts. The basal Tier-2 offset moves to -0.177 eV over
+  three pairs (previously -0.044 eV), the pooled Tier-2 offset to -0.212 eV over four pairs
+  (previously -0.135 eV), and the Tier-2 discrepancy against Tier 1 to 0.278 eV root mean square,
+  0.194 eV beyond the systematic; the basal class reaches three Tier-1/Tier-3 pairs and fails the
+  Tier-3 validation above the coverage band. B5 H2 peaks 432 and 504 K and D2 peaks 442 and 510 K
+  (previously 448/526 and 456/542 K), B12 T90 1387 K, the H2 flat-limit peak 504 K (previously
+  526 K); B6, the leave-one-out coverage and every benchmark and hypothesis status unchanged.
 - Tier-1 para recombination on the pair distance (manual C4): the 5x5 scan maximum of 1.222 eV
   (1.319 eV refined), a path maximum before a 0.90 eV step that reaches the product and passes the
   validity test, supersedes the first-construction record (1.615 eV refined); its saddle search
