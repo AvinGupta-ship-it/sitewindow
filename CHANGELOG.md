@@ -301,6 +301,11 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Path maximum of a scan that rises to its product (manual C4): a recombination scan that reaches
+  its product with no converged point above the product state enters with the reaction energy as
+  its path maximum (`barrier_sources.product_state_maximum`), flagged
+  `path_maximum_at_product_state`, as the bands already did. The Tier-1 graphane-pair scan (4.030
+  eV at 0.82 Å, 4.260 eV refined, product state 4.353 and 4.377 eV) is the only record affected.
 - Tier-1 ortho recombination on the pair distance (manual C4): the 5x5 scan maximum of 1.857 eV
   (1.819 eV refined), a path maximum before a 2.41 eV step that reaches the product and passes the
   validity test, supersedes the first-construction record (2.526 eV refined, set aside as atomic

@@ -27,6 +27,15 @@ the kinetics report, and no estimate, pair, offset or discrepancy reads it, so i
 value at that tier and enters from the next tier down through that tier's calibration, from Tier 3
 only for a class whose Tier-3 values passed the per-class validation (below).
 
+Path maximum at the product state (manual C4, path maximum of a scan that rises to its product).
+The constrained scan records the maximum over its converged points and, separately, the energy of
+the product state relaxed at the end of the path. For a recombination path that reaches its
+product and has no point above that product state (an endothermic release rising all the way to
+H2 above the pair), the maximum along the path is the product state itself, as the band of the
+same pathway reports it, and the reverse reaction is barrierless; such a record enters with the
+reaction energy as its path maximum (``product_state_maximum``), flagged
+``path_maximum_at_product_state``, and the table keeps both values.
+
 Selection (``estimate_barriers``). A pathway is requested by site class and name, and by
 diameter for tube pathways. Tiers are preferred in the order T1 (the plane-wave refinement of
 the Tier-1 saddle or scan where present, else the Tier-1 value itself), T2, T3: Tier 2 is the
@@ -318,6 +327,9 @@ class BarrierRecord:
     superseded_by: str | None = None
     """The scan construction whose record of the same pathway, method, engine and settings
     supersedes this record of the first construction (module docstring), or None."""
+    maximum_at_product: bool = False
+    """True when the record's value is the energy of the product state of a scan whose path rises
+    to its product with no point above it (``product_state_maximum``)."""
 
     @property
     def key(self) -> str:
@@ -489,6 +501,21 @@ def channel_violation(
     return f"the maximum leaves the recombination channel ({', '.join(far)}, H-H {hh:.2f} A)"
 
 
+def product_state_maximum(rec: BarrierRecord) -> BarrierRecord:
+    """The record with the product state's energy as its path maximum where a recombination scan
+    that reaches its product has no point above that state (module docstring), else unchanged."""
+    if (
+        rec.method in SCAN_METHODS
+        and rec.kind == RECOMBINATION_KIND
+        and not rec.saddle_located
+        and rec.product_reached
+        and rec.reaction_energy_eV is not None
+        and rec.reaction_energy_eV > rec.value_eV
+    ):
+        return replace(rec, value_eV=float(rec.reaction_energy_eV), maximum_at_product=True)
+    return rec
+
+
 def path_maximum_failure(rec: BarrierRecord) -> str | None:
     """Why a record entering as a flagged path maximum is not a barrier of its pathway (module
     docstring, validity of path maxima), or None when it passes or is a located saddle."""
@@ -634,6 +661,7 @@ def load_barrier_records(
         records = apply_saddle_verdicts(records, verdicts)
     else:
         records = _with_search_verdicts(records, verdicts)
+    records = [product_state_maximum(r) for r in records]
     if path_maxima_tested:
         records = set_aside_path_maxima(records)[0]
     return records
@@ -1237,6 +1265,8 @@ def estimate_barriers(
         calibrated = best.tier == "T1"
         if not best.saddle_located:
             flags.append("path_maximum_not_a_saddle")
+        if best.maximum_at_product:
+            flags.append("path_maximum_at_product_state")
         if best.product_reached is False:
             flags.append("product_not_reached")
         cal = calibration.get(best.tier) or {}

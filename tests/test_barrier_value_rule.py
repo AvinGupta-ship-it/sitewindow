@@ -478,3 +478,36 @@ def test_verification_configuration_barriers_mark_the_kinetics_provisional():
     assert bs.VERIFICATION_CONFIGURATION_FLAG in mixed.flags
     clean = bs.estimate_barriers([para_t1, replace(verify, source_file=full_t2), tube], reqs)[key]
     assert clean.calibrated and bs.VERIFICATION_CONFIGURATION_FLAG not in clean.flags
+
+
+def test_scan_rising_to_its_product_takes_the_product_state_as_its_maximum():
+    """Manual C4 (path maximum of a scan that rises to its product): a recombination scan that
+    reaches its product with every converged point below the product state enters with the
+    reaction energy as its path maximum, flagged; a scan with an interior maximum, a located
+    saddle, a path that ends in another product and a pathway that is not a recombination keep
+    their values."""
+    from dataclasses import replace
+
+    scan = replace(
+        _rec("basal", "graphane_pair_recomb", "T1", 4.03, located=False),
+        method="constrained_scan",
+        kind=bs.RECOMBINATION_KIND,
+        product_reached=True,
+        reaction_energy_eV=4.35,
+    )
+    rising = bs.product_state_maximum(scan)
+    assert rising.value_eV == pytest.approx(4.35) and rising.maximum_at_product
+    for kept in (
+        replace(scan, reaction_energy_eV=2.0),
+        replace(scan, saddle_located=True),
+        replace(scan, product_reached=False),
+        replace(scan, kind="stick"),
+        replace(scan, method="ci_neb"),
+        replace(scan, reaction_energy_eV=None),
+    ):
+        same = bs.product_state_maximum(kept)
+        assert same.value_eV == pytest.approx(kept.value_eV) and not same.maximum_at_product
+    req = [bs.BarrierRequest("basal", "graphane_pair_recomb")]
+    e = bs.estimate_barriers([rising], req)["basal/graphane_pair_recomb"]
+    assert e.value_eV == pytest.approx(4.35)
+    assert {"path_maximum_not_a_saddle", "path_maximum_at_product_state"} <= set(e.flags)
