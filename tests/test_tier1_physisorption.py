@@ -186,3 +186,41 @@ def test_c2_iii_runner_reports_the_classes_without_an_anchor():
     assert evaluate_anchor_coverage(chem + phys, frames)["passed"] is True
     frames["T3"] = pd.DataFrame({"tier": ["T2"]})
     assert evaluate_anchor_coverage(chem + phys, frames)["passed"] is False
+
+
+def test_tier1_cross_check_of_the_potential_sets(tmp_path):
+    """Manual C2 (Tier 1 for physisorption cross-checks): each set is compared with every anchor
+    on the identical structure within the anchor's standard uncertainty, and the validation row
+    is reported without a pass criterion."""
+    import json
+
+    from sitewindow.evaluate.potential_sets import tier1_cross_check
+    from sitewindow.validation.runners import evaluate_physisorption_cross_check
+
+    def anchor(name, t1, bsse, sets):
+        return {
+            "kind": "physisorption",
+            "converged": True,
+            "site_class": name,
+            "site_id": name,
+            "binding_kJ_mol": {"E_bind_H2_counterpoise": t1},
+            "binding_eV": {"basis_superposition_eV": bsse},
+            "potential_tier": {k: {"E_site_min_kJ_mol": v} for k, v in sets.items()},
+        }
+
+    # sigma = sqrt(0.005^2 + (bsse/2)^2) eV: 2.6 kJ/mol for bsse 0.053 eV
+    recs = [
+        anchor("pore_slit", -9.84, 0.053, {"steele_buch": -6.61, "steele_buch_b3": -9.64}),
+        anchor("cnt_groove", -9.14, 0.081, {"steele_buch": -6.25, "steele_buch_b3": -9.11}),
+    ]
+    for r in recs:
+        (tmp_path / f"{r['site_class']}.json").write_text(json.dumps(r))
+    (tmp_path / "chem.json").write_text(json.dumps({"kind": "chemisorption", "converged": True}))
+    cross = tier1_cross_check(tmp_path)
+    assert cross["by_set"]["LJ:steele_buch_b3"]["n_within_sigma"] == 2
+    assert cross["by_set"]["LJ:steele_buch"]["n_within_sigma"] == 1
+    sigma = cross["anchors"][0]["sigma_kJ_mol"]
+    assert 3.8 < sigma < 4.0 or 2.5 < sigma < 2.7
+    row = evaluate_physisorption_cross_check(cross)
+    assert row is not None and row["passed"] is None and "steele_buch_b3 2/2" in row["summary"]
+    assert evaluate_physisorption_cross_check({"by_set": {}}) is None

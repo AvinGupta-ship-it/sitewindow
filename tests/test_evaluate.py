@@ -156,6 +156,28 @@ def test_heterogeneity_capacity_and_threshold_direction():
     ).all()  # stronger whole-surface sites give more capacity
     adj = t[t.kind == "adjacent"]
     assert (adj["delta_D_g6_q95"] < 0.5).all() and adj["site_fraction_g6"].max() < 0.2
+    # the pooled draws split by potential set give the H3 summary of each set alone, and the
+    # sensitivity analysis reads them instead of rerunning E5 (manual C2, physisorption potentials)
+    from sitewindow.evaluate.potential_sets import potential_set_sensitivity
+    from sitewindow.evaluate.sites import PHYSISORPTION_SETS
+
+    assert set(res["H3_by_set"]) == set(PHYSISORPTION_SETS)
+    for h in res["H3_by_set"].values():
+        assert set(h) == set(res["H3"])
+        assert h["W1"]["max_delta_D_g6_q95"] <= res["H3"]["W1"]["max_delta_D_g6_q95"] + 1e-12
+    cfm = pd.DataFrame(cf.molecular_counterfactuals())
+    sens = potential_set_sensitivity(
+        windows[:2], cfm, cf.negative_controls(), n_samples=30, seed=0, het=res
+    )
+    assert set(sens["by_set"]) == set(PHYSISORPTION_SETS)
+    b3 = sens["by_set"]["LJ:steele_buch_b3"]
+    assert b3["H3"]["status"] in ("supported", "undetermined")
+    assert set(b3["capacities_selected_model_wt"]) >= {"W1", "W2"}
+    bound = sens["per_area_bound"]["W1"]
+    assert (
+        set(bound["D_max_by_set_density_wt"]) == set(PHYSISORPTION_SETS)
+        or not bound["D_max_by_set_density_wt"]
+    )
 
 
 def test_negative_controls_and_regime_labels():

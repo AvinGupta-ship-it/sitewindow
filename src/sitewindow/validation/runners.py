@@ -1727,6 +1727,37 @@ def evaluate_anchor_coverage(anchor_records: list[dict], frames: dict[str, pd.Da
     }
 
 
+def evaluate_physisorption_cross_check(cross: dict) -> dict | None:
+    """The Tier-1 physisorption anchors as cross-checks of the pair-potential sets (manual C2,
+    Tier 1 "for physisorption cross-checks"): the sets within the standard uncertainty of each
+    anchor on the identical structure. No threshold is registered for it, so the row is reported;
+    it calibrates no parameter (``evaluate.potential_sets.tier1_cross_check``)."""
+    by_set = cross.get("by_set") or {}
+    if not by_set:
+        return None
+    parts = [
+        f"{k.removeprefix('LJ:')} {v['n_within_sigma']}/{v['n_anchors']} within sigma "
+        f"(mean set minus Tier 1 {v['mean_difference_kJ_mol']:+.1f} kJ/mol)"
+        for k, v in by_set.items()
+    ]
+    return {
+        "id": "C2 cross-check",
+        "passed": None,
+        "predicted": cross,
+        "reference": {"Tier1": "optB88-vdW, LCAO dzp with counterpoise (manual C2)"},
+        "metric": "classical minimum of each pair-potential set against the Tier-1 binding "
+        "energy on the identical structure, within the anchor's standard uncertainty",
+        "summary": "Tier-1 physisorption anchors against the pair potentials: " + "; ".join(parts),
+    }
+
+
+def run_physisorption_cross_check() -> dict | None:
+    """``evaluate_physisorption_cross_check`` from the completed physisorption anchors."""
+    from sitewindow.evaluate.potential_sets import tier1_cross_check
+
+    return evaluate_physisorption_cross_check(tier1_cross_check())
+
+
 def run_anchor_coverage(tier: str = "verify") -> dict:
     """C2 acceptance (iii) from the Tier-1 anchor records and the Tier-2/3 landscape tables
     (``evaluate_anchor_coverage``)."""
@@ -1778,6 +1809,7 @@ def run_all(tier: str = "verify") -> dict:
         run_B11(reg, tier),
         run_B12(reg),
         run_anchor_coverage(tier),
+        run_physisorption_cross_check(),
         run_graphene_limit(tier),
         run_monotone_convergence(tier),
     ]

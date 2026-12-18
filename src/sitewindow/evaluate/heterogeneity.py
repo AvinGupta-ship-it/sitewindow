@@ -84,6 +84,7 @@ def heterogeneity_analysis(
     x_am = amorphization_x_max(1.0) if x_amorph is None else x_amorph
     rows, thresholds = [], []
     gains_by_window: dict[str, list[np.ndarray]] = {}
+    gains_by_set: dict[str, dict[str, list[np.ndarray]]] = {}
     for w in windows:
         if w.charging_mode != "H2_gas":
             continue
@@ -148,6 +149,7 @@ def heterogeneity_analysis(
                             }
                         )
                         gains_by_window.setdefault(w.name, []).append(gain)
+                        gains_by_set.setdefault(pset, {}).setdefault(w.name, []).append(gain)
                     else:
                         vals = np.array(
                             [
@@ -184,6 +186,22 @@ def heterogeneity_analysis(
                         )
     table = pd.DataFrame(rows)
     thr = pd.DataFrame(thresholds)
+    return {
+        "table": table,
+        "thresholds": thr,
+        "H3": _h3_summary(table, gains_by_window),
+        "H3_by_set": {
+            pset: _h3_summary(table[table.parameter_set == pset], g)
+            for pset, g in gains_by_set.items()
+        },
+        "x_amorph": x_am,
+        "basal_sites_per_C": n_total,
+    }
+
+
+def _h3_summary(table: pd.DataFrame, gains_by_window: dict[str, list[np.ndarray]]) -> dict:
+    """The H3 summary of each window from the gains of the adjacent classes and the rows of the
+    table they come from (every set pooled, or one set for the sensitivity analysis)."""
     h3 = {}
     for wname, gains in gains_by_window.items():
         stacked = np.concatenate(gains)
@@ -202,13 +220,7 @@ def heterogeneity_analysis(
                 if c in set(table["class"])
             },
         }
-    return {
-        "table": table,
-        "thresholds": thr,
-        "H3": h3,
-        "x_amorph": x_am,
-        "basal_sites_per_C": n_total,
-    }
+    return h3
 
 
 __all__ = [

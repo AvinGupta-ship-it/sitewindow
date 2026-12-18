@@ -35,6 +35,7 @@ from sitewindow.evaluate.hypotheses import hypotheses
 from sitewindow.evaluate.irradiation import mixed_class_test, mixture_capacity_draws
 from sitewindow.evaluate.maps import run_maps
 from sitewindow.evaluate.pareto import write_pareto
+from sitewindow.evaluate.potential_sets import potential_set_sensitivity
 from sitewindow.evaluate.sites import chemisorption_landscapes
 from sitewindow.evaluate.sobol import run_sobol
 from sitewindow.evaluate.zero_point import zero_point_binding_bound
@@ -106,6 +107,13 @@ def run_evaluation(
     cf_mol = pd.DataFrame(molecular_counterfactuals())
     cf_mol.to_parquet(out_dir / "counterfactual_molecular.parquet", index=False)
     controls = negative_controls()
+    log.info("potential sets: the molecular channel under each set alone (sensitivity analysis)")
+    sens = potential_set_sensitivity(
+        windows, cf_mol, controls, n_samples=settings.n_samples, seed=settings.seed, het=het
+    )
+    (out_dir / "potential_set_sensitivity.json").write_text(
+        json.dumps(sens, indent=1, default=float)
+    )
     regime = regime_diagram(T_r=w4.T_r, tau=w4.tau_r, eta=w4.eta_r)
     regime.to_parquet(out_dir / "regime_diagram.parquet", index=False)
     sob = None if skip_sobol else run_sobol(settings.seed, sobol_powers)
@@ -115,6 +123,11 @@ def run_evaluation(
     hyp = hypotheses(
         table, landscapes, het, mix, mixed_tests, sampler=sampler, zero_point_bound=zp_bound
     )
+    hyp["H3"]["sensitivity_by_potential_set"] = {k: v["H3"] for k, v in sens["by_set"].items()}
+    hyp["H3"]["tier1_cross_check"] = {
+        k: {"n_within_sigma": v["n_within_sigma"], "n_anchors": v["n_anchors"]}
+        for k, v in sens["tier1_cross_check"]["by_set"].items()
+    }
     (out_dir / "hypotheses.json").write_text(json.dumps(hyp, indent=1, default=float))
     # Bound check over every computed value (acceptance G3) and the best class per window.
     bound_atomic = 100.0 * M_H_AMU / (M_C_AMU + M_H_AMU)
@@ -215,6 +228,13 @@ def run_evaluation(
             "mixed_class_tests": mixed_tests,
         },
         "negative_controls": controls,
+        "potential_set_sensitivity": {
+            "label": sens["label"],
+            "registered_treatment": sens["registered_treatment"],
+            "tier1_cross_check": sens["tier1_cross_check"]["by_set"],
+            "H3_by_set": {k: v["H3"]["status"] for k, v in sens["by_set"].items()},
+            "per_area_bound": sens["per_area_bound"],
+        },
         "sobol_G2": None
         if sob is None
         else {k: v["G2_top_three_ci_width_below_0.1"] for k, v in sob.items()},

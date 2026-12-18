@@ -6,6 +6,18 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Physisorption potential sets in the evaluation (manual C2, physisorption potentials; C7):
+  `evaluate.potential_sets` states which set feeds each result under the registered treatment
+  (H3 pools the three sets, B4 judges the B3-calibrated set, the W1 to W3 capacities and the
+  corpus comparisons report every set, the areal density is the C1 selection) and reports the
+  molecular channel under each set alone as a labelled sensitivity analysis
+  (`potential_set_sensitivity.json`: H3, the W1 to W3 capacities of the basal plane and the pore
+  and tube geometries, the pristine control, the B4 site energies and the molecular bound per
+  1000 m2/g under each set's own areal density), with H3's statement under each set in
+  `hypotheses.json`.
+- Tier-1 cross-check of the pair potentials in the validation report (`C2 cross-check`,
+  reported): the classical minimum of each set against the optB88-vdW anchors on the identical
+  structures, within the anchor's standard uncertainty; it calibrates no parameter.
 - Tier-1 physisorption anchors (manual C2, Tier 1 and acceptance (iii)): one optB88-vdW anchor
   for each class of the physisorption set without a chemisorption configuration (slit pore, tube
   interior, the interstitial channel of the hexagonal bundle lattice, the groove of a tube raft),

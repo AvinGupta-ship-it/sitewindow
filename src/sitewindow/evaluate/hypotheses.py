@@ -290,7 +290,7 @@ def h3_statement(het: dict[str, Any], level: float = 0.95) -> dict[str, Any]:
         "status": "supported" if supported else "undetermined",
         "preliminary": False,
         "depends_on": [
-            "pair-potential site energies (benchmarks B3 and B4 fail for the literature sets; the B3-calibrated set is one of the three)"
+            "pair-potential site energies, the gains pooled over the three sets (B3 fails for the two literature sets, B4 for the Steele-Buch and the B3-calibrated sets; the Tier-1 cross-check and the statement under each set alone are reported beside it as a sensitivity analysis)"
         ],
         "note": "the pore and tube geometries are whole-surface alternatives, not minority additions, and are reported beside the test",
     }
