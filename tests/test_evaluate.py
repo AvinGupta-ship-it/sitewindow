@@ -181,6 +181,30 @@ def test_heterogeneity_capacity_and_threshold_direction():
     )
 
 
+def test_per_area_bound_spans_the_admissible_monolayer_densities():
+    # sensitivity of the headline per-area bound to the areal density (manual C1): it rises with
+    # the density, slightly less than in proportion because the charged hydrogen adds to the mass
+    from sitewindow.evaluate.potential_sets import MONOLAYER_DENSITY_RANGE_NM2, per_area_bound
+    from sitewindow.theory.selection import selected_areal_density
+    from sitewindow.theory.window import W1, W2
+
+    out = per_area_bound([W1, W2], {})
+    lo, hi = MONOLAYER_DENSITY_RANGE_NM2
+    assert lo <= selected_areal_density() < hi
+    for w in ("W1", "W2"):
+        s = out[w]["areal_density_sensitivity"]
+        d = list(s["D_max_by_density_wt"].values())
+        assert d == sorted(d) and s["range_nm2"] == [lo, hi]
+        assert s["D_max_by_density_wt"][f"{selected_areal_density():.3f}"] == pytest.approx(
+            out[w]["D_max_selected_density_wt"]
+        )
+        assert (
+            0.97 * hi / selected_areal_density()
+            < s["ratio_at_upper_end"]
+            < hi / selected_areal_density()
+        )
+
+
 def test_negative_controls_and_regime_labels():
     c = cf.negative_controls()
     assert c["homogeneous_optimum_recovers_bound"]

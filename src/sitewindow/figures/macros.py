@@ -133,6 +133,19 @@ def build_macros(out_dir: Path | str) -> dict[str, Any]:
             bw[w].get("molecular_D_max_wt_constant_minus_8R"),
             "evaluation_report.json",
         )
+    # sensitivity of the per-area bound to the areal density, up to the densest single layer (C1)
+    pab = (ev.get("potential_set_sensitivity") or {}).get("per_area_bound") or {}
+    dens: dict[str, Any] = {}
+    for w in ("W1", "W2", "W3"):
+        dens = (pab.get(w) or {}).get("areal_density_sensitivity") or {}
+        top = dens.get("range_nm2", [None, None])[1]
+        add(
+            f"Dmax{WINDOW_TAG[w]}PerAreaDense",
+            dens.get("D_max_by_density_wt", {}).get(f"{top:.3f}") if top else None,
+            "evaluation_report.json",
+        )
+    add("DenseMonolayer", dens.get("range_nm2", [None, None])[1], "evaluation_report.json", 1)
+    add("PerAreaDensityRatio", dens.get("ratio_at_upper_end"), "evaluation_report.json")
     add("AtomicCeiling", bw["W1"]["atomic_ceiling_wt"], "evaluation_report.json")
     add("AccessibleArea", bw["W1"].get("accessible_area_m2_g", 2630.0), "evaluation_report.json", 0)
     for row in ev["maps"]["standard_windows"]:

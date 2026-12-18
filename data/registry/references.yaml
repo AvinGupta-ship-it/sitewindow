@@ -788,3 +788,38 @@ references:
     page: '184109'
     year: 2005
     type: journal-article
+- key: Wiechert1991
+  citation: H. Wiechert, "Thermodynamic and neutron-diffraction studies of H2 and D2 multilayers physisorbed
+    on graphite," in Excitations in Two-Dimensional and Three-Dimensional Quantum Fluids, edited by A.
+    F. G. Wyatt and H. J. Lauter, NATO ASI Series B 257 (Plenum, New York, 1991), pp. 499–510
+  doi: 10.1007/978-1-4684-5937-1_48
+  arxiv: null
+  record:
+    source: Crossref
+    title: Thermodynamic and Neutron-Diffraction Studies of H2 and D2 Multilayers Physisorbed on Graphite
+    authors:
+    - H. Wiechert
+    container: NATO ASI Series
+    volume: null
+    page: 499-510
+    year: 1991
+    type: book-chapter
+  verification: Crossref record of the DOI agrees with the citation
+- key: GordilloBoronat2013
+  citation: M. C. Gordillo, J. Boronat, "Second layer of H2 and D2 adsorbed on graphene," Phys. Rev. B
+    87, 165403 (2013)
+  title: Second layer of H2 and D2 adsorbed on graphene
+  doi: 10.1103/PhysRevB.87.165403
+  arxiv: '1304.0971'
+  record:
+    source: Crossref
+    title: Second layer of H2and D2adsorbed on graphene
+    authors:
+    - M. C. Gordillo
+    - J. Boronat
+    container: Physical Review B
+    volume: '87'
+    page: '165403'
+    year: 2013
+    type: journal-article
+  verification: Crossref record of the DOI agrees with the citation

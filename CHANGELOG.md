@@ -6,6 +6,8 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Settling of the corpus convergence verdicts that the regeneration changed (`sitewindow.experimental.aed_settle`, `sitewindow corpus aed-settle`, manual C6): one extended fit per material with four times the post-tuning draws of the longest registered fit, four chains of 32 000 draws for borderline R-hat and eight chains of 16 000 draws for chains in distinct modes, the verdict settled outside R-hat 1.005 to 1.02; H5 is stated on the settled corpus beside the archived run.
+- Sensitivity of the per-area bound to the areal density of the monolayer (`per_area_bound`, manual C1), from the commensurate layer to the densest single layer of H2 on graphite (9.4 nm^-2, the second-layer promotion density of the calorimetric phase diagram), with the manuscript macros and references.
 - Content digest of the evaluation chain's inputs (`sitewindow.workflows.chain_inputs`, manual
   10.5): every table under `data/processed` that the chain does not write, digested over its records
   without the provenance fields rewritten on every write, so that the landing watcher reruns the
@@ -318,6 +320,7 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- The manual records the potential set on which B4 is decided (the B3-calibrated set, as the registered leave-one-out check of it, each set beside it) and the history of that designation.
 - Numerical libraries run single-threaded in every process the command line starts
   (`sitewindow.threads`, manual 10.5): the thread variables of OpenMP, OpenBLAS, MKL, Accelerate,
   BLIS and numexpr are set to one and Accelerate's BLAS and LAPACK are switched at run time, so a

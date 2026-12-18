@@ -20,6 +20,7 @@ from sitewindow.kinetics.barrier_sources import (
 )
 
 AED_REPORT = paths.results() / "aed_report.json"
+AED_SETTLED_REPORT = paths.results() / "aed_settled" / "aed_report.json"
 KINETICS_DRAWS = paths.results() / "kinetics_draws.parquet"
 KINETICS_REPORT = paths.results() / "kinetics_report.json"
 
@@ -469,7 +470,35 @@ def h5_status(n: int, above: int, features: list[dict[str, Any]]) -> str:
     return text
 
 
-def h5_statement(aed_report: dict[str, Any]) -> dict[str, Any]:
+def h5_statement(
+    aed_report: dict[str, Any], settled_report: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """H5 on the archived corpus inversion or, once the verdicts that a rerun changed have been
+    settled by the extended fits (manual, C6), on the settled corpus, with the archived value
+    beside it."""
+    if settled_report:
+        out = h5_statement(settled_report)
+        s = settled_report.get("settle", {})
+        out.update(
+            {
+                "run": "settled: the archived fits, with extended fits for the materials whose "
+                "convergence verdict the rerun changed",
+                "settle": {k: s.get(k) for k in ("n_materials", "n_converged", "n_settled")},
+                "archived_run": {
+                    k: v
+                    for k, v in h5_statement(aed_report).items()
+                    if k
+                    in (
+                        "converged_materials",
+                        "fraction_with_at_most_10_percent_above_10kJ",
+                        "fraction_with_cryogenic_data",
+                        "n_above_5_percent_quantile",
+                        "status",
+                    )
+                },
+            }
+        )
+        return out
     c = aed_report.get("strong_sites_converged", {})
     n, above, cryo_above, n_cryo = (
         c.get("n_materials", 0),
@@ -488,6 +517,7 @@ def h5_statement(aed_report: dict[str, Any]) -> dict[str, Any]:
         "n_above_5_percent_quantile": c.get("n_above_q05"),
         "apparent_violations": aed_report.get("strong_sites", {}).get("features", []),
         "status": h5_status(n, above, aed_report.get("strong_sites", {}).get("features", [])),
+        "run": "archived",
         "preliminary": False,
         "depends_on": [],
     }
@@ -642,6 +672,9 @@ def hypotheses(
     )
     if kinetics_draws is None and KINETICS_DRAWS.exists():
         kinetics_draws = pd.read_parquet(KINETICS_DRAWS)
+    settled_report = None
+    if not aed_report and AED_SETTLED_REPORT.exists():
+        settled_report = json.loads(AED_SETTLED_REPORT.read_text())
     aed_report = aed_report or (json.loads(AED_REPORT.read_text()) if AED_REPORT.exists() else {})
     out = {
         "H1": h1_statement(table, landscapes, zero_point_bound=zero_point_bound),
@@ -650,7 +683,7 @@ def hypotheses(
         "H4": h4_statement(
             table, landscapes, kinetics_draws, kinetics_report=kinetics_report, sampler=sampler
         ),
-        "H5": h5_statement(aed_report),
+        "H5": h5_statement(aed_report, settled_report),
         "H6": h6_statement(
             mix, mixed_tests, landscapes=landscapes, kinetics_report=kinetics_report
         ),

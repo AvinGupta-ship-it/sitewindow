@@ -1336,6 +1336,51 @@ def corpus_aed(
     )
 
 
+@corpus_app.command("aed-settle")
+def corpus_aed_settle(
+    regenerated: Path = typer.Option(
+        ..., help="Corpus table of the rerun whose verdicts are compared with the archived run"
+    ),
+    processed: Path = typer.Option(None, help="Directory holding isodb_carbon_h2.parquet"),
+    metadata: Path = typer.Option(None, help="Material metadata registry"),
+    results: Path = typer.Option(None, help="Directory of the archived run (default: results)"),
+    out: Path = typer.Option(None, help="Output directory (default: <results>/aed_settled)"),
+    work: Path = typer.Option(None, help="Checkpoint directory of the extended fits"),
+    material: list[str] = typer.Option(None, help="Restrict to these material ids"),
+    cores: int = typer.Option(1),
+    verbose: bool = typer.Option(False, "--verbose", "-v"),
+) -> None:
+    """Extended fits of the materials whose convergence verdict differs between the archived run
+    and a rerun, under the settling rule of the manual (C6); writes the settled corpus report."""
+    import pandas as pd
+
+    from sitewindow.experimental.aed_settle import flipped_materials, settle_corpus
+    from sitewindow.experimental.metadata import pore_volumes
+
+    _configure_logging(verbose)
+    processed = processed or _data_root() / "processed"
+    metadata = metadata or _registry() / "material_metadata.yaml"
+    results = results or _results()
+    out = out or results / "aed_settled"
+    work = work or _data_root() / "raw" / "aed_settle"
+    sets, _excluded, meta = _corpus_sets(processed, metadata)
+    flipped = flipped_materials(
+        pd.read_parquet(results / "aed_corpus.parquet"), pd.read_parquet(regenerated)
+    )
+    if material:
+        flipped = [f for f in flipped if f["material_id"] in set(material)]
+    report = settle_corpus(
+        sets, flipped, results, out, work, pore_volumes=pore_volumes(meta), cores=cores
+    )
+    typer.echo(
+        json.dumps(
+            {k: report[k] for k in ("settle", "convergence", "strong_sites_converged")},
+            indent=2,
+            default=float,
+        )
+    )
+
+
 @corpus_app.command("aed-recovery")
 def corpus_aed_recovery(
     out: Path = typer.Option(

@@ -52,6 +52,8 @@ def _bib_entry(e: dict[str, Any]) -> str:
             fields.append("  pages = {" + str(rec["page"]).replace("-", "--") + "}")
     elif container and container != "arXiv":
         fields.append(f"  howpublished = {{{container}}}")
+        if rec.get("page"):
+            fields.append("  pages = {" + str(rec["page"]).replace("-", "--") + "}")
     fields.append(f"  year = {{{_year(e)}}}")
     if e.get("doi"):
         fields.append(f"  doi = {{{e['doi']}}}")

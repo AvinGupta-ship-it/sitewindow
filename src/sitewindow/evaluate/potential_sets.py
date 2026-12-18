@@ -32,7 +32,7 @@ from sitewindow.evaluate.heterogeneity import heterogeneity_analysis
 from sitewindow.evaluate.hypotheses import h3_statement
 from sitewindow.evaluate.sites import PHYSISORPTION_SETS
 from sitewindow.theory.deliverable import bound_wt_percent
-from sitewindow.theory.selection import selected_entropy
+from sitewindow.theory.selection import selected_areal_density, selected_entropy
 from sitewindow.theory.window import OperatingWindow
 
 CALIBRATED_SET = "LJ:steele_buch_b3"
@@ -59,6 +59,14 @@ SURFACE_CLASSES: tuple[str, ...] = (
 PER_AREA_SSA_M2_G = 1000.0
 """Specific surface area at which the molecular bound is stated per area (the per-1000 m^2 g^-1
 bound of the evaluation report)."""
+
+MONOLAYER_DENSITY_RANGE_NM2 = (6.36, 9.4)
+"""Densities of a completed H2 monolayer on graphite (molecules per nm^2) that bound the
+sensitivity of the per-area bound to the areal density (manual, C1): the commensurate
+sqrt3 x sqrt3 R30 layer, one molecule per three hexagons, and the densest single layer, the
+second-layer promotion density 0.094 A^-2 of the calorimetric phase diagram (Wiechert 1991, as
+compared in Gordillo and Boronat 2013)."""
+AREAL_DENSITY_GRID_NM2 = (7.0, 8.0, 9.0)
 
 
 def tier1_cross_check(
@@ -147,10 +155,19 @@ def per_area_bound(
     which no potential enters, beside it."""
     model = selected_entropy()
     out: dict[str, Any] = {}
+    lo, hi = MONOLAYER_DENSITY_RANGE_NM2
+    selected = selected_areal_density()
+    grid = sorted({lo, selected, *AREAL_DENSITY_GRID_NM2, hi})
     for w in windows:
         if w.charging_mode != "H2_gas":
             continue
         sel = bound_wt_percent(w, "molecular", model, ssa_m2_g=PER_AREA_SSA_M2_G)
+        by_density = {
+            f"{n:.3f}": bound_wt_percent(
+                w, "molecular", model, areal_density_nm2=n, ssa_m2_g=PER_AREA_SSA_M2_G
+            )["D_max_wt_percent"]
+            for n in grid
+        }
         out[w.name] = {
             "eta": sel["eta"],
             "eps_star_eV": sel["eps_star_eV"],
@@ -164,6 +181,13 @@ def per_area_bound(
                     ssa_m2_g=PER_AREA_SSA_M2_G,
                 )["D_max_wt_percent"]
                 for s, n in areal_density_by_set.items()
+            },
+            "areal_density_sensitivity": {
+                "label": "sensitivity analysis: the registered areal density is unchanged",
+                "selected_density_nm2": selected,
+                "range_nm2": [lo, hi],
+                "D_max_by_density_wt": by_density,
+                "ratio_at_upper_end": by_density[f"{hi:.3f}"] / sel["D_max_wt_percent"],
             },
         }
     return out
