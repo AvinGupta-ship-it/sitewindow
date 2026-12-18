@@ -46,7 +46,7 @@ bayes = ["pymc>=5.10", "arviz>=0.17"]
 uq = ["SALib>=1.4.7"]
 eos = ["CoolProp>=6.6"]
 dev = [
-  "pytest>=8", "hypothesis>=6.98", "ruff>=0.4", "mypy>=1.9",
+  "pytest>=8", "hypothesis>=6.98", "ruff>=0.4", "mypy>=1.9,<2.5",
   "pytest-cov>=5", "build>=1.2", "twine>=5", "pip-tools>=7.4",
   "mkdocs>=1.6", "mkdocs-material>=9.5", "mkdocstrings[python]>=0.25",
 ]

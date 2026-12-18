@@ -313,6 +313,10 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- The type checker of the development extras is held below mypy 2.5 (`mypy>=1.9,<2.5`): mypy
+  2.5.0 reports numpy expressions returned from annotated functions as `Any` (23 sites in seven
+  modules), so the type check is pinned to the checker it is written for until those returns are
+  typed explicitly.
 - Path maximum of a scan that rises to its product (manual C4): a recombination scan that reaches
   its product with no converged point above the product state enters with the reaction energy as
   its path maximum (`barrier_sources.product_state_maximum`), flagged

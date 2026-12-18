@@ -1,0 +1,213 @@
+{
+ "label": "regeneration under the current code of archived outputs drawn before the strict-arithmetic sampler (commit c3bb629)",
+ "files": {
+  "aed_corpus.parquet": {
+   "status": "regenerated",
+   "canonical_hash_equal": false
+  },
+  "aed_distributions.parquet": {
+   "status": "regenerated",
+   "canonical_hash_equal": false
+  },
+  "aed_report.json": {
+   "status": "regenerated",
+   "canonical_hash_equal": false
+  },
+  "meta_analysis_recovery.json": {
+   "status": "regenerated",
+   "canonical_hash_equal": false
+  },
+  "aed_recovery.json": {
+   "status": "regenerated",
+   "canonical_hash_equal": false
+  },
+  "aed_recovery_softmax_parameterization.json": {
+   "status": "regenerated",
+   "canonical_hash_equal": false
+  },
+  "aed_recovery_sensitivity_softmax_parameterization.json": {
+   "status": "regenerated",
+   "canonical_hash_equal": false
+  },
+  "corpus_excluded_isotherms.csv": {
+   "status": "regenerated",
+   "canonical_hash_equal": true
+  }
+ },
+ "aed_corpus": {
+  "n_materials_archived": 79,
+  "n_materials_regenerated": 79,
+  "n_common": 79,
+  "flag_disagreements": {
+   "converged": 17,
+   "degenerate_fit": 2,
+   "outlier": 3,
+   "label": 0
+  },
+  "median_difference_in_sd": 0.024109809325810312,
+  "fraction_within_mc_band": 0.9651898734177216,
+  "fraction_within_mc_band_both_converged": 0.9615384615384616,
+  "by_quantity": {
+   "V_pore_q50": {
+    "median_difference_in_sd": 0.02490313135485933,
+    "max_difference_in_sd": 1.720167768477721,
+    "fraction_within_mc_band": 0.9620253164556962
+   },
+   "delta_s_q50": {
+    "median_difference_in_sd": 0.0,
+    "max_difference_in_sd": 0.5840389941650393,
+    "fraction_within_mc_band": 0.9746835443037974
+   },
+   "mean_energy_kJ_mol": {
+    "median_difference_in_sd": 0.052366127126020304,
+    "max_difference_in_sd": 1.3388085345584,
+    "fraction_within_mc_band": 0.9620253164556962
+   },
+   "strong_fraction_q50": {
+    "median_difference_in_sd": 0.029000900661374562,
+    "max_difference_in_sd": 1.2195119114483448,
+    "fraction_within_mc_band": 0.9620253164556962
+   }
+  },
+  "outside_band": [
+   {
+    "material": "47dadc99a0da__10.1021_Cm803502y",
+    "quantity": "V_pore_q50",
+    "difference": 0.45201275038555216,
+    "difference_in_sd": 1.720167768477721,
+    "mc_band_in_sd": 0.27553155346921565,
+    "within_mc_band": false,
+    "both_converged": true
+   },
+   {
+    "material": "47dadc99a0da__10.1021_Cm803502y",
+    "quantity": "mean_energy_kJ_mol",
+    "difference": 7.725110816984946,
+    "difference_in_sd": 1.3388085345584,
+    "mc_band_in_sd": 0.27553155346921565,
+    "within_mc_band": false,
+    "both_converged": true
+   },
+   {
+    "material": "47dadc99a0da__10.1021_Cm803502y",
+    "quantity": "strong_fraction_q50",
+    "difference": 0.23869471737115422,
+    "difference_in_sd": 0.9540826229403858,
+    "mc_band_in_sd": 0.27553155346921565,
+    "within_mc_band": false,
+    "both_converged": true
+   },
+   {
+    "material": "47dadc99a0da__10.1021_Cm803502y",
+    "quantity": "delta_s_q50",
+    "difference": -10.285256379169219,
+    "difference_in_sd": 0.5840389941650393,
+    "mc_band_in_sd": 0.27553155346921565,
+    "within_mc_band": false,
+    "both_converged": true
+   },
+   {
+    "material": "3cf0b5c01f91__10.1021_jp048169c",
+    "quantity": "V_pore_q50",
+    "difference": -0.37440256753041895,
+    "difference_in_sd": 0.5056751031076601,
+    "mc_band_in_sd": 0.5010515478275757,
+    "within_mc_band": false,
+    "both_converged": false
+   },
+   {
+    "material": "99b2d1b315d9__10.1016_0011_2275_84_90001_8",
+    "quantity": "delta_s_q50",
+    "difference": -0.83734040439845,
+    "difference_in_sd": 0.33652817569566984,
+    "mc_band_in_sd": 0.17713552966070004,
+    "within_mc_band": false,
+    "both_converged": true
+   },
+   {
+    "material": "5eeb37664de0__10.1063_1.1423665",
+    "quantity": "strong_fraction_q50",
+    "difference": 0.07944882777996054,
+    "difference_in_sd": 0.28930432860930916,
+    "mc_band_in_sd": 0.21870260484424286,
+    "within_mc_band": false,
+    "both_converged": false
+   },
+   {
+    "material": "99b2d1b315d9__10.1016_0011_2275_84_90001_8",
+    "quantity": "mean_energy_kJ_mol",
+    "difference": -0.12325080076821582,
+    "difference_in_sd": 0.2852612498098049,
+    "mc_band_in_sd": 0.17713552966070004,
+    "within_mc_band": false,
+    "both_converged": true
+   },
+   {
+    "material": "5eeb37664de0__10.1063_1.1423665",
+    "quantity": "mean_energy_kJ_mol",
+    "difference": 1.8954818059100838,
+    "difference_in_sd": 0.2686559941998059,
+    "mc_band_in_sd": 0.21870260484424286,
+    "within_mc_band": false,
+    "both_converged": false
+   },
+   {
+    "material": "99b2d1b315d9__10.1016_0011_2275_84_90001_8",
+    "quantity": "strong_fraction_q50",
+    "difference": -0.001394848435781998,
+    "difference_in_sd": 0.23503232474348124,
+    "mc_band_in_sd": 0.17713552966070004,
+    "within_mc_band": false,
+    "both_converged": true
+   },
+   {
+    "material": "9cd97617ea2d__10.1021_La061149c",
+    "quantity": "V_pore_q50",
+    "difference": -0.002004749658702648,
+    "difference_in_sd": 0.18657715645163436,
+    "mc_band_in_sd": 0.1800778908669805,
+    "within_mc_band": false,
+    "both_converged": true
+   }
+  ]
+ },
+ "aed_recovery.json": {
+  "n_archived": 17,
+  "n_regenerated": 17,
+  "n_common": 17,
+  "pass_decisions_agree": 17,
+  "max_abs_pass_fraction_difference": 0.2,
+  "disagreements": []
+ },
+ "aed_recovery_softmax_parameterization.json": {
+  "n_archived": 10,
+  "n_regenerated": 10,
+  "n_common": 10,
+  "pass_decisions_agree": 10,
+  "max_abs_pass_fraction_difference": 0.0,
+  "disagreements": []
+ },
+ "aed_recovery_sensitivity_softmax_parameterization.json": {
+  "n_archived": 8,
+  "n_regenerated": 8,
+  "n_common": 8,
+  "pass_decisions_agree": 8,
+  "max_abs_pass_fraction_difference": 0.2,
+  "disagreements": []
+ },
+ "meta_analysis_recovery": {
+  "coverage_of_planted_site_contrasts": {
+   "archived": 0.9566666666666667,
+   "regenerated": 0.9577777777777777
+  },
+  "passes_0.90": {
+   "archived": true,
+   "regenerated": true
+  }
+ },
+ "calibration_sensitivity_prior": {
+  "canonical_equal": false,
+  "archived": "see file",
+  "regenerated": "see file"
+ }
+}
