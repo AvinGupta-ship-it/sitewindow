@@ -1,0 +1,537 @@
+{
+ "registered_treatment": {
+  "H3": "gains of the adjacent classes pooled over the three sets",
+  "B4": "the B3-calibrated set (pass flag); the literature sets reported beside it",
+  "W1_W3_capacities": "every set reported; the range over the sets is the model-form spread",
+  "corpus_comparisons": "every set; the areal density of the molecular channel from the B3-calibrated fit (C1 selection)",
+  "tier1_physisorption_anchors": "cross-checks of the potential tier and C2 acceptance (iii); no parameter is calibrated on them"
+ },
+ "calibrated_set": "LJ:steele_buch_b3",
+ "entropy_model": "harmonic_oscillator",
+ "label": "sensitivity analysis: each potential set alone; the registered results pool or report the three sets",
+ "tier1_cross_check": {
+  "anchors": [
+   {
+    "site_class": "cnt_groove",
+    "site_id": "groove_1.00nm",
+    "tier1_kJ_mol": -9.14296570163852,
+    "sigma_kJ_mol": 3.9312336744350955,
+    "sets": {
+     "LJ:steele_buch": {
+      "E_kJ_mol": -6.252662880174464,
+      "difference_kJ_mol": 2.890302821464056,
+      "within_sigma": true
+     },
+     "LJ:steele_buch_b3": {
+      "E_kJ_mol": -9.112683330515285,
+      "difference_kJ_mol": 0.030282371123234952,
+      "within_sigma": true
+     },
+     "LJ:steele_darkrim_levesque": {
+      "E_kJ_mol": -6.473661936912697,
+      "difference_kJ_mol": 2.6693037647258233,
+      "within_sigma": true
+     }
+    }
+   },
+   {
+    "site_class": "cnt_interior",
+    "site_id": "tube_interior_0.80nm",
+    "tier1_kJ_mol": -15.820664323991178,
+    "sigma_kJ_mol": 3.149805677176217,
+    "sets": {
+     "LJ:steele_buch": {
+      "E_kJ_mol": -9.562756937596689,
+      "difference_kJ_mol": 6.257907386394489,
+      "within_sigma": false
+     },
+     "LJ:steele_buch_b3": {
+      "E_kJ_mol": -13.936842179291812,
+      "difference_kJ_mol": 1.8838221446993657,
+      "within_sigma": true
+     },
+     "LJ:steele_darkrim_levesque": {
+      "E_kJ_mol": -9.893303106349158,
+      "difference_kJ_mol": 5.927361217642019,
+      "within_sigma": false
+     }
+    }
+   },
+   {
+    "site_class": "cnt_interstitial",
+    "site_id": "interstitial_1.40nm",
+    "tier1_kJ_mol": -11.866202137493119,
+    "sigma_kJ_mol": 7.337629083121799,
+    "sets": {
+     "LJ:steele_buch": {
+      "E_kJ_mol": -7.067454755865401,
+      "difference_kJ_mol": 4.7987473816277175,
+      "within_sigma": true
+     },
+     "LJ:steele_buch_b3": {
+      "E_kJ_mol": -10.300167844831686,
+      "difference_kJ_mol": 1.566034292661433,
+      "within_sigma": true
+     },
+     "LJ:steele_darkrim_levesque": {
+      "E_kJ_mol": -7.338353024671476,
+      "difference_kJ_mol": 4.5278491128216425,
+      "within_sigma": true
+     }
+    }
+   },
+   {
+    "site_class": "pore_slit",
+    "site_id": "slit_0.70nm",
+    "tier1_kJ_mol": -9.840169746815759,
+    "sigma_kJ_mol": 2.5997322637340434,
+    "sets": {
+     "LJ:steele_buch": {
+      "E_kJ_mol": -6.613057073257358,
+      "difference_kJ_mol": 3.227112673558401,
+      "within_sigma": false
+     },
+     "LJ:steele_buch_b3": {
+      "E_kJ_mol": -9.637924850593752,
+      "difference_kJ_mol": 0.20224489622200714,
+      "within_sigma": true
+     },
+     "LJ:steele_darkrim_levesque": {
+      "E_kJ_mol": -6.8411794480923875,
+      "difference_kJ_mol": 2.9989902987233714,
+      "within_sigma": false
+     }
+    }
+   }
+  ],
+  "by_set": {
+   "LJ:steele_buch": {
+    "n_anchors": 4,
+    "n_within_sigma": 2,
+    "mean_difference_kJ_mol": 4.2935175657611655,
+    "differences_kJ_mol": [
+     2.890302821464056,
+     6.257907386394489,
+     4.7987473816277175,
+     3.227112673558401
+    ]
+   },
+   "LJ:steele_buch_b3": {
+    "n_anchors": 4,
+    "n_within_sigma": 4,
+    "mean_difference_kJ_mol": 0.9205959261765102,
+    "differences_kJ_mol": [
+     0.030282371123234952,
+     1.8838221446993657,
+     1.566034292661433,
+     0.20224489622200714
+    ]
+   },
+   "LJ:steele_darkrim_levesque": {
+    "n_anchors": 4,
+    "n_within_sigma": 2,
+    "mean_difference_kJ_mol": 4.030876098478214,
+    "differences_kJ_mol": [
+     2.6693037647258233,
+     5.927361217642019,
+     4.5278491128216425,
+     2.9989902987233714
+    ]
+   }
+  }
+ },
+ "B4": {
+  "predicted_kJ_mol": {
+   "steele_buch": {
+    "basal": 3.8820642590045176,
+    "slit_0.70nm": 6.613057073257358,
+    "slit_1.00nm": 4.154069525917729
+   },
+   "steele_darkrim_levesque": {
+    "basal": 4.019239667917478,
+    "slit_0.70nm": 6.8411794480923875,
+    "slit_1.00nm": 4.300296770892245
+   },
+   "steele_buch_b3": {
+    "basal": 5.65775301482949,
+    "slit_0.70nm": 9.637924850593752,
+    "slit_1.00nm": 6.054175772479141
+   }
+  },
+  "within_interval": {
+   "steele_buch": false,
+   "steele_darkrim_levesque": true,
+   "steele_buch_b3": false
+  }
+ },
+ "by_set": {
+  "LJ:steele_buch": {
+   "H3": {
+    "status": "supported",
+    "P_delta_D_below_half_wt": {
+     "W1": 1.0,
+     "W2": 1.0
+    },
+    "max_delta_D_g6_q95_wt": {
+     "W1": 0.15408465961762965,
+     "W2": 0.27038047065263193,
+     "W3": 0.35939450491631875
+    },
+    "all_adjacent_sites_between_basal_and_eps_c": {
+     "W1": false,
+     "W2": false,
+     "W3": false
+    }
+   },
+   "capacities_selected_model_wt": {
+    "W1": {
+     "basal": 0.8044405054547327,
+     "pore_slit": 2.1245078661413275,
+     "cnt_interior": 3.062788265030055,
+     "cnt_interstitial": 2.8966025596721394,
+     "cnt_groove": 1.8529532734999425
+    },
+    "W2": {
+     "basal": 1.068956078756123,
+     "pore_slit": 3.104432394858267,
+     "cnt_interior": 4.1826712916703945,
+     "cnt_interstitial": 4.02342957349801,
+     "cnt_groove": 2.73449074082407
+    },
+    "W3": {
+     "basal": 3.211387827382677,
+     "pore_slit": 0.12073342601262153,
+     "cnt_interior": 0.0015341257722631988,
+     "cnt_interstitial": 0.0033827238959692014,
+     "cnt_groove": 0.17214056279195047
+    }
+   },
+   "capacities_range_over_entropy_models_wt": {
+    "W1": {
+     "basal": [
+      0.263667582726179,
+      0.8044405054547327
+     ],
+     "cnt_groove": [
+      0.7439570621884716,
+      1.8529532734999425
+     ],
+     "cnt_interior": [
+      1.757855378368238,
+      3.062788265030055
+     ],
+     "cnt_interstitial": [
+      1.5550383187950771,
+      2.8966025596721394
+     ],
+     "pore_slit": [
+      0.9086242488499288,
+      2.1245078661413275
+     ]
+    },
+    "W2": {
+     "basal": [
+      0.5744831723941576,
+      1.1034705560283755
+     ],
+     "cnt_groove": [
+      1.8291726064288631,
+      2.7920718347204856
+     ],
+     "cnt_interior": [
+      3.6756483946654854,
+      4.242934523473911
+     ],
+     "cnt_interstitial": [
+      3.399239407092591,
+      4.082680964453265
+     ],
+     "pore_slit": [
+      2.201592975417765,
+      3.163209098306586
+     ]
+    },
+    "W3": {
+     "basal": [
+      2.0980968776743434,
+      3.211387827382677
+     ],
+     "cnt_groove": [
+      0.050812699978616684,
+      0.17214056279195047
+     ],
+     "cnt_interior": [
+      0.0004412922980009885,
+      0.0015341257722631988
+     ],
+     "cnt_interstitial": [
+      0.0009733112454809676,
+      0.0033827238959692014
+     ],
+     "pore_slit": [
+      0.035358888965799015,
+      0.12073342601262153
+     ]
+    }
+   },
+   "pristine_control_W1_wt": 0.8044405054547327,
+   "areal_density_own_fit_nm2": 13.478312651139024
+  },
+  "LJ:steele_darkrim_levesque": {
+   "H3": {
+    "status": "supported",
+    "P_delta_D_below_half_wt": {
+     "W1": 1.0,
+     "W2": 1.0
+    },
+    "max_delta_D_g6_q95_wt": {
+     "W1": 0.16634988862067182,
+     "W2": 0.2541238514243732,
+     "W3": 0.3821029271274022
+    },
+    "all_adjacent_sites_between_basal_and_eps_c": {
+     "W1": false,
+     "W2": false,
+     "W3": false
+    }
+   },
+   "capacities_selected_model_wt": {
+    "W1": {
+     "basal": 0.8415996639676481,
+     "pore_slit": 2.244761429069229,
+     "cnt_interior": 3.164149942933933,
+     "cnt_interstitial": 3.0097107744167078,
+     "cnt_groove": 1.958962658736211
+    },
+    "W2": {
+     "basal": 1.1295186341798082,
+     "pore_slit": 3.262843204139564,
+     "cnt_interior": 4.273145236532549,
+     "cnt_interstitial": 4.132975852585309,
+     "cnt_groove": 2.8861953161629135
+    },
+    "W3": {
+     "basal": 3.093768116289136,
+     "pore_slit": 0.08291155775289313,
+     "cnt_interior": 0.0009183834407265988,
+     "cnt_interstitial": 0.0020773181532044225,
+     "cnt_groove": 0.12188322213196355
+    }
+   },
+   "capacities_range_over_entropy_models_wt": {
+    "W1": {
+     "basal": [
+      0.27760791842738675,
+      0.8415996639676481
+     ],
+     "cnt_groove": [
+      0.8056051454011437,
+      1.958962658736211
+     ],
+     "cnt_interior": [
+      1.9047345080066846,
+      3.164149942933933
+     ],
+     "cnt_interstitial": [
+      1.6887964976521075,
+      3.0097107744167078
+     ],
+     "pore_slit": [
+      0.9893189726574796,
+      2.244761429069229
+     ]
+    },
+    "W2": {
+     "basal": [
+      0.6112445077251095,
+      1.1654503329553008
+     ],
+     "cnt_groove": [
+      1.9763563827626083,
+      2.9444067485638725
+     ],
+     "cnt_interior": [
+      3.8520795365493807,
+      4.334654532209945
+     ],
+     "cnt_interstitial": [
+      3.5854842624405747,
+      4.19280507732097
+     ],
+     "pore_slit": [
+      2.376275492173525,
+      3.321811561414987
+     ]
+    },
+    "W3": {
+     "basal": [
+      1.872831536645904,
+      3.093768116289136
+     ],
+     "cnt_groove": [
+      0.03570188235750056,
+      0.12188322213196355
+     ],
+     "cnt_interior": [
+      0.00026414933908386833,
+      0.0009183834407265988
+     ],
+     "cnt_interstitial": [
+      0.0005975903812839901,
+      0.0020773181532044225
+     ],
+     "pore_slit": [
+      0.024143016679983365,
+      0.08291155775289313
+     ]
+    }
+   },
+   "pristine_control_W1_wt": 0.8415996639676481,
+   "areal_density_own_fit_nm2": 12.164042469372527
+  },
+  "LJ:steele_buch_b3": {
+   "H3": {
+    "status": "supported",
+    "P_delta_D_below_half_wt": {
+     "W1": 1.0,
+     "W2": 1.0
+    },
+    "max_delta_D_g6_q95_wt": {
+     "W1": 0.23140671172720978,
+     "W2": 0.30241162985966485,
+     "W3": 0.3705906175721757
+    },
+    "all_adjacent_sites_between_basal_and_eps_c": {
+     "W1": false,
+     "W2": false,
+     "W3": false
+    }
+   },
+   "capacities_selected_model_wt": {
+    "W1": {
+     "basal": 1.3882608560829806,
+     "pore_slit": 3.338374999695924,
+     "cnt_interior": 3.101921681666272,
+     "cnt_interstitial": 3.2868846790689537,
+     "cnt_groove": 3.1225742191263466
+    },
+    "W2": {
+     "basal": 2.0226603083570986,
+     "pore_slit": 4.411092785919099,
+     "cnt_interior": 4.274525687770132,
+     "cnt_interstitial": 4.393482864748847,
+     "cnt_groove": 4.232753911155092
+    },
+    "W3": {
+     "basal": 0.7913741031697541,
+     "pore_slit": 0.0010300155032367646,
+     "cnt_interior": 1.7128408459520402e-06,
+     "cnt_interstitial": 5.425552600493684e-06,
+     "cnt_groove": 0.0017553113674617208
+    }
+   },
+   "capacities_range_over_entropy_models_wt": {
+    "W1": {
+     "basal": [
+      0.506063144841528,
+      1.3882608560829806
+     ],
+     "cnt_groove": [
+      1.841750959720277,
+      3.1225742191263466
+     ],
+     "cnt_interior": [
+      3.101921681666272,
+      3.376050844205676
+     ],
+     "cnt_interstitial": [
+      3.236324481105503,
+      3.328298010407412
+     ],
+     "pore_slit": [
+      2.2381567705027368,
+      3.338374999695924
+     ]
+    },
+    "W2": {
+     "basal": [
+      1.2227953083172414,
+      2.074237067658587
+     ],
+     "cnt_groove": [
+      3.7710595717487636,
+      4.293617213387802
+     ],
+     "cnt_interior": [
+      4.274525687770132,
+      4.867289261713438
+     ],
+     "cnt_interstitial": [
+      4.393482864748847,
+      4.819294529541347
+     ],
+     "pore_slit": [
+      4.174581618069993,
+      4.4769848512564785
+     ]
+    },
+    "W3": {
+     "basal": [
+      0.2584626111375457,
+      0.7913741031697541
+     ],
+     "cnt_groove": [
+      0.0005049331455328733,
+      0.0017553113674617208
+     ],
+     "cnt_interior": [
+      4.925871808149275e-07,
+      1.7128408459520402e-06
+     ],
+     "cnt_interstitial": [
+      1.5603079228773115e-06,
+      5.425552600493684e-06
+     ],
+     "pore_slit": [
+      0.0002962623603190719,
+      0.0010300155032367646
+     ]
+    }
+   },
+   "pristine_control_W1_wt": 1.3882608560829806,
+   "areal_density_own_fit_nm2": 6.371966417745905
+  }
+ },
+ "per_area_bound": {
+  "W1": {
+   "eta": 0.6432068342584663,
+   "eps_star_eV": -0.1228879229538869,
+   "D_max_selected_density_wt": 1.3483487941404755,
+   "D_max_by_set_density_wt": {
+    "LJ:steele_buch": 2.7984839872790093,
+    "LJ:steele_darkrim_levesque": 2.53440510881782,
+    "LJ:steele_buch_b3": 1.3483418101198177
+   }
+  },
+  "W2": {
+   "eta": 0.8442340396445862,
+   "eps_star_eV": -0.12279515580820023,
+   "D_max_selected_density_wt": 1.7653626911741165,
+   "D_max_by_set_density_wt": {
+    "LJ:steele_buch": 3.6541544965656514,
+    "LJ:steele_darkrim_levesque": 3.3109542269141063,
+    "LJ:steele_buch_b3": 1.7653535699550467
+   }
+  },
+  "W3": {
+   "eta": 0.6214988272194741,
+   "eps_star_eV": -0.035256760330344666,
+   "D_max_selected_density_wt": 1.3031399858171315,
+   "D_max_by_set_density_wt": {
+    "LJ:steele_buch": 2.7053225976968256,
+    "LJ:steele_darkrim_levesque": 2.4499242031364146,
+    "LJ:steele_buch_b3": 1.3031332344173816
+   }
+  }
+ }
+}

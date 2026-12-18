@@ -8,15 +8,15 @@
      "W1": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": 1.1095173237487482e-25,
-      "D_upper_q95": 1.0583555955845897e-22,
+      "D_upper_q50": 1.1223658066146714e-25,
+      "D_upper_q95": 1.0706116130841433e-22,
       "D_q50_release_restricted": 0.0
      },
      "W2": {
       "p_below": 1.0,
       "p_above": 0.0,
-      "D_upper_q50": -4.600616858446643e-23,
-      "D_upper_q95": -1.3674514581533139e-25,
+      "D_upper_q50": -4.6449250579841186e-23,
+      "D_upper_q95": -1.3806212816687524e-25,
       "D_q50_release_restricted": 0.0
      }
     },
@@ -724,13 +724,13 @@
   "p_ordering_reversed": 0.368,
   "p_ordering_shared_prefactor_sensitivity": 0.632,
   "flat_limit_high_temperature_peak_K": {
-   "q05": 392.0,
-   "q50": 504.0,
-   "q95": 630.0,
-   "p_undefined": 0.5589999999999999
+   "q05": 390.0,
+   "q50": 496.0,
+   "q95": 613.5,
+   "p_undefined": 0.594
   },
-  "p_flat_peak_within_50K_of_560K": 0.174,
-  "p_flat_peak_misses_by_more_than_100K": 0.688,
+  "p_flat_peak_within_50K_of_560K": 0.14800000000000002,
+  "p_flat_peak_misses_by_more_than_100K": 0.714,
   "status": "undetermined",
   "preliminary": true,
   "depends_on": [
@@ -744,13 +744,13 @@
    "channel_radius_A": 3.0,
    "status": "undetermined",
    "flat_limit_high_temperature_peak_K": {
-    "q05": 392.0,
-    "q50": 504.0,
-    "q95": 630.0,
-    "p_undefined": 0.5589999999999999
+    "q05": 390.0,
+    "q50": 496.0,
+    "q95": 613.5,
+    "p_undefined": 0.594
    },
-   "p_flat_peak_within_50K_of_560K": 0.174,
-   "p_flat_peak_misses_by_more_than_100K": 0.688,
+   "p_flat_peak_within_50K_of_560K": 0.14800000000000002,
+   "p_flat_peak_misses_by_more_than_100K": 0.714,
    "p_T90_decreasing_with_curvature": 0.632,
    "p_ordering_reversed": 0.368,
    "T90_K": {
@@ -810,9 +810,76 @@
   "status": "supported",
   "preliminary": false,
   "depends_on": [
-   "pair-potential site energies (benchmarks B3 and B4 fail for the literature sets; the B3-calibrated set is one of the three)"
+   "pair-potential site energies, the gains pooled over the three sets (B3 fails for the two literature sets, B4 for the Steele-Buch and the B3-calibrated sets; the Tier-1 cross-check and the statement under each set alone are reported beside it as a sensitivity analysis)"
   ],
-  "note": "the pore and tube geometries are whole-surface alternatives, not minority additions, and are reported beside the test"
+  "note": "the pore and tube geometries are whole-surface alternatives, not minority additions, and are reported beside the test",
+  "sensitivity_by_potential_set": {
+   "LJ:steele_buch": {
+    "status": "supported",
+    "P_delta_D_below_half_wt": {
+     "W1": 1.0,
+     "W2": 1.0
+    },
+    "max_delta_D_g6_q95_wt": {
+     "W1": 0.15408465961762965,
+     "W2": 0.27038047065263193,
+     "W3": 0.35939450491631875
+    },
+    "all_adjacent_sites_between_basal_and_eps_c": {
+     "W1": false,
+     "W2": false,
+     "W3": false
+    }
+   },
+   "LJ:steele_darkrim_levesque": {
+    "status": "supported",
+    "P_delta_D_below_half_wt": {
+     "W1": 1.0,
+     "W2": 1.0
+    },
+    "max_delta_D_g6_q95_wt": {
+     "W1": 0.16634988862067182,
+     "W2": 0.2541238514243732,
+     "W3": 0.3821029271274022
+    },
+    "all_adjacent_sites_between_basal_and_eps_c": {
+     "W1": false,
+     "W2": false,
+     "W3": false
+    }
+   },
+   "LJ:steele_buch_b3": {
+    "status": "supported",
+    "P_delta_D_below_half_wt": {
+     "W1": 1.0,
+     "W2": 1.0
+    },
+    "max_delta_D_g6_q95_wt": {
+     "W1": 0.23140671172720978,
+     "W2": 0.30241162985966485,
+     "W3": 0.3705906175721757
+    },
+    "all_adjacent_sites_between_basal_and_eps_c": {
+     "W1": false,
+     "W2": false,
+     "W3": false
+    }
+   }
+  },
+  "tier1_cross_check": {
+   "LJ:steele_buch": {
+    "n_within_sigma": 2,
+    "n_anchors": 4
+   },
+   "LJ:steele_buch_b3": {
+    "n_within_sigma": 4,
+    "n_anchors": 4
+   },
+   "LJ:steele_darkrim_levesque": {
+    "n_within_sigma": 2,
+    "n_anchors": 4
+   }
+  }
  },
  "H4": {
   "hypothesis": "H4",
@@ -821,19 +888,19 @@
    "regime": "saturated sheet (graphane pair and cluster-edge pathways)",
    "p_f_below_half": 1.0,
    "p_f_above_half": 0.0,
-   "f_q50": 0.08937014115345776,
-   "f_q05": 0.03336882284749671,
-   "f_q95": 0.2717214604917463,
+   "f_q50": 0.0905293539967694,
+   "f_q05": 0.03405264241315472,
+   "f_q95": 0.2728698643387652,
    "dilute_dimers_for_comparison": {
-    "p_f_below_half": 0.131,
-    "f_q50": 0.9999999998871193
+    "p_f_below_half": 0.13,
+    "f_q50": 0.9999999999999984
    }
   },
   "flat_sheet_clause_met": true,
   "curved_and_vacancy_classes": {
    "monovacancy": {
-    "p_f_above_half": 0.0143,
-    "release_q50": 9.641317336530511e-11,
+    "p_f_above_half": 0.0108,
+    "release_q50": 1.0538854173620556e-10,
     "D_dischargeable_q50": 0.0,
     "saturation_source": "not_applicable",
     "saturation_tier": null,
@@ -866,8 +933,8 @@
     ]
    },
    "mixed_vacancy_cnt": {
-    "p_f_above_half": 0.0148,
-    "release_q50": 7.106083089771942e-11,
+    "p_f_above_half": 0.0112,
+    "release_q50": 8.000889448710747e-11,
     "D_dischargeable_q50": 0.0,
     "saturation_source": "not_applicable",
     "saturation_tier": null,
@@ -923,8 +990,8 @@
   },
   "best_class_with_computed_pathway": {
    "class": "mixed_vacancy_cnt",
-   "p_f_above_half": 0.0148,
-   "release_q50": 7.106083089771942e-11,
+   "p_f_above_half": 0.0112,
+   "release_q50": 8.000889448710747e-11,
    "D_dischargeable_q50": 0.0,
    "saturation_source": "not_applicable",
    "saturation_tier": null,
@@ -951,14 +1018,14 @@
    },
    "T2": {
     "against": "T1",
-    "n_pairs": 4,
+    "n_pairs": 5,
     "registered_systematic_eV": 0.2,
-    "pairs_against_higher_tier": 4,
+    "pairs_against_higher_tier": 5,
     "pairing_rule": "computed_at_both_tiers",
     "below_min_pairs": false,
-    "rms_eV": 0.27831012934048277,
-    "mean_eV": 0.21225021237555097,
-    "extra_sd_eV": 0.19353689078187714,
+    "rms_eV": 0.2699010952286435,
+    "mean_eV": 0.21645074059536,
+    "extra_sd_eV": 0.1812363131539076,
     "basis": "measured"
    }
   },
@@ -1210,7 +1277,7 @@
     "window": "W4_358",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0011,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0005,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1224,7 +1291,7 @@
     "window": "W4_423",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.0042,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0027,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1238,7 +1305,7 @@
     "window": "W4_473",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.011,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0084,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1252,7 +1319,7 @@
     "window": "W4_573",
     "per_site_delivered_mixed_q50": 0.0,
     "per_site_delivered_best_pure_q50": 0.0,
-    "p_mixed_exceeds_best_pure_by_20_percent": 0.056,
+    "p_mixed_exceeds_best_pure_by_20_percent": 0.0487,
     "both_zero": true,
     "pure_tube_reference_on_sheet_proxy": true,
     "pending": false
@@ -1356,7 +1423,7 @@
     "pending": true
    }
   ],
-  "max_p_mixed_exceeds_best_pure": 0.056,
+  "max_p_mixed_exceeds_best_pure": 0.0487,
   "dD_dIDIG_graphene_100keV_W4_473_wt_per_unit": 0.0,
   "clauses": {
    "mixture_bound": {
@@ -1409,7 +1476,7 @@
    "status": "supported",
    "preliminary": false,
    "depends_on": [
-    "pair-potential site energies (benchmarks B3 and B4 fail for the literature sets; the B3-calibrated set is one of the three)"
+    "pair-potential site energies, the gains pooled over the three sets (B3 fails for the two literature sets, B4 for the Steele-Buch and the B3-calibrated sets; the Tier-1 cross-check and the statement under each set alone are reported beside it as a sensitivity analysis)"
    ]
   },
   "H4": {

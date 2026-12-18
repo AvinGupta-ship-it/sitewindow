@@ -317,6 +317,18 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   2.5.0 reports numpy expressions returned from annotated functions as `Any` (23 sites in seven
   modules), so the type check is pinned to the checker it is written for until those returns are
   typed explicitly.
+- Tier-1 graphane-pair recombination in the evaluation chain (manual C4): the pair enters with
+  its path maximum at the product state, 4.377 eV, in place of the full-tier Tier-2 band (4.433
+  eV under the previous offset). The basal Tier-2 offset moves to -0.191 eV over four pairs
+  (spread 0.198 eV; previously -0.177 and 0.240 eV), the pooled Tier-2 offset to -0.216 eV over
+  five pairs, the Tier-2 discrepancy against Tier 1 to 0.270 eV root mean square, 0.181 eV beyond
+  the systematic, and the Tier-3 basal offset to +0.390 eV over four pairs, the class still
+  failing the Tier-3 validation. B5 H2 peaks 435 and 496 K and D2 peaks 442 and 504 K (previously
+  432/504 and 442/510 K), B12 T90 1367 K (previously 1387 K), the H2 flat-limit peak 496 K
+  (previously 504 K), H4 flat clause f = 0.091; the located-only B5 peaks, the leave-one-out
+  coverage, B6 and every benchmark and hypothesis status unchanged. The same chain gives the first
+  sensitivity analysis under each pair-potential set (H3 supported under every set) and the
+  `C2 cross-check` row; the para and meta basal anchors are added to the anchor tables.
 - Path maximum of a scan that rises to its product (manual C4): a recombination scan that reaches
   its product with no converged point above the product state enters with the reaction energy as
   its path maximum (`barrier_sources.product_state_maximum`), flagged

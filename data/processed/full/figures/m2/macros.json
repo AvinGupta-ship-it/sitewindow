@@ -389,7 +389,7 @@
    ]
   },
   "BasalDiluteReleaseLo": {
-   "value": "0.082",
+   "value": "0.084",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -401,7 +401,7 @@
    ]
   },
   "BasalDiluteTNineZero": {
-   "value": "441",
+   "value": "434",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -457,7 +457,7 @@
    ]
   },
   "BasalSatTNineZero": {
-   "value": "1421",
+   "value": "1404",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -519,7 +519,7 @@
    ]
   },
   "ClusterEdgeBarrier": {
-   "value": "0.89",
+   "value": "0.87",
    "source": "kinetics_report.json",
    "flags": [
     "cluster_edge"
@@ -575,7 +575,7 @@
    "flag_text": []
   },
   "BarrierMeta": {
-   "value": "1.12",
+   "value": "1.11",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -593,7 +593,7 @@
    "flag_text": []
   },
   "BarrierGraphane": {
-   "value": "4.43",
+   "value": "4.38",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -605,13 +605,13 @@
    ]
   },
   "BarrierGraphaneTier": {
-   "value": "T2",
+   "value": "T1",
    "source": "kinetics_report.json",
    "flags": [],
    "flag_text": []
   },
   "BarrierVacancy": {
-   "value": "2.45",
+   "value": "2.44",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -629,7 +629,7 @@
    "flag_text": []
   },
   "BarrierClusterPara": {
-   "value": "2.27",
+   "value": "2.25",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -649,7 +649,7 @@
    "flag_text": []
   },
   "BarrierClusterOrtho": {
-   "value": "0.91",
+   "value": "0.90",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -813,7 +813,7 @@
    ]
   },
   "PeakOneH": {
-   "value": "432",
+   "value": "435",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -825,7 +825,7 @@
    ]
   },
   "PeakTwoH": {
-   "value": "504",
+   "value": "496",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -849,7 +849,7 @@
    ]
   },
   "PeakTwoD": {
-   "value": "510",
+   "value": "504",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -861,7 +861,7 @@
    ]
   },
   "GraphaneReleaseHold": {
-   "value": "$7.9 \\times 10^{-13}$",
+   "value": "$2.1 \\times 10^{-12}$",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -873,7 +873,7 @@
    ]
   },
   "GraphaneTNineZero": {
-   "value": "1387",
+   "value": "1367",
    "source": "kinetics_report.json",
    "flags": [
     "tier1_saddles",
@@ -903,7 +903,7 @@
    "flag_text": []
   },
   "HtwoPeak": {
-   "value": "504",
+   "value": "496",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -913,7 +913,7 @@
    ]
   },
   "HtwoPeakLo": {
-   "value": "392",
+   "value": "390",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -923,7 +923,7 @@
    ]
   },
   "HtwoPeakHi": {
-   "value": "630",
+   "value": "614",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -933,7 +933,7 @@
    ]
   },
   "HtwoPWithin": {
-   "value": "0.17",
+   "value": "0.15",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -943,7 +943,7 @@
    ]
   },
   "HtwoPMiss": {
-   "value": "0.69",
+   "value": "0.71",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H2"
@@ -1057,7 +1057,7 @@
    ]
   },
   "HfourFlatQfifty": {
-   "value": "0.089",
+   "value": "0.091",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H4"
@@ -1067,7 +1067,7 @@
    ]
   },
   "HfourFlatQninetyfive": {
-   "value": "0.272",
+   "value": "0.273",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H4"
@@ -1145,7 +1145,7 @@
    ]
   },
   "HsixMaxExceed": {
-   "value": "0.06",
+   "value": "0.05",
    "source": "hypotheses.json",
    "flags": [
     "hypothesis_H6"
@@ -1603,7 +1603,7 @@
    ]
   },
   "CovOptBasalRelFourSevenThree": {
-   "value": "0.78",
+   "value": "0.79",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1619,7 +1619,7 @@
    ]
   },
   "CovOptBasalRelloFourSevenThree": {
-   "value": "0.18",
+   "value": "0.19",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1635,7 +1635,7 @@
    ]
   },
   "CovOptBasalRelhiFourSevenThree": {
-   "value": "1.33",
+   "value": "1.35",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1731,7 +1731,7 @@
    ]
   },
   "CovOptBasalRelFiveSevenThree": {
-   "value": "0.90",
+   "value": "0.91",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -1747,7 +1747,7 @@
    ]
   },
   "CovOptBasalRelloFiveSevenThree": {
-   "value": "0.68",
+   "value": "0.73",
    "source": "coverage_optimum.json",
    "flags": [
     "coverage_model",
@@ -2161,7 +2161,7 @@
    "sentence": true
   },
   "HfourResults": {
-   "value": "The flat-sheet clause of H4 is met, with a posterior probability of 1.00 that the saturated sheet releases less than half of its hydrogen at 473 K. Of the 5 curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is 0.17, for the divacancy 585 class on its barrier prior. Every Tier-2 and Tier-3 barrier enters the release with the measured inter-tier discrepancy of its tier (root mean square of the paired differences: Tier 2 against Tier 1, 0.28 eV over 4 pathways; Tier 3 against Tier 2, 0.79 eV over 20 pathways). The registered graphene limit of the curvature series is not assessable for the saturation barriers at any tier, no widest tube having a verified saddle comparable with the sheet's. 16 of 16 tube classes rest on the sheet proxy and are not evaluated. H4 is undetermined.",
+   "value": "The flat-sheet clause of H4 is met, with a posterior probability of 1.00 that the saturated sheet releases less than half of its hydrogen at 473 K. Of the 5 curved or vacancy-derived classes evaluated, the largest probability of releasing a majority is 0.17, for the divacancy 585 class on its barrier prior. Every Tier-2 and Tier-3 barrier enters the release with the measured inter-tier discrepancy of its tier (root mean square of the paired differences: Tier 2 against Tier 1, 0.27 eV over 5 pathways; Tier 3 against Tier 2, 0.79 eV over 20 pathways). The registered graphene limit of the curvature series is not assessable for the saturation barriers at any tier, no widest tube having a verified saddle comparable with the sheet's. 16 of 16 tube classes rest on the sheet proxy and are not evaluated. H4 is undetermined.",
    "source": "evaluation_report.json",
    "flags": [
     "hypothesis_H4",
@@ -2232,7 +2232,7 @@
    "sentence": true
   },
   "BasalCoverageStatement": {
-   "value": "Charged to a coverage \u03b8 instead of to saturation, the registered dischargeable capacity of the basal plane (released hydrogen counted only when the release fraction reaches 0.9) has a zero median at every coverage of the grid at 473 K, so it has no optimum, and the released hydrogen without the admissibility gate is largest at \u03b8 = 0.25 with 0.78 wt% (90 % interval 0.18 to 1.33)",
+   "value": "Charged to a coverage \u03b8 instead of to saturation, the registered dischargeable capacity of the basal plane (released hydrogen counted only when the release fraction reaches 0.9) has a zero median at every coverage of the grid at 473 K, so it has no optimum, and the released hydrogen without the admissibility gate is largest at \u03b8 = 0.25 with 0.79 wt% (90 % interval 0.19 to 1.35)",
    "source": "evaluation_report.json",
    "flags": [],
    "flag_text": [],

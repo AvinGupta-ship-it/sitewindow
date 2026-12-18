@@ -1,8 +1,8 @@
 {
   "tier": "T1",
   "package_version": "0.1.0",
-  "n_anchors": 20,
-  "n_records": 104,
+  "n_anchors": 22,
+  "n_records": 120,
   "classes": [
     "basal",
     "carbonyl_pair",
@@ -22,6 +22,13 @@
   ],
   "anchors": [
     {
+      "key": "basal/graphene_5x5/meta",
+      "n_atoms": 52,
+      "converged": true,
+      "E_bind_H_atom_PBE_D3": -0.7458533677628469,
+      "wall_s": 13535.442905999953
+    },
+    {
       "key": "basal/graphene_5x5/monomer",
       "n_atoms": 51,
       "converged": true,
@@ -34,6 +41,13 @@
       "converged": true,
       "E_bind_H_atom_PBE_D3": -1.3788998162744253,
       "wall_s": 4461.024049333006
+    },
+    {
+      "key": "basal/graphene_5x5/para",
+      "n_atoms": 52,
+      "converged": true,
+      "E_bind_H_atom_PBE_D3": -1.3790290778897105,
+      "wall_s": 11042.675198207842
     },
     {
       "key": "carbonyl_pair/carbonyl_pair_7x7/monomer_hole",
@@ -162,7 +176,7 @@
       "wall_s": 11218.666441334004
     }
   ],
-  "wall_s_total": 303878.4015824541,
+  "wall_s_total": 328456.5196866619,
   "n_physisorption_anchors": 4,
   "physisorption_anchors": [
     {
@@ -267,7 +281,7 @@
   },
   "failed": [],
   "files": {
-    "anchors_tier1.parquet": "2b45e894b1be1a29fbb73382867755427935994778b5183d56dd38be66935c8d",
-    "anchors_tier1_physisorption.parquet": "27f406afaedf7f8b2aa91d0977154809870d9e9aba9469046f399d5475d4ba13"
+    "anchors_tier1.parquet": "10fc64d3373e43754e4ed0be69abff687f034bcc54260a292ad6da5706be9408",
+    "anchors_tier1_physisorption.parquet": "bc1d59f1a6d740fb4e187061f5d29d6aa4cfa6955bf4823c1b853e103d88c8b6"
   }
 }

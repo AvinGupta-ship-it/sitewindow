@@ -16,15 +16,15 @@ monovacancy,-0.78,"[-1.58, -0.25]",6,2,offset calibrated
 stone wales,0.17,"[-0.25, 0.66]",5,2,offset calibrated
 basal,,,para recomb,"1.32 ± 0.30 eV (T1, path maximum)",path_maximum_not_a_saddle; tier1_anchor
 basal,,,ortho recomb,"1.82 ± 0.30 eV (T1, path maximum)",path_maximum_not_a_saddle; tier1_anchor
-basal,,,meta recomb,"1.12 ± 0.25 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
-basal,,,meta to ortho hop,"0.62 ± 0.25 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
-basal,,,para to meta hop,"1.25 ± 0.25 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
-basal,,,monomer hop,"0.78 ± 0.25 eV (T2, saddle)",class_offset_from_3_tier1_pair(s)
+basal,,,meta recomb,"1.11 ± 0.20 eV (T2, saddle)",class_offset_from_4_tier1_pair(s)
+basal,,,meta to ortho hop,"0.61 ± 0.20 eV (T2, saddle)",class_offset_from_4_tier1_pair(s)
+basal,,,para to meta hop,"1.24 ± 0.20 eV (T2, saddle)",class_offset_from_4_tier1_pair(s)
+basal,,,monomer hop,"0.77 ± 0.20 eV (T2, saddle)",class_offset_from_4_tier1_pair(s)
 cnt armchair,,,ortho exterior recomb@d=0.68nm,"2.14 ± 0.30 eV (T1, path maximum)",path_maximum_not_a_saddle; tier1_anchor
 cnt armchair,,,ortho exterior recomb@d=1.36nm,"2.30 ± 0.32 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_from_1_tier1_pair(s)
-monovacancy,,,dangling pair recomb,"2.45 ± 0.38 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_pooled_from_4_tier1_
-basal,,,graphane pair recomb,"4.43 ± 0.38 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_from_3_tier1_pair(s)
-basal,,,cluster para recomb,"2.27 ± 0.38 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_from_3_tier1_pair(s)
-basal,,,cluster ortho recomb,"0.91 ± 0.25 eV (T2, saddle)",class_offset_from_3_tier1_pair(s); verification_tier_configu
+monovacancy,,,dangling pair recomb,"2.44 ± 0.36 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_pooled_from_5_tier1_
+basal,,,graphane pair recomb,"4.38 ± 0.30 eV (T1, path maximum)",path_maximum_not_a_saddle; path_maximum_at_product_state; ti
+basal,,,cluster para recomb,"2.25 ± 0.36 eV (T2, path maximum)",path_maximum_not_a_saddle; class_offset_from_4_tier1_pair(s)
+basal,,,cluster ortho recomb,"0.90 ± 0.20 eV (T2, saddle)",class_offset_from_4_tier1_pair(s); verification_tier_configu
 basal,,,monomer stick,"0.14 ± 0.05 eV (T1, saddle)",tier1_anchor
 basal,,,monomer atom desorption,"1.01 ± 0.12 eV (T1, saddle)",composite_binding_plus_sticking; tier1_anchor
