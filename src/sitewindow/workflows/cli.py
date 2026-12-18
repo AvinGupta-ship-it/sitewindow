@@ -96,6 +96,11 @@ def main(
     if version:
         typer.echo(f"sitewindow {__version__}")
         raise typer.Exit()
+    # One core per process: the numerical libraries start no threads of their own (manual,
+    # computational resources); SITEWINDOW_LIBRARY_THREADS=auto leaves them as they are.
+    from sitewindow.threads import limit_library_threads
+
+    limit_library_threads()
     if ctx.invoked_subcommand is None:
         typer.echo(ctx.get_help())
 

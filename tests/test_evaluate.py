@@ -42,10 +42,11 @@ def test_landscapes_follow_the_catalogue_and_the_tier1_offset():
         "barrier_prior_no_pathway" in L["divacancy_585"].barrier_flags
         and L["divacancy_585"].barrier_prior == sites.BARRIER_PRIOR_RANGE_EV
     )
+    # the statuses of Calibration.status: a slope once a class holds MIN_ANCHORS_FOR_SLOPE anchors
     assert {v.anchor_status for v in L.values()} <= {
         "awaiting_anchors",
         "offset_calibrated",
-        "slope_calibrated",
+        "calibrated",
     }
     assert all(L[k].saturation_source in {"own", "sheet_proxy"} for k in tubes)
 

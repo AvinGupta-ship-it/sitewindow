@@ -6,6 +6,11 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Content digest of the evaluation chain's inputs (`sitewindow.workflows.chain_inputs`, manual
+  10.5): every table under `data/processed` that the chain does not write, digested over its records
+  without the provenance fields rewritten on every write, so that the landing watcher reruns the
+  chain when a table is rewritten in place with new records and not when it is rewritten with the
+  same records.
 - Physisorption potential sets in the evaluation (manual C2, physisorption potentials; C7):
   `evaluate.potential_sets` states which set feeds each result under the registered treatment
   (H3 pools the three sets, B4 judges the B3-calibrated set, the W1 to W3 capacities and the
@@ -313,6 +318,10 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Numerical libraries run single-threaded in every process the command line starts
+  (`sitewindow.threads`, manual 10.5): the thread variables of OpenMP, OpenBLAS, MKL, Accelerate,
+  BLIS and numexpr are set to one and Accelerate's BLAS and LAPACK are switched at run time, so a
+  Tier-1 rank or a chain step uses one core; `SITEWINDOW_LIBRARY_THREADS` sets another count.
 - The type checker of the development extras is held below mypy 2.5 (`mypy>=1.9,<2.5`): mypy
   2.5.0 reports numpy expressions returned from annotated functions as `Any` (23 sites in seven
   modules), so the type check is pinned to the checker it is written for until those returns are
