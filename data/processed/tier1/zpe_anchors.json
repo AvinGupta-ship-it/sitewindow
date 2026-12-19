@@ -360,6 +360,25 @@
    ],
    "correction_H_atom_eV": 0.16627791536410574,
    "correction_half_H2_eV": 0.03452074602157845
+  },
+  "cnt_armchair/swcnt_5_5_x3/ortho_exterior": {
+   "site_class": "cnt_armchair",
+   "hydrogens": [
+    {
+     "hydrogen": 60,
+     "carbon": 31,
+     "stretch_cm1": 2870.8375417531593,
+     "zpe_stretch_eV": 0.17796924572310224
+    },
+    {
+     "hydrogen": 61,
+     "carbon": 30,
+     "stretch_cm1": 2864.0578825823777,
+     "zpe_stretch_eV": 0.17754896041913243
+    }
+   ],
+   "correction_H_atom_eV": 0.17775910307111734,
+   "correction_half_H2_eV": 0.046001933728590044
   }
  },
  "classes": {
@@ -379,9 +398,9 @@
    "n": 1
   },
   "cnt_armchair": {
-   "mean_eV": 0.03730667565585155,
-   "sd_eV": null,
-   "n": 1
+   "mean_eV": 0.0416543046922208,
+   "sd_eV": 0.006148475947400459,
+   "n": 2
   },
   "cnt_zigzag": {
    "mean_eV": 0.03694650344713142,
@@ -440,9 +459,9 @@
   }
  },
  "pooled": {
-  "mean_eV": 0.0411674289276497,
-  "sd_eV": 0.014864860306386321,
-  "n": 24
+  "mean_eV": 0.041360809119687314,
+  "sd_eV": 0.014583968357921076,
+  "n": 25
  },
- "wall_s": 4125.194168291986
+ "wall_s": 1543.8563086248469
 }
