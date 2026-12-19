@@ -1,8 +1,8 @@
 {
   "tier": "T1",
   "package_version": "0.1.0",
-  "n_anchors": 26,
-  "n_records": 148,
+  "n_anchors": 27,
+  "n_records": 152,
   "classes": [
     "basal",
     "carbonyl_pair",
@@ -97,6 +97,13 @@
       "converged": true,
       "E_bind_H_atom_PBE_D3": -2.0070151278392663,
       "wall_s": 7061.222686375026
+    },
+    {
+      "key": "cnt_armchair/swcnt_5_5_x3/stripe_exterior",
+      "n_atoms": 70,
+      "converged": true,
+      "E_bind_H_atom_PBE_D3": -2.1990472849259577,
+      "wall_s": 7334.6690479170065
     },
     {
       "key": "cnt_zigzag/swcnt_10_0_x2/monomer_exterior",
@@ -204,7 +211,7 @@
       "wall_s": 11218.666441334004
     }
   ],
-  "wall_s_total": 370644.8367979529,
+  "wall_s_total": 377979.5058458699,
   "n_physisorption_anchors": 4,
   "physisorption_anchors": [
     {
@@ -309,7 +316,7 @@
   },
   "failed": [],
   "files": {
-    "anchors_tier1.parquet": "3cf7fdc2112895466b8d1e6fe9945e3b826d170238b8159575516f295332f7c8",
-    "anchors_tier1_physisorption.parquet": "c5dff73f2d8e614ccc53cc27e5aa3b69e8e8756326ddfbf4b779c82ffdb82719"
+    "anchors_tier1.parquet": "d03191bccc39eb7a8d6e5be03def6a04314c68fcc3a34a95d540314ff11ab9a9",
+    "anchors_tier1_physisorption.parquet": "6ff8c5c541aae43aa69af3ca0507bf69abe32ecc7865dabb4c978e7916ba9e0b"
   }
 }

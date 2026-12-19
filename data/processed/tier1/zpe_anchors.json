@@ -392,6 +392,73 @@
    ],
    "correction_H_atom_eV": 0.1535216451451036,
    "correction_half_H2_eV": 0.021764475802576316
+  },
+  "cnt_armchair/swcnt_5_5_x3/stripe_exterior": {
+   "site_class": "cnt_armchair",
+   "hydrogens": [
+    {
+     "hydrogen": 60,
+     "carbon": 22,
+     "stretch_cm1": 2799.9860150282175,
+     "zpe_stretch_eV": 0.17357701084872207
+    },
+    {
+     "hydrogen": 61,
+     "carbon": 23,
+     "stretch_cm1": 2790.1246607911753,
+     "zpe_stretch_eV": 0.17296568479844932
+    },
+    {
+     "hydrogen": 62,
+     "carbon": 26,
+     "stretch_cm1": 2781.504061313307,
+     "zpe_stretch_eV": 0.17243127574031072
+    },
+    {
+     "hydrogen": 63,
+     "carbon": 27,
+     "stretch_cm1": 2821.9264425752976,
+     "zpe_stretch_eV": 0.1749371440100753
+    },
+    {
+     "hydrogen": 64,
+     "carbon": 30,
+     "stretch_cm1": 2795.941992412505,
+     "zpe_stretch_eV": 0.17332631339749466
+    },
+    {
+     "hydrogen": 65,
+     "carbon": 31,
+     "stretch_cm1": 2802.197769697377,
+     "zpe_stretch_eV": 0.1737141221636154
+    },
+    {
+     "hydrogen": 66,
+     "carbon": 34,
+     "stretch_cm1": 2838.43581232753,
+     "zpe_stretch_eV": 0.17596059449775922
+    },
+    {
+     "hydrogen": 67,
+     "carbon": 35,
+     "stretch_cm1": 2791.7610363580434,
+     "zpe_stretch_eV": 0.1730671271549462
+    },
+    {
+     "hydrogen": 68,
+     "carbon": 38,
+     "stretch_cm1": 2806.588661436151,
+     "zpe_stretch_eV": 0.17398632275993484
+    },
+    {
+     "hydrogen": 69,
+     "carbon": 39,
+     "stretch_cm1": 2801.70775909206,
+     "zpe_stretch_eV": 0.1736837453775534
+    }
+   ],
+   "correction_H_atom_eV": 0.1737649340748861,
+   "correction_half_H2_eV": 0.042007764732358815
   }
  },
  "classes": {
@@ -411,9 +478,9 @@
    "n": 1
   },
   "cnt_armchair": {
-   "mean_eV": 0.03502436172900597,
-   "sd_eV": 0.012278856189577528,
-   "n": 3
+   "mean_eV": 0.03677021247984418,
+   "sd_eV": 0.010616285552224013,
+   "n": 4
   },
   "cnt_zigzag": {
    "mean_eV": 0.03694650344713142,
@@ -472,9 +539,9 @@
   }
  },
  "pooled": {
-  "mean_eV": 0.040607103992106125,
-  "sd_eV": 0.014797104603440027,
-  "n": 26
+  "mean_eV": 0.04065898031581918,
+  "sd_eV": 0.014512258486041754,
+  "n": 27
  },
- "wall_s": 1369.7915960829705
+ "wall_s": 8129.0896501669195
 }
