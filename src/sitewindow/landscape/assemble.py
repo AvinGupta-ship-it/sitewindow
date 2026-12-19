@@ -80,7 +80,10 @@ def companion_tables(processed_dir: Path, tier: str, sub: str | None = None) -> 
     tier energy of anchor configurations the primary table lacks, such as the (5,5) tube. The
     anchor-cell table ``<processed_dir>/anchor_cells/landscape_raw_<tier>.parquet``, the Tier-2
     protocol run in the anchors' own cells, is searched first so that an anchor pairs with the
-    value of its own cell where one exists."""
+    value of its own cell where one exists. The counterpart table
+    ``<processed_dir>/anchor_counterparts[/<sub>]/landscape_raw_<tier>.parquet``, the landscape
+    protocol run in its own cells for anchor substrates no landscape table holds in full, is
+    searched last, so that it fills gaps and changes no pair the other tables already make."""
     out: list[pd.DataFrame] = []
     cells = processed_dir / "anchor_cells" / f"landscape_raw_{tier}.parquet"
     if sub is None and cells.exists():
@@ -94,6 +97,12 @@ def companion_tables(processed_dir: Path, tier: str, sub: str | None = None) -> 
         p = d / f"landscape_raw_{other}.parquet"
         if p.exists():
             out.append(pd.read_parquet(p))
+    gaps = processed_dir / "anchor_counterparts"
+    if sub is not None:
+        gaps = gaps / sub
+    gaps = gaps / f"landscape_raw_{tier}.parquet"
+    if gaps.exists():
+        out.append(pd.read_parquet(gaps))
     return out
 
 

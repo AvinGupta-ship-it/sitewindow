@@ -1,0 +1,54 @@
+{
+  "tier": "full",
+  "package_version": "0.1.0",
+  "calculator": {
+    "name": "tblite",
+    "tier": "T2",
+    "settings": {
+      "method": "GFN2-xTB",
+      "accuracy": 1.0,
+      "electronic_temperature": 6000.0,
+      "max_iterations": 300,
+      "spin_polarized": true
+    },
+    "settings_hash": "c04aa45448a64a66"
+  },
+  "classes": [
+    "cnt_armchair"
+  ],
+  "relaxation": {
+    "fmax_eV_A": 0.05,
+    "max_steps": 400,
+    "spin_states": [
+      0
+    ],
+    "tube_radius_optimization": {
+      "swcnt_5_5_x6": {
+        "scale": 1.00606282,
+        "dE_eV": -0.1378437372695771,
+        "n_single_points": 10
+      }
+    },
+    "restarts": {
+      "source": null,
+      "keys": null,
+      "chosen": {}
+    }
+  },
+  "energy": "E0",
+  "energy_description": "zero-temperature extrapolation F + T S / 2 of the tblite free energy from the occupations of a single point on the relaxed structure",
+  "references_eV": {
+    "E_H2": -26.74025022626308,
+    "E_H": -11.681719145327678,
+    "H2_bond_A": 0.7766862000000003
+  },
+  "n_records": 14,
+  "n_configurations": 5,
+  "n_excluded": 0,
+  "wall_s": 716.8643104580697,
+  "files": {
+    "landscape_raw_full.parquet": "c96fc4402b7d74d3946b734d14451101e194ab1f9c85f11d6290cca93b138d3c",
+    "landscape_configurations_full.parquet": "a7101823247efc856718f295e38e7f1144d3427c458cad919124fcfc343691b5",
+    "landscape_raw_full_excluded.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  }
+}

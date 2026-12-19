@@ -462,6 +462,12 @@ def landscape_build(
         help="Tube length in unit cells for every tube class, overriding the tier configuration "
         "(the anchor-cell table pairs each tube anchor with the Tier-2 value of its own cell)",
     ),
+    cnt_diameters: str = typer.Option(
+        None,
+        help="Comma-separated tube diameters (nm) of the armchair and zigzag tube classes, "
+        "overriding the tier configuration (the anchor-counterpart table holds the 0.68 nm (5,5) "
+        "tube of the Tier-1 anchors, which the full-tier diameter series lacks)",
+    ),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
     """Relax every catalogue configuration of the tier and write landscape_raw_<tier>.parquet (E1)."""
@@ -498,6 +504,12 @@ def landscape_build(
     if cnt_length is not None:
         for name in ("cnt_armchair", "cnt_zigzag", "mixed_vacancy_cnt", "mixed_sw_cnt"):
             recipes.setdefault(name, {})["length"] = int(cnt_length)
+    if cnt_diameters is not None:
+        diameters = [float(d) for d in cnt_diameters.split(",") if d.strip()]
+        if not diameters:
+            raise typer.BadParameter("--cnt-diameters needs at least one diameter")
+        for name in ("cnt_armchair", "cnt_zigzag"):
+            recipes.setdefault(name, {})["diameters_nm"] = diameters
     spec = LandscapeSpec(
         tier=tier,
         classes=cls_list,

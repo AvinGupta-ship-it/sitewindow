@@ -1,0 +1,53 @@
+{
+  "tier": "full",
+  "package_version": "0.1.0",
+  "calculator": {
+    "name": "mace",
+    "tier": "T3",
+    "settings": {
+      "model": "medium",
+      "device": "cpu",
+      "default_dtype": "float64",
+      "dispersion": false
+    },
+    "settings_hash": "0001941085bd4d81"
+  },
+  "classes": [
+    "cnt_armchair"
+  ],
+  "relaxation": {
+    "fmax_eV_A": 0.05,
+    "max_steps": 400,
+    "spin_states": [
+      0
+    ],
+    "tube_radius_optimization": {
+      "swcnt_5_5_x6": {
+        "scale": 1.01488577,
+        "dE_eV": -0.580722075525955,
+        "n_single_points": 9
+      }
+    },
+    "restarts": {
+      "source": null,
+      "keys": null,
+      "chosen": {}
+    }
+  },
+  "energy": "F",
+  "energy_description": "the calculator's reported energy (the Mermin free energy for tblite under Fermi smearing)",
+  "references_eV": {
+    "E_H2": -6.524490106774508,
+    "E_H": -1.1589879653522108,
+    "H2_bond_A": 0.7472067800000008
+  },
+  "n_records": 14,
+  "n_configurations": 5,
+  "n_excluded": 0,
+  "wall_s": 401.1207795001101,
+  "files": {
+    "landscape_raw_full.parquet": "c4a10a523c8dccacd121270859aaeff27578cbc05a98d6cb3992bc38b21369cf",
+    "landscape_configurations_full.parquet": "69c24f20cbe3ff25465ca14b98366bdb28cf29db1f9661e7bcf689e8858355a9",
+    "landscape_raw_full_excluded.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  }
+}

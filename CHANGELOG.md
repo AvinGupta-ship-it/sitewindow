@@ -6,6 +6,12 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Counterpart tables of the Tier-1 anchors that no landscape table holds (manual C3):
+  `data/processed/full/anchor_counterparts/` at Tiers 2 and 3, the landscape protocol on the
+  six-cell (5,5) tube, built with the new `landscape build --cnt-diameters` and searched last by
+  the calibration, so that the interior monomer and exterior stripe anchors of that tube pair and
+  no existing pair changes. The three-cell check behind the choice of cell is in
+  `data/processed/full/cell_length_check/`.
 - Settling of the corpus convergence verdicts that the regeneration changed (`sitewindow.experimental.aed_settle`, `sitewindow corpus aed-settle`, manual C6): one extended fit per material with four times the post-tuning draws of the longest registered fit, four chains of 32 000 draws for borderline R-hat and eight chains of 16 000 draws for chains in distinct modes, the verdict settled outside R-hat 1.005 to 1.02; H5 is stated on the settled corpus beside the archived run.
 - Sensitivity of the per-area bound to the areal density of the monolayer (`per_area_bound`, manual C1), from the commensurate layer to the densest single layer of H2 on graphite (9.4 nm^-2, the second-layer promotion density of the calorimetric phase diagram), with the manuscript macros and references.
 - Content digest of the evaluation chain's inputs (`sitewindow.workflows.chain_inputs`, manual

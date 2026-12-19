@@ -10,7 +10,12 @@ import pytest
 import yaml
 
 from sitewindow.landscape import calibration as cal
-from sitewindow.landscape.assemble import assemble_calibrated, atomization_constant, calibrate_table
+from sitewindow.landscape.assemble import (
+    assemble_calibrated,
+    atomization_constant,
+    calibrate_table,
+    companion_tables,
+)
 from sitewindow.landscape.registry import (
     cell_atoms,
     check_registry,
@@ -549,3 +554,26 @@ def test_anchor_pairs_prefer_the_value_of_the_anchors_own_cell():
         and same["E_t"].iloc[0] == pytest.approx(-1.408)
     )
     assert same["supercell_t"].iloc[0] == "swcnt_10_0_x3_stone_wales"
+
+
+def test_companion_tables_search_anchor_cells_first_and_counterparts_last(tmp_path: Path) -> None:
+    """The Tier-2 anchor-cell table comes first, then the other tier of the same calculator, and the
+    counterpart table of each tier last, so that it fills gaps without replacing a pair."""
+    full = tmp_path / "full"
+
+    def write(path: Path, value: float) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame({"value_eV": [value]}).to_parquet(path)
+
+    def values(sub: str | None = None) -> list[float]:
+        return [float(f["value_eV"].iloc[0]) for f in companion_tables(full, "full", sub)]
+
+    write(full / "anchor_cells" / "landscape_raw_full.parquet", 1.0)
+    write(tmp_path / "verify" / "landscape_raw_verify.parquet", 2.0)
+    write(tmp_path / "verify" / "tier3" / "landscape_raw_verify.parquet", 4.0)
+    assert values() == [1.0, 2.0]
+    assert values("tier3") == [4.0]
+    write(full / "anchor_counterparts" / "landscape_raw_full.parquet", 3.0)
+    write(full / "anchor_counterparts" / "tier3" / "landscape_raw_full.parquet", 5.0)
+    assert values() == [1.0, 2.0, 3.0]
+    assert values("tier3") == [4.0, 5.0]
