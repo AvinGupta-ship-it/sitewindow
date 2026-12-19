@@ -379,6 +379,19 @@
    ],
    "correction_H_atom_eV": 0.17775910307111734,
    "correction_half_H2_eV": 0.046001933728590044
+  },
+  "cnt_armchair/swcnt_5_5_x3/monomer_interior": {
+   "site_class": "cnt_armchair",
+   "hydrogens": [
+    {
+     "hydrogen": 60,
+     "carbon": 31,
+     "stretch_cm1": 2476.4711485039347,
+     "zpe_stretch_eV": 0.1535216451451036
+    }
+   ],
+   "correction_H_atom_eV": 0.1535216451451036,
+   "correction_half_H2_eV": 0.021764475802576316
   }
  },
  "classes": {
@@ -398,9 +411,9 @@
    "n": 1
   },
   "cnt_armchair": {
-   "mean_eV": 0.0416543046922208,
-   "sd_eV": 0.006148475947400459,
-   "n": 2
+   "mean_eV": 0.03502436172900597,
+   "sd_eV": 0.012278856189577528,
+   "n": 3
   },
   "cnt_zigzag": {
    "mean_eV": 0.03694650344713142,
@@ -459,9 +472,9 @@
   }
  },
  "pooled": {
-  "mean_eV": 0.041360809119687314,
-  "sd_eV": 0.014583968357921076,
-  "n": 25
+  "mean_eV": 0.040607103992106125,
+  "sd_eV": 0.014797104603440027,
+  "n": 26
  },
- "wall_s": 1543.8563086248469
+ "wall_s": 1369.7915960829705
 }
