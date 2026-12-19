@@ -316,13 +316,57 @@
    ],
    "correction_H_atom_eV": 0.15930225664007958,
    "correction_half_H2_eV": 0.027545087297552284
+  },
+  "basal/graphene_5x5/ortho_alternating": {
+   "site_class": "basal",
+   "hydrogens": [
+    {
+     "hydrogen": 50,
+     "carbon": 25,
+     "stretch_cm1": 2721.948817301655,
+     "zpe_stretch_eV": 0.16873932114467158
+    },
+    {
+     "hydrogen": 51,
+     "carbon": 24,
+     "stretch_cm1": 2721.7983266373253,
+     "zpe_stretch_eV": 0.16872999191247726
+    }
+   ],
+   "correction_H_atom_eV": 0.16873465652857442,
+   "correction_half_H2_eV": 0.036977487186047125
+  },
+  "basal/graphene_5x5/trimer": {
+   "site_class": "basal",
+   "hydrogens": [
+    {
+     "hydrogen": 50,
+     "carbon": 25,
+     "stretch_cm1": 2743.944931373396,
+     "zpe_stretch_eV": 0.1701029064305866
+    },
+    {
+     "hydrogen": 51,
+     "carbon": 24,
+     "stretch_cm1": 2665.8523208098704,
+     "zpe_stretch_eV": 0.1652617815684492
+    },
+    {
+     "hydrogen": 52,
+     "carbon": 22,
+     "stretch_cm1": 2636.9337408969045,
+     "zpe_stretch_eV": 0.16346905809328144
+    }
+   ],
+   "correction_H_atom_eV": 0.16627791536410574,
+   "correction_half_H2_eV": 0.03452074602157845
   }
  },
  "classes": {
   "basal": {
-   "mean_eV": 0.03338550381729108,
-   "sd_eV": 0.005932338618284027,
-   "n": 4
+   "mean_eV": 0.03417337474613165,
+   "sd_eV": 0.004817563704336348,
+   "n": 6
   },
   "carbonyl_pair": {
    "mean_eV": 0.014534715152569294,
@@ -396,9 +440,9 @@
   }
  },
  "pooled": {
-  "mean_eV": 0.04166000277527124,
-  "sd_eV": 0.015453620027440811,
-  "n": 22
+  "mean_eV": 0.0411674289276497,
+  "sd_eV": 0.014864860306386321,
+  "n": 24
  },
- "wall_s": 2104.6242182911374
+ "wall_s": 4125.194168291986
 }

@@ -9,6 +9,11 @@
 \newcommand{\DmaxWthree}{3.34}
 \newcommand{\DmaxWthreePerArea}{1.30}
 \newcommand{\DmaxWthreeConstantEntropy}{3.34}
+\newcommand{\DmaxWonePerAreaDense}{1.97}
+\newcommand{\DmaxWtwoPerAreaDense}{2.58}
+\newcommand{\DmaxWthreePerAreaDense}{1.91}
+\newcommand{\DenseMonolayer}{9.4}
+\newcommand{\PerAreaDensityRatio}{1.46}
 \newcommand{\AtomicCeiling}{7.74}
 \newcommand{\AccessibleArea}{2630}
 \newcommand{\EtaBM}{0.63}
@@ -48,23 +53,23 @@
 \newcommand{\ControlPristineStatus}{fails}
 \newcommand{\ControlOptimum}{3.45}
 \newcommand{\NClasses}{29}
-\newcommand{\NAnchors}{\prelim{20}}
+\newcommand{\NAnchors}{\prelim{22}}
 \newcommand{\NAnchorsRegistered}{49}
-\newcommand{\TransferA}{-0.262}
-\newcommand{\TransferB}{1.030}
-\newcommand{\TransferResidual}{0.238}
-\newcommand{\LooCoverage}{0.85}
-\newcommand{\LooN}{20}
-\newcommand{\LooRmse}{0.21}
-\newcommand{\LooBinomialP}{0.19}
-\newcommand{\LooBandProb}{0.75}
-\newcommand{\PredSdMin}{0.10}
-\newcommand{\PredSdMax}{0.17}
+\newcommand{\TransferA}{-0.221}
+\newcommand{\TransferB}{1.042}
+\newcommand{\TransferResidual}{0.239}
+\newcommand{\LooCoverage}{0.95}
+\newcommand{\LooN}{22}
+\newcommand{\LooRmse}{0.19}
+\newcommand{\LooBinomialP}{0.24}
+\newcommand{\LooBandProb}{0.49}
+\newcommand{\PredSdMin}{0.08}
+\newcommand{\PredSdMax}{0.29}
 \newcommand{\TierZeroOffset}{-0.129}
 \newcommand{\NClassesAwaiting}{0}
 \newcommand{\BasalDiluteRelease}{\prelim{1.00}}
-\newcommand{\BasalDiluteReleaseLo}{\prelim{0.084}}
-\newcommand{\BasalDiluteTNineZero}{\prelim{434}}
+\newcommand{\BasalDiluteReleaseLo}{\prelim{0.078}}
+\newcommand{\BasalDiluteTNineZero}{\prelim{435}}
 \newcommand{\BasalDiluteAdmissibility}{\prelim{undecided}}
 \newcommand{\BasalSatRelease}{\prelim{0.09}}
 \newcommand{\BasalSatReleaseHi}{\prelim{0.27}}
@@ -102,16 +107,16 @@
 \newcommand{\TubeTninetyLargeHi}{\prelim{906}}
 \newcommand{\TubeTninetynineLarge}{\prelim{799}}
 \newcommand{\TubeOrderingP}{\prelim{0.63}}
-\newcommand{\PeakOneH}{\prelim{435}}
-\newcommand{\PeakTwoH}{\prelim{496}}
-\newcommand{\PeakOneD}{\prelim{442}}
+\newcommand{\PeakOneH}{\prelim{436}}
+\newcommand{\PeakTwoH}{\prelim{498}}
+\newcommand{\PeakOneD}{\prelim{444}}
 \newcommand{\PeakTwoD}{\prelim{504}}
-\newcommand{\GraphaneReleaseHold}{\prelim{$2.1 \times 10^{-12}$}}
-\newcommand{\GraphaneTNineZero}{\prelim{1367}}
+\newcommand{\GraphaneReleaseHold}{\prelim{$2.0 \times 10^{-12}$}}
+\newcommand{\GraphaneTNineZero}{\prelim{1368}}
 \newcommand{\HoneSupported}{29}
 \newcommand{\HoneClasses}{29}
 \newcommand{\HoneStatus}{supported for every class}
-\newcommand{\HtwoPeak}{\prelim{496}}
+\newcommand{\HtwoPeak}{\prelim{498}}
 \newcommand{\HtwoPeakLo}{\prelim{390}}
 \newcommand{\HtwoPeakHi}{\prelim{614}}
 \newcommand{\HtwoPWithin}{\prelim{0.15}}
@@ -164,8 +169,8 @@
 \newcommand{\WfourTopDhi}{\prelim{0.97}}
 \newcommand{\WfourBasalDhi}{\prelim{0.00}}
 \newcommand{\WfourBasalDhiHot}{\prelim{0.00}}
-\newcommand{\WoneUpperMax}{0.021}
-\newcommand{\WtwoUpperMax}{0.092}
+\newcommand{\WoneUpperMax}{0.026}
+\newcommand{\WtwoUpperMax}{0.111}
 \newcommand{\NClassesPrior}{\prelim{10}}
 \newcommand{\GthreeHolds}{holds}
 \newcommand{\GtwoHolds}{met}
@@ -242,7 +247,7 @@
 \newcommand{\BfiveStatement}{the central positions lie outside the 50 K tolerance and the posterior probability of each peak lying within it is at most 0.36, against the registered 0.9, so benchmark B5 fails}
 \newcommand{\RamanSlopeStatement}{the registered dischargeable capacity does not change with the Raman coordinate, because the saturated host releases no registered capacity}
 \newcommand{\VacancyRoleStatement}{in the atomic channel neither the saturated host nor the vacancies have a registered dischargeable capacity, so the Raman coordinate carries no capacity signal at saturation}
-\newcommand{\LandscapePositionStatement}{The calibrated monomer energies straddle the window on the per-hydrogen scale, from -2.15 to 1.74 eV relative to one half H$_{2}$ (class medians); bound by more than 0.3 eV: edge armchair, edge zigzag, mixed vacancy cnt, monovacancy; unbound by more than 0.3 eV: basal, carbonyl pair, carboxyl, cnt armchair, cnt zigzag, epoxide; within 0.3 eV of zero: divacancy 555777, divacancy 585, hydroxyl, mixed sw cnt, stone wales.}
+\newcommand{\LandscapePositionStatement}{The calibrated monomer energies straddle the window on the per-hydrogen scale, from -2.16 to 1.74 eV relative to one half H$_{2}$ (class medians); bound by more than 0.3 eV: edge armchair, edge zigzag, mixed vacancy cnt, monovacancy; unbound by more than 0.3 eV: basal, carbonyl pair, carboxyl, cnt armchair, cnt zigzag, epoxide; within 0.3 eV of zero: divacancy 555777, divacancy 585, hydroxyl, mixed sw cnt, stone wales.}
 \newcommand{\SigmaEightyRegistered}{$7.59 \times 10^{-5}$}
 \newcommand{\SigmaHundredRegistered}{0.255}
 \newcommand{\SigmaEightyFirst}{$9.99 \times 10^{-7}$}
@@ -275,4 +280,4 @@
 \newcommand{\BenchBeleven}{fails}
 \newcommand{\BenchBtwelve}{\prelim{fails}}
 \newcommand{\NFlaggedMacros}{120}
-\newcommand{\PreliminaryStatement}{1 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending; H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending)); H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum); H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy\_555777, divacancy\_585, mixed\_sw\_cnt, stone\_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4); Tier-1 anchors: 20 of 49 chemisorption and 4 of 4 physisorption computed; the calibration is rerun as they land; Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm, monovacancy/dangling\_pair\_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values; all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature; benchmark B12 provisional: Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm, monovacancy/dangling\_pair\_recomb); 1 barriers from the verification-tier configuration (full-tier barrier runs pending); benchmark B5 provisional: Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm, monovacancy/dangling\_pair\_recomb); 1 barriers from the verification-tier configuration (full-tier barrier runs pending); benchmark B6 provisional: Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm, monovacancy/dangling\_pair\_recomb); 1 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy; classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl\_pair, carboxyl, divacancy\_555777, divacancy\_585, edge\_armchair, edge\_zigzag, epoxide, hydroxyl, mixed\_sw\_cnt, stone\_wales; cluster-edge barriers of the sheet at T2; every other tier is pending; the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions}
+\newcommand{\PreliminaryStatement}{1 barriers come from runs in the verification-tier configuration (9 x 9 sheets); a verification-tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending; H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending)); H4 preliminary (16 of 16 tube classes rest on the sheet proxy and are not evaluated; Tier-1 barrier scan pending; Tier-1 verified saddles pending; barrier transferred from another diameter or class; barriers from the verification-tier configuration (full-tier barrier runs pending); cluster-edge barrier of the sheet at T2; no computed release pathway (barrier prior); release barrier is a path maximum); H6 preliminary (Tier-1 barrier scans pending; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending); no computed release pathway (divacancy\_555777, divacancy\_585, mixed\_sw\_cnt, stone\_wales: barrier priors); the pure tube of the mixed-class comparison rests on the sheet proxy under W4); Tier-1 anchors: 22 of 49 chemisorption and 4 of 4 physisorption computed; the calibration is rerun as they land; Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm, monovacancy/dangling\_pair\_recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values; all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature; benchmark B12 provisional: Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm, monovacancy/dangling\_pair\_recomb); 1 barriers from the verification-tier configuration (full-tier barrier runs pending); benchmark B5 provisional: Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm, monovacancy/dangling\_pair\_recomb); 1 barriers from the verification-tier configuration (full-tier barrier runs pending); benchmark B6 provisional: Tier-1 verified saddles pending (basal/graphane\_pair\_recomb, cnt\_armchair/ortho\_exterior\_recomb@d=1.36nm, monovacancy/dangling\_pair\_recomb); 1 barriers from the verification-tier configuration (full-tier barrier runs pending); 16 tube saturation regimes on the sheet proxy; classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl\_pair, carboxyl, divacancy\_555777, divacancy\_585, edge\_armchair, edge\_zigzag, epoxide, hydroxyl, mixed\_sw\_cnt, stone\_wales; cluster-edge barriers of the sheet at T2; every other tier is pending; the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions}

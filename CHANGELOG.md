@@ -320,6 +320,14 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- Evaluation chain on 22 Tier-1 chemisorption anchors (the basal para and meta dimers added;
+  manual C3 and C4 results): the basal class takes its own transfer from four anchors, the
+  leave-one-anchor-out coverage of 21 of 22 at both tiers lies above the 0.85 to 0.95 band, so
+  C3 criterion (ii) is not met (previously met at 17 of 20), and the class slope extrapolated to
+  the graphane configuration gives a binding energy recorded as an extrapolation, the basal
+  capacities being unchanged. B5 H2 peaks 436 and 498 K and D2 peaks 444 and 504 K (previously
+  435/496 and 442/504 K), B12 T90 1368 K (previously 1367 K), the H2 flat-limit peak 498 K
+  (previously 496 K); no benchmark or hypothesis changes status.
 - The manual records the potential set on which B4 is decided (the B3-calibrated set, as the registered leave-one-out check of it, each set beside it) and the history of that designation.
 - Numerical libraries run single-threaded in every process the command line starts
   (`sitewindow.threads`, manual 10.5): the thread variables of OpenMP, OpenBLAS, MKL, Accelerate,

@@ -1,6 +1,6 @@
 {\scriptsize
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.1506\textwidth}>{\raggedright\arraybackslash}p{0.0905\textwidth}>{\raggedright\arraybackslash}p{0.1210\textwidth}>{\raggedright\arraybackslash}p{0.1446\textwidth}>{\raggedright\arraybackslash}p{0.1375\textwidth}>{\raggedright\arraybackslash}p{0.2049\textwidth}}
-\caption{Calibrated class energies on the Tier-1 scale (per H relative to $\tfrac{1}{2}$H$_{2}$; pooled over the class's records) and the release barriers entering the forward model with their tier, saddle status and flags. Results: full tier; inputs (sha256, first eight digits): landscape\_\allowbreak{}calibrated.\allowbreak{}parquet e927b28b; kinetics\_\allowbreak{}report.\allowbreak{}json 5f6b1af0. Preliminary inputs: Tier-1 anchors: 20 of 49 chemisorption and 4 of 4 physisorption computed; the calibration is rerun as they land; Tier-1 verified saddles pending (basal/\allowbreak{}graphane\_\allowbreak{}pair\_\allowbreak{}recomb, cnt\_\allowbreak{}armchair/\allowbreak{}ortho\_\allowbreak{}exterior\_\allowbreak{}recomb@\allowbreak{}d=\allowbreak{}1.\allowbreak{}36nm, monovacancy/\allowbreak{}dangling\_\allowbreak{}pair\_\allowbreak{}recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values; 1 barriers come from runs in the verification-\allowbreak{}tier configuration (9 x 9 sheets); a verification-\allowbreak{}tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending; cluster-edge barriers of the sheet at T2; every other tier is pending; all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature.}\label{tab:energies}\\
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1507\textwidth}>{\raggedright\arraybackslash}p{0.0905\textwidth}>{\raggedright\arraybackslash}p{0.1211\textwidth}>{\raggedright\arraybackslash}p{0.1446\textwidth}>{\raggedright\arraybackslash}p{0.1376\textwidth}>{\raggedright\arraybackslash}p{0.2047\textwidth}}
+\caption{Calibrated class energies on the Tier-1 scale (per H relative to $\tfrac{1}{2}$H$_{2}$; pooled over the class's records) and the release barriers entering the forward model with their tier, saddle status and flags. Results: full tier; inputs (sha256, first eight digits): landscape\_\allowbreak{}calibrated.\allowbreak{}parquet 691a6368; kinetics\_\allowbreak{}report.\allowbreak{}json a2d35f93. Preliminary inputs: Tier-1 anchors: 22 of 49 chemisorption and 4 of 4 physisorption computed; the calibration is rerun as they land; Tier-1 verified saddles pending (basal/\allowbreak{}graphane\_\allowbreak{}pair\_\allowbreak{}recomb, cnt\_\allowbreak{}armchair/\allowbreak{}ortho\_\allowbreak{}exterior\_\allowbreak{}recomb@\allowbreak{}d=\allowbreak{}1.\allowbreak{}36nm, monovacancy/\allowbreak{}dangling\_\allowbreak{}pair\_\allowbreak{}recomb); the barriers of those pathways are path maxima or uncalibrated lower-tier values; 1 barriers come from runs in the verification-\allowbreak{}tier configuration (9 x 9 sheets); a verification-\allowbreak{}tier value cannot settle a full-tier decision, and the full-tier barrier runs are pending; cluster-edge barriers of the sheet at T2; every other tier is pending; all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature.}\label{tab:energies}\\
 \toprule
 Class & eps median (eV per H) & 90 \% interval & Records & Tier-1 anchors & Calibration \\
 \midrule
@@ -11,21 +11,21 @@ Class & eps median (eV per H) & 90 \% interval & Records & Tier-1 anchors & Cali
 \endhead
 \bottomrule
 \endfoot
-basal & 0.98 & [-0.09, 1.41] & 9 & 2 & offset calibrated \\
-carbonyl pair & 1.73 & [1.53, 1.97] & 1 & 1 & offset calibrated \\
-carboxyl & 0.36 & [0.20, 0.55] & 1 & 1 & offset calibrated \\
-cnt armchair & 0.77 & [0.14, 1.91] & 40 & 1 & offset calibrated \\
-cnt zigzag & 1.03 & [0.41, 1.96] & 40 & 2 & offset calibrated \\
-divacancy 555777 & 0.06 & [-0.35, 0.68] & 5 & 1 & offset calibrated \\
-divacancy 585 & 0.04 & [-0.97, 0.36] & 4 & 1 & offset calibrated \\
-edge armchair & -0.95 & [-2.85, 0.92] & 2 & 1 & offset calibrated \\
-edge zigzag & -0.49 & [-2.90, 1.87] & 2 & 2 & offset calibrated \\
-epoxide & 0.78 & [0.62, 0.97] & 1 & 1 & offset calibrated \\
-hydroxyl & 0.26 & [0.10, 0.44] & 1 & 1 & offset calibrated \\
-mixed sw cnt & 0.19 & [-0.18, 0.56] & 4 & 1 & offset calibrated \\
-mixed vacancy cnt & -1.48 & [-2.84, -0.10] & 4 & 1 & offset calibrated \\
-monovacancy & -0.78 & [-1.58, -0.25] & 6 & 2 & offset calibrated \\
-stone wales & 0.17 & [-0.25, 0.66] & 5 & 2 & offset calibrated \\
+basal & 0.97 & [-1.26, 1.54] & 9 & 4 & calibrated \\
+carbonyl pair & 1.73 & [1.56, 1.93] & 1 & 1 & offset calibrated \\
+carboxyl & 0.36 & [0.24, 0.51] & 1 & 1 & offset calibrated \\
+cnt armchair & 0.78 & [0.14, 1.93] & 40 & 1 & offset calibrated \\
+cnt zigzag & 1.03 & [0.42, 1.98] & 40 & 2 & offset calibrated \\
+divacancy 555777 & 0.06 & [-0.33, 0.66] & 5 & 1 & offset calibrated \\
+divacancy 585 & 0.05 & [-0.94, 0.33] & 4 & 1 & offset calibrated \\
+edge armchair & -0.89 & [-2.83, 0.91] & 2 & 1 & offset calibrated \\
+edge zigzag & -0.47 & [-2.88, 1.84] & 2 & 2 & offset calibrated \\
+epoxide & 0.78 & [0.66, 0.93] & 1 & 1 & offset calibrated \\
+hydroxyl & 0.26 & [0.14, 0.40] & 1 & 1 & offset calibrated \\
+mixed sw cnt & 0.20 & [-0.13, 0.54] & 4 & 1 & offset calibrated \\
+mixed vacancy cnt & -1.46 & [-2.84, -0.10] & 4 & 1 & offset calibrated \\
+monovacancy & -0.78 & [-1.54, -0.26] & 6 & 2 & offset calibrated \\
+stone wales & 0.16 & [-0.23, 0.63] & 5 & 2 & offset calibrated \\
 basal &  &  & para recomb & 1.32 $\pm$ 0.30 eV (T1, path maximum) & path\_\allowbreak{}maximum\_\allowbreak{}not\_\allowbreak{}a\_\allowbreak{}saddle; tier1\_anchor \\
 basal &  &  & ortho recomb & 1.82 $\pm$ 0.30 eV (T1, path maximum) & path\_\allowbreak{}maximum\_\allowbreak{}not\_\allowbreak{}a\_\allowbreak{}saddle; tier1\_anchor \\
 basal &  &  & meta recomb & 1.11 $\pm$ 0.20 eV (T2, saddle) & class\_\allowbreak{}offset\_\allowbreak{}from\_\allowbreak{}4\_\allowbreak{}tier1\_\allowbreak{}pair(s) \\
@@ -39,6 +39,6 @@ basal &  &  & graphane pair recomb & 4.38 $\pm$ 0.30 eV (T1, path maximum) & pat
 basal &  &  & cluster para recomb & 2.25 $\pm$ 0.36 eV (T2, path maximum) & path\_\allowbreak{}maximum\_\allowbreak{}not\_\allowbreak{}a\_\allowbreak{}saddle; class\_\allowbreak{}offset\_\allowbreak{}from\_\allowbreak{}4\_\allowbreak{}tier1\_\allowbreak{}pair(s) \\
 basal &  &  & cluster ortho recomb & 0.90 $\pm$ 0.20 eV (T2, saddle) & class\_\allowbreak{}offset\_\allowbreak{}from\_\allowbreak{}4\_\allowbreak{}tier1\_\allowbreak{}pair(s); verification\_\allowbreak{}tier\_\allowbreak{}configu \\
 basal &  &  & monomer stick & 0.14 $\pm$ 0.05 eV (T1, saddle) & tier1\_anchor \\
-basal &  &  & monomer atom desorption & 1.01 $\pm$ 0.12 eV (T1, saddle) & composite\_\allowbreak{}binding\_\allowbreak{}plus\_\allowbreak{}sticking; tier1\_anchor \\
+basal &  &  & monomer atom desorption & 0.94 $\pm$ 0.10 eV (T1, saddle) & composite\_\allowbreak{}binding\_\allowbreak{}plus\_\allowbreak{}sticking; tier1\_anchor \\
 \end{longtable}
 }

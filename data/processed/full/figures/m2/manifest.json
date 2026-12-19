@@ -47,7 +47,7 @@
  ],
  "tables": [],
  "macros": {
-  "n_macros": 274,
+  "n_macros": 279,
   "n_flagged": 120,
   "flagged": [
    "BarrierClusterOrtho",
@@ -213,13 +213,15 @@
    "Yildirim2001",
    "Gulseren2001",
    "Gulseren2002",
-   "LiReichRobertson2005"
+   "LiReichRobertson2005",
+   "Wiechert1991",
+   "GordilloBoronat2013"
   ],
   "excluded": [],
   "path": "data/processed/full/figures/m2/references.bib"
  },
  "preliminary_flags": {
-  "anchors": "Tier-1 anchors: 20 of 49 chemisorption and 4 of 4 physisorption computed; the calibration is rerun as they land",
+  "anchors": "Tier-1 anchors: 22 of 49 chemisorption and 4 of 4 physisorption computed; the calibration is rerun as they land",
   "cluster_edge": "cluster-edge barriers of the sheet at T2; every other tier is pending",
   "barrier_prior": "classes releasing through the uniform barrier prior for want of a computed pathway: carbonyl_pair, carboxyl, divacancy_555777, divacancy_585, edge_armchair, edge_zigzag, epoxide, hydroxyl, mixed_sw_cnt, stone_wales",
   "hypothesis_H2": "H2 preliminary (Tier-1 barrier scans pending (recombination barriers at Tier 2); only two diameters with computed recombination barriers (0.68 and 1.36 nm); the curvature series of barriers is not computed; the flat limit uses the second TPD peak of the basal network as the high-temperature peak; Tier-1 verified saddles pending; barriers from the verification-tier configuration (full-tier barrier runs pending))",
@@ -233,5 +235,5 @@
   "coverage_model": "the saturation pathways rest on the coverage model whose edge fraction and nucleation prior are unanchored assumptions",
   "tube_proxy": "all 16 tube classes at or near saturation rest on the saturation pathways of the sheet as a proxy, which carries no information about curvature"
  },
- "wall_s": 21.08767370786518
+ "wall_s": 27.14315020898357
 }
