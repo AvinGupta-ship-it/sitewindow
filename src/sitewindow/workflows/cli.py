@@ -1359,6 +1359,12 @@ def corpus_aed_settle(
     out: Path = typer.Option(None, help="Output directory (default: <results>/aed_settled)"),
     work: Path = typer.Option(None, help="Checkpoint directory of the extended fits"),
     material: list[str] = typer.Option(None, help="Restrict to these material ids"),
+    second_pass_only: bool = typer.Option(
+        False,
+        "--second-pass-only",
+        help="Fit only the materials whose finished first extended fit lies inside the band, and "
+        "write no report",
+    ),
     cores: int = typer.Option(1),
     verbose: bool = typer.Option(False, "--verbose", "-v"),
 ) -> None:
@@ -1366,7 +1372,7 @@ def corpus_aed_settle(
     and a rerun, under the settling rule of the manual (C6); writes the settled corpus report."""
     import pandas as pd
 
-    from sitewindow.experimental.aed_settle import flipped_materials, settle_corpus
+    from sitewindow.experimental.aed_settle import extend_fits, flipped_materials, settle_corpus
     from sitewindow.experimental.metadata import pore_volumes
 
     _configure_logging(verbose)
@@ -1381,6 +1387,18 @@ def corpus_aed_settle(
     )
     if material:
         flipped = [f for f in flipped if f["material_id"] in set(material)]
+    if second_pass_only:
+        fitted = extend_fits(
+            sets,
+            flipped,
+            results,
+            work,
+            second_pass=True,
+            pore_volumes=pore_volumes(meta),
+            cores=cores,
+        )
+        typer.echo(json.dumps({"second_pass_fitted": fitted}))
+        return
     report = settle_corpus(
         sets, flipped, results, out, work, pore_volumes=pore_volumes(meta), cores=cores
     )

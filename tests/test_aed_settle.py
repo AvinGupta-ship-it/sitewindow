@@ -1,6 +1,7 @@
 """Settling the convergence verdicts that a rerun of the corpus inversion changed (C6, H5)."""
 
 import json
+import types
 
 import pandas as pd
 import pytest
@@ -61,6 +62,73 @@ def test_verdict_keeps_the_registered_threshold_and_settles_outside_the_band():
     assert aed_settle.settle_verdict(1.0101) == (False, False)
     assert aed_settle.settle_verdict(1.03) == (False, True)
     assert aed.RHAT_TARGET == 1.01
+
+
+def _fake_fit(rhats, calls):
+    """A stand-in for the sampler that returns the next R-hat planned for a material."""
+
+    def fit(ms, *, draws, tune, chains, seed, **common):
+        calls.append((ms.material_id, chains, draws, seed))
+        diag = {
+            "rhat_max": rhats[ms.material_id].pop(0),
+            "rhat_derived_max": 1.0,
+            "ess_min": 500.0,
+            "divergences": 0,
+        }
+        record = {"material_id": ms.material_id, "strong_fraction": {"q50": 0.7}}
+        return types.SimpleNamespace(
+            material_id=ms.material_id,
+            diagnostics=diag,
+            draws=None,
+            as_dict=lambda: {**record, "diagnostics": diag},
+        )
+
+    return fit
+
+
+def test_a_fit_inside_the_band_is_extended_once_on_either_side_of_the_threshold(
+    tmp_path, monkeypatch
+):
+    ids = ("clear", "below", "above", "stays")
+    rhats = {"clear": [1.003], "below": [1.007, 1.002], "above": [1.015, 1.03]}
+    rhats["stays"] = [1.012, 1.006]
+    sets = [types.SimpleNamespace(material_id=m, doi=f"doi/{m}") for m in ids]
+    run = {"converged": True, "rhat_max": 1.009, "n_draws": 32000, "convergence_reasons": ""}
+    flipped = [
+        {"material_id": m, "n_points": k, "archived": run, "regenerated": run}
+        for k, m in enumerate(ids)
+    ]
+    calls: list[tuple] = []
+    scales = types.SimpleNamespace(a_dig=0.1, tau_a=1.0, b_dig=0.1, tau_b=1.0)
+    monkeypatch.setattr(aed_settle, "fit_material", _fake_fit(rhats, calls))
+    monkeypatch.setattr(aed_settle, "pooled_scales", lambda *a, **k: scales)
+    monkeypatch.setattr(aed_settle, "assemble_report", lambda results, *a: {"n": len(results)})
+    results, work, out = tmp_path / "results", tmp_path / "work", tmp_path / "out"
+    (results / "aed").mkdir(parents=True)
+    for m in (*ids, "untouched"):
+        (results / "aed" / f"{m}.json").write_text("{}")
+
+    # the second pass alone waits for the first fits
+    assert aed_settle.extend_fits(sets, flipped, results, work, second_pass=True) == []
+    report = aed_settle.settle_corpus(sets, flipped, results, out, work)
+    chains, draws = aed_settle.ALLOCATION["near_threshold"]
+    first, seed = aed_settle.SETTLE_SEED, aed_settle.SETTLE_SEED + 1
+    assert calls == [(m, chains, draws, first) for m in ids] + [
+        (m, chains, 4 * draws, seed) for m in ("below", "above", "stays")
+    ]
+    rec = {r["material_id"]: r for r in report_materials(out)}
+    assert [rec[m]["passes"] for m in ids] == [1, 2, 2, 2]
+    assert [rec[m]["converged"] for m in ids] == [True, True, False, True]
+    assert [rec[m]["settled"] for m in ids] == [True, True, True, False]
+    assert [a["rhat_max"] for a in rec["above"]["attempts"]] == [1.015, 1.03]
+    assert report["settle"]["n_second_pass"] == 3 and report["settle"]["n_settled"] == 3
+    # a rerun finds every fit done
+    aed_settle.settle_corpus(sets, flipped, results, out, work)
+    assert len(calls) == 7
+
+
+def report_materials(out):
+    return json.loads((out / "settle_record.json").read_text())["materials"]
 
 
 @pytest.mark.slow

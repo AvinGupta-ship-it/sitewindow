@@ -25,7 +25,15 @@ Rule, fixed before the extended fits ran (the threshold is unchanged):
       0.01 by more than a factor of two; a verdict inside the band is kept by the criterion and
       flagged as near the threshold.
 
-The extended fit of each such material replaces its archived fit in the settled corpus report; the
+Second pass, fixed when five of the seventeen extended fits were known and two of them (R-hat
+1.0052 and 1.0070) lay inside the band, and before any second fit ran: a material whose extended
+fit stays inside the band, on either side of the threshold, is fitted once more with the same
+chains, four times the draws per chain again (``EXTENSION_FACTOR``, 512 000 in all) and the next
+seed. At that length R-hat - 1 of a chain that mixes falls from anywhere inside the band to below
+its lower edge. The second fit then carries the verdict; one that still lies inside the band keeps
+the flag.
+
+The last fit of each such material replaces its archived fit in the settled corpus report; the
 other materials keep their archived fits.
 """
 
@@ -61,6 +69,10 @@ ALLOCATION = {"distinct_modes": (8, 16000), "near_threshold": (4, 32000)}
 SETTLE_SEED = 101
 """Seed of the extended fits; the registered schedule used seeds 0 to 2."""
 SETTLE_BAND = (1.005, 1.02)
+EXTENSION_FACTOR = 4
+"""Draws per chain of the second pass over those of the first."""
+PASS_DIRS = ("aed", "aed_pass2")
+"""Checkpoint directories of the first and second extended fits."""
 
 
 def flipped_materials(archived: pd.DataFrame, regenerated: pd.DataFrame) -> list[dict[str, Any]]:
@@ -110,15 +122,22 @@ def settle_material(
     band: tuple[float, float] = SETTLE_BAND,
     allocation: dict[str, tuple[int, int]] | None = None,
     tune: int = TUNE_MAX,
+    first: dict[str, Any] | None = None,
 ) -> AEDResult:
-    """The extended fit of one material, with its verdict and the record of the earlier runs."""
+    """The extended fit of one material, with its verdict and the record of the earlier runs. With
+    the record ``first`` of an extended fit that stayed inside the band, the second pass: the same
+    chains at ``EXTENSION_FACTOR`` times the draws, on the next seed."""
     design = diagnosis(flipped)
     chains, draws = (allocation or ALLOCATION)[design]
+    if first is not None:
+        draws, seed = EXTENSION_FACTOR * draws, seed + 1
+    earlier_fits = list(first["diagnostics"]["convergence_attempts"]) if first is not None else []
     t0 = time.time()
     res = fit_material(ms, draws=draws, tune=tune, chains=chains, seed=seed, **common)
     d = res.diagnostics
     converged, settled = settle_verdict(d["rhat_max"], band=band)
     d["convergence_attempts"] = [
+        *earlier_fits,
         {
             "draws": draws,
             "tune": tune,
@@ -129,7 +148,7 @@ def settle_material(
             "ess_min": d["ess_min"],
             "divergences": d["divergences"],
             "wall_s": time.time() - t0,
-        }
+        },
     ]
     d.update(
         {
@@ -137,6 +156,7 @@ def settle_material(
             "rhat_target": RHAT_TARGET,
             "settle": {
                 "design": design,
+                "passes": 1 if first is None else 2,
                 "band": list(band),
                 "settled": settled,
                 "near_threshold": not settled,
@@ -164,13 +184,13 @@ def settle_material(
     return res
 
 
-def settle_corpus(
+def extend_fits(
     sets: list[MaterialSet],
     flipped: list[dict[str, Any]],
     results_dir: Path,
-    out_dir: Path,
     work_dir: Path,
     *,
+    second_pass: bool,
     pore_volumes: dict[str, float] | None = None,
     seed: int = SETTLE_SEED,
     band: tuple[float, float] = SETTLE_BAND,
@@ -180,53 +200,112 @@ def settle_corpus(
     lambda_min: float = 0.05,
     parameterization: str = "log_capacity",
     cores: int = 1,
-) -> dict[str, Any]:
-    """Fit every flipped material (checkpointed in ``work_dir/aed``, cheapest first) and assemble
-    the settled corpus report in ``out_dir``: the archived stage-2 fits of ``results_dir/aed``
-    with the extended fit in place of each flipped material's. Writes ``aed_report.json``, the
-    corpus and distribution tables and ``settle_record.json`` only once every fit is done."""
-    results_dir, out_dir, work_dir = Path(results_dir), Path(out_dir), Path(work_dir)
+) -> list[str]:
+    """Run the missing extended fits of one pass, cheapest first, each checkpointed in ``work_dir``
+    under its pass's directory, and return the ids fitted. The first pass takes every flipped
+    material, the second those whose first fit is done and lies inside the band."""
+    results_dir, work_dir = Path(results_dir), Path(work_dir)
     pore_volumes = pore_volumes or {}
     stage1 = [
         json.loads(p.read_text()) for p in sorted((results_dir / "aed_stage1").glob("*.json"))
     ]
     by_id = {s.material_id: s for s in sets}
-    fits = work_dir / "aed"
+    done = []
+    for f in sorted(flipped, key=lambda r: (r["n_points"], r["material_id"])):
+        mid = f["material_id"]
+        first = None
+        if second_pass:
+            p = work_dir / PASS_DIRS[0] / f"{mid}.json"
+            if not p.exists():
+                continue
+            first = json.loads(p.read_text())
+            if settle_verdict(first["diagnostics"]["rhat_max"], band=band)[1]:
+                continue
+        target = work_dir / PASS_DIRS[int(second_pass)] / f"{mid}.json"
+        if target.exists():
+            continue
+        ms = by_id[mid]
+        scales = pooled_scales(stage1, exclude_doi=ms.doi)
+        log.info(
+            "settling %s (pass %d) hierarchical scales a=%.3f (tau %.2f) b=%.3f (tau %.2f)",
+            mid,
+            1 + int(second_pass),
+            scales.a_dig,
+            scales.tau_a,
+            scales.b_dig,
+            scales.tau_b,
+        )
+        common = {
+            "scales": scales,
+            "free_scales": True,
+            "pore_volume_cm3_g": pore_volumes.get(mid),
+            "cores": cores,
+            "parameterization": parameterization,
+            "target_accept": target_accept,
+            "lambda_min": lambda_min,
+        }
+        res = settle_material(
+            ms,
+            f,
+            common=common,
+            seed=seed,
+            band=band,
+            allocation=allocation,
+            tune=tune,
+            first=first,
+        )
+        _save(res, target)
+        done.append(mid)
+    return done
+
+
+def settle_corpus(
+    sets: list[MaterialSet],
+    flipped: list[dict[str, Any]],
+    results_dir: Path,
+    out_dir: Path,
+    work_dir: Path,
+    *,
+    seed: int = SETTLE_SEED,
+    band: tuple[float, float] = SETTLE_BAND,
+    allocation: dict[str, tuple[int, int]] | None = None,
+    tune: int = TUNE_MAX,
+    **fit: Any,
+) -> dict[str, Any]:
+    """Run both passes of the extended fits (``extend_fits``) and assemble the settled corpus
+    report in ``out_dir``: the archived stage-2 fits of ``results_dir/aed`` with the last extended
+    fit in place of each flipped material's. Writes ``aed_report.json``, the corpus and
+    distribution tables and ``settle_record.json`` only once every fit is done."""
+    results_dir, out_dir, work_dir = Path(results_dir), Path(out_dir), Path(work_dir)
+    for second_pass in (False, True):
+        extend_fits(
+            sets,
+            flipped,
+            results_dir,
+            work_dir,
+            second_pass=second_pass,
+            seed=seed,
+            band=band,
+            allocation=allocation,
+            tune=tune,
+            **fit,
+        )
+    stage1 = [
+        json.loads(p.read_text()) for p in sorted((results_dir / "aed_stage1").glob("*.json"))
+    ]
+    by_id = {s.material_id: s for s in sets}
+    fits = {}
     records = []
     for f in sorted(flipped, key=lambda r: (r["n_points"], r["material_id"])):
         mid = f["material_id"]
-        target = fits / f"{mid}.json"
-        if not target.exists():
-            ms = by_id[mid]
-            scales = pooled_scales(stage1, exclude_doi=ms.doi)
-            log.info(
-                "settling %s hierarchical scales a=%.3f (tau %.2f) b=%.3f (tau %.2f)",
-                mid,
-                scales.a_dig,
-                scales.tau_a,
-                scales.b_dig,
-                scales.tau_b,
-            )
-            common = {
-                "scales": scales,
-                "free_scales": True,
-                "pore_volume_cm3_g": pore_volumes.get(mid),
-                "cores": cores,
-                "parameterization": parameterization,
-                "target_accept": target_accept,
-                "lambda_min": lambda_min,
-            }
-            res = settle_material(
-                ms, f, common=common, seed=seed, band=band, allocation=allocation, tune=tune
-            )
-            _save(res, target)
-        r = json.loads(target.read_text())
+        fits[mid] = [p for d in PASS_DIRS if (p := work_dir / d / f"{mid}.json").exists()][-1]
+        r = json.loads(fits[mid].read_text())
         d = r["diagnostics"]
         records.append(
             {
                 "material_id": mid,
                 **d["settle"],
-                "attempt": d["convergence_attempts"][0],
+                "attempts": d["convergence_attempts"],
                 "converged": d["converged"],
                 "rhat_max": d["rhat_max"],
                 "convergence_reasons": d["convergence_reasons"],
@@ -237,14 +316,15 @@ def settle_corpus(
     results = []
     for p in sorted((results_dir / "aed").glob("*.json")):
         if p.stem in by_id:
-            src = fits / p.name if p.stem in flipped_ids else p
+            src = fits.get(p.stem, p)
             results.append(json.loads(src.read_text()))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "aed").mkdir(exist_ok=True)
     for mid in sorted(flipped_ids):
         for suffix in (".json", ".npz"):
-            if (fits / f"{mid}{suffix}").exists():
-                shutil.copy2(fits / f"{mid}{suffix}", out_dir / "aed" / f"{mid}{suffix}")
+            src = fits[mid].with_suffix(suffix)
+            if src.exists():
+                shutil.copy2(src, out_dir / "aed" / src.name)
     report = assemble_report(results, stage1, out_dir)
     record = {
         "rule": {
@@ -256,13 +336,17 @@ def settle_corpus(
             "tune": tune,
             "seed": seed,
             "band": list(band),
+            "second_pass": {"draws_factor": EXTENSION_FACTOR, "seed": seed + 1},
         },
+        "n_second_pass": sum(r.get("passes", 1) == 2 for r in records),
         "n_materials": len(records),
         "n_converged": sum(r["converged"] for r in records),
         "n_settled": sum(r["settled"] for r in records),
         "materials": records,
     }
     (out_dir / "settle_record.json").write_text(json.dumps(record, indent=1, default=float))
-    report["settle"] = {k: record[k] for k in ("rule", "n_materials", "n_converged", "n_settled")}
+    report["settle"] = {
+        k: record[k] for k in ("rule", "n_materials", "n_second_pass", "n_converged", "n_settled")
+    }
     (out_dir / "aed_report.json").write_text(json.dumps(report, indent=2, default=float))
     return report
