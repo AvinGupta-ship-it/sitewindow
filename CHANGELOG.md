@@ -6,13 +6,19 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Six Tier-1 chemisorption anchors (manual C2) computed after the 22 of the committed evaluation
+  chain, with their zero-point corrections: the basal ortho-alternating dimer, trimer and tetramer
+  (-1.651, -1.264 and -1.248 eV per hydrogen against the hydrogen atom) and, on the (5,5) tube, the
+  exterior ortho pair, the interior monomer and the exterior ten-hydrogen stripe (-2.007, -0.358 and
+  -2.199 eV). 32 of the 53 registered anchors are computed; the six enter the calibration with the
+  next chain, which is pending.
 - Counterpart tables of the Tier-1 anchors that no landscape table holds (manual C3):
   `data/processed/full/anchor_counterparts/` at Tiers 2 and 3, the landscape protocol on the
   six-cell (5,5) tube, built with the new `landscape build --cnt-diameters` and searched last by
   the calibration, so that the interior monomer and exterior stripe anchors of that tube pair and
   no existing pair changes. The three-cell check behind the choice of cell is in
   `data/processed/full/cell_length_check/`.
-- Settling of the corpus convergence verdicts that the regeneration changed (`sitewindow.experimental.aed_settle`, `sitewindow corpus aed-settle`, manual C6): one extended fit per material with four times the post-tuning draws of the longest registered fit, four chains of 32 000 draws for borderline R-hat and eight chains of 16 000 draws for chains in distinct modes, the verdict settled outside R-hat 1.005 to 1.02, and a second pass at four times the draws again for a fit that stays inside (`--second-pass-only` runs it alone); H5 is stated on the settled corpus beside the archived run.
+- Settling of the corpus convergence verdicts that the regeneration changed (`sitewindow.experimental.aed_settle`, `sitewindow corpus aed-settle`, manual C6): one extended fit per material with four times the post-tuning draws of the longest registered fit, four chains of 32 000 draws for borderline R-hat and eight chains of 16 000 draws for chains in distinct modes, the verdict settled outside R-hat 1.005 to 1.02, and a second pass at four times the draws again for a fit that stays inside (`--second-pass-only` runs it alone); H5 is stated on the settled corpus beside the archived run once both passes are complete; they are pending, and H5 rests on the archived run.
 - Sensitivity of the per-area bound to the areal density of the monolayer (`per_area_bound`, manual C1), from the commensurate layer to the densest single layer of H2 on graphite (9.4 nm^-2, the second-layer promotion density of the calorimetric phase diagram), with the manuscript macros and references.
 - Content digest of the evaluation chain's inputs (`sitewindow.workflows.chain_inputs`, manual
   10.5): every table under `data/processed` that the chain does not write, digested over its records
@@ -326,6 +332,12 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   (`hypotheses.py`) and the workflow with the G2 and G3 checks (`workflow.py`).
 
 ### Changed
+- The README status table, the limitations page and the manual state the anchors read by the
+  committed chain (22, previously given as 20 in places), the held-out oxygen coverage of that chain
+  (2 of 4) and the zero-point correction of the 28 completed anchors, and describe as pending the
+  Tier-1 graphane-pair saddle search (one of three starts ended, without a saddle), the settling of
+  the 17 corpus verdicts and the (8,8) tube vacancy anchor, which exceeded the memory of the
+  workstation on one rank and is held back.
 - Evaluation chain on 22 Tier-1 chemisorption anchors (the basal para and meta dimers added;
   manual C3 and C4 results): the basal class takes its own transfer from four anchors, the
   leave-one-anchor-out coverage of 21 of 22 at both tiers lies above the 0.85 to 0.95 band, so
